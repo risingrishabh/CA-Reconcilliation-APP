@@ -1,0 +1,17 @@
+[project]
+name = "income-tax-research-agent"
+version = "0.1.0"
+description = "AI-powered Indian Income Tax research agent (POC)"
+requires-python = ">=3.10"
+
+[project.scripts]
+taxagent = "taxagent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["taxagent*"]
+
+[tool.setuptools.package-data]
+taxagent = ["db/schema.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

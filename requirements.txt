@@ -1,0 +1,25 @@
+# Core
+pydantic>=2.6
+python-dotenv>=1.0
+tenacity>=8.2
+requests>=2.31
+# Scraping
+beautifulsoup4>=4.12
+lxml>=5.0
+playwright>=1.44
+# Document extraction / OCR
+pypdf>=4.0
+pypdfium2>=4.25
+pytesseract>=0.3.10
+pillow>=10.0
+# AI
+langgraph>=0.2
+openai>=1.40
+# Database
+psycopg[binary]>=3.1
+pgvector>=0.2.5
+# Scheduling
+apscheduler>=3.10,<4
+# Dev / tests
+pytest>=8.0
+reportlab>=4.0
