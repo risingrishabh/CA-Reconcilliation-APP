@@ -109,6 +109,11 @@ def cmd_stats(s, a):
               f"changed={st.get('changed')} unchanged={st.get('unchanged')} errors={st.get('error')}")
 
 
+def cmd_web(s, a):
+    from .web import serve
+    serve(s, host=a.host, port=a.port)
+
+
 def cmd_schedule(s, a):
     from .scheduler import start
     start(s, run_now=a.now)
@@ -138,6 +143,9 @@ def main(argv: list[str] | None = None) -> int:
     x = sub.add_parser("history", help="version history of a document URL"); x.add_argument("url")
     x.set_defaults(fn=cmd_history)
     x = sub.add_parser("stats", help="repository and run statistics"); x.set_defaults(fn=cmd_stats)
+    x = sub.add_parser("web", help="read-only results viewer in the browser (http://127.0.0.1:8000)")
+    x.add_argument("--host", default="127.0.0.1"); x.add_argument("--port", type=int, default=8000)
+    x.set_defaults(fn=cmd_web)
 
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO,

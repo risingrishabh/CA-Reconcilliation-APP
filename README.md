@@ -52,6 +52,7 @@ Use it for any site that blocks automated access.
 | `review [--approve ID / --reject ID --reviewer NAME --notes ..]` | Human-review queue for flagged summaries |
 | `history URL` | Version / amendment history of one document |
 | `stats` | Repository counts and recent runs |
+| `web [--port 8000]` | Read-only results viewer at http://127.0.0.1:8000: documents, metadata, summaries, validation, extracted text, original files, search, review queue, runs |
 
 ## Project layout
 
