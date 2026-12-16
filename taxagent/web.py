@@ -11,7 +11,9 @@ Standard library only (http.server). Pages:
   /doc/<id>            one document: summary, metadata, full text, versions; for a law, its related updates
   /doc/<id>/original   the collected PDF / HTML
   /search?q=...        semantic search
-  /review, /runs       review queue and run history
+  /health              Source health: link checks of every record's official source, verification status
+  /review, /runs       review queue (records to verify, summaries to check) and run history
+  POST /api/verify     sign off one record (local viewer only)
   POST /api/sync, POST /api/sync/cancel, GET /api/sync/status   "Sync now": run the agent in the background
 Every page takes ?domain=gst|income_tax to show one body of law.
 """
@@ -176,7 +178,15 @@ pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-
 .portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
 .portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
 details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 """
+
+FOOTER = ('<footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced '
+          'automatically; check the official source linked on every record before you rely on it for filing or '
+          'advice.</footer>')
 
 SYNC_JS = """
 (function(){
@@ -218,10 +228,12 @@ def _page(title: str, body: str, active: str = "", params: dict | None = None, q
     dom = _domain(params)
     keep = {"domain": dom} if dom else {}
     items = [("home", "/", "Overview"), ("guide", "/guide", "Filing guide"), ("laws", "/laws", "Laws"),
-             ("updates", "/updates", "Notifications &amp; Circulars"), ("review", "/review", "Review"), ("runs", "/runs", "Runs")]
+             ("updates", "/updates", "Notifications &amp; Circulars"), ("health", "/health", "Source health"),
+             ("review", "/review", "Review"), ("runs", "/runs", "Runs")]
     nav = "".join(f'<a href="{h}{_q(keep)}"{" class=on" if active == k else ""}>{t}</a>'
-                  for k, h, t in (items[:4] if STATIC["on"] else items))
-    path = {"home": "/", "guide": "/laws", "laws": "/laws", "updates": "/updates", "review": "/review", "runs": "/runs"}.get(active, "/")
+                  for k, h, t in (items[:5] if STATIC["on"] else items))
+    path = {"home": "/", "guide": "/laws", "laws": "/laws", "updates": "/updates", "review": "/review", "runs": "/runs",
+            "health": "/health"}.get(active, "/")
     seg = "".join(f'<a href="{path}{_q(params, domain=d, page=None)}"{" class=on" if dom == d else ""}>{t}</a>'
                   for d, t in [(None, "All"), ("gst", "GST"), ("income_tax", "Income Tax")])
     hidden_dom = f'<input type="hidden" name="domain" value="{_e(dom)}">' if dom else ""
@@ -232,7 +244,7 @@ def _page(title: str, body: str, active: str = "", params: dict | None = None, q
 <span class="seg" aria-label="Law">{seg}</span></header>
 <div class="syncbar"><span class="muted">Snapshot of the library taken {_e(STATIC['generated'])}. The official pages
 are linked on every document.</span></div>
-<main>{body}</main>{extra_script}</body></html>""".encode("utf-8")
+<main>{body}{FOOTER}</main>{extra_script}</body></html>""".encode("utf-8")
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{_e(title)} - Tax Law Library</title>
 <style>{CSS}</style></head><body><header><b>Tax Law Library</b><nav>{nav}</nav>
@@ -241,12 +253,12 @@ are linked on every document.</span></div>
 <div class="syncbar" id="sync"><button id="syncbtn" type="button">Sync now</button>
 <button id="synccancel" class="cancel" type="button" hidden>Cancel</button><progress id="syncprog" hidden></progress>
 <span id="syncmsg" class="muted"></span></div>
-<main>{body}</main><script>{SYNC_JS}</script></body></html>""".encode("utf-8")
+<main>{body}{FOOTER}</main><script>{SYNC_JS}</script>{extra_script}</body></html>""".encode("utf-8")
 
 
 def _html(title: str, body: str, active: str = "", params: dict | None = None, q: str = "",
-          status: int = 200) -> Response:
-    return status, "text/html; charset=utf-8", _page(title, body, active, params, q), {}
+          status: int = 200, extra_script: str = "") -> Response:
+    return status, "text/html; charset=utf-8", _page(title, body, active, params, q, extra_script), {}
 
 
 def _new_since(repo) -> datetime:
@@ -472,8 +484,10 @@ def page_guide(repo, params: dict) -> Response:
     tp = _taxpayer(params) if params.get("taxpayer") != "professional" else None
     tabs = "".join(f'<a href="/guide{_q({}, taxpayer=k)}"{" class=on" if tp == k else ""}>{_e(t)}</a>'
                    for k, t in [(None, "All"), *[(k, v) for k, v in TAXPAYER_GROUPS.items() if k != "professional"]])
-    docs = repo.query("""SELECT c.document_id, c.doc_category, c.doc_type, c.title, c.assessment_years, v.clean_text
+    docs = repo.query("""SELECT c.document_id, c.doc_category, c.doc_type, c.title, c.assessment_years, v.clean_text,
+                                d.last_seen_at
                          FROM v_current_documents c JOIN document_versions v ON v.id = c.version_id
+                         JOIN documents d ON d.id = c.document_id
                          WHERE c.doc_type = ANY(%s) AND c.law_domain='income_tax'""", (list(GUIDE_DOC_TYPES),))
     by_cat: dict[str, list[dict]] = {}
     for d in docs:
@@ -510,6 +524,8 @@ def page_guide(repo, params: dict) -> Response:
         else:
             check = (f'<span class="ok">&#10003; All {len(found)} figures match the official page</span> '
                      f'<span class="muted">({links})</span>')
+        if srcs:
+            check += f' <span class="muted">&middot; last checked {_date(max(d["last_seen_at"] for d in srcs))}</span>'
         unv = "".join(f'<div class="muted">Not on the portal pages, check in the Act: {_e(u)}.</div>'
                       for u in c.get("unverified") or [])
         return (f'<div class="card"><h2>{_e(c["title"])} {itrs}</h2><p class="small muted">{_e(c["applies"])}</p>'
@@ -754,6 +770,7 @@ def page_document(repo, doc_id: int, params: dict) -> Response:
         {f"<h3>Reviewer</h3><p>{_e(x.get('reviewer'))}: {_e(x.get('review_notes'))}</p>" if x.get('reviewer') else ''}</div>"""
                   if x.get("summary_id") else "")
     back = "/laws" if is_law or is_guide else "/updates"
+    vbox = _verification_html(repo, doc_id) if x["is_current"] else ""
     if is_guide:
         tps = x.get("taxpayer_types") or []
         back_q = _q({"domain": "income_tax", "taxpayer": tps[0] if len(tps) == 1 else None})
@@ -762,7 +779,8 @@ def page_document(repo, doc_id: int, params: dict) -> Response:
           <p>{_domain_badge(x.get('law_domain'))} {' '.join('<span class="chip">' + _e(TAXPAYER_GROUPS.get(t, t)) + '</span>' for t in tps)}
           {' '.join('<span class="chip">AY ' + _e(a) + '</span>' for a in x.get('assessment_years') or [])}</p>
           <p class="small muted">Source: Income Tax Department e-filing portal &middot; version {x['version_no']} collected
-          {_date(x['fetched_at'])} &middot; <a href="{_e(x.get('detail_page_url') or x['url'])}" target="_blank" rel="noreferrer noopener">official page</a></p></div>"""
+          {_date(x['fetched_at'])} &middot; <a href="{_e(x.get('detail_page_url') or x['url'])}" target="_blank" rel="noreferrer noopener">official page</a></p>
+          {vbox}</div>"""
     else:
         head = ""
     head = head or f"""<p><a href="{back}{_q({'domain': x.get('law_domain')})}">&larr; {'Laws' if is_law else 'Notifications &amp; Circulars'}</a></p>
@@ -771,7 +789,7 @@ def page_document(repo, doc_id: int, params: dict) -> Response:
       {'' if is_law else _e(x.get('title'))}</p>
       <p class="small muted">{'Enacted ' + _date(x.get('publication_date')) if is_law and x.get('publication_date') else _date(x.get('publication_date'))}
       {(' &middot; text updated up to ' + _date(x.get('effective_date'))) if is_law and x.get('effective_date') else ''}
-      &middot; version {x['version_no']} collected {_date(x['fetched_at'])}</p></div>"""
+      &middot; version {x['version_no']} collected {_date(x['fetched_at'])}</p>{vbox}</div>"""
     if is_guide:
         body = head + related + text_card + f'<div class="card"><h2>Details</h2>{dl(meta)}</div>' + summary + validation
     elif is_law:
@@ -783,7 +801,8 @@ def page_document(repo, doc_id: int, params: dict) -> Response:
              <th>Effective</th><th>Changes</th></tr></thead><tbody>{hist_rows}</tbody></table></div>""")
     return _html(x.get("document_number") or x.get("title") or "Document", body,
                  "laws" if is_law or is_guide else "updates",
-                 {"domain": x.get("law_domain")} if x.get("law_domain") in DOMAINS else {})
+                 {"domain": x.get("law_domain")} if x.get("law_domain") in DOMAINS else {},
+                 extra_script="" if STATIC["on"] else f"<script>{VERIFY_JS}</script>")
 
 
 def _fmt_check(v) -> str:
@@ -835,17 +854,118 @@ def _doc_row(repo, url: str) -> dict | None:
     return r[0] if r else None
 
 
+VERIFY_JS = """
+document.querySelectorAll('form.verify').forEach(f=>f.onsubmit=e=>{
+  e.preventDefault();const d=Object.fromEntries(new FormData(f));const out=f.querySelector('.vmsg');
+  if(!d.reviewer){out.textContent='Enter your name first.';return}
+  localStorage.setItem('reviewer',d.reviewer);
+  fetch('/api/verify',{method:'POST',headers:{'X-Requested-With':'taxagent','Content-Type':'application/json'},
+    body:JSON.stringify(d)}).then(r=>r.json()).then(r=>{out.textContent=r.error||'Verified. Refresh to update.';
+    if(!r.error)f.querySelector('button').disabled=true});
+});
+document.querySelectorAll('form.verify input[name=reviewer]').forEach(i=>{if(!i.value)i.value=localStorage.getItem('reviewer')||''});
+"""
+
+
+def _verify_form(doc_id: int, status: str = "in-force") -> str:
+    if STATIC["on"]:
+        return ""
+    opts = "".join(f'<option{" selected" if s == status else ""}>{s}</option>'
+                   for s in ("in-force", "announced", "superseded", "rescinded"))
+    return f"""<form class="verify small"><input type="hidden" name="id" value="{doc_id}">
+      <input type="text" name="reviewer" placeholder="Reviewer name" aria-label="Reviewer name" size="14">
+      <select name="status" aria-label="Status">{opts}</select>
+      <input type="text" name="notes" placeholder="Notes (optional)" aria-label="Notes" size="28">
+      <input type="text" name="superseded_by" placeholder="Superseded by (if any)" aria-label="Superseded by" size="16">
+      <button type="submit">Mark verified</button><span class="vmsg muted"></span></form>"""
+
+
+def _verification_html(repo, doc_id: int) -> str:
+    from . import verify as vf
+    r = vf.records(repo, ("gst", "income_tax", "other"), doc_id)
+    if not r:
+        return ""
+    r = r[0]
+    cls = "verified" if r["verification"].startswith("verified") else "changed" if "changed" in r["verification"] else "unverified"
+    link = {"ok": '<span class="ok">opens</span>', "broken": '<span class="bad">broken</span>',
+            "blocked": '<span class="bad">refused by the site</span>', "error": '<span class="bad">did not answer</span>'}.get(
+        r["link_check"] or "", '<span class="muted">not checked yet</span>')
+    return (f'<div class="vbox"><span><b>Status</b> <span class="badge v-{cls}">{_e(r["status"])}</span> '
+            f'{_e(r["verification"])}{(" on " + _e(r["verified_on"])) if r["verified_on"] and cls == "verified" else ""}</span>'
+            f'<span><b>Last checked</b> {_e(r["last_checked"] or "-")}</span><span><b>Source link</b> {link}</span>'
+            f'<span><b>Record id</b> <code>{_e(r["id"])}</code></span>'
+            + (f'<span><b>Superseded by</b> {_e(r["superseded_by"])}</span>' if r["superseded_by"] else "")
+            + f'</div>{_verify_form(doc_id, r["status"] if r["status"] != "unverified" else "in-force") if cls != "verified" else ""}')
+
+
+def page_health(repo, params: dict) -> Response:
+    from . import verify as vf
+    h = vf.health(repo)
+    recs = vf.records(repo)
+    ver = {"verified": 0, "changed": 0, "unverified": 0}
+    for r in recs:
+        ver["verified" if r["verification"].startswith("verified") else "changed" if "changed" in r["verification"]
+            else "unverified"] += 1
+    missing = [r for r in recs if not r["source_url"] or not r["last_checked"]]
+    c = h["counts"]
+    when = _ist(h["last_run"]) if h["last_run"] else "never"
+    stats = "".join(f'<div class="stat"><div>{v:,}</div><span>{t}</span></div>' for t, v in [
+        ("Records", len(recs)), ("Links checked", h["checked"]), ("Opened", c.get("ok", 0)),
+        ("Broken", c.get("broken", 0)), ("Refused / no answer", c.get("blocked", 0) + c.get("error", 0)),
+        ("Verified by a CA", ver["verified"]), ("Source changed since verified", ver["changed"]),
+        ("Not yet verified", ver["unverified"])])
+    rows = "".join(f"""<tr><td><a href="/doc/{p['document_id']}">{_e(p['document_number'] or p['title'])}</a>
+        <div class="small muted">{_e(p['source'])}</div></td><td>{_e(p['result'])}{' &middot; file changed' if p.get('hash_changed') else ''}</td>
+        <td class="small">{_e(p['message'] or '')}</td><td class="small"><a href="{_e(p['url'])}" target="_blank" rel="noreferrer noopener">{_e(p['url'][:90])}</a></td>
+        <td class="small nowrap">{_date(p['checked_at'])}</td></tr>""" for p in h["problems"][:500])
+    problems = (f"""<table><thead><tr><th>Record</th><th>Result</th><th>Detail</th><th>Official link</th><th>Checked</th></tr></thead>
+        <tbody>{rows}</tbody></table>""" if h["problems"] else
+                ('<p class="ok">No broken links: every checked source opened.</p>' if h["checked"] else
+                 '<p class="muted">No link check has run yet.</p>'))
+    body = f"""<div class="card"><h1>Source health</h1>
+      <p class="small muted">Every record links to its official source. The link check opens each one (politely, a few
+      seconds apart per site); last run: {_e(when)}. A site that refuses automated access is listed, not worked around.
+      A record stays <b>unverified</b> until a CA checks it against the source and signs it off; if the source file changes
+      afterwards it goes back to the review queue. Records missing a source link or last-checked date: <b>{len(missing)}</b>.</p>
+      <div class="stats">{stats}</div>
+      <p class="small"><a href="records.json">Download every record (JSON)</a> &middot; fields: id, law, type, number, title,
+      issued_by, issue_date, effective_date, act_version, sections, rules, forms, applies_to, summary_plain, ca_action,
+      amends, superseded_by, status, source_url, source_pdf_hash, language, last_checked.</p></div>
+      <div class="card"><h2>Links that need attention ({len(h['problems']):,})</h2>{problems}</div>"""
+    if not STATIC["on"]:
+        body = body.replace('href="records.json"', 'href="/records.json"')
+    return _html("Source health", body, "health", params)
+
+
+def _ist(d) -> str:
+    return d.astimezone(timezone(timedelta(hours=5, minutes=30))).strftime("%d %b %Y %H:%M IST")
+
+
 def page_review(repo, params: dict) -> Response:
+    from . import verify as vf
+    recs = vf.records(repo)
+    todo = [r for r in recs if "changed" in r["verification"]] + [r for r in recs if r["verification"].startswith("not yet")]
+    vrows = "".join(f"""<tr><td><a href="/doc/{r['document_id']}">{_e(r['number'] or r['title'])}</a>
+        <div class="small muted">{_e(r['title'] if r['number'] else '')}</div></td><td class="small">{_e(r['law'])} &middot; {_e(r['type'])}</td>
+        <td class="nowrap small">{_e(r['issue_date'] or '')}</td><td class="small">{_e(r['verification'])}</td>
+        <td>{_verify_form(r['document_id'])}</td></tr>""" for r in todo[:100])
+    vcard = f"""<div class="card"><h1>Records to verify ({len(todo):,})</h1>
+      <p class="muted small">Open the record, compare it with the official source, then mark it verified. Records whose
+      source changed since they were verified come first, then the newest. Also from the command line:
+      <code>python -m taxagent verify ID --reviewer NAME [--status in-force|announced|superseded|rescinded]</code>.
+      Showing the first 100.</p>
+      {'<table><thead><tr><th>Record</th><th>Law</th><th>Issued</th><th>Why</th><th>Sign off</th></tr></thead><tbody>' + vrows + '</tbody></table>'
+       if todo else '<p>Every record is verified.</p>'}</div>"""
     rows = repo.review_queue(200)
     trs = "".join(f"""<tr><td><a href="/doc/{(_doc_row(repo, r['url']) or {}).get('document_id', 0)}">{_e(r['document_number'] or r['url'])}</a>
         <div class="small">{_e(r['title'])}</div></td><td>{_badge(r['validation_status'])}</td><td>{_score(r['validation_score'])}</td>
         <td>{_bullets(r['validation_issues'])}</td><td class="small">summary_id {r['summary_id']}</td></tr>""" for r in rows)
-    body = f"""<div class="card"><h1>Review queue ({len(rows)})</h1>
+    body = vcard + f"""<div class="card"><h1>Summaries to check ({len(rows)})</h1>
       <p class="muted small">Summaries that did not pass validation. Approve or reject with
       <code>python -m taxagent review --approve ID --reviewer NAME</code>.</p>
       {'<table><thead><tr><th>Document</th><th>Status</th><th>Score</th><th>Issues</th><th></th></tr></thead><tbody>' + trs + '</tbody></table>'
        if rows else '<p>Nothing is waiting for review.</p>'}</div>"""
-    return _html("Review queue", body, "review", params)
+    return _html("Review queue", body, "review", params, extra_script=f"<script>{VERIFY_JS}</script>")
 
 
 def page_runs(repo, params: dict) -> Response:
@@ -979,6 +1099,11 @@ def handle(path_qs: str, repo, embed: Callable[[str], list[float]]) -> Response:
         return page_search(repo, embed, params)
     if path == "/review":
         return page_review(repo, params)
+    if path == "/health":
+        return page_health(repo, params)
+    if path == "/records.json":
+        from .verify import records
+        return 200, "application/json", json.dumps(records(repo), ensure_ascii=False, indent=1).encode("utf-8"), {}
     if path == "/runs":
         return page_runs(repo, params)
     return _html("Not found", '<div class="card"><h1>Page not found</h1><a href="/">Overview</a></div>',
@@ -989,7 +1114,8 @@ def _json(obj: Any, status: int = 200) -> Response:
     return status, "application/json", json.dumps(obj, default=str).encode("utf-8"), {}
 
 
-def handle_api(method: str, path: str, headers: dict, sync: SyncManager, repo_factory=None) -> Response:
+def handle_api(method: str, path: str, headers: dict, sync: SyncManager, repo_factory=None,
+               body: bytes | None = None) -> Response:
     """The sync API. POSTs must come from this site's own pages (custom header + same-origin check), so
     another website open in the same browser cannot start or stop a run."""
     if method == "POST":
@@ -1002,6 +1128,16 @@ def handle_api(method: str, path: str, headers: dict, sync: SyncManager, repo_fa
             return _json(sync.start())
         if path == "/api/sync/cancel":
             return _json(sync.cancel())
+        if path == "/api/verify" and repo_factory:
+            from .verify import mark_verified
+            try:
+                d = json.loads(body or b"{}")
+                with repo_factory() as repo:
+                    mark_verified(repo, int(d.get("id")), str(d.get("reviewer") or ""), d.get("status") or "in-force",
+                                  d.get("notes") or None, d.get("superseded_by") or None)
+                return _json({"ok": True})
+            except (ValueError, TypeError) as e:
+                return _json({"error": str(e)}, 400)
     elif method == "GET" and path == "/api/sync/status":
         s = sync.status()
         if not s.get("running") and not s.get("summary_html") and repo_factory:
@@ -1045,7 +1181,9 @@ def serve(settings, host: str = "127.0.0.1", port: int = 8000) -> None:
             path = urlsplit(self.path).path
             try:
                 if path.startswith("/api/"):
-                    res = handle_api(method, path, dict(self.headers), sync, repo_factory)
+                    n = int(self.headers.get("Content-Length") or 0)
+                    body = self.rfile.read(min(n, 65536)) if n else None
+                    res = handle_api(method, path, dict(self.headers), sync, repo_factory, body)
                 elif method != "GET":
                     res = _json({"error": "method not allowed"}, 405)
                 else:

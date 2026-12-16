@@ -50,7 +50,7 @@ class Repository:
     def reset(self) -> None:
         with self.conn.cursor() as cur:
             cur.execute("""DROP VIEW IF EXISTS v_review_queue, v_current_documents;
-                DROP TABLE IF EXISTS processing_logs, processing_runs, chunks, summaries,
+                DROP TABLE IF EXISTS source_checks, record_reviews, processing_logs, processing_runs, chunks, summaries,
                 document_metadata, document_versions, documents, sources CASCADE""")
         self.conn.commit()
 

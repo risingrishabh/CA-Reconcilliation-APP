@@ -352,7 +352,8 @@ def extractive_summary(text: str, meta: DocumentMetadata) -> Summary:
     if meta.issuing_authority:
         opening += f" issued by the {meta.issuing_authority}"
     if secs:
-        opening += f" concerns section(s) {secs} of the Income-tax Act"
+        act = "the GST Acts" if getattr(meta.law_domain, "value", meta.law_domain) == "gst" else "the Income-tax Act"
+        opening += f" concerns section(s) {secs} of {act}"
     opening += "."
     body = " ".join(_simplify(s) for s in key[:2])
     eff = f" It is effective from {meta.effective_date:%d %B %Y}." if meta.effective_date else ""

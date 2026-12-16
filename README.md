@@ -66,6 +66,22 @@ python -m taxagent web          # http://127.0.0.1:8000
 * **Sync now** runs the agent in the background with live progress and a Cancel button. Later syncs only
   download documents whose listing changed (file or amendment date), so they take minutes, not an hour.
 
+### Verification and trust
+
+Every document is a **record** with the same fields (id, law, type, number, title, issued_by, issue_date,
+effective_date, act_version, sections, rules, forms, applies_to, summary_plain, ca_action, amends, superseded_by,
+status, source_url, source_pdf_hash, language, last_checked). `GET /records.json` (and `records.json` on the
+published site) lists them all.
+
+- A record is `unverified` until a CA compares it with the official source and signs it off, on its page or under
+  **Review** (`python -m taxagent verify ID --reviewer NAME --status in-force|announced|superseded|rescinded`).
+- The sign-off stores the hash of the file that was checked. When the source changes later, the record is
+  unverified again and goes to the top of the review queue.
+- `python -m taxagent check-links` opens every official source, a few seconds apart per site. Add `--hash` to
+  download the PDFs and compare them with the stored copies. Results show on **Source health**. A site that
+  refuses automated access is listed, not worked around. Run it weekly.
+- `last_checked` is the latest date the source was confirmed, by a sync or by a successful link check.
+
 ### Published copy (GitHub Pages)
 
 The library is also published as a static website: https://risingrishabh.github.io/CA-Reconcilliation-APP/

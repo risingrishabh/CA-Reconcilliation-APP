@@ -180,3 +180,30 @@ JOIN documents d ON d.id = v.document_id
 LEFT JOIN document_metadata m ON m.version_id = v.id
 WHERE sm.review_status = 'pending'
 ORDER BY sm.validation_score ASC;
+
+-- Verification and trust (P8). A record is a current document; its verification is kept apart from the
+-- extracted data so that a re-sync never overwrites a CA's sign-off.
+CREATE TABLE IF NOT EXISTS record_reviews (
+    document_id     BIGINT PRIMARY KEY REFERENCES documents(id) ON DELETE CASCADE,
+    status          TEXT NOT NULL,                 -- in-force | announced | superseded | rescinded
+    superseded_by   TEXT,                          -- record id or number of the replacement
+    reviewer        TEXT NOT NULL,
+    notes           TEXT,
+    verified_hash   TEXT NOT NULL,                 -- content_hash of the version that was checked
+    verified_at     TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Link and hash checks of the official source of every record (python -m taxagent check-links).
+CREATE TABLE IF NOT EXISTS source_checks (
+    id              BIGSERIAL PRIMARY KEY,
+    document_id     BIGINT NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+    url             TEXT NOT NULL,
+    checked_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+    result          TEXT NOT NULL,                 -- ok | broken | blocked | error
+    http_status     INT,
+    final_url       TEXT,
+    live_hash       TEXT,                          -- sha256 of the file now served (hash checks only)
+    hash_changed    BOOLEAN,
+    message         TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_source_checks_doc ON source_checks(document_id, checked_at DESC);

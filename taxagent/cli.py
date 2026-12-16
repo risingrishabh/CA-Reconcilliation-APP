@@ -155,6 +155,22 @@ def cmd_export_site(s, a):
     print(f"Exported {n:,} pages to {a.out}. Publish the folder on any static host (e.g. GitHub Pages).")
 
 
+def cmd_check_links(s, a):
+    from .fetch import Fetcher
+    from .verify import check_links
+    r = _repo(s)
+    print(f"Checking the official source of every record{' (downloading PDFs to compare hashes)' if a.hash else ''}...")
+    counts = check_links(r, Fetcher(s), with_hash=a.hash, limit=a.limit)
+    print(json.dumps(counts, indent=2))
+    return 0 if not counts.get("broken") else 1
+
+
+def cmd_verify(s, a):
+    from .verify import mark_verified
+    mark_verified(_repo(s), a.id, a.reviewer, a.status, a.notes, a.superseded_by)
+    print(f"Record {a.id} marked verified ({a.status}) by {a.reviewer}.")
+
+
 def cmd_schedule(s, a):
     from .scheduler import start
     start(s, run_now=a.now)
@@ -189,6 +205,13 @@ def main(argv: list[str] | None = None) -> int:
     x = sub.add_parser("web", help="read-only results viewer in the browser (http://127.0.0.1:8000)")
     x.add_argument("--host", default="127.0.0.1"); x.add_argument("--port", type=int, default=8000)
     x.set_defaults(fn=cmd_web)
+    x = sub.add_parser("check-links", help="check that every record's official source still opens")
+    x.add_argument("--hash", action="store_true", help="download PDFs and compare their sha256 with the stored copy")
+    x.add_argument("--limit", type=int); x.set_defaults(fn=cmd_check_links)
+    x = sub.add_parser("verify", help="sign off one record (document id) after checking it against the source")
+    x.add_argument("id", type=int); x.add_argument("--reviewer", required=True)
+    x.add_argument("--status", default="in-force", choices=["in-force", "announced", "superseded", "rescinded"])
+    x.add_argument("--notes"); x.add_argument("--superseded-by", dest="superseded_by"); x.set_defaults(fn=cmd_verify)
     x = sub.add_parser("export-site", help="write the library as a static website (for GitHub Pages)")
     x.add_argument("--out", default="site"); x.set_defaults(fn=cmd_export_site)
 

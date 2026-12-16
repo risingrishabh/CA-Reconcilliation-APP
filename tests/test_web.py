@@ -399,7 +399,7 @@ def test_static_site_export(settings, repo, tmp_path):
     assert not web.STATIC["on"]                                           # live viewer unaffected afterwards
     names = {p.name for p in site.iterdir()}
     docs = repo.query("SELECT document_id FROM v_current_documents")
-    assert {f"doc-{d['document_id']}.html" for d in docs} <= names and n == len(names) - 1   # + .nojekyll
+    assert {f"doc-{d['document_id']}.html" for d in docs} <= names and n == len(names) - 2   # + .nojekyll, records.json
     assert {"index.html", "guide.html", "laws-domain-income_tax.html", "updates.html", ".nojekyll"} <= names
     for p in site.glob("*.html"):
         html = p.read_text(encoding="utf-8")

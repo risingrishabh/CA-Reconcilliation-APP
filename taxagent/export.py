@@ -28,7 +28,7 @@ _HREF = re.compile(r'(href|action)="([^"]*)"')
 
 def _name(path: str, params: dict) -> str:
     keep = {k: v for k, v in sorted(params.items()) if k in KEEP_PARAMS and v}
-    base = {"/": "index", "/laws": "laws", "/guide": "guide", "/updates": "updates"}[path]
+    base = {"/": "index", "/laws": "laws", "/guide": "guide", "/updates": "updates", "/health": "health"}[path]
     return base + "".join(f"-{k}-{v}" for k, v in keep.items()) + ".html"
 
 
@@ -61,6 +61,9 @@ class Exporter:
             self.enqueue(path, params)
             rest = {k: v for k, v in params.items() if k not in KEEP_PARAMS and k != "page"}
             return _name(path, params) + (("#" + urlencode(rest)) if rest else "")
+        if path == "/health":
+            self.enqueue(path, {})
+            return _name(path, {})
         if path in ("/", "/laws", "/guide"):
             self.enqueue(path, params)
             return _name(path, params)
@@ -102,7 +105,7 @@ class Exporter:
         if self.out.exists():
             shutil.rmtree(self.out)
         self.out.mkdir(parents=True)
-        for path, params in [("/", {}), ("/guide", {}), ("/laws", {}), ("/updates", {}),
+        for path, params in [("/", {}), ("/guide", {}), ("/laws", {}), ("/updates", {}), ("/health", {}),
                              *[("/", {"domain": d}) for d in web.DOMAINS]]:
             self.enqueue(path, params)
         # GST and Income Tax only: documents of neither (e.g. the synthetic samples from setup) are not published
@@ -117,6 +120,10 @@ class Exporter:
             n += 1
             if n % 250 == 0:
                 log.info("exported %d pages", n)
+        from .verify import records
+        import json
+        (self.out / "records.json").write_text(json.dumps(records(self.repo), ensure_ascii=False, indent=1, default=str),
+                                               encoding="utf-8")
         (self.out / ".nojekyll").write_text("")         # serve files as they are (no Jekyll processing)
         return n
 
