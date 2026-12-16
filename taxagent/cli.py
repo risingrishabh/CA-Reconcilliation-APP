@@ -109,6 +109,38 @@ def cmd_stats(s, a):
               f"changed={st.get('changed')} unchanged={st.get('unchanged')} errors={st.get('error')}")
 
 
+def cmd_reextract(s, a):
+    """Re-read stored HTML originals with the current extractor (after an extractor fix). The law text is
+    the same document, so the version is corrected in place and its search index rebuilt; no new version."""
+    from .ai.embed import build_embedding_items
+    from .ai.llm import LLMClient
+    from .extract.extractor import extract_html
+    from .models import Summary
+    r, llm = _repo(s), LLMClient(s)
+    rows = r.query("""SELECT v.id, v.document_id, v.clean_text, v.original_content, m.title,
+                             sm.plain_summary, sm.key_points
+                      FROM document_versions v JOIN documents d ON d.current_version_id=v.id
+                      LEFT JOIN document_metadata m ON m.version_id=v.id
+                      LEFT JOIN summaries sm ON sm.version_id=v.id
+                      WHERE v.mime_type LIKE 'text/html%%' AND v.original_content IS NOT NULL""")
+    fixed = 0
+    for x in rows:
+        ext = extract_html(bytes(x["original_content"]))
+        if len(ext.clean_text) <= len(x["clean_text"] or "") * 1.2:
+            continue
+        with r.conn.cursor() as cur:
+            cur.execute("""UPDATE document_versions SET raw_text=%s, clean_text=%s, text_hash=%s,
+                           extraction_quality=%s, extraction_issues=%s::jsonb WHERE id=%s""",
+                        (ext.raw_text, ext.clean_text, ext.text_hash, ext.quality_score,
+                         json.dumps(ext.quality_issues), x["id"]))
+        r.conn.commit()
+        summ = Summary(plain_summary=x["plain_summary"], key_points=x["key_points"] or []) if x["plain_summary"] else None
+        r.save_chunks(x["id"], build_embedding_items(llm, ext.clean_text, summ, x["title"]), llm.embedding_model_name)
+        fixed += 1
+        print(f"document {x['document_id']}: {len(x['clean_text'] or ''):,} -> {len(ext.clean_text):,} characters  {x['title']}")
+    print(f"Re-extracted {fixed} of {len(rows)} HTML documents.")
+
+
 def cmd_web(s, a):
     from .web import serve
     serve(s, host=a.host, port=a.port)
@@ -126,6 +158,8 @@ def main(argv: list[str] | None = None) -> int:
 
     x = sub.add_parser("init-db", help="create / migrate the database schema"); x.add_argument("--reset", action="store_true")
     x.set_defaults(fn=cmd_init_db)
+    x = sub.add_parser("reextract", help="re-read stored HTML originals with the current extractor")
+    x.set_defaults(fn=cmd_reextract)
     x = sub.add_parser("check-sources", help="feasibility check of configured sources")
     x.add_argument("--sources"); x.set_defaults(fn=cmd_check_sources)
     x = sub.add_parser("run", help="collect and process documents once")

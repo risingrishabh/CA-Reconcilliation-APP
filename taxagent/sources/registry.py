@@ -7,12 +7,42 @@ from __future__ import annotations
 
 from ..config import Settings
 from ..fetch import Fetcher
-from ..models import DocType
+from ..models import DocType, LawDomain
 from .base import ListingSource, ManualInboxSource, Source
+from .cbic import CbicGstSource
+from .indiacode import IndiaCodeActsSource
+from .itportal import IncomeTaxPortalSource
 
 ITD = "https://incometaxindia.gov.in"
 
+# Sources that are not "listing page -> links": built by their own adapter class.
+SPECIAL_SOURCES: dict[str, dict] = {
+    # GST: CBIC Tax Information Portal (official; Acts, Rules, notifications, circulars)
+    "cbic_gst_laws": dict(cls=CbicGstSource, kind="laws"),
+    "cbic_gst_notifications": dict(cls=CbicGstSource, kind="notifications"),
+    "cbic_gst_circulars": dict(cls=CbicGstSource, kind="circulars"),
+    # Income Tax e-filing portal: per taxpayer type, the returns / forms, slabs and deductions for the current
+    # assessment year, and ITR-1..7 with their validation rules
+    "incometax_portal_guides": dict(cls=IncomeTaxPortalSource, kind="guides"),
+    "incometax_portal_itr": dict(cls=IncomeTaxPortalSource, kind="itr"),
+    # Income Tax: Acts from India Code (picks up a newly added Act automatically)
+    "indiacode_income_tax_acts": dict(
+        cls=IndiaCodeActsSource, title_prefixes=["The Income-tax Act", "The Income-Tax Act", "The Income Tax Act, 2025"],
+        title_must_match=r"^The Income[- ]tax Act,\s*(19[6-9]\d|20\d\d)\b", law_domain=LawDomain.INCOME_TAX),
+}
+
 SOURCE_REGISTRY: dict[str, dict] = {
+    # Income Tax e-filing portal: latest CBDT notifications / circulars (only the most recent are listed,
+    # so history builds up from the first sync onwards; older ones come in through the manual inbox).
+    "incometax_portal_updates": dict(
+        listing_urls=["https://www.incometax.gov.in/iec/foportal/latest-news"],
+        link_patterns=[r"/sites/default/files/.*\.pdf"],
+        title_must_match=r"notification|circular|CBDT|Income[- ]tax|order\s+u/s",
+        law_domain=LawDomain.INCOME_TAX, url_rewrites=[("//wwwnew.incometax.gov.in", "//www.incometax.gov.in"),
+                      ("http://www.incometax.gov.in", "https://www.incometax.gov.in")],
+        follow_detail_pages=False),
+    # NOTE: incometaxindia.gov.in currently refuses automated access (HTTP 403); its entries below stay
+    # for when access is arranged with the site owner.
     # Income Tax Department / CBDT — circulars
     "incometax_circulars": dict(
         listing_urls=[f"{ITD}/Pages/communications/circulars.aspx"],
@@ -52,9 +82,15 @@ def build_sources(settings: Settings, names: list[str] | None = None,
         if name == "manual_inbox":
             out.append(ManualInboxSource(settings.manual_inbox_dir))
             continue
+        if name in SPECIAL_SOURCES:
+            cfg = dict(SPECIAL_SOURCES[name])
+            cls = cfg.pop("cls")
+            out.append(cls(name=name, fetcher=fetcher, **cfg))
+            continue
         cfg = SOURCE_REGISTRY.get(name)
         if not cfg:
-            raise ValueError(f"Unknown source '{name}'. Known: {', '.join(SOURCE_REGISTRY)} , manual_inbox")
+            raise ValueError(f"Unknown source '{name}'. Known: {', '.join([*SPECIAL_SOURCES, *SOURCE_REGISTRY])}"
+                             ", manual_inbox")
         out.append(ListingSource(name=name, fetcher=fetcher, max_docs=settings.max_docs_per_source,
                                  download_dir=settings.download_dir, **cfg))
     return out

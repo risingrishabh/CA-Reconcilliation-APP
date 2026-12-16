@@ -9,14 +9,33 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 
+class LawDomain(str, Enum):
+    GST = "gst"
+    INCOME_TAX = "income_tax"
+    OTHER = "other"
+
+
+LAW_DOMAIN_LABELS = {"gst": "GST", "income_tax": "Income Tax", "other": "Other"}
+LAW_DOC_TYPES = ("act", "rule", "ordinance")         # shown in the "Laws" section
+UPDATE_DOC_TYPES = ("notification", "circular", "order", "press_release")
+GUIDE_DOC_TYPES = ("guide", "return_form")         # Income Tax: filing guides by taxpayer type, ITR forms
+
+# Taxpayer groups, as the Income Tax e-filing portal groups them.
+TAXPAYER_GROUPS = {"individual_huf": "Individual / HUF", "company": "Company", "non_company": "Non-Company",
+                   "professional": "Tax Professionals & Others"}
+
+
 class DocType(str, Enum):
     ACT = "act"
     RULE = "rule"
+    ORDINANCE = "ordinance"
     CIRCULAR = "circular"
     NOTIFICATION = "notification"
     PRESS_RELEASE = "press_release"
     ORDER = "order"
     FAQ = "faq"
+    GUIDE = "guide"                 # taxpayer guide: returns, forms, slabs, deductions
+    RETURN_FORM = "return_form"     # ITR form for an assessment year
     OTHER = "other"
 
 
@@ -55,6 +74,13 @@ class DocumentRef(BaseModel):
     external_id: str | None = None          # e.g. "Circular No. 3/2024"
     listed_date: date | None = None
     hint_doc_type: DocType | None = None
+    law_domain: LawDomain | None = None     # set by sources that know it (e.g. the CBIC GST portal)
+    category: str | None = None             # source category, e.g. "Central Tax (Rate)", "Circulars CGST"
+    # The source's own metadata (number, title, date, type) is authoritative and wins over extraction.
+    authoritative: bool = False
+    # Cheap change marker from the listing (file path + amendment date). When it matches the stored one,
+    # the document is not downloaded again.
+    fingerprint: str | None = None
     extra: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -100,6 +126,11 @@ class DocumentMetadata(BaseModel):
     issuing_authority: str | None = None
     amends_or_supersedes: list[str] = Field(default_factory=list)
     keywords: list[str] = Field(default_factory=list)
+    law_domain: LawDomain = LawDomain.OTHER
+    doc_category: str | None = None
+    law_status: str | None = None           # in_force | repealed (laws only)
+    related_laws: list[str] = Field(default_factory=list)   # keys from domain.LAW_KEYS
+    taxpayer_types: list[str] = Field(default_factory=list)  # keys of TAXPAYER_GROUPS
 
 
 class Summary(BaseModel):

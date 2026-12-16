@@ -15,12 +15,12 @@ from abc import ABC, abstractmethod
 from datetime import date, datetime
 from pathlib import Path
 from typing import Iterable
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urldefrag, urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
 from ..fetch import Fetcher, FetchError
-from ..models import DocType, DocumentRef, RawDocument
+from ..models import DocType, DocumentRef, LawDomain, RawDocument
 
 log = logging.getLogger(__name__)
 
@@ -82,7 +82,8 @@ class ListingSource(Source):
                  link_patterns: list[str], doc_type: DocType | None = None,
                  render_js: bool = False, max_docs: int = 25,
                  download_dir: Path | None = None, title_must_match: str | None = None,
-                 follow_detail_pages: bool = True):
+                 follow_detail_pages: bool = True, law_domain: LawDomain | None = None,
+                 url_rewrites: list[tuple[str, str]] | None = None, category: str | None = None):
         self.name = name
         self.fetcher = fetcher
         self.listing_urls = listing_urls
@@ -93,6 +94,10 @@ class ListingSource(Source):
         self.max_docs = max_docs
         self.download_dir = download_dir
         self.follow_detail_pages = follow_detail_pages
+        self.law_domain = law_domain
+        self.category = category
+        # e.g. [("//wwwnew.", "//www.")]: the same file linked under two host names is one document
+        self.url_rewrites = url_rewrites or []
 
     # ------------------------------------------------------------- discovery
     def parse_listing(self, html: str, base_url: str) -> list[DocumentRef]:
@@ -102,7 +107,9 @@ class ListingSource(Source):
             href = a["href"].strip()
             if href.startswith(("javascript:", "mailto:", "#")):
                 continue
-            url = urljoin(base_url, href)
+            url = urldefrag(urljoin(base_url, href)).url
+            for old, new in self.url_rewrites:
+                url = url.replace(old, new)
             text = " ".join(a.get_text(" ", strip=True).split())
             # Context = the enclosing row/list item: titles and dates usually live there.
             row = a.find_parent(["tr", "li", "div", "p"])
@@ -114,10 +121,15 @@ class ListingSource(Source):
             if url in refs:
                 continue
             title = text if len(text) > 12 else context[:300]
+            number = _number_from_filename(url) or find_document_number(context)
+            hint = self.doc_type
+            if hint is None and number:
+                hint = {"Circular": DocType.CIRCULAR, "Notification": DocType.NOTIFICATION,
+                        "Order": DocType.ORDER, "Press Release": DocType.PRESS_RELEASE}.get(number.split(" No.")[0])
             refs[url] = DocumentRef(
-                source=self.name, url=url, title=title,
-                external_id=find_document_number(context),
-                listed_date=parse_date(context), hint_doc_type=self.doc_type)
+                source=self.name, url=url, title=title, external_id=number,
+                listed_date=parse_date(context), hint_doc_type=hint, law_domain=self.law_domain,
+                category=self.category)
         return list(refs.values())
 
     def discover(self) -> Iterable[DocumentRef]:
@@ -162,6 +174,16 @@ class ListingSource(Source):
         path = d / f"{doc.content_hash[:16]}{ext}"
         path.write_bytes(doc.content)
         return str(path)
+
+
+_FILE_NO_RE = re.compile(r"(notification|circular)[-_ ]*no\.?[-_ ]*(\d+)[-_ ]+(\d{4})", re.I)
+
+
+def _number_from_filename(url: str) -> str | None:
+    """'.../Notification-no-166-2026.pdf' -> 'Notification No. 166/2026' (the file name is unambiguous;
+    listing text often mentions the earlier notification being amended first)."""
+    m = _FILE_NO_RE.search(urlparse(url).path.rsplit("/", 1)[-1])
+    return f"{m[1].title()} No. {int(m[2])}/{m[3]}" if m else None
 
 
 def _first_pdf_link(html: str, base_url: str) -> str | None:

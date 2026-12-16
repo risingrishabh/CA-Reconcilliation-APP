@@ -10,7 +10,8 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import Any, TypedDict
+from datetime import date
+from typing import Any, Callable, TypedDict
 
 from langgraph.graph import END, StateGraph
 
@@ -19,6 +20,7 @@ from .ai.llm import BudgetExceeded, LLMClient
 from .ai.processor import extract_metadata, summarize
 from .config import Settings
 from .db import Repository
+from .domain import detect_domain, related_law_keys
 from .extract import extract_document
 from .models import DocumentMetadata, DocumentRef, ExtractedDocument, RawDocument, Summary, ValidationResult
 from .sources import Source, build_sources
@@ -85,9 +87,31 @@ class Pipeline:
 
     def classify(self, st: DocState) -> DocState:
         ref = st["ref"]
-        meta = extract_metadata(self.llm, st["extracted"].clean_text, ref.title, ref.hint_doc_type)
+        text = st["extracted"].clean_text
+        meta = extract_metadata(self.llm, text, ref.title, ref.hint_doc_type)
         if not meta.document_number and ref.external_id:
             meta.document_number = ref.external_id
+        if ref.authoritative:
+            # The publishing authority's own listing (number, title, date, type) wins over text extraction.
+            if ref.hint_doc_type:
+                meta.doc_type, meta.doc_type_confidence = ref.hint_doc_type, 1.0
+            meta.document_number = ref.external_id or meta.document_number
+            meta.title = ref.title or meta.title
+            meta.publication_date = ref.listed_date or meta.publication_date
+            if ref.extra.get("amended"):          # laws: the date the source's consolidated text runs to
+                try:
+                    meta.effective_date = date.fromisoformat(ref.extra["amended"])
+                except ValueError:
+                    pass
+        elif not meta.publication_date and ref.listed_date:
+            meta.publication_date = ref.listed_date
+        meta.law_domain = ref.law_domain or detect_domain(text, ref.title)
+        meta.doc_category = ref.category
+        meta.law_status = ref.extra.get("law_status")
+        meta.related_laws = related_law_keys(meta.doc_type.value, meta.title or ref.title, ref.category, text)
+        meta.taxpayer_types = list(ref.extra.get("taxpayer_types") or [])
+        if ref.extra.get("assessment_years"):          # the publisher's own assessment year
+            meta.assessment_years = list(ref.extra["assessment_years"])
         return {"metadata": meta}
 
     def summarize(self, st: DocState) -> DocState:
@@ -153,14 +177,31 @@ class Pipeline:
     def process_ref(self, source: Source, ref: DocumentRef, run_id: int) -> DocState:
         return self.graph.invoke({"ref": ref, "source": source, "run_id": run_id})
 
-    def run(self, trigger: str = "manual", limit: int | None = None) -> dict:
+    def run(self, trigger: str = "manual", limit: int | None = None,
+            progress: Callable[[dict], None] | None = None,
+            should_stop: Callable[[], bool] | None = None) -> dict:
+        """One collection run. ``progress`` receives a dict after every document; ``should_stop`` is
+        checked between documents so a run started from the web page can be cancelled cleanly."""
+        def report(**kw):
+            if progress:
+                try:
+                    progress(kw)
+                except Exception:  # noqa: BLE001 - progress display must never break a run
+                    log.debug("progress callback failed", exc_info=True)
+
         run_id = self.repo.start_run(trigger, [s.name for s in self.sources])
         stats: dict[str, Any] = {"discovered": 0, "new": 0, "changed": 0, "unchanged": 0, "duplicate": 0,
                                  "error": 0, "needs_review": 0, "passed": 0, "failed_validation": 0,
                                  "ocr_documents": 0, "source_errors": {}}
         status = "completed"
+        stats["skipped_known"] = 0
         try:
-            for src in self.sources:
+            for si, src in enumerate(self.sources, 1):
+                if should_stop and should_stop():
+                    status = "cancelled"
+                    break
+                report(run_id=run_id, phase="discover", source=src.name, source_no=si,
+                       sources=len(self.sources), done=0, total=0, stats=stats)
                 try:
                     refs = list(src.discover())
                 except Exception as e:  # noqa: BLE001
@@ -168,10 +209,25 @@ class Pipeline:
                     self.repo.log(run_id, "discover", "error", f"{src.name}: {e}")
                     continue
                 self.repo.log(run_id, "discover", "info", f"{src.name}: {len(refs)} document(s) found")
-                for ref in refs[:limit] if limit else refs:
+                todo = refs[:limit] if limit else refs
+                for di, ref in enumerate(todo, 1):
+                    if should_stop and should_stop():
+                        status = "cancelled"
+                        break
                     stats["discovered"] += 1
+                    report(run_id=run_id, phase="process", source=src.name, source_no=si,
+                           sources=len(self.sources), done=di - 1, total=len(todo),
+                           current=ref.external_id or ref.title, stats=stats)
+                    if ref.fingerprint and self.repo.known_fingerprint(ref.url) == ref.fingerprint:
+                        # Listed exactly as before (same file, same amendment date): nothing to download.
+                        stats["unchanged"] += 1
+                        stats["skipped_known"] += 1
+                        self.repo.touch(ref.url)
+                        continue
                     st = self.process_ref(src, ref, run_id)
                     outcome = st.get("outcome", "error")
+                    if outcome in ("new", "changed", "unchanged", "duplicate") and not st.get("error") and ref.fingerprint:
+                        self.repo.set_fingerprint(ref.url, ref.fingerprint)
                     stats[outcome] = stats.get(outcome, 0) + 1
                     if st.get("extracted") is not None and st["extracted"].ocr_used:
                         stats["ocr_documents"] += 1
@@ -184,6 +240,8 @@ class Pipeline:
                     elif outcome in ("unchanged", "duplicate"):
                         self.repo.touch(ref.url)
                         self.repo.log(run_id, "register", "info", outcome, ref.url)
+                if status == "cancelled":
+                    break
         except BudgetExceeded as e:
             status = "stopped_budget"
             self.repo.log(run_id, "ai", "error", str(e))
@@ -196,6 +254,7 @@ class Pipeline:
             if status == "completed" and (stats["error"] or stats["source_errors"]):
                 status = "completed_with_errors"
             self.repo.finish_run(run_id, status, stats)
+            report(run_id=run_id, phase="finished", status=status, stats=stats)
         stats["run_id"] = run_id
         stats["status"] = status
         return stats

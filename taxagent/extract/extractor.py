@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import io
 import logging
+import os
 import re
+import shutil
 
 from bs4 import BeautifulSoup
 
@@ -14,9 +16,23 @@ from .clean import clean_text, fix_ocr_errors, quality_score
 log = logging.getLogger(__name__)
 
 
+_WINDOWS_TESSERACT = [r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+                      r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"]
+
+
+def _tesseract():
+    """pytesseract, pointed at TESSERACT_CMD, the PATH, or the standard Windows install folder."""
+    import pytesseract
+    cmd = os.getenv("TESSERACT_CMD") or shutil.which("tesseract") or next(
+        (p for p in _WINDOWS_TESSERACT if os.path.exists(p)), None)
+    if cmd:
+        pytesseract.pytesseract.tesseract_cmd = cmd
+    return pytesseract
+
+
 def ocr_available() -> bool:
     try:
-        import pytesseract
+        pytesseract = _tesseract()
         pytesseract.get_tesseract_version()
         return True
     except Exception:
@@ -25,7 +41,7 @@ def ocr_available() -> bool:
 
 def _ocr_page(pdf_bytes: bytes, index: int, lang: str, scale: float = 300 / 72) -> str:
     import pypdfium2 as pdfium
-    import pytesseract
+    pytesseract = _tesseract()
 
     pdf = pdfium.PdfDocument(pdf_bytes)
     try:
@@ -85,6 +101,10 @@ def extract_html(content: bytes) -> ExtractedDocument:
             node = cand
             break
     node = node or soup.body or soup
+    # Some publishers (e.g. CBIC's consolidated Acts) join several HTML documents into one file: the first
+    # <body> then holds only a fragment. Use the whole document when the chosen node misses most of the text.
+    if node is not soup and len(node.get_text(strip=True)) < 0.5 * len(soup.get_text(strip=True)):
+        node = soup
     # Keep block structure: newline after block elements, table cells separated.
     for br in node.find_all("br"):
         br.replace_with("\n")
@@ -102,5 +122,11 @@ def extract_html(content: bytes) -> ExtractedDocument:
 
 def extract_document(doc: RawDocument, settings: Settings) -> ExtractedDocument:
     if doc.mime_type == "application/pdf" or doc.content[:5] == b"%PDF-":
-        return extract_pdf(doc.content, settings)
-    return extract_html(doc.content)
+        ext = extract_pdf(doc.content, settings)
+    else:
+        ext = extract_html(doc.content)
+    # Some PDFs carry NUL characters in their text layer; PostgreSQL text cannot store them.
+    if "\x00" in (ext.clean_text or "") or "\x00" in (ext.raw_text or ""):
+        ext.raw_text = (ext.raw_text or "").replace("\x00", "")
+        ext.clean_text = ext.clean_text.replace("\x00", "")
+    return ext

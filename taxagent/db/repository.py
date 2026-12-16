@@ -93,6 +93,20 @@ class Repository:
             r = cur.fetchone()
         return r["content_hash"] if r else None
 
+    def known_fingerprint(self, url: str) -> str | None:
+        """Listing fingerprint stored for a URL that has a processed current version."""
+        with self.conn.cursor() as cur:
+            cur.execute("SELECT listing_fingerprint FROM documents WHERE url=%s "
+                        "AND (current_version_id IS NOT NULL OR duplicate_of IS NOT NULL)",
+                        (url,))
+            r = cur.fetchone()
+        return r["listing_fingerprint"] if r else None
+
+    def set_fingerprint(self, url: str, fingerprint: str | None) -> None:
+        with self.conn.cursor() as cur:
+            cur.execute("UPDATE documents SET listing_fingerprint=%s WHERE url=%s", (fingerprint, url))
+        self.conn.commit()
+
     def touch(self, url: str) -> None:
         with self.conn.cursor() as cur:
             cur.execute("UPDATE documents SET last_seen_at=now() WHERE url=%s", (url,))
@@ -164,8 +178,9 @@ class Repository:
             cur.execute("""INSERT INTO document_metadata (version_id, doc_type, doc_type_confidence, title,
                                document_number, tax_categories, section_references, rule_references, acts_referenced,
                                publication_date, effective_date, assessment_years, financial_years, issuing_authority,
-                               amends_or_supersedes, keywords, extracted_by)
-                           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                               amends_or_supersedes, keywords, extracted_by, law_domain, doc_category, law_status,
+                               related_laws, taxpayer_types)
+                           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                            ON CONFLICT (version_id) DO UPDATE SET
                                doc_type=EXCLUDED.doc_type, doc_type_confidence=EXCLUDED.doc_type_confidence,
                                title=EXCLUDED.title, document_number=EXCLUDED.document_number,
@@ -175,11 +190,14 @@ class Repository:
                                assessment_years=EXCLUDED.assessment_years, financial_years=EXCLUDED.financial_years,
                                issuing_authority=EXCLUDED.issuing_authority,
                                amends_or_supersedes=EXCLUDED.amends_or_supersedes, keywords=EXCLUDED.keywords,
-                               extracted_by=EXCLUDED.extracted_by""",
+                               extracted_by=EXCLUDED.extracted_by, law_domain=EXCLUDED.law_domain,
+                               doc_category=EXCLUDED.doc_category, law_status=EXCLUDED.law_status,
+                               related_laws=EXCLUDED.related_laws, taxpayer_types=EXCLUDED.taxpayer_types""",
                         (version_id, m.doc_type.value, m.doc_type_confidence, m.title, m.document_number,
                          m.tax_categories, m.section_references, m.rule_references, m.acts_referenced,
                          m.publication_date, m.effective_date, m.assessment_years, m.financial_years,
-                         m.issuing_authority, m.amends_or_supersedes, m.keywords, extracted_by))
+                         m.issuing_authority, m.amends_or_supersedes, m.keywords, extracted_by,
+                         m.law_domain.value, m.doc_category, m.law_status, m.related_laws, m.taxpayer_types))
         self.conn.commit()
 
     def save_summary(self, version_id: int, s: Summary, v: ValidationResult, model: str) -> int:

@@ -1,13 +1,19 @@
-"""Read-only results viewer on localhost:  python -m taxagent web   ->  http://127.0.0.1:8000
+"""Results viewer on localhost:  python -m taxagent web   ->  http://127.0.0.1:8000
 
 Standard library only (http.server). Pages:
-  /                 documents with metadata, validation status and summary; filter by type / category
-  /doc/<id>         one document: metadata, summary, validation checks, extracted text, version history
-  /doc/<id>/original  the downloaded PDF / HTML as it was collected
-  /search?q=...     semantic search (same embeddings as the `search` command)
-  /review           human-review queue
-  /runs             collection runs and their statistics
-The viewer only reads; approving or rejecting reviews stays in the `review` command.
+  /                    overview per law (GST / Income Tax): counts, what is new, coverage notes
+  /laws                Acts and Rules, current version, last update, related notifications; for Income Tax, the
+                       filing law by taxpayer type (?taxpayer=individual_huf|company|non_company|professional):
+                       returns and forms, slabs and regimes, deductions, ITR-1..7 and their validation rules
+  /guide               Filing guide: short cards per taxpayer type (regimes, rates, forms, which ITR, steps), each
+                       checked against the official portal page it summarises
+  /updates             notifications and circulars: filter by law, type, category, year, text, "new only"
+  /doc/<id>            one document: summary, metadata, full text, versions; for a law, its related updates
+  /doc/<id>/original   the collected PDF / HTML
+  /search?q=...        semantic search
+  /review, /runs       review queue and run history
+  POST /api/sync, POST /api/sync/cancel, GET /api/sync/status   "Sync now": run the agent in the background
+Every page takes ?domain=gst|income_tax to show one body of law.
 """
 from __future__ import annotations
 
@@ -15,14 +21,21 @@ import json
 import logging
 import re
 import threading
+from datetime import datetime, timedelta, timezone
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
+
+from .domain import LAW_KEY_LABELS
+from .models import GUIDE_DOC_TYPES, LAW_DOC_TYPES, LAW_DOMAIN_LABELS, TAXPAYER_GROUPS, UPDATE_DOC_TYPES
 
 log = logging.getLogger(__name__)
 
 Response = tuple[int, str, bytes, dict[str, str]]
+DOMAINS = ("gst", "income_tax")
+PAGE_SIZE = 50
+NEW_DAYS = 7
 
 
 # ------------------------------------------------------------------ helpers
@@ -54,6 +67,10 @@ def _score(v) -> str:
     return "" if v is None else f"{float(v):.2f}"
 
 
+def _date(v) -> str:
+    return "" if not v else (v.strftime("%d %b %Y") if hasattr(v, "strftime") else _e(v))
+
+
 def _bullets(items) -> str:
     vals = _list(items)
     if not vals:
@@ -66,86 +83,492 @@ def _bullets(items) -> str:
     return "<ul>" + "".join(out) + "</ul>"
 
 
+def _domain_badge(d: str | None) -> str:
+    return f'<span class="dom d-{_e(d or "other")}">{_e(LAW_DOMAIN_LABELS.get(d or "other", d))}</span>'
+
+
+def _q(params: dict, **over) -> str:
+    """Query string from current params with overrides (None removes a key)."""
+    p = {k: v for k, v in params.items() if v not in (None, "")}
+    for k, v in over.items():
+        if v in (None, ""):
+            p.pop(k, None)
+        else:
+            p[k] = v
+    return ("?" + urlencode(p)) if p else ""
+
+
+def _domain(params: dict) -> str | None:
+    d = params.get("domain")
+    return d if d in DOMAINS else None
+
+
+def _taxpayer(params: dict) -> str | None:
+    t = params.get("taxpayer")
+    return t if t in TAXPAYER_GROUPS else None
+
+
+_SAFE_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "p", "br", "hr", "ul", "ol", "li", "table", "thead", "tbody", "tfoot",
+              "tr", "td", "th", "caption", "strong", "b", "em", "i", "u", "sup", "sub", "small", "a", "blockquote",
+              "dl", "dt", "dd", "span", "div", "section", "article", "pre", "code"}
+
+
+def _safe_html(content: bytes | memoryview | None) -> str:
+    """Collected portal HTML reduced to plain formatting tags (tables kept): no scripts, styles, forms or
+    attributes other than http(s) links and table spans, so it can be shown inline."""
+    from bs4 import BeautifulSoup
+    if content is None:
+        return ""
+    soup = BeautifulSoup(bytes(content), "lxml")
+    root = soup.find("article") or soup.body or soup
+    for t in root.find_all(["script", "style", "noscript", "iframe", "object", "embed", "form", "input", "button",
+                            "select", "textarea", "img", "svg", "link", "meta", "base"]):
+        t.decompose()
+    for t in root.find_all(True):
+        if t.name not in _SAFE_TAGS:
+            t.unwrap()
+            continue
+        href = t.get("href") if t.name == "a" else None
+        span = {k: t.get(k) for k in ("colspan", "rowspan") if str(t.get(k) or "").isdigit()}
+        t.attrs = dict(span)
+        if href and re.match(r"https?://", href):
+            t.attrs.update(href=href, target="_blank", rel="noreferrer noopener")
+    return root.decode_contents() if root is not soup else str(soup)
+
+
 CSS = """
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:#14213d;color:#fff;padding:12px 28px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-header b{font-size:17px}header a{color:#cfd8ea;text-decoration:none}header a.on,header a:hover{color:#fff}
-header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:260px}
-main{max-width:1200px;margin:24px auto;padding:0 20px}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
 h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}.stat div{font-size:24px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
-a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
 .chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
-.cat{background:#eaf6ef}.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;white-space:nowrap}
-.b-passed,.b-approved{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending{background:#fff1cc;color:#7a5200}
-.b-failed,.b-rejected{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
 dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
-pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:520px;overflow:auto;font-size:13px}
-.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
 .summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+"""
+
+SYNC_JS = """
+(function(){
+  const bar=document.getElementById('sync');if(!bar)return;
+  const btn=document.getElementById('syncbtn'),cancel=document.getElementById('synccancel'),
+        msg=document.getElementById('syncmsg'),prog=document.getElementById('syncprog');
+  let timer=null,wasRunning=false;
+  function fmt(n){return (n||0).toLocaleString('en-IN')}
+  function render(s){
+    if(s.running){
+      btn.disabled=true;btn.textContent='Syncing\\u2026';cancel.hidden=false;prog.hidden=false;
+      if(s.total){prog.max=s.total;prog.value=s.done}else{prog.removeAttribute('value')}
+      const st=s.stats||{};
+      msg.textContent=(s.cancel_requested?'Stopping after this document\\u2026 ':'')+
+        'Source '+(s.source_no||0)+' of '+(s.sources||0)+': '+(s.source_label||s.source||'')+
+        (s.total?' \\u2014 '+fmt(s.done)+' / '+fmt(s.total):' \\u2014 looking for documents')+
+        ' \\u00b7 new '+fmt(st.new)+', changed '+fmt(st.changed)+', unchanged '+fmt(st.unchanged)+', errors '+fmt(st.error)+
+        (s.current?' \\u00b7 '+s.current:'');
+      wasRunning=true;schedule(2000);
+    }else{
+      btn.disabled=false;btn.textContent='Sync now';cancel.hidden=true;prog.hidden=true;
+      msg.innerHTML=s.summary_html||'';
+      if(wasRunning){wasRunning=false;msg.innerHTML+=' <a href="">Refresh page</a>'}
+    }
+  }
+  function poll(){fetch('/api/sync/status',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>schedule(5000))}
+  function schedule(ms){clearTimeout(timer);timer=setTimeout(poll,ms)}
+  function post(url){return fetch(url,{method:'POST',headers:{'X-Requested-With':'taxagent'}}).then(r=>r.json())}
+  btn.onclick=()=>{btn.disabled=true;post('/api/sync').then(s=>{if(s.error){msg.textContent=s.error;btn.disabled=false}else render(s)})};
+  cancel.onclick=()=>post('/api/sync/cancel').then(render);
+  poll();
+})();
 """
 
 
-def _page(title: str, body: str, active: str = "", q: str = "") -> bytes:
-    nav = "".join(f'<a href="{h}"{" class=on" if active == k else ""}>{t}</a>'
-                  for k, h, t in [("docs", "/", "Documents"), ("review", "/review", "Review queue"),
-                                  ("runs", "/runs", "Runs")])
+def _page(title: str, body: str, active: str = "", params: dict | None = None, q: str = "") -> bytes:
+    params = params or {}
+    dom = _domain(params)
+    keep = {"domain": dom} if dom else {}
+    nav = "".join(f'<a href="{h}{_q(keep)}"{" class=on" if active == k else ""}>{t}</a>'
+                  for k, h, t in [("home", "/", "Overview"), ("guide", "/guide", "Filing guide"), ("laws", "/laws", "Laws"),
+                                  ("updates", "/updates", "Notifications &amp; Circulars"),
+                                  ("review", "/review", "Review"), ("runs", "/runs", "Runs")])
+    path = {"home": "/", "guide": "/laws", "laws": "/laws", "updates": "/updates", "review": "/review", "runs": "/runs"}.get(active, "/")
+    seg = "".join(f'<a href="{path}{_q(params, domain=d, page=None)}"{" class=on" if dom == d else ""}>{t}</a>'
+                  for d, t in [(None, "All"), ("gst", "GST"), ("income_tax", "Income Tax")])
+    hidden_dom = f'<input type="hidden" name="domain" value="{_e(dom)}">' if dom else ""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{_e(title)} - Tax Research Agent</title>
-<style>{CSS}</style></head><body><header><b>Tax Research Agent</b>{nav}
-<form action="/search"><input name="q" value="{_e(q)}" placeholder="Search documents..." aria-label="Search"></form></header>
-<main>{body}</main></body></html>""".encode("utf-8")
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{_e(title)} - Tax Law Library</title>
+<style>{CSS}</style></head><body><header><b>Tax Law Library</b><nav>{nav}</nav>
+<span class="seg" aria-label="Law">{seg}</span>
+<form action="/search">{hidden_dom}<input name="q" value="{_e(q)}" placeholder="Search laws and notifications..." aria-label="Search"></form></header>
+<div class="syncbar" id="sync"><button id="syncbtn" type="button">Sync now</button>
+<button id="synccancel" class="cancel" type="button" hidden>Cancel</button><progress id="syncprog" hidden></progress>
+<span id="syncmsg" class="muted"></span></div>
+<main>{body}</main><script>{SYNC_JS}</script></body></html>""".encode("utf-8")
 
 
-def _html(title: str, body: str, active: str = "", q: str = "", status: int = 200) -> Response:
-    return status, "text/html; charset=utf-8", _page(title, body, active, q), {}
+def _html(title: str, body: str, active: str = "", params: dict | None = None, q: str = "",
+          status: int = 200) -> Response:
+    return status, "text/html; charset=utf-8", _page(title, body, active, params, q), {}
+
+
+def _new_since(repo) -> datetime:
+    """Start of the 'recently updated' window for laws (a new version within NEW_DAYS days)."""
+    return datetime.now(timezone.utc) - timedelta(days=NEW_DAYS)
+
+
+def _is_new(row: dict, since: datetime | None = None) -> bool:
+    """NEW is computed by v_current_documents.is_new (recent, and not part of a source's initial import)."""
+    return bool(row.get("is_new"))
+
+
+def _dom_sql(dom: str | None, col: str = "law_domain") -> tuple[str, tuple]:
+    return (f" AND {col}=%s", (dom,)) if dom else ("", ())
 
 
 # -------------------------------------------------------------------- pages
-def page_index(repo, params: dict) -> Response:
-    st = repo.stats()
-    doc_type = params.get("type") or None
-    category = params.get("category") or None
-    where, args = [], []
-    if doc_type:
-        where.append("doc_type=%s"); args.append(doc_type)
-    if category:
-        where.append("%s = ANY(tax_categories)"); args.append(category)
-    rows = repo.query("SELECT * FROM v_current_documents" + (" WHERE " + " AND ".join(where) if where else "")
-                      + " ORDER BY publication_date DESC NULLS LAST, document_id DESC", tuple(args))
-    types = [r["doc_type"] for r in repo.query(
-        "SELECT DISTINCT doc_type FROM v_current_documents WHERE doc_type IS NOT NULL ORDER BY 1")]
-    cats = [r["c"] for r in repo.query(
-        "SELECT DISTINCT unnest(tax_categories) c FROM v_current_documents ORDER BY 1")]
-    last = repo.query("SELECT id, status, finished_at FROM processing_runs ORDER BY id DESC LIMIT 1")
+COVERAGE = {
+    "gst": "Collected from CBIC's Tax Information Portal: GST Acts and Rules (consolidated text), all GST "
+           "notifications (Central, Integrated, Union Territory Tax, Compensation Cess, and their Rate series) "
+           "and GST circulars.",
+    "income_tax": "Collected from the Income Tax e-filing portal: for each taxpayer type (Individual / HUF, Company, "
+                  "Non-Company, Tax Professionals) the returns and forms, tax slabs and regimes and deductions for the "
+                  "current assessment year; ITR-1 to ITR-7 with their validation rules; and the latest CBDT "
+                  "notifications. The Income-tax Act text comes from India Code. incometaxindia.gov.in refuses "
+                  "automated access, so older CBDT notifications and circulars are not collected automatically: put "
+                  "their PDFs in <code>data/inbox</code> and press Sync now.",
+}
 
-    def opts(vals, cur):
+
+def page_home(repo, params: dict) -> Response:
+    dom = _domain(params)
+    since = _new_since(repo)
+    cards = []
+    for d in ([dom] if dom else DOMAINS):
+        c = repo.query("""SELECT
+              count(*) FILTER (WHERE doc_type = ANY(%s)) AS laws,
+              count(*) FILTER (WHERE doc_type='notification') AS notifications,
+              count(*) FILTER (WHERE doc_type='circular') AS circulars,
+              count(*) FILTER (WHERE doc_type = ANY(%s) AND is_new) AS new_updates,
+              count(*) FILTER (WHERE doc_type='guide') AS guides,
+              count(*) FILTER (WHERE doc_type='return_form' AND title NOT ILIKE '%%validation rules%%') AS itrs,
+              max(publication_date) FILTER (WHERE doc_type = ANY(%s)) AS latest
+            FROM v_current_documents WHERE law_domain=%s""",
+                       (list(LAW_DOC_TYPES), list(UPDATE_DOC_TYPES), list(UPDATE_DOC_TYPES), d))[0]
+        k = {"domain": d}
+        stats = "".join(f'<a class="stat" href="{h}"><div>{v:,}</div><span>{t}</span></a>' for t, v, h in [
+            *([("Taxpayer guides", c["guides"], "/laws" + _q(k)), ("Return forms (ITR)", c["itrs"], "/laws" + _q(k))]
+              if d == "income_tax" else [("Laws (Acts &amp; Rules)", c["laws"], "/laws" + _q(k))]),
+            ("Notifications", c["notifications"], "/updates" + _q(k, type="notification")),
+            ("Circulars", c["circulars"], "/updates" + _q(k, type="circular")),
+            (f"New in last {NEW_DAYS} days", c["new_updates"], "/updates" + _q(k, new="1"))])
+        cards.append(f"""<div class="card"><h2>{_domain_badge(d)}</h2><div class="stats">{stats}</div>
+          <p class="small muted">Latest notification / circular: {_date(c['latest']) or 'none yet'}</p>
+          <p class="small">{COVERAGE[d]}</p></div>""")
+    ds, dp = _dom_sql(dom)
+    latest = repo.query(f"""SELECT * FROM v_current_documents WHERE doc_type = ANY(%s){ds}
+                            ORDER BY publication_date DESC NULLS LAST, document_id DESC LIMIT 15""",
+                        (list(UPDATE_DOC_TYPES), *dp))
+    body = f"""<div class="grid">{''.join(cards)}</div>
+      <div class="card"><h2>Latest notifications &amp; circulars</h2>{_updates_table(latest, since)}
+      <p><a href="/updates{_q({'domain': dom} if dom else {})}">All notifications &amp; circulars &rarr;</a></p></div>"""
+    if not repo.query("SELECT 1 FROM documents LIMIT 1"):
+        body = ('<div class="note">The library is empty. Press <b>Sync now</b> to collect the laws, notifications '
+                'and circulars. The first sync downloads about 1,700 documents and can take an hour or more; '
+                'later syncs only fetch what is new or changed.</div>') + body
+    return _html("Overview", body, "home", params)
+
+
+def _updates_table(rows: list[dict], since: datetime, show_domain: bool = True) -> str:
+    if not rows:
+        return '<p class="muted">Nothing here yet.</p>'
+    trs = "".join(f"""<tr><td class="nowrap">{_date(r['publication_date'])}</td>
+      <td><a href="/doc/{r['document_id']}"><b>{_e(r['document_number'] or (r['doc_type'] or '').title())}</b></a>
+      {' <span class="new">NEW</span>' if _is_new(r, since) else ''}
+      <div class="small">{_e(r['title'])}</div></td>
+      <td class="small">{_e(r['doc_category'] or r['doc_type'])}</td>
+      <td class="small">{', '.join(_e(LAW_KEY_LABELS.get(k, k)) for k in (r.get('related_laws') or [])) or '<span class=muted>-</span>'}</td>
+      {'<td>' + _domain_badge(r['law_domain']) + '</td>' if show_domain else ''}</tr>""" for r in rows)
+    return (f"<table><thead><tr><th>Date</th><th>Number / subject</th><th>Category</th><th>Related law</th>"
+            f"{'<th>Law</th>' if show_domain else ''}</tr></thead><tbody>{trs}</tbody></table>")
+
+
+def _statute_table(repo, d: str, since: datetime) -> tuple[str, list[dict]]:
+    laws = repo.query("""SELECT v.*, (SELECT count(*) FROM v_current_documents u
+                             WHERE u.doc_type = ANY(%s) AND u.related_laws && v.related_laws) AS updates,
+                            (SELECT count(*) FROM v_current_documents u
+                             WHERE u.doc_type = ANY(%s) AND u.related_laws && v.related_laws
+                               AND u.is_new) AS new_updates
+                         FROM v_current_documents v WHERE v.doc_type = ANY(%s) AND v.law_domain=%s
+                         ORDER BY (v.law_status='repealed'), (v.doc_type<>'act'), v.title""",
+                      (list(UPDATE_DOC_TYPES), list(UPDATE_DOC_TYPES), list(LAW_DOC_TYPES), d))
+    trs = "".join(f"""<tr><td><a href="/doc/{r['document_id']}"><b>{_e(r['title'] or r['document_number'])}</b></a>
+        {' <span class="new">UPDATED</span>' if r.get('last_changed_at') and r['last_changed_at'] > since and r['version_no'] > 1 else ''}
+        <div class="small muted">{_e(r['doc_category'])}</div></td>
+        <td>{_e({'act': 'Act', 'rule': 'Rules', 'ordinance': 'Ordinance'}.get(r['doc_type'], r['doc_type']))}</td>
+        <td>{_badge(r['law_status'] or 'in_force')}</td>
+        <td class="nowrap">{_date(r['publication_date'])}</td><td class="nowrap">{_date(r['effective_date'])}</td>
+        <td class="nowrap">v{r['version_no']} <span class="small muted">{_date(r['fetched_at'])}</span></td>
+        <td><a href="/updates{_q({'domain': d, 'law': ','.join(r['related_laws'] or [])})}">{r['updates']:,}</a>
+        {f' <span class="new">{r["new_updates"]} new</span>' if r['new_updates'] else ''}</td></tr>"""
+                  for r in laws)
+    table = (f"""<table><thead><tr><th>Law</th><th>Type</th><th>Status</th><th>Enacted / issued</th>
+        <th>Text updated up to</th><th>Version</th><th>Related notifications &amp; circulars</th></tr></thead>
+        <tbody>{trs}</tbody></table>""" if laws else '<p class="muted">No laws collected yet. Press Sync now.</p>')
+    return table, laws
+
+
+COVERS = {
+    "individual_huf": "Returns &amp; forms applicable &middot; slabs under the new (default) and old regime, rebate, "
+                      "surcharge, cess &middot; deductions",
+    "company": "Returns &amp; forms applicable (audit reports, 10-IC / 10-ID options) &middot; tax rates incl. "
+               "115BA / 115BAA / 115BAB, surcharge, cess, MAT &middot; deductions",
+    "non_company": "Returns &amp; forms applicable &middot; tax rates, surcharge, cess, AMT &middot; deductions",
+    "professional": "Registration and services on the e-filing portal",
+}
+_ITR_RE = re.compile(r"\bITR\s*[- ]?\s*([1-7])\b")
+
+
+def _guide_itrs(text: str) -> list[str]:
+    """The ITRs a taxpayer guide names in its 'Returns and Forms' part (before the forms and slabs)."""
+    # "Returns and Forms Applicable ..." is the heading of that part; "Forms Applicable (...)" starts the next one
+    head = re.split(r"(?<!and\s)Forms Applicable|Tax Slabs", text or "", maxsplit=1)[0]
+    return sorted({f"ITR-{m}" for m in _ITR_RE.findall(head)})
+
+
+def _income_tax_law(repo, params: dict) -> str:
+    """Income Tax as a CA uses it: by taxpayer type, the returns and forms, slabs and regimes and deductions
+    for the assessment year, then the ITR forms with their validation rules."""
+    tp = _taxpayer(params)
+    since = _new_since(repo)
+    keep = {"domain": "income_tax"}
+    tabs = "".join(f'<a href="/laws{_q(keep, taxpayer=k)}"{" class=on" if tp == k else ""}>{_e(t)}</a>'
+                   for k, t in [(None, "All taxpayers"), *TAXPAYER_GROUPS.items()])
+    tp_sql, tp_args = (" AND taxpayer_types && %s", ([tp],)) if tp else ("", ())
+    guides = repo.query(f"""SELECT c.*, left(v.clean_text, 12000) AS head_text FROM v_current_documents c
+                            JOIN document_versions v ON v.id = c.version_id
+                            WHERE c.doc_type='guide' AND c.law_domain='income_tax'{tp_sql}
+                            ORDER BY c.document_id""", tp_args)
+    itrs = repo.query(f"""SELECT c.*, left(v.clean_text, 1500) AS head_text FROM v_current_documents c
+                          JOIN document_versions v ON v.id = c.version_id
+                          WHERE c.doc_type='return_form' AND c.law_domain='income_tax'{tp_sql}
+                          ORDER BY c.assessment_years DESC, c.doc_category, c.title""", tp_args)
+    overview = {r["doc_category"]: r for r in itrs if "validation rules" not in (r["title"] or "")}
+    rules = {r["doc_category"]: r for r in itrs if "validation rules" in (r["title"] or "")}
+
+    def itr_chip(k: str) -> str:
+        r = overview.get(k)
+        return f'<a class="itr" href="/doc/{r["document_id"]}">{_e(k)}</a>' if r else f'<span class="itr">{_e(k)}</span>'
+
+    groups = []
+    for g, label in TAXPAYER_GROUPS.items():
+        rows = [r for r in guides if g in (r["taxpayer_types"] or [])]
+        if not rows:
+            continue
+        trs = "".join(f"""<tr><td><a href="/doc/{r['document_id']}"><b>{_e(r['doc_category'])}</b></a>
+            {' <span class="new">UPDATED</span>' if r['version_no'] > 1 and r['last_changed_at'] and r['last_changed_at'] > since else ''}
+            <div class="small muted">{_e(r['title'])}</div></td>
+            <td class="small">{COVERS[g]}</td>
+            <td>{' '.join(itr_chip(k) for k in _guide_itrs(r['head_text'])) or '<span class="muted">-</span>'}</td>
+            <td class="nowrap">{_chips(r['assessment_years'])}</td>
+            <td class="nowrap small">v{r['version_no']} &middot; {_date(r['fetched_at'])}</td></tr>""" for r in rows)
+        groups.append(f"""<h3>{_e(label)}</h3><table><thead><tr><th>Taxpayer type</th><th>What it covers</th>
+            <th>Return forms</th><th>AY</th><th>Version</th></tr></thead><tbody>{trs}</tbody></table>""")
+    guide_card = (f"""<div class="card"><h2>Tax law by taxpayer type</h2>
+        <p class="small muted">From the Income Tax Department's e-filing portal: for each type of taxpayer, which
+        return and forms apply, the tax slabs under the old and new regime (with surcharge, cess, MAT / AMT) and the
+        deductions that can be claimed, for the current assessment year. Open a row to read it in full.</p>
+        {''.join(groups) or '<p class="muted">Nothing collected for this taxpayer type yet. Press Sync now.</p>'}</div>""")
+
+    itr_rows = []
+    for k, r in sorted(overview.items()):
+        who = re.sub(r"\s+", " ", (r["head_text"] or "").split("Official files")[0])
+        who = re.sub(r"^.*?Who can use [^)]*\)\s*", "", who).strip()
+        v = rules.get(k)
+        itr_rows.append(f"""<tr><td class="nowrap"><a href="/doc/{r['document_id']}"><b>{_e(r['title'])}</b></a></td>
+            <td class="small">{_e(who[:400])}</td>
+            <td class="small">{', '.join(_e(TAXPAYER_GROUPS.get(t, t)) for t in r['taxpayer_types'] or [])}</td>
+            <td>{f'<a href="/doc/{v["document_id"]}">Validation rules</a>' if v else '<span class="muted">-</span>'}</td>
+            <td class="nowrap small">{_date(r['publication_date'])}</td></tr>""")
+    itr_card = f"""<div class="card"><h2>Income tax return forms (ITR)</h2>
+        <p class="small muted">Who may use each return, the official utilities and schema, and the CBDT validation rules
+        the e-filing portal applies to it. The date is the latest release of the return's utility or rules.</p>
+        {('<table><thead><tr><th>Return</th><th>Who can use it</th><th>Taxpayers</th><th>Validation rules</th>'
+          '<th>Latest release</th></tr></thead><tbody>' + ''.join(itr_rows) + '</tbody></table>')
+         if itr_rows else '<p class="muted">No return forms collected yet. Press Sync now.</p>'}</div>"""
+    return f"""<div class="card"><h1>{_domain_badge('income_tax')} Income Tax law</h1>
+        <div class="tabs" aria-label="Taxpayer">{tabs}</div>
+        <p class="small muted">Filter by the taxpayer you are filing for. CBDT notifications and circulars are under
+        <a href="/updates{_q(keep)}">Notifications &amp; Circulars</a>.</p></div>{guide_card}{itr_card}"""
+
+
+def page_laws(repo, params: dict) -> Response:
+    dom = _domain(params)
+    since = _new_since(repo)
+    out = []
+    for d in ([dom] if dom else DOMAINS):
+        table, laws = _statute_table(repo, d, since)
+        if d == "gst":
+            out.append(f'<div class="card"><h2>{_domain_badge(d)} Laws</h2>{table}</div>')
+            continue
+        titles = " ".join((r["title"] or "") for r in laws)
+        gaps = [t for t, rx in [("Income-tax Act, 2025", r"Income[- ]tax Act,?\s*2025"),
+                                ("Income-tax Rules, 2026", r"Income[- ]tax Rules,?\s*2026")]
+                if not re.search(rx, titles, re.I)]
+        missing = (f'<div class="note"><b>Not in the library yet:</b> {", ".join(gaps)}. No official source the agent '
+                   'may collect from publishes it today (India Code has not added the 2025 Act; incometaxindia.gov.in '
+                   'refuses automated access). Download the PDF from the official site, put it in '
+                   '<code>data/inbox</code> and press Sync now.</div>') if gaps else ""
+        out.append(_income_tax_law(repo, params))
+        out.append(f"""<div class="card"><details><summary>Statute text (for reference): Income-tax Acts</summary>
+            <p class="small">The guides above cite the Income-tax Act, 1961: it governs returns for AY 2026-27
+            (financial year 2025-26) and earlier, even though the Income-tax Act, 2025 replaced it from 1 April 2026.
+            Use the Act text to check a section the guides refer to.</p>{missing}{table}</details></div>""")
+    return _html("Laws", "".join(out), "laws", params)
+
+
+def page_guide(repo, params: dict) -> Response:
+    """Filing guide: short cards per taxpayer type, each checked against the official portal pages it summarises."""
+    from . import handbook as hb
+    tp = _taxpayer(params) if params.get("taxpayer") != "professional" else None
+    tabs = "".join(f'<a href="/guide{_q({}, taxpayer=k)}"{" class=on" if tp == k else ""}>{_e(t)}</a>'
+                   for k, t in [(None, "All"), *[(k, v) for k, v in TAXPAYER_GROUPS.items() if k != "professional"]])
+    docs = repo.query("""SELECT c.document_id, c.doc_category, c.doc_type, c.title, c.assessment_years, v.clean_text
+                         FROM v_current_documents c JOIN document_versions v ON v.id = c.version_id
+                         WHERE c.doc_type = ANY(%s) AND c.law_domain='income_tax'""", (list(GUIDE_DOC_TYPES),))
+    by_cat: dict[str, list[dict]] = {}
+    for d in docs:
+        by_cat.setdefault(d["doc_category"], []).append(d)
+    itr_doc = {d["doc_category"]: d["document_id"] for d in docs
+               if d["doc_type"] == "return_form" and "validation rules" not in (d["title"] or "")}
+    portal_ays = sorted({a for d in docs if d["doc_type"] == "guide" for a in (d["assessment_years"] or [])})
+    warn = ""
+    if portal_ays and hb.AY not in portal_ays:
+        warn = (f'<div class="note"><b>The portal has moved on to AY {_e(", ".join(portal_ays))}.</b> This guide was '
+                f'written for AY {hb.AY}: check each card against the official pages.</div>')
+    elif not docs:
+        warn = '<div class="note">The official portal pages are not in the library yet, so nothing can be checked. Press Sync now.</div>'
+
+    def card(c: dict) -> str:
+        heads, rows = c["table"]
+        table = ("<table><thead><tr>" + "".join(f"<th>{_e(h)}</th>" for h in heads) + "</tr></thead><tbody>" +
+                 "".join("<tr>" + "".join(f"<td>{_e(v)}</td>" for v in r) + "</tr>" for r in rows) + "</tbody></table>")
+        points = ("<ul>" + "".join(f"<li>{_e(p)}</li>" for p in c["points"]) + "</ul>") if c["points"] else ""
+        forms = ("<h3>File before the return</h3><table class='small'>" + "".join(
+            f"<tr><td class='nowrap'><b>{_e(f)}</b></td><td>{_e(w)}</td><td>{_e(t)}</td></tr>" for f, w, t in c["forms"])
+                 + "</table>") if c["forms"] else ""
+        itrs = (" ".join(f'<a class="itr" href="/doc/{itr_doc[k]}">{_e(k)}</a>' if k in itr_doc
+                         else f'<span class="itr">{_e(k)}</span>' for k in c["itrs"]))
+        srcs = [d for cat in c["sources"] for d in by_cat.get(cat, [])]
+        found, missing = hb.check(c, [d["clean_text"] or "" for d in srcs]) if srcs else ([], c["checks"])
+        links = ", ".join(f'<a href="/doc/{d["document_id"]}">{_e(d["doc_category"])}</a>'
+                          for d in srcs if d["doc_type"] == "guide") or "the ITR validation rules"
+        if not srcs:
+            check = '<span class="muted">Official page not collected yet: not checked.</span>'
+        elif missing:
+            check = (f'<span class="bad">&#9888; {len(found)} of {len(c["checks"])} figures found on the official page '
+                     f'({links}). Verify: {_e(", ".join(missing))}.</span>')
+        else:
+            check = (f'<span class="ok">&#10003; All {len(found)} figures match the official page</span> '
+                     f'<span class="muted">({links})</span>')
+        unv = "".join(f'<div class="muted">Not on the portal pages, check in the Act: {_e(u)}.</div>'
+                      for u in c.get("unverified") or [])
+        return (f'<div class="card"><h2>{_e(c["title"])} {itrs}</h2><p class="small muted">{_e(c["applies"])}</p>'
+                f'{table}{points}{forms}<div class="small" style="margin-top:10px">{check}{unv}</div></div>')
+
+    body = (f"""<div class="card"><h1>Filing guide &middot; AY {hb.AY}</h1>
+        <div class="tabs" aria-label="Taxpayer">{tabs}</div>
+        <p class="small muted">{_e(hb.LAW_NOTE)} Each card says whether its figures still match the official
+        e-filing portal page it summarises. The full official pages are under
+        <a href="/laws?domain=income_tax">Laws</a>.</p></div>{warn}"""
+            + "".join(card(c) for c in hb.cards_for(tp)))
+    return _html("Filing guide", body, "guide", {"domain": "income_tax"})
+
+
+def page_updates(repo, params: dict) -> Response:
+    dom = _domain(params)
+    since = _new_since(repo)
+    typ = params.get("type") if params.get("type") in UPDATE_DOC_TYPES else None
+    cat, year, text = params.get("category") or None, params.get("year") or None, (params.get("q") or "").strip()
+    laws = [k for k in (params.get("law") or "").split(",") if k in LAW_KEY_LABELS]
+    new_only = params.get("new") == "1"
+    where, args = ["doc_type = ANY(%s)"], [list(UPDATE_DOC_TYPES)]
+    for cond, val in [("law_domain=%s", dom), ("doc_type=%s", typ), ("doc_category=%s", cat)]:
+        if val:
+            where.append(cond); args.append(val)
+    if year and year.isdigit():
+        where.append("extract(year FROM publication_date)=%s"); args.append(int(year))
+    if laws:
+        where.append("related_laws && %s"); args.append(laws)
+    if text:
+        where.append("(document_number ILIKE %s OR title ILIKE %s OR plain_summary ILIKE %s)")
+        args += [f"%{text}%"] * 3
+    if new_only:
+        where.append("is_new")
+    w = " AND ".join(where)
+    total = repo.query(f"SELECT count(*) n FROM v_current_documents WHERE {w}", tuple(args))[0]["n"]
+    page = max(1, int(params["page"])) if (params.get("page") or "").isdigit() else 1
+    rows = repo.query(f"""SELECT * FROM v_current_documents WHERE {w}
+                          ORDER BY publication_date DESC NULLS LAST, document_id DESC LIMIT %s OFFSET %s""",
+                      (*args, PAGE_SIZE, (page - 1) * PAGE_SIZE))
+    ds, dp = _dom_sql(dom)
+    cats = [r["doc_category"] for r in repo.query(
+        f"SELECT DISTINCT doc_category FROM v_current_documents WHERE doc_type = ANY(%s) AND doc_category IS NOT NULL"
+        f"{ds} ORDER BY 1", (list(UPDATE_DOC_TYPES), *dp))]
+    years = [int(r["y"]) for r in repo.query(
+        f"SELECT DISTINCT extract(year FROM publication_date) y FROM v_current_documents WHERE doc_type = ANY(%s) "
+        f"AND publication_date IS NOT NULL{ds} ORDER BY 1 DESC", (list(UPDATE_DOC_TYPES), *dp))]
+
+    def opts(vals, cur, labels=None):
         return '<option value="">All</option>' + "".join(
-            f'<option value="{_e(v)}"{" selected" if v == cur else ""}>{_e(v)}</option>' for v in vals)
+            f'<option value="{_e(v)}"{" selected" if str(v) == str(cur) else ""}>{_e((labels or {}).get(v, v))}</option>'
+            for v in vals)
 
-    stats = "".join(f'<div class="stat"><div>{_e(v)}</div><span>{_e(k)}</span></div>' for k, v in [
-        ("Documents", st["documents"]), ("Versions", st["versions"]), ("Summaries", st["summaries"]),
-        ("Pending review", st["pending_review"]), ("Duplicates", st["duplicates"]),
-        ("Last run", f"#{last[0]['id']} {last[0]['status']}" if last else "none")])
-    trs = "".join(f"""<tr><td><a href="/doc/{r['document_id']}"><b>{_e(r['document_number'] or 'Document ' + str(r['document_id']))}</b></a>
-      <div class="small">{_e(r['title'])}</div><div class="small muted">{_e((r['plain_summary'] or '')[:220])}{'...' if len(r['plain_summary'] or '') > 220 else ''}</div></td>
-      <td>{_e(r['doc_type'])}</td><td>{_e(r['publication_date'])}</td><td>{_e(r['effective_date'])}</td>
-      <td>{_chips(r['section_references'])}</td><td>{_chips(r['tax_categories'], 'chip cat')}</td>
-      <td>{_badge(r['validation_status'])}<div class="small muted">{_score(r['validation_score'])}</div></td>
-      <td>{'OCR' if r['ocr_used'] else ''}</td></tr>""" for r in rows)
-    table = (f"""<table><thead><tr><th>Document</th><th>Type</th><th>Published</th><th>Effective</th><th>Sections</th>
-      <th>Categories</th><th>Validation</th><th></th></tr></thead><tbody>{trs}</tbody></table>""" if rows else
-             '<p class="muted">No documents yet. Run <code>python -m taxagent run</code> to collect some.</p>')
-    body = f"""<div class="stats">{stats}</div><div class="card"><h2>Documents ({len(rows)})</h2>
-      <form class="filters">Type <select name="type">{opts(types, doc_type)}</select>
-      Category <select name="category">{opts(cats, category)}</select><button>Filter</button>
-      {'<a href="/">Clear</a>' if where else ''}</form>{table}</div>"""
-    return _html("Documents", body, "docs")
+    law_opts = [k for k, _ in LAW_KEY_LABELS.items()
+                if not dom or (k.startswith("it") == (dom == "income_tax"))]
+    pages = (total + PAGE_SIZE - 1) // PAGE_SIZE
+    pager = (f"""<div class="pager">{f'<a href="/updates{_q(params, page=page - 1)}">&larr; Newer</a>' if page > 1 else ''}
+        <span class="muted small">Page {page} of {pages}</span>
+        {f'<a href="/updates{_q(params, page=page + 1)}">Older &rarr;</a>' if page < pages else ''}</div>""" if pages > 1 else "")
+    hidden = f'<input type="hidden" name="domain" value="{_e(dom)}">' if dom else ""
+    body = f"""<div class="card"><h1>Notifications &amp; Circulars {_domain_badge(dom) if dom else ''}</h1>
+      <p class="muted small">{total:,} found, newest first. <span class="new">NEW</span> = published by the source since your earlier syncs, collected in the last {NEW_DAYS} days.</p>
+      <form class="filters">{hidden}
+        Type <select name="type">{opts(['notification', 'circular'], typ, {'notification': 'Notifications', 'circular': 'Circulars'})}</select>
+        Related law <select name="law">{opts(law_opts, ','.join(laws), LAW_KEY_LABELS)}</select>
+        Category <select name="category">{opts(cats, cat)}</select>
+        Year <select name="year">{opts(years, year)}</select>
+        <input type="text" name="q" value="{_e(text)}" placeholder="Number or words in subject">
+        <label><input type="checkbox" name="new" value="1"{' checked' if new_only else ''}> New only</label>
+        <button>Filter</button> <a href="/updates{_q({'domain': dom} if dom else {})}">Clear</a></form>
+      {_updates_table(rows, since, show_domain=not dom)}{pager}</div>"""
+    return _html("Notifications & Circulars", body, "updates", params)
 
 
 def page_document(repo, doc_id: int, params: dict) -> Response:
@@ -158,10 +581,14 @@ def page_document(repo, doc_id: int, params: dict) -> Response:
         "v.version_no=%s" if vno else "v.id=d.current_version_id") + """
              LEFT JOIN document_metadata m ON m.version_id=v.id
              LEFT JOIN summaries sm ON sm.version_id=v.id WHERE d.id=%s"""
-    rows = repo.query(sql, (int(vno), doc_id) if vno else (doc_id,))
+    rows = repo.query(sql, (int(vno), doc_id) if vno and vno.isdigit() else (doc_id,)) if (not vno or vno.isdigit()) else []
     if not rows:
-        return _html("Not found", '<div class="card"><h1>Document not found</h1><a href="/">Back</a></div>', status=404)
+        return _html("Not found", '<div class="card"><h1>Document not found</h1><a href="/">Back</a></div>',
+                     params=params, status=404)
     x = rows[0]
+    is_law = x.get("doc_type") in LAW_DOC_TYPES
+    is_guide = x.get("doc_type") in GUIDE_DOC_TYPES
+    since = _new_since(repo)
     hist = repo.history(x["url"])
     checks = x.get("validation_checks") or {}
     if isinstance(checks, str):
@@ -171,47 +598,114 @@ def page_document(repo, doc_id: int, params: dict) -> Response:
     ev = "".join(f"<blockquote>{_e(i.get('quote') if isinstance(i, dict) else i)}</blockquote>"
                  for i in _list(x.get("evidence"))) or '<p class="muted">None</p>'
     hist_rows = "".join(f"""<tr><td><a href="/doc/{doc_id}?v={h['version_no']}">v{h['version_no']}</a>{' (current)' if h['is_current'] else ''}</td>
-        <td>{_e(h['fetched_at'])}</td><td>{_e(h['superseded_at'])}</td><td>{_e(h['effective_date'])}</td>
+        <td>{_date(h['fetched_at'])}</td><td>{_date(h['superseded_at'])}</td><td>{_date(h['effective_date'])}</td>
         <td class="small">{_e(h['change_summary'])}</td></tr>""" for h in hist)
-    meta = [("Type", f"{_e(x.get('doc_type'))} <span class='muted small'>(confidence {_score(x.get('doc_type_confidence'))})</span>"),
+    related_keys = x.get("related_laws") or []
+    meta = [("Law", _domain_badge(x.get("law_domain"))), ("Category", _e(x.get("doc_category"))),
+            ("Taxpayers", ", ".join(_e(TAXPAYER_GROUPS.get(t, t)) for t in x.get("taxpayer_types") or []) or "-"),
+            ("Type", f"{_e(x.get('doc_type'))} <span class='muted small'>(confidence {_score(x.get('doc_type_confidence'))})</span>"),
             ("Number", _e(x.get("document_number"))), ("Issuing authority", _e(x.get("issuing_authority"))),
-            ("Published", _e(x.get("publication_date"))), ("Effective", _e(x.get("effective_date"))),
+            ("Published / enacted", _date(x.get("publication_date"))),
+            ("Text updated up to" if is_law else "Effective", _date(x.get("effective_date"))),
+            ("Related law", ", ".join(_e(LAW_KEY_LABELS.get(k, k)) for k in related_keys) or "-"),
             ("Sections", _chips(x.get("section_references"))), ("Rules", _chips(x.get("rule_references"))),
             ("Acts", _chips(x.get("acts_referenced"))), ("Categories", _chips(x.get("tax_categories"), "chip cat")),
             ("Assessment years", _chips(x.get("assessment_years"))), ("Financial years", _chips(x.get("financial_years"))),
             ("Amends / supersedes", _chips(x.get("amends_or_supersedes"))), ("Keywords", _chips(x.get("keywords"))),
             ("Extracted by", _e(x.get("extracted_by")))]
-    src = [("Official URL", f'<a href="{_e(x["url"])}" rel="noreferrer noopener" target="_blank">{_e(x["url"])}</a>'),
+    src = [("Official page", f'<a href="{_e(x["url"])}" rel="noreferrer noopener" target="_blank">{_e(x["url"])}</a>'),
            ("Source", _e(x["source"])), ("Version", f"v{x['version_no']}{' (current)' if x['is_current'] else ' (superseded)'}"),
-           ("Fetched", _e(x["fetched_at"])), ("Format", _e(x["mime_type"])), ("Pages", _e(x["page_count"])),
-           ("OCR", f"yes, pages {_e(x['ocr_pages'])}" if x["ocr_used"] else "no"),
+           ("Fetched", _e(x["fetched_at"])), ("First collected", _e(x["first_seen_at"])), ("Format", _e(x["mime_type"])),
+           ("Pages", _e(x["page_count"])), ("OCR", f"yes, pages {_e(x['ocr_pages'])}" if x["ocr_used"] else "no"),
            ("Extraction quality", _score(x["extraction_quality"])),
-           ("Extraction issues", _bullets(x.get("extraction_issues"))),
-           ("Original file", f'<a href="/doc/{doc_id}/original?v={x["version_no"]}" target="_blank">open</a>'
-            if x.get("original_content") is not None else '<span class="muted">not stored</span>')]
+           ("Extraction issues", _bullets(x.get("extraction_issues")))]
     dl = lambda pairs: "<dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in pairs) + "</dl>"
+    original = (f'<a href="/doc/{doc_id}/original?v={x["version_no"]}" target="_blank">Open the original '
+                f'{"PDF" if "pdf" in (x["mime_type"] or "") else "document"}</a>' if x.get("original_content") is not None else "")
+    text_card = f"""<div class="card"><h2>{'Full text of the law' if is_law else 'Full text'}</h2>
+      <p class="small">{original} <span class="muted">&middot; {len(x['clean_text'] or ''):,} characters &middot;
+      use Ctrl+F to find a section</span></p>
+      {'<pre>' + _e(x['clean_text']) + '</pre>' if is_law else '<details><summary>Show text</summary><pre>' + _e(x['clean_text']) + '</pre></details>'}</div>"""
+    if is_guide and "html" in (x["mime_type"] or "") and x.get("original_content") is not None:
+        text_card = (f'<div class="card portal">{_safe_html(x["original_content"])}</div>')
+    elif is_guide:
+        text_card = text_card.replace("<details><summary>Show text</summary>", "").replace("</pre></details>", "</pre>")
+    related = ""
+    if is_guide:
+        rel = []
+        if x.get("doc_type") == "guide":
+            keys = _guide_itrs(x.get("clean_text") or "")
+            rel = repo.query("SELECT document_id, title FROM v_current_documents WHERE doc_type='return_form' "
+                             "AND doc_category = ANY(%s) ORDER BY doc_category, title", (keys,)) if keys else []
+            head_rel = "Return forms for this taxpayer"
+        else:
+            rel = repo.query("SELECT document_id, title FROM v_current_documents WHERE doc_type='return_form' "
+                             "AND doc_category=%s AND document_id<>%s ORDER BY title", (x.get("doc_category"), doc_id))
+            rel += repo.query("SELECT document_id, title FROM v_current_documents WHERE doc_type='guide' "
+                              "AND taxpayer_types && %s AND taxpayer_types <> '{professional}' ORDER BY document_id",
+                              (list(x.get("taxpayer_types") or []),))
+            head_rel = "Related"
+        if rel:
+            related = (f'<div class="card"><h2>{head_rel}</h2><ul>' + "".join(
+                f'<li><a href="/doc/{r["document_id"]}">{_e(r["title"])}</a></li>' for r in rel) + "</ul></div>")
+    elif is_law and related_keys:
+        rel = repo.query("""SELECT * FROM v_current_documents WHERE doc_type = ANY(%s) AND related_laws && %s
+                            ORDER BY publication_date DESC NULLS LAST, document_id DESC LIMIT 30""",
+                         (list(UPDATE_DOC_TYPES), related_keys))
+        n = repo.query("SELECT count(*) n FROM v_current_documents WHERE doc_type = ANY(%s) AND related_laws && %s",
+                       (list(UPDATE_DOC_TYPES), related_keys))[0]["n"]
+        related = f"""<div class="card"><h2>Notifications &amp; circulars under this law ({n:,})</h2>
+          {_updates_table(rel, since, show_domain=False)}
+          <p><a href="/updates{_q({'domain': x.get('law_domain'), 'law': ','.join(related_keys)})}">All {n:,} &rarr;</a></p></div>"""
+    elif not is_law and related_keys:
+        laws = repo.query("SELECT document_id, title FROM v_current_documents WHERE doc_type = ANY(%s) "
+                          "AND related_laws && %s ORDER BY (doc_type<>'act'), title", (list(LAW_DOC_TYPES), related_keys))
+        if laws:
+            related = ('<div class="card"><h2>Related law</h2><ul>' + "".join(
+                f'<li><a href="/doc/{r["document_id"]}">{_e(r["title"])}</a></li>' for r in laws) + "</ul></div>")
     summary = (f"""<div class="card"><h2>Summary {_badge(x.get('validation_status'))}
         <span class="small muted">score {_score(x.get('validation_score'))} | review: {_e(x.get('review_status'))} | model: {_e(x.get('model'))}</span></h2>
         <p class="summary">{_e(x.get('plain_summary'))}</p>
         <h3>Key points</h3>{_bullets(x.get('key_points'))}<h3>Conditions</h3>{_bullets(x.get('conditions'))}
-        <h3>Eligibility</h3>{_bullets(x.get('eligibility'))}<h3>Exceptions</h3>{_bullets(x.get('exceptions'))}
         <h3>Who is affected</h3><p>{_e(x.get('who_is_affected')) or '<span class=muted>-</span>'}</p>
         <h3>Action required</h3><p>{_e(x.get('action_required')) or '<span class=muted>-</span>'}</p>
-        <h3>Evidence quoted from the source</h3>{ev}</div>
-        <div class="card"><h2>Validation</h2><h3>Issues</h3>{_bullets(x.get('validation_issues'))}
+        <h3>Evidence quoted from the source</h3>{ev}</div>"""
+               if x.get("summary_id") else '<div class="card"><p class="muted">No summary for this version.</p></div>')
+    validation = (f"""<div class="card"><h2>Validation</h2><h3>Issues</h3>{_bullets(x.get('validation_issues'))}
         {'<h3>Checks</h3><table>' + chk_rows + '</table>' if chk_rows else ''}
         {f"<h3>Reviewer</h3><p>{_e(x.get('reviewer'))}: {_e(x.get('review_notes'))}</p>" if x.get('reviewer') else ''}</div>"""
-               if x.get("summary_id") else '<div class="card"><p class="muted">No summary for this version.</p></div>')
-    body = f"""<p><a href="/">&larr; All documents</a></p>
-      <div class="card"><h1>{_e(x.get('document_number') or x.get('listing_title') or 'Document ' + str(doc_id))}</h1>
-      <p>{_e(x.get('title'))}</p></div>{summary}
-      <div class="card"><h2>Extracted metadata</h2>{dl(meta)}</div>
-      <div class="card"><h2>Source and extraction</h2>{dl(src)}</div>
-      <div class="card"><h2>Extracted text</h2><details><summary>Show cleaned text ({len(x['clean_text'] or ''):,} characters)</summary>
-      <pre>{_e(x['clean_text'])}</pre></details></div>
-      <div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
-      <th>Effective</th><th>Changes</th></tr></thead><tbody>{hist_rows}</tbody></table></div>"""
-    return _html(x.get("document_number") or "Document", body, "docs")
+                  if x.get("summary_id") else "")
+    back = "/laws" if is_law or is_guide else "/updates"
+    if is_guide:
+        tps = x.get("taxpayer_types") or []
+        back_q = _q({"domain": "income_tax", "taxpayer": tps[0] if len(tps) == 1 else None})
+        head = f"""<p><a href="/laws{back_q}">&larr; Income Tax law</a></p>
+          <div class="card"><h1>{_e(x.get('title'))}</h1>
+          <p>{_domain_badge(x.get('law_domain'))} {' '.join('<span class="chip">' + _e(TAXPAYER_GROUPS.get(t, t)) + '</span>' for t in tps)}
+          {' '.join('<span class="chip">AY ' + _e(a) + '</span>' for a in x.get('assessment_years') or [])}</p>
+          <p class="small muted">Source: Income Tax Department e-filing portal &middot; version {x['version_no']} collected
+          {_date(x['fetched_at'])} &middot; <a href="{_e(x.get('detail_page_url') or x['url'])}" target="_blank" rel="noreferrer noopener">official page</a></p></div>"""
+    else:
+        head = ""
+    head = head or f"""<p><a href="{back}{_q({'domain': x.get('law_domain')})}">&larr; {'Laws' if is_law else 'Notifications &amp; Circulars'}</a></p>
+      <div class="card"><h1>{_e(x.get('title') if is_law else (x.get('document_number') or x.get('listing_title') or 'Document ' + str(doc_id)))}</h1>
+      <p>{_domain_badge(x.get('law_domain'))} {_badge(x.get('law_status')) if is_law else ''}
+      {'' if is_law else _e(x.get('title'))}</p>
+      <p class="small muted">{'Enacted ' + _date(x.get('publication_date')) if is_law and x.get('publication_date') else _date(x.get('publication_date'))}
+      {(' &middot; text updated up to ' + _date(x.get('effective_date'))) if is_law and x.get('effective_date') else ''}
+      &middot; version {x['version_no']} collected {_date(x['fetched_at'])}</p></div>"""
+    if is_guide:
+        body = head + related + text_card + f'<div class="card"><h2>Details</h2>{dl(meta)}</div>' + summary + validation
+    elif is_law:
+        body = head + related + text_card + f'<div class="card"><h2>Details</h2>{dl(meta)}</div>' + summary + validation
+    else:
+        body = head + summary + related + f'<div class="card"><h2>Extracted metadata</h2>{dl(meta)}</div>' + text_card + validation
+    body += (f'<div class="card"><h2>Source and extraction</h2>{dl(src)}</div>'
+             f"""<div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody>{hist_rows}</tbody></table></div>""")
+    return _html(x.get("document_number") or x.get("title") or "Document", body,
+                 "laws" if is_law or is_guide else "updates",
+                 {"domain": x.get("law_domain")} if x.get("law_domain") in DOMAINS else {})
 
 
 def _fmt_check(v) -> str:
@@ -226,6 +720,8 @@ def _fmt_check(v) -> str:
 
 def page_original(repo, doc_id: int, params: dict) -> Response:
     vno = params.get("v")
+    if vno and not vno.isdigit():
+        vno = None
     rows = repo.query("SELECT v.original_content, v.mime_type FROM document_versions v JOIN documents d ON d.id=v.document_id "
                       "WHERE d.id=%s AND " + ("v.version_no=%s" if vno else "v.id=d.current_version_id"),
                       (doc_id, int(vno)) if vno else (doc_id,))
@@ -239,26 +735,31 @@ def page_original(repo, doc_id: int, params: dict) -> Response:
 
 def page_search(repo, embed: Callable[[str], list[float]], params: dict) -> Response:
     q = (params.get("q") or "").strip()
+    dom = _domain(params)
     if not q:
-        return _html("Search", '<div class="card"><h1>Search</h1><p class="muted">Type a query in the search box.</p></div>')
-    hits = repo.search(embed(q), k=10)
-    items = "".join(f"""<tr><td><b>{_score(h['similarity'])}</b></td><td><a href="/doc/{_doc_id(repo, h['url'])}">
-        {_e(h['document_number'] or h['title'])}</a> <span class="muted small">[{_e(h['doc_type'])}] {_e(h['kind'])}</span>
+        return _html("Search", '<div class="card"><h1>Search</h1><p class="muted">Type a query in the search box.</p></div>',
+                     params=params)
+    hits = repo.search(embed(q), k=40 if dom else 15)
+    ids = {h["url"]: _doc_row(repo, h["url"]) for h in hits}
+    hits = [h for h in hits if ids.get(h["url"]) and (not dom or ids[h["url"]]["law_domain"] == dom)][:15]
+    items = "".join(f"""<tr><td><b>{_score(h['similarity'])}</b></td><td><a href="/doc/{ids[h['url']]['document_id']}">
+        {_e(h['document_number'] or h['title'])}</a> {_domain_badge(ids[h['url']]['law_domain'])}
+        <span class="muted small">[{_e(h['doc_type'])}] {_e(h['kind'])}</span>
         <div class="small">{_e(h['title'])}</div><div class="small muted">{_e(h['content'][:300])}...</div></td></tr>"""
                     for h in hits)
     body = f"""<div class="card"><h1>Search: {_e(q)}</h1><p class="muted small">Semantic similarity over document text and summaries.</p>
       {'<table><thead><tr><th>Score</th><th>Match</th></tr></thead><tbody>' + items + '</tbody></table>' if hits else '<p>No matches.</p>'}</div>"""
-    return _html("Search", body, q=q)
+    return _html("Search", body, params=params, q=q)
 
 
-def _doc_id(repo, url: str) -> int:
-    r = repo.query("SELECT id FROM documents WHERE url=%s", (url,))
-    return r[0]["id"] if r else 0
+def _doc_row(repo, url: str) -> dict | None:
+    r = repo.query("SELECT document_id, law_domain FROM v_current_documents WHERE url=%s", (url,))
+    return r[0] if r else None
 
 
 def page_review(repo, params: dict) -> Response:
     rows = repo.review_queue(200)
-    trs = "".join(f"""<tr><td><a href="/doc/{_doc_id(repo, r['url'])}">{_e(r['document_number'] or r['url'])}</a>
+    trs = "".join(f"""<tr><td><a href="/doc/{(_doc_row(repo, r['url']) or {}).get('document_id', 0)}">{_e(r['document_number'] or r['url'])}</a>
         <div class="small">{_e(r['title'])}</div></td><td>{_badge(r['validation_status'])}</td><td>{_score(r['validation_score'])}</td>
         <td>{_bullets(r['validation_issues'])}</td><td class="small">summary_id {r['summary_id']}</td></tr>""" for r in rows)
     body = f"""<div class="card"><h1>Review queue ({len(rows)})</h1>
@@ -266,7 +767,7 @@ def page_review(repo, params: dict) -> Response:
       <code>python -m taxagent review --approve ID --reviewer NAME</code>.</p>
       {'<table><thead><tr><th>Document</th><th>Status</th><th>Score</th><th>Issues</th><th></th></tr></thead><tbody>' + trs + '</tbody></table>'
        if rows else '<p>Nothing is waiting for review.</p>'}</div>"""
-    return _html("Review queue", body, "review")
+    return _html("Review queue", body, "review", params)
 
 
 def page_runs(repo, params: dict) -> Response:
@@ -275,21 +776,107 @@ def page_runs(repo, params: dict) -> Response:
     trs = ""
     for r in runs:
         st = r["stats"] or {}
-        usage = st.get("llm_usage") or {}
-        trs += (f"<tr><td>#{r['id']}</td><td>{_e(r['started_at'])}</td><td>{_badge(r['status'].split('_')[0] if r['status'] else None)}"
+        trs += (f"<tr><td>#{r['id']}</td><td class='nowrap'>{_e(r['started_at'].strftime('%d %b %Y %H:%M') if r['started_at'] else '')}"
+                f"<div class='small muted'>{_e(r['trigger'])}</div></td><td>{_badge((r['status'] or '').split('_')[0] or None)}"
                 f" <span class='small'>{_e(r['status'])}</span></td><td class='small'>{_e(', '.join(r['sources'] or []))}</td>"
-                + "".join(f"<td>{_e(st.get(k, ''))}</td>" for k in keys)
-                + f"<td class='small'>{_e(usage.get('model'))} {_e(usage.get('llm_calls'))}</td></tr>")
+                + "".join(f"<td>{_e(st.get(k, ''))}</td>" for k in keys) + "</tr>")
         errs = repo.query("SELECT stage, level, message, document_url FROM processing_logs WHERE run_id=%s "
-                          "AND level IN ('warning','error') ORDER BY id LIMIT 20", (r["id"],))
-        if errs:
-            trs += "<tr><td></td><td colspan='14' class='small'>" + "<br>".join(
-                f"<b>{_e(e['level'])}</b> [{_e(e['stage'])}] {_e(e['message'])} <span class='muted'>{_e(e['document_url'])}</span>"
-                for e in errs) + "</td></tr>"
+                          "AND level IN ('warning','error') ORDER BY id LIMIT 15", (r["id"],))
+        if errs or st.get("source_errors"):
+            trs += "<tr><td></td><td colspan='13' class='small'>" + "<br>".join(
+                [f"<b>source error</b> {_e(k)}: {_e(v)}" for k, v in (st.get("source_errors") or {}).items()] +
+                [f"<b>{_e(e['level'])}</b> [{_e(e['stage'])}] {_e(e['message'][:300])} <span class='muted'>{_e(e['document_url'])}</span>"
+                 for e in errs]) + "</td></tr>"
     head = "".join(f"<th>{k.replace('_', ' ')}</th>" for k in keys)
     body = f"""<div class="card"><h1>Runs</h1>{'<table><thead><tr><th>Run</th><th>Started</th><th>Status</th><th>Sources</th>' + head +
-      '<th>AI</th></tr></thead><tbody>' + trs + '</tbody></table>' if runs else '<p>No runs yet.</p>'}</div>"""
-    return _html("Runs", body, "runs")
+      '</tr></thead><tbody>' + trs + '</tbody></table>' if runs else '<p>No runs yet.</p>'}</div>"""
+    return _html("Runs", body, "runs", params)
+
+
+# --------------------------------------------------------------------- sync
+SOURCE_LABELS = {"cbic_gst_laws": "GST Acts & Rules (CBIC)", "cbic_gst_notifications": "GST notifications (CBIC)",
+                 "cbic_gst_circulars": "GST circulars (CBIC)", "indiacode_income_tax_acts": "Income-tax Acts (India Code)",
+                 "incometax_portal_updates": "CBDT notifications (Income Tax portal)",
+                 "incometax_portal_guides": "Taxpayer guides (Income Tax portal)",
+                 "incometax_portal_itr": "ITR forms and validation rules (Income Tax portal)", "manual_inbox": "Manual inbox"}
+
+
+class SyncManager:
+    """Runs the agent in a background thread for the 'Sync now' button; one run at a time."""
+
+    def __init__(self, settings, runner: Callable[..., dict] | None = None):
+        self.settings = settings
+        self._runner = runner or self._run_pipeline
+        self._lock = threading.Lock()
+        self._cancel = threading.Event()
+        self._thread: threading.Thread | None = None
+        self.state: dict[str, Any] = {"running": False}
+
+    def _run_pipeline(self, progress, should_stop) -> dict:
+        from .ai.llm import LLMClient
+        from .db import Repository
+        from .pipeline import Pipeline
+        with Repository(self.settings.database_url, self.settings.embedding_dim) as repo:
+            repo.init_schema()
+            return Pipeline(self.settings, repo, LLMClient(self.settings)).run(
+                trigger="web", progress=progress, should_stop=should_stop)
+
+    def start(self) -> dict:
+        with self._lock:
+            if self.state.get("running"):
+                return self.status()
+            self._cancel.clear()
+            self.state = {"running": True, "started_at": datetime.now(timezone.utc).isoformat(), "phase": "starting"}
+            self._thread = threading.Thread(target=self._work, name="taxagent-sync", daemon=True)
+            self._thread.start()
+        return self.status()
+
+    def cancel(self) -> dict:
+        if self.state.get("running"):
+            self._cancel.set()
+        return self.status()
+
+    def _progress(self, ev: dict) -> None:
+        st = dict(ev.get("stats") or {})
+        st.pop("llm_usage", None)
+        self.state.update({k: v for k, v in ev.items() if k != "stats"}, stats=st)
+
+    def _work(self) -> None:
+        try:
+            stats = self._runner(self._progress, self._cancel.is_set)
+            self.state.update(running=False, status=stats.get("status"), stats={k: v for k, v in stats.items()
+                                                                                if k != "llm_usage"})
+        except Exception as e:  # noqa: BLE001
+            log.exception("sync failed")
+            self.state.update(running=False, status="failed", error=str(e))
+        finally:
+            self.state["finished_at"] = datetime.now(timezone.utc).isoformat()
+
+    def status(self) -> dict:
+        s = {k: v for k, v in self.state.items()}
+        s["cancel_requested"] = self._cancel.is_set()
+        s["source_label"] = SOURCE_LABELS.get(s.get("source"), s.get("source"))
+        if not s.get("running") and s.get("status"):
+            st = s.get("stats") or {}
+            s["summary_html"] = (
+                f'Last sync {_badge(s["status"].split("_")[0])} {_e(s["status"].replace("_", " "))}: '
+                f'{st.get("new", 0):,} new, {st.get("changed", 0):,} changed, {st.get("unchanged", 0):,} unchanged, '
+                f'{st.get("error", 0):,} errors' + (f' &middot; <a href="/runs">details</a>'))
+            if s.get("error"):
+                s["summary_html"] += f' &middot; {_e(s["error"])}'
+        return s
+
+
+def _last_run_summary(repo) -> str:
+    r = repo.query("SELECT id, status, finished_at, started_at, stats FROM processing_runs ORDER BY id DESC LIMIT 1")
+    if not r:
+        return "Not synced yet."
+    r = r[0]
+    st = r["stats"] or {}
+    when = (r["finished_at"] or r["started_at"])
+    when = when.astimezone(timezone(timedelta(hours=5, minutes=30))).strftime("%d %b %Y %H:%M IST") if when else ""
+    return (f'Last sync {when}: {_e((r["status"] or "").replace("_", " "))}, {st.get("new", 0):,} new, '
+            f'{st.get("changed", 0):,} changed &middot; <a href="/runs">details</a>')
 
 
 # ------------------------------------------------------------------ routing
@@ -299,7 +886,13 @@ def handle(path_qs: str, repo, embed: Callable[[str], list[float]]) -> Response:
     params = {k: v[0] for k, v in parse_qs(parts.query).items()}
     path = parts.path.rstrip("/") or "/"
     if path == "/":
-        return page_index(repo, params)
+        return page_home(repo, params)
+    if path == "/laws":
+        return page_laws(repo, params)
+    if path == "/guide":
+        return page_guide(repo, params)
+    if path == "/updates":
+        return page_updates(repo, params)
     if m := re.fullmatch(r"/doc/(\d+)", path):
         return page_document(repo, int(m.group(1)), params)
     if m := re.fullmatch(r"/doc/(\d+)/original", path):
@@ -310,7 +903,34 @@ def handle(path_qs: str, repo, embed: Callable[[str], list[float]]) -> Response:
         return page_review(repo, params)
     if path == "/runs":
         return page_runs(repo, params)
-    return _html("Not found", '<div class="card"><h1>Page not found</h1><a href="/">Documents</a></div>', status=404)
+    return _html("Not found", '<div class="card"><h1>Page not found</h1><a href="/">Overview</a></div>',
+                 params=params, status=404)
+
+
+def _json(obj: Any, status: int = 200) -> Response:
+    return status, "application/json", json.dumps(obj, default=str).encode("utf-8"), {}
+
+
+def handle_api(method: str, path: str, headers: dict, sync: SyncManager, repo_factory=None) -> Response:
+    """The sync API. POSTs must come from this site's own pages (custom header + same-origin check), so
+    another website open in the same browser cannot start or stop a run."""
+    if method == "POST":
+        origin = headers.get("Origin") or headers.get("Referer") or ""
+        host = headers.get("Host") or ""
+        same_origin = not origin or urlsplit(origin).netloc == host
+        if headers.get("X-Requested-With") != "taxagent" or not same_origin:
+            return _json({"error": "forbidden"}, 403)
+        if path == "/api/sync":
+            return _json(sync.start())
+        if path == "/api/sync/cancel":
+            return _json(sync.cancel())
+    elif method == "GET" and path == "/api/sync/status":
+        s = sync.status()
+        if not s.get("running") and not s.get("summary_html") and repo_factory:
+            with repo_factory() as repo:
+                s["summary_html"] = _last_run_summary(repo)
+        return _json(s)
+    return _json({"error": "not found"}, 404)
 
 
 def serve(settings, host: str = "127.0.0.1", port: int = 8000) -> None:
@@ -321,24 +941,19 @@ def serve(settings, host: str = "127.0.0.1", port: int = 8000) -> None:
         r.init_schema()
     llm = LLMClient(settings)
     embed_lock = threading.Lock()
+    sync = SyncManager(settings)
 
     def embed(q: str) -> list[float]:
         with embed_lock:
             return llm.embed([q])[0]
 
+    def repo_factory():
+        return Repository(settings.database_url, settings.embedding_dim)
+
     class Handler(BaseHTTPRequestHandler):
         server_version = "taxagent-web"
 
-        def do_GET(self):  # noqa: N802
-            try:
-                # One short-lived connection per request: always fresh data, survives database restarts.
-                with Repository(settings.database_url, settings.embedding_dim) as repo:
-                    status, ctype, body, headers = handle(self.path, repo, embed)
-            except Exception as e:  # noqa: BLE001
-                log.exception("request failed: %s", self.path)
-                status, ctype, headers = 500, "text/html; charset=utf-8", {}
-                body = _page("Error", f'<div class="card"><h1>Something went wrong</h1><pre>{_e(e)}</pre>'
-                                      '<p class="muted">Is the database running? Try <code>docker compose up -d</code>.</p></div>')
+        def _send(self, status, ctype, body, headers):
             self.send_response(status)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
@@ -348,15 +963,39 @@ def serve(settings, host: str = "127.0.0.1", port: int = 8000) -> None:
             self.end_headers()
             self.wfile.write(body)
 
+        def _dispatch(self, method: str):
+            path = urlsplit(self.path).path
+            try:
+                if path.startswith("/api/"):
+                    res = handle_api(method, path, dict(self.headers), sync, repo_factory)
+                elif method != "GET":
+                    res = _json({"error": "method not allowed"}, 405)
+                else:
+                    # One short-lived connection per request: always fresh data, survives database restarts.
+                    with repo_factory() as repo:
+                        res = handle(self.path, repo, embed)
+            except Exception as e:  # noqa: BLE001
+                log.exception("request failed: %s", self.path)
+                res = (500, "text/html; charset=utf-8",
+                       _page("Error", f'<div class="card"><h1>Something went wrong</h1><pre>{_e(e)}</pre>'
+                                      '<p class="muted">Is the database running? Try <code>docker compose up -d</code>.</p></div>'), {})
+            self._send(*res)
+
+        def do_GET(self):  # noqa: N802
+            self._dispatch("GET")
+
+        def do_POST(self):  # noqa: N802
+            self._dispatch("POST")
+
         def log_message(self, fmt, *args):
-            log.info("%s %s", self.address_string(), fmt % args)
+            if "/api/sync/status" not in (args[0] if args else ""):
+                log.info("%s %s", self.address_string(), fmt % args)
 
     httpd = ThreadingHTTPServer((host, port), Handler)
-    print(f"Results viewer running at http://{host}:{port}  (Ctrl+C to stop)")
+    print(f"Tax Law Library running at http://{host}:{port}  (Ctrl+C to stop)")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
         httpd.server_close()
-

@@ -24,6 +24,15 @@ from .config import Settings
 
 log = logging.getLogger(__name__)
 
+try:
+    # Use the operating system's certificate store for TLS verification. Some government servers send an
+    # incomplete certificate chain: browsers and the OS complete it, Python's bundled store cannot.
+    # Verification stays on; only the trust store changes.
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:  # pragma: no cover
+    pass
+
 
 class FetchError(Exception):
     pass
@@ -109,6 +118,8 @@ class Fetcher:
             raise TransientError(f"{url}: HTTP {r.status_code}")
         if r.status_code >= 400:
             raise FetchError(f"{url}: HTTP {r.status_code}")
+        if _is_waf_rejection(r.content):
+            raise BlockedError(f"{url}: rejected by the site's web application firewall")
         return FetchResult(r.url, r.status_code, r.content, r.headers.get("Content-Type", ""))
 
     def _playwright_get(self, url: str) -> FetchResult:
@@ -150,6 +161,12 @@ class Fetcher:
             except FetchError as e:
                 log.warning("Playwright fallback failed for %s: %s", url, e)
         return res
+
+
+def _is_waf_rejection(content: bytes) -> bool:
+    """Some firewalls answer HTTP 200 with a rejection page instead of an error status."""
+    head = content[:600].lower()
+    return b"request rejected" in head and b"the requested url was rejected" in head
 
 
 def _looks_js_only(res: FetchResult) -> bool:

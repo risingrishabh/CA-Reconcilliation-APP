@@ -39,11 +39,56 @@ API billing, which is useful for development, CI and demos. Set the key to switc
 `<file>.url` sidecar holding the official URL) and run `python -m taxagent run --sources manual_inbox`.
 Use it for any site that blocks automated access.
 
+## Tax Law Library (web UI)
+
+```bash
+python -m taxagent web          # http://127.0.0.1:8000
+```
+
+* **GST / Income Tax switch** on every page.
+* **Laws**: Acts and Rules with status (in force / repealed), the date the consolidated text runs to, the
+  version collected, the full text and the original file, and every notification and circular under that law.
+* **Filing guide** (`/guide`): short cards for AY 2026-27 by taxpayer type: new vs old regime, slab rates,
+  which ITR, presumptive income, company regimes (115BA / 115BAA / 115BAB, MAT), firms (AMT), AOP / co-operatives /
+  trusts, special rates and the filing steps, with the forms to file before the return. The content lives in
+  `taxagent/handbook.py`; each card lists the figures that must appear on the official portal page it summarises,
+  and the page shows whether they still do (a portal change shows up as "Verify"). Points the portal pages do
+  not state are marked "check in the Act".
+* **Income Tax law by taxpayer type** (Laws page with *Income Tax* selected): filter *Individual / HUF*,
+  *Company*, *Non-Company* or *Tax Professionals & Others*. For each taxpayer type (salaried, business /
+  profession, senior citizen, non-resident, HUF, domestic / foreign company, firm / LLP, AOP / BOI / trust,
+  local authority) the portal's guide for the current assessment year: returns and forms that apply, tax slabs
+  and regimes, surcharge, cess, MAT / AMT and deductions, shown with its tables. Below it, ITR-1 to ITR-7: who may
+  use each, the official utilities, and the CBDT validation rules. The Income-tax Act text is kept under
+  *Statute text (for reference)*: the Act of 1961 still governs returns for AY 2026-27 and earlier.
+* **Notifications & Circulars**: newest first; filter by type, related law, category (e.g. *Central Tax
+  (Rate)*), year and words; **NEW** marks documents the source published since your earlier syncs (collected in the last 7 days; the first sync of a source is its back catalogue, so it is not marked NEW).
+* **Sync now** runs the agent in the background with live progress and a Cancel button. Later syncs only
+  download documents whose listing changed (file or amendment date), so they take minutes, not an hour.
+
+### Sources and coverage
+
+| Law | Source | What is collected |
+|---|---|---|
+| GST | CBIC Tax Information Portal (taxinformation.cbic.gov.in) | GST Acts and Rules (consolidated text), all GST notifications (Central / Integrated / UT Tax, Compensation Cess and their Rate series), GST circulars |
+| Income Tax | India Code (indiacode.gov.in) | Income-tax Acts; the Income-tax Act, 2025 is added automatically once India Code publishes it |
+| Income Tax | Income Tax e-filing portal (incometax.gov.in) | Taxpayer guides for the current assessment year (`incometax_portal_guides`); ITR-1..7 with official files and validation rules (`incometax_portal_itr`); a new assessment year's pages are collected as they are published |
+| Income Tax | Income Tax e-filing portal (incometax.gov.in) | Latest CBDT notifications (the portal lists only recent ones; history accumulates from the first sync) |
+| Any | `data/inbox/` | PDFs / HTML you add yourself; GST or Income Tax is detected from the text |
+
+`incometaxindia.gov.in` refuses automated access (HTTP 403), and the agent does not work around refusals. So older
+CBDT circulars and notifications, the Income-tax Rules and, until India Code adds it, the Income-tax Act, 2025
+need to be put in `data/inbox/`. The Laws page says which Income Tax laws are missing.
+
+TLS is verified with the operating system's certificate store (`truststore`), because some government servers
+send an incomplete certificate chain.
+
 ## Commands
 
 | Command | Purpose |
 |---|---|
 | `init-db [--reset]` | Create or migrate the schema |
+| `reextract` | Re-read stored HTML originals with the current extractor (after an extractor fix); corrects text in place |
 | `check-sources [--sources a,b]` | Feasibility check: reach each listing page and list the documents found |
 | `run [--sources a,b] [--limit N]` | One full collection + processing run; prints run statistics |
 | `schedule [--now]` | APScheduler cron loop (`SCHEDULE_CRON`, Asia/Kolkata) |
@@ -52,7 +97,7 @@ Use it for any site that blocks automated access.
 | `review [--approve ID / --reject ID --reviewer NAME --notes ..]` | Human-review queue for flagged summaries |
 | `history URL` | Version / amendment history of one document |
 | `stats` | Repository counts and recent runs |
-| `web [--port 8000]` | Read-only results viewer at http://127.0.0.1:8000: documents, metadata, summaries, validation, extracted text, original files, search, review queue, runs |
+| `web [--port 8000]` | Tax Law Library at http://127.0.0.1:8000: laws, notifications & circulars, GST / Income Tax filter, Sync now |
 
 ## Project layout
 

@@ -78,6 +78,15 @@ CREATE TABLE IF NOT EXISTS document_metadata (
     extracted_by          TEXT,
     created_at            TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- GST / Income Tax split, source category and law links (added after the first release: idempotent).
+ALTER TABLE document_metadata ADD COLUMN IF NOT EXISTS law_domain TEXT NOT NULL DEFAULT 'other';
+ALTER TABLE document_metadata ADD COLUMN IF NOT EXISTS doc_category TEXT;
+ALTER TABLE document_metadata ADD COLUMN IF NOT EXISTS law_status TEXT;
+ALTER TABLE document_metadata ADD COLUMN IF NOT EXISTS related_laws TEXT[] NOT NULL DEFAULT '{}';
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS listing_fingerprint TEXT;
+ALTER TABLE document_metadata ADD COLUMN IF NOT EXISTS taxpayer_types TEXT[] NOT NULL DEFAULT '{}';
+CREATE INDEX IF NOT EXISTS idx_meta_domain ON document_metadata(law_domain);
+CREATE INDEX IF NOT EXISTS idx_meta_related ON document_metadata USING gin (related_laws);
 CREATE INDEX IF NOT EXISTS idx_meta_doc_type ON document_metadata(doc_type);
 CREATE INDEX IF NOT EXISTS idx_meta_categories ON document_metadata USING gin (tax_categories);
 CREATE INDEX IF NOT EXISTS idx_meta_sections ON document_metadata USING gin (section_references);
@@ -147,7 +156,14 @@ SELECT d.id AS document_id, s.name AS source, d.url, v.id AS version_id, v.versi
        m.doc_type, m.document_number, m.title, m.tax_categories, m.section_references,
        m.publication_date, m.effective_date, m.assessment_years,
        sm.plain_summary, sm.validation_status, sm.validation_score, sm.review_status,
-       v.ocr_used, v.extraction_quality, v.fetched_at
+       v.ocr_used, v.extraction_quality, v.fetched_at,
+       m.law_domain, m.doc_category, m.law_status, m.related_laws, d.first_seen_at, d.last_changed_at,
+       -- NEW: first collected in the last 7 days, and after its source's first complete sync (so the initial
+       -- import of a source's whole back catalogue is not flagged as new)
+       (d.first_seen_at > now() - interval '7 days' AND d.first_seen_at > COALESCE(
+           (SELECT min(r.finished_at) FROM processing_runs r
+            WHERE r.status LIKE 'completed%%' AND s.name = ANY(r.sources)), 'infinity')) AS is_new,
+       m.taxpayer_types
 FROM documents d
 JOIN sources s ON s.id = d.source_id
 JOIN document_versions v ON v.id = d.current_version_id
