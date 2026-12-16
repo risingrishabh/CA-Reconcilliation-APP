@@ -32,7 +32,7 @@ DISCLAIMER = ("Reference only. Summaries and extracted fields are produced autom
 
 ISSUER = {"cbic_gst_notifications": "CBIC", "cbic_gst_circulars": "CBIC", "cbic_gst_laws": "CBIC",
           "incometax_portal_updates": "CBDT", "incometax_portal_guides": "Income Tax Department",
-          "incometax_portal_itr": "Income Tax Department", "indiacode_income_tax_acts": "Legislative Department"}
+          "incometax_portal_itr": "Income Tax Department", "incometaxindia_forms": "CBDT", "incometaxindia_faqs": "CBDT", "indiacode_income_tax_acts": "Legislative Department"}
 LAW = {"gst": "gst", "income_tax": "income-tax"}
 TYPE = {"return_form": "form"}
 APPLIES = {"individual_huf": ["individual", "huf"], "company": ["company"],
@@ -207,6 +207,10 @@ def check_links(repo, fetcher: Fetcher, *, with_hash: bool = False, limit: int |
     def work(items: list[dict]) -> None:
         for r in items:
             res = _check_one(fetcher, r, with_hash)
+            if res[2] == "error":                    # dropped connection / timeout: ask once more, later
+                import time
+                time.sleep(5)
+                res = _check_one(fetcher, r, with_hash)
             with lock:
                 results.append(res)
 

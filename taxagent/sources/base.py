@@ -83,7 +83,8 @@ class ListingSource(Source):
                  render_js: bool = False, max_docs: int = 25,
                  download_dir: Path | None = None, title_must_match: str | None = None,
                  follow_detail_pages: bool = True, law_domain: LawDomain | None = None,
-                 url_rewrites: list[tuple[str, str]] | None = None, category: str | None = None):
+                 url_rewrites: list[tuple[str, str]] | None = None, category: str | None = None,
+                 row_class: str | None = None, date_pattern: str | None = None):
         self.name = name
         self.fetcher = fetcher
         self.listing_urls = listing_urls
@@ -98,6 +99,10 @@ class ListingSource(Source):
         self.category = category
         # e.g. [("//wwwnew.", "//www.")]: the same file linked under two host names is one document
         self.url_rewrites = url_rewrites or []
+        # Where a listing puts each item in an element of a known class, and its posting date in a fixed
+        # format, use those: the description text often mentions other dates (e.g. of the notification amended).
+        self.row_class = row_class
+        self.date_re = re.compile(date_pattern) if date_pattern else None
 
     # ------------------------------------------------------------- discovery
     def parse_listing(self, html: str, base_url: str) -> list[DocumentRef]:
@@ -112,7 +117,7 @@ class ListingSource(Source):
                 url = url.replace(old, new)
             text = " ".join(a.get_text(" ", strip=True).split())
             # Context = the enclosing row/list item: titles and dates usually live there.
-            row = a.find_parent(["tr", "li", "div", "p"])
+            row = (a.find_parent(class_=self.row_class) if self.row_class else None) or a.find_parent(["tr", "li", "div", "p"])
             context = " ".join(row.get_text(" ", strip=True).split()) if row else text
             if not any(rx.search(url) or rx.search(text) for rx in self.link_res):
                 continue
@@ -128,12 +133,17 @@ class ListingSource(Source):
                         "Order": DocType.ORDER, "Press Release": DocType.PRESS_RELEASE}.get(number.split(" No.")[0])
             refs[url] = DocumentRef(
                 source=self.name, url=url, title=title, external_id=number,
-                listed_date=parse_date(context), hint_doc_type=hint, law_domain=self.law_domain,
+                listed_date=self._listed_date(context), hint_doc_type=hint, law_domain=self.law_domain,
                 category=self.category)
         return list(refs.values())
 
+    def _listed_date(self, context: str):
+        if self.date_re and (m := self.date_re.search(context)):
+            return parse_date(m.group(0).replace("-", " ")) or parse_date(context)
+        return parse_date(context)
+
     def discover(self) -> Iterable[DocumentRef]:
-        count = 0
+        count, seen = 0, set()
         for listing in self.listing_urls:
             try:
                 res = self.fetcher.get(listing, render_js=self.render_js)
@@ -141,6 +151,9 @@ class ListingSource(Source):
                 log.error("[%s] listing %s failed: %s", self.name, listing, e)
                 raise
             for ref in self.parse_listing(res.text, res.url):
+                if ref.url in seen:                  # the same item on two pages of a paged list
+                    continue
+                seen.add(ref.url)
                 yield ref
                 count += 1
                 if count >= self.max_docs:
@@ -176,13 +189,14 @@ class ListingSource(Source):
         return str(path)
 
 
-_FILE_NO_RE = re.compile(r"(notification|circular)[-_ ]*no\.?[-_ ]*(\d+)[-_ ]+(\d{4})", re.I)
+_FILE_NO_RE = re.compile(r"(notification|circular)[-_ .]*(?:no\.?)?[-_ .]*(\d+)[-_ .]+(?:of[-_ .]+)?(\d{4})(?!\d)", re.I)
 
 
 def _number_from_filename(url: str) -> str | None:
     """'.../Notification-no-166-2026.pdf' -> 'Notification No. 166/2026' (the file name is unambiguous;
     listing text often mentions the earlier notification being amended first)."""
-    m = _FILE_NO_RE.search(urlparse(url).path.rsplit("/", 1)[-1])
+    from urllib.parse import unquote
+    m = _FILE_NO_RE.search(unquote(urlparse(url).path.rsplit("/", 1)[-1]))
     return f"{m[1].title()} No. {int(m[2])}/{m[3]}" if m else None
 
 

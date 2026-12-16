@@ -11,6 +11,7 @@ from ..models import DocType, LawDomain
 from .base import ListingSource, ManualInboxSource, Source
 from .cbic import CbicGstSource
 from .indiacode import IndiaCodeActsSource
+from .itindia import IncomeTaxIndiaSource
 from .itportal import IncomeTaxPortalSource
 
 ITD = "https://incometaxindia.gov.in"
@@ -25,6 +26,10 @@ SPECIAL_SOURCES: dict[str, dict] = {
     # assessment year, and ITR-1..7 with their validation rules
     "incometax_portal_guides": dict(cls=IncomeTaxPortalSource, kind="guides"),
     "incometax_portal_itr": dict(cls=IncomeTaxPortalSource, kind="itr"),
+    # CBDT (incometaxindia.gov.in): forms under the 2026 Rules with their FAQs and guidance notes (the FAQs give
+    # the corresponding sections of the 1961 and 2025 Acts), and the FAQs on the Income-tax Act, 2025
+    "incometaxindia_forms": dict(cls=IncomeTaxIndiaSource, kind="forms"),
+    "incometaxindia_faqs": dict(cls=IncomeTaxIndiaSource, kind="faqs"),
     # Income Tax: Acts from India Code (picks up a newly added Act automatically)
     "indiacode_income_tax_acts": dict(
         cls=IndiaCodeActsSource, title_prefixes=["The Income-tax Act", "The Income-Tax Act", "The Income Tax Act, 2025"],
@@ -35,7 +40,10 @@ SOURCE_REGISTRY: dict[str, dict] = {
     # Income Tax e-filing portal: latest CBDT notifications / circulars (only the most recent are listed,
     # so history builds up from the first sync onwards; older ones come in through the manual inbox).
     "incometax_portal_updates": dict(
-        listing_urls=["https://www.incometax.gov.in/iec/foportal/latest-news"],
+        # the news list is paged as ?page=,N (about 8 pages, back to January 2026)
+        listing_urls=["https://www.incometax.gov.in/iec/foportal/latest-news",
+                      *[f"https://www.incometax.gov.in/iec/foportal/latest-news?page=%2C{n}" for n in range(1, 12)]],
+        max_docs=400, row_class="views-row", date_pattern=r"\b\d{2}-[A-Z][a-z]{2}-\d{4}\b",
         link_patterns=[r"/sites/default/files/.*\.pdf"],
         title_must_match=r"notification|circular|CBDT|Income[- ]tax|order\s+u/s",
         law_domain=LawDomain.INCOME_TAX, url_rewrites=[("//wwwnew.incometax.gov.in", "//www.incometax.gov.in"),
@@ -91,6 +99,7 @@ def build_sources(settings: Settings, names: list[str] | None = None,
         if not cfg:
             raise ValueError(f"Unknown source '{name}'. Known: {', '.join([*SPECIAL_SOURCES, *SOURCE_REGISTRY])}"
                              ", manual_inbox")
-        out.append(ListingSource(name=name, fetcher=fetcher, max_docs=settings.max_docs_per_source,
+        cfg = dict(cfg)
+        out.append(ListingSource(name=name, fetcher=fetcher, max_docs=cfg.pop("max_docs", settings.max_docs_per_source),
                                  download_dir=settings.download_dir, **cfg))
     return out

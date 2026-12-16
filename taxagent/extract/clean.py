@@ -33,12 +33,16 @@ def fix_ocr_errors(text: str) -> str:
     return text
 
 
+_SURROGATES = re.compile("[\ud800-\udfff]")
+
+
 def clean_text(text: str, drop_hindi: bool = True) -> tuple[str, list[str]]:
     """Normalise whitespace, de-hyphenate, strip repeated headers/footers and page numbers.
 
     Returns (clean_text, notes).
     """
     notes: list[str] = []
+    text = _SURROGATES.sub("", text)      # half an emoji from a broken PDF text layer: not storable as UTF-8
     text = text.replace("\r", "\n").replace(" ", " ").replace("­", "")
     text = re.sub(r"[‘’]", "'", text)
     text = re.sub(r"[“”]", '"', text)

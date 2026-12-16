@@ -11,6 +11,8 @@ Standard library only (http.server). Pages:
   /doc/<id>            one document: summary, metadata, full text, versions; for a law, its related updates
   /doc/<id>/original   the collected PDF / HTML
   /search?q=...        semantic search
+  /forms               Forms under the Income-tax Rules, 2026 with the 1962 forms they replace, and the section map
+                       between the Income-tax Acts of 1961 and 2025 (from the CBDT form FAQs); searchable
   /health              Source health: link checks of every record's official source, verification status
   /review, /runs       review queue (records to verify, summaries to check) and run history
   POST /api/verify     sign off one record (local viewer only)
@@ -228,12 +230,13 @@ def _page(title: str, body: str, active: str = "", params: dict | None = None, q
     dom = _domain(params)
     keep = {"domain": dom} if dom else {}
     items = [("home", "/", "Overview"), ("guide", "/guide", "Filing guide"), ("laws", "/laws", "Laws"),
-             ("updates", "/updates", "Notifications &amp; Circulars"), ("health", "/health", "Source health"),
+             ("updates", "/updates", "Notifications &amp; Circulars"), ("forms", "/forms", "Forms &amp; sections"),
+             ("health", "/health", "Source health"),
              ("review", "/review", "Review"), ("runs", "/runs", "Runs")]
     nav = "".join(f'<a href="{h}{_q(keep)}"{" class=on" if active == k else ""}>{t}</a>'
-                  for k, h, t in (items[:5] if STATIC["on"] else items))
+                  for k, h, t in (items[:6] if STATIC["on"] else items))
     path = {"home": "/", "guide": "/laws", "laws": "/laws", "updates": "/updates", "review": "/review", "runs": "/runs",
-            "health": "/health"}.get(active, "/")
+            "health": "/health", "forms": "/forms"}.get(active, "/")
     seg = "".join(f'<a href="{path}{_q(params, domain=d, page=None)}"{" class=on" if dom == d else ""}>{t}</a>'
                   for d, t in [(None, "All"), ("gst", "GST"), ("income_tax", "Income Tax")])
     hidden_dom = f'<input type="hidden" name="domain" value="{_e(dom)}">' if dom else ""
@@ -441,6 +444,11 @@ def _income_tax_law(repo, params: dict) -> str:
             <td class="small">{', '.join(_e(TAXPAYER_GROUPS.get(t, t)) for t in r['taxpayer_types'] or [])}</td>
             <td>{f'<a href="/doc/{v["document_id"]}">Validation rules</a>' if v else '<span class="muted">-</span>'}</td>
             <td class="nowrap small">{_date(r['publication_date'])}</td></tr>""")
+    nf = repo.query("SELECT count(*) n FROM v_current_documents WHERE source='incometaxindia_forms'")[0]["n"]
+    forms_card = (f"""<div class="card"><h2>Income-tax Act, 2025 and Rules, 2026: forms and section map</h2>
+        <p class="small">Every form of the Income-tax Rules, 2026 with the 1962 form it replaces, its CBDT FAQ and guidance
+        note, and the corresponding sections of the 1961 and 2025 Acts. Search by an old or new section or form number.
+        <a href="/forms">Open Forms &amp; sections &rarr;</a></p></div>""" if nf else "")
     itr_card = f"""<div class="card"><h2>Income tax return forms (ITR)</h2>
         <p class="small muted">Who may use each return, the official utilities and schema, and the CBDT validation rules
         the e-filing portal applies to it. The date is the latest release of the return's utility or rules.</p>
@@ -450,7 +458,7 @@ def _income_tax_law(repo, params: dict) -> str:
     return f"""<div class="card"><h1>{_domain_badge('income_tax')} Income Tax law</h1>
         <div class="tabs" aria-label="Taxpayer">{tabs}</div>
         <p class="small muted">Filter by the taxpayer you are filing for. CBDT notifications and circulars are under
-        <a href="/updates{_q(keep)}">Notifications &amp; Circulars</a>.</p></div>{guide_card}{itr_card}"""
+        <a href="/updates{_q(keep)}">Notifications &amp; Circulars</a>.</p></div>{guide_card}{forms_card}{itr_card}"""
 
 
 def page_laws(repo, params: dict) -> Response:
@@ -937,6 +945,72 @@ def page_health(repo, params: dict) -> Response:
     return _html("Source health", body, "health", params)
 
 
+FORMS_JS = """
+(function(){
+  const D=JSON.parse(document.getElementById('fdata').textContent), q=document.getElementById('fq'),
+        so=document.getElementById('smap'), fo=document.getElementById('ftab'), cnt=document.getElementById('fcount');
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const doc=id=>D.docbase.replace('ID',id);
+  const norm=s=>String(s||'').toLowerCase().replace(/form\s*(no\.?)?\s*/g,'').replace(/section\s*|sec\.?\s*|rule\s*/g,'').replace(/\s+/g,'');
+  function hitSec(field,t){return String(field||'').split(/\s*,\s*/).some(x=>{x=norm(x);return x===t||x.startsWith(t+'(')})}
+  function render(){
+    const raw=q.value.trim(), t=norm(raw), words=raw.toLowerCase().split(/\s+/).filter(Boolean);
+    const isNum=/^\d/.test(t);
+    const sm=D.map.filter(r=>!t||hitSec(r.section_1961,t)||hitSec(r.section_2025,t)||(!isNum&&words.every(w=>(r.subject+' '+r.forms.join(' ')).toLowerCase().includes(w))));
+    const fm=D.forms.filter(r=>!t||norm(r.form_2026)===t||norm(r.form_1962)===t||hitSec(r.section_1961,t)||hitSec(r.section_2025,t)||
+      norm(r.rule_1962)===t||norm(r.rule_2026)===t||(!isNum&&words.every(w=>(r.description+' '+r.form_1962).toLowerCase().includes(w))));
+    cnt.textContent=raw?(sm.length+' section'+(sm.length==1?'':'s')+' and '+fm.length+' form'+(fm.length==1?'':'s')+' match "'+raw+'"'):'';
+    so.innerHTML=sm.length?sm.slice(0,raw?500:80).map(r=>'<tr><td class="nowrap"><b>'+esc(r.section_1961||'-')+'</b></td><td class="nowrap"><b>'+
+      esc(r.section_2025||'-')+'</b></td><td class="small">'+esc(r.subject)+'<div class="muted">'+esc(r.forms.join(', '))+'</div></td><td class="small">'+
+      (r.source_document_id?'<a href="'+doc(r.source_document_id)+'">CBDT FAQ</a>':'<a href="'+esc(r.source_url)+'">CBDT FAQ</a>')+'</td></tr>').join('')+
+      (!raw&&sm.length>80?'<tr><td colspan=4 class="muted small">Showing 80 of '+sm.length+'. Search to see the rest.</td></tr>':'')
+      :'<tr><td colspan=4 class="muted">No section in the map matches. The map lists only sections that a CBDT form FAQ names.</td></tr>';
+    fo.innerHTML=fm.length?fm.map(r=>'<tr><td class="nowrap"><b>'+esc(r.form_2026)+'</b></td><td class="nowrap">'+esc(r.form_1962)+'</td><td class="small">'+
+      esc(r.description)+'</td><td class="small nowrap">'+esc(r.section_1961)+(r.section_2025?' &rarr; '+esc(r.section_2025):'')+
+      (r.rule_2026?'<div class="muted">Rule '+esc(r.rule_1962||'-')+' &rarr; '+esc(r.rule_2026)+'</div>':'')+'</td><td class="small nowrap">'+
+      (r.faq_doc?'<a href="'+doc(r.faq_doc)+'">FAQs</a>':(r.faq_url?'<a href="'+esc(r.faq_url)+'">FAQs</a>':''))+' '+
+      (r.note_doc?'<a href="'+doc(r.note_doc)+'">Guidance</a>':(r.note_url?'<a href="'+esc(r.note_url)+'">Guidance</a>':''))+'</td></tr>').join('')
+      :'<tr><td colspan=5 class="muted">No form matches.</td></tr>';
+  }
+  q.addEventListener('input',()=>{history.replaceState(null,'',q.value?'#q='+encodeURIComponent(q.value):location.pathname);render()});
+  const h=new URLSearchParams(location.hash.slice(1)); if(h.get('q'))q.value=h.get('q');
+  render();
+})();
+"""
+
+
+def page_forms(repo, params: dict) -> Response:
+    from . import formsmap
+    data = formsmap.load(repo)
+    forms, smap = data["forms"], data["section_map"]
+    if not forms:
+        body = ('<div class="card"><h1>Forms &amp; sections</h1><p class="muted">The CBDT forms table is not in the '
+                'library yet. Press Sync now.</p></div>')
+        return _html("Forms & sections", body, "forms", {"domain": "income_tax"})
+    blob = json.dumps({"forms": forms, "map": smap, "docbase": "doc-ID.html" if STATIC["on"] else "/doc/ID"},
+                      ensure_ascii=False, default=str).replace("</", "<\\/")
+    faqs = "".join(f'<li><a href="/doc/{f["document_id"]}">{_e(f["title"])}</a></li>' for f in data["faqs"])
+    with_sec = sum(1 for f in forms if f["section_2025"])
+    body = f"""<div class="card"><h1>Forms &amp; sections: Income-tax Act, 2025 and Income-tax Rules, 2026</h1>
+      <p class="small muted">The Income-tax Act, 2025 and the Income-tax Rules, 2026 apply from tax year 2026-27
+      (1 April 2026); returns for AY 2026-27 and earlier years stay under the Income-tax Act, 1961 and the 1962 Rules.
+      Below: every form of the 2026 Rules with the 1962 form it replaces ({len(forms)} forms, from the
+      <a href="/doc/{data['table_doc']}">CBDT forms table</a>), and the sections and rules each form's CBDT FAQ gives as
+      corresponding under the two Acts ({with_sec} forms). Values are copied as the FAQ states them; sections that no
+      form FAQ names are not in the map. Last checked {_e(data['checked'] or '-')}.</p>
+      <p><input type="text" id="fq" placeholder="Search: section 43B, 139(1), Form 3CD, 10-IC, audit report..." aria-label="Search forms and sections"
+       style="width:min(520px,100%);font-size:15px;padding:8px 10px"> <span id="fcount" class="small muted"></span></p></div>
+      <div class="card"><h2>Section map: Income-tax Act, 1961 &rarr; Income-tax Act, 2025 ({len(smap)} rows)</h2>
+      <table><thead><tr><th>1961 Act</th><th>2025 Act</th><th>Subject (form)</th><th>Stated in</th></tr></thead>
+      <tbody id="smap"></tbody></table></div>
+      <div class="card"><h2>Forms: Income-tax Rules, 2026 &larr; 1962</h2>
+      <table><thead><tr><th>2026 form</th><th>1962 form</th><th>Description</th><th>Sections (1961 &rarr; 2025)</th><th>CBDT</th></tr></thead>
+      <tbody id="ftab"></tbody></table></div>
+      {'<div class="card"><h2>CBDT FAQs on the Income-tax Act, 2025</h2><ul>' + faqs + '</ul></div>' if faqs else ''}
+      <script type="application/json" id="fdata">{blob}</script>"""
+    return _html("Forms & sections", body, "forms", {"domain": "income_tax"}, extra_script=f"<script>{FORMS_JS}</script>")
+
+
 def _ist(d) -> str:
     return d.astimezone(timezone(timedelta(hours=5, minutes=30))).strftime("%d %b %Y %H:%M IST")
 
@@ -996,7 +1070,9 @@ SOURCE_LABELS = {"cbic_gst_laws": "GST Acts & Rules (CBIC)", "cbic_gst_notificat
                  "cbic_gst_circulars": "GST circulars (CBIC)", "indiacode_income_tax_acts": "Income-tax Acts (India Code)",
                  "incometax_portal_updates": "CBDT notifications (Income Tax portal)",
                  "incometax_portal_guides": "Taxpayer guides (Income Tax portal)",
-                 "incometax_portal_itr": "ITR forms and validation rules (Income Tax portal)", "manual_inbox": "Manual inbox"}
+                 "incometax_portal_itr": "ITR forms and validation rules (Income Tax portal)",
+                 "incometaxindia_forms": "Forms under the 2026 Rules, FAQs and guidance notes (CBDT)",
+                 "incometaxindia_faqs": "Income-tax Act, 2025 FAQs (CBDT)", "manual_inbox": "Manual inbox"}
 
 
 class SyncManager:
@@ -1101,6 +1177,11 @@ def handle(path_qs: str, repo, embed: Callable[[str], list[float]]) -> Response:
         return page_review(repo, params)
     if path == "/health":
         return page_health(repo, params)
+    if path == "/forms":
+        return page_forms(repo, params)
+    if path == "/section_map.json":
+        from .formsmap import load
+        return 200, "application/json", json.dumps(load(repo)["section_map"], ensure_ascii=False, indent=1).encode("utf-8"), {}
     if path == "/records.json":
         from .verify import records
         return 200, "application/json", json.dumps(records(repo), ensure_ascii=False, indent=1).encode("utf-8"), {}

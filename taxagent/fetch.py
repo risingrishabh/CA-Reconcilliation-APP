@@ -13,7 +13,7 @@ from __future__ import annotations
 import logging
 import threading
 import time
-import urllib.robotparser
+import re
 from dataclasses import dataclass
 from urllib.parse import urljoin, urlparse
 
@@ -74,7 +74,7 @@ class Fetcher:
         })
         self._last_request: dict[str, float] = {}
         self._lock = threading.Lock()
-        self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self._robots: dict[str, Robots | None] = {}
 
     # ---------------------------------------------------------------- helpers
     def _throttle(self, url: str) -> None:
@@ -89,18 +89,16 @@ class Fetcher:
         parts = urlparse(url)
         base = f"{parts.scheme}://{parts.netloc}"
         if base not in self._robots:
-            rp = urllib.robotparser.RobotFileParser()
             try:
                 r = self.session.get(urljoin(base, "/robots.txt"), timeout=15)
                 if r.status_code == 200:
-                    rp.parse(r.text.splitlines())
-                    self._robots[base] = rp
+                    self._robots[base] = Robots(r.text)
                 else:
                     self._robots[base] = None      # no robots.txt -> allowed
             except requests.RequestException:
                 self._robots[base] = None
         rp = self._robots[base]
-        return True if rp is None else rp.can_fetch(self.s.user_agent, url)
+        return True if rp is None else rp.allowed(self.s.user_agent, url)
 
     # ------------------------------------------------------------------ fetch
     @retry(reraise=True, stop=stop_after_attempt(4),
@@ -161,6 +159,58 @@ class Fetcher:
             except FetchError as e:
                 log.warning("Playwright fallback failed for %s: %s", url, e)
         return res
+
+
+class Robots:
+    """robots.txt with the wildcard rules most sites use (``*`` and a trailing ``$``), which the standard
+    library's parser does not understand. The group for our user agent applies, else the ``*`` group; the
+    longest matching rule wins, and Allow wins a tie."""
+
+    def __init__(self, text: str):
+        self.groups: list[tuple[list[str], list[tuple[bool, str]]]] = []
+        agents: list[str] = []
+        rules: list[tuple[bool, str]] | None = None
+        for raw in text.splitlines():
+            line = raw.split("#", 1)[0].strip()
+            if ":" not in line:
+                continue
+            k, v = (x.strip() for x in line.split(":", 1))
+            k = k.lower()
+            if k == "user-agent":
+                if rules is not None:                     # a new group starts
+                    agents, rules = [], None
+                agents.append(v.lower())
+            elif k in ("allow", "disallow"):
+                if rules is None:
+                    rules = []
+                    self.groups.append((agents, rules))
+                if v:
+                    rules.append((k == "allow", v))
+
+    def _rules(self, agent: str) -> list[tuple[bool, str]]:
+        token = agent.lower().split("/")[0]
+        named = [r for a, r in self.groups if any(x != "*" and x in token for x in a)]
+        if named:
+            return [x for r in named for x in r]
+        return [x for a, r in self.groups if "*" in a for x in r]
+
+    @staticmethod
+    def _match(pattern: str, path: str) -> bool:
+        rx = re.escape(pattern).replace(r"\*", ".*")
+        if rx.endswith(r"\$"):
+            rx = rx[:-2] + "$"
+        return re.match(rx, path) is not None
+
+    def allowed(self, agent: str, url: str) -> bool:
+        p = urlparse(url)
+        path = (p.path or "/") + (";" + p.params if p.params else "") + ("?" + p.query if p.query else "")
+        best: tuple[int, bool] | None = None
+        for allow, pat in self._rules(agent):
+            if self._match(pat, path):
+                cand = (len(pat), allow)
+                if best is None or cand > best:
+                    best = cand
+        return True if best is None else best[1]
 
 
 def _is_waf_rejection(content: bytes) -> bool:

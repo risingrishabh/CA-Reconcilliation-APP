@@ -28,7 +28,7 @@ _HREF = re.compile(r'(href|action)="([^"]*)"')
 
 def _name(path: str, params: dict) -> str:
     keep = {k: v for k, v in sorted(params.items()) if k in KEEP_PARAMS and v}
-    base = {"/": "index", "/laws": "laws", "/guide": "guide", "/updates": "updates", "/health": "health"}[path]
+    base = {"/": "index", "/laws": "laws", "/guide": "guide", "/updates": "updates", "/health": "health", "/forms": "forms"}[path]
     return base + "".join(f"-{k}-{v}" for k, v in keep.items()) + ".html"
 
 
@@ -61,7 +61,7 @@ class Exporter:
             self.enqueue(path, params)
             rest = {k: v for k, v in params.items() if k not in KEEP_PARAMS and k != "page"}
             return _name(path, params) + (("#" + urlencode(rest)) if rest else "")
-        if path == "/health":
+        if path in ("/health", "/forms"):
             self.enqueue(path, {})
             return _name(path, {})
         if path in ("/", "/laws", "/guide"):
@@ -105,7 +105,7 @@ class Exporter:
         if self.out.exists():
             shutil.rmtree(self.out)
         self.out.mkdir(parents=True)
-        for path, params in [("/", {}), ("/guide", {}), ("/laws", {}), ("/updates", {}), ("/health", {}),
+        for path, params in [("/", {}), ("/guide", {}), ("/laws", {}), ("/updates", {}), ("/health", {}), ("/forms", {}),
                              *[("/", {"domain": d}) for d in web.DOMAINS]]:
             self.enqueue(path, params)
         # GST and Income Tax only: documents of neither (e.g. the synthetic samples from setup) are not published
@@ -124,6 +124,9 @@ class Exporter:
         import json
         (self.out / "records.json").write_text(json.dumps(records(self.repo), ensure_ascii=False, indent=1, default=str),
                                                encoding="utf-8")
+        from .formsmap import load
+        (self.out / "section_map.json").write_text(json.dumps(load(self.repo)["section_map"], ensure_ascii=False, indent=1,
+                                                              default=str), encoding="utf-8")
         (self.out / ".nojekyll").write_text("")         # serve files as they are (no Jekyll processing)
         return n
 

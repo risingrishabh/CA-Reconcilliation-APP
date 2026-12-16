@@ -66,6 +66,21 @@ python -m taxagent web          # http://127.0.0.1:8000
 * **Sync now** runs the agent in the background with live progress and a Cancel button. Later syncs only
   download documents whose listing changed (file or amendment date), so they take minutes, not an hour.
 
+### Income-tax Act, 2025 and Rules, 2026: forms and section map
+
+**Forms & sections** lists every form of the Income-tax Rules, 2026 with the 1962 form it replaces, from the
+official CBDT table on incometaxindia.gov.in. It also links each form's CBDT FAQ and guidance note. Each FAQ opens
+by naming the corresponding sections of the 1961 and 2025 Acts and the corresponding Rules of 1962 and 2026. The
+section map is read from there, copied as written, and links back to the FAQ that states each row (also at
+`/section_map.json`). Sections no form FAQ names are not in the map; nothing is inferred. Search by an old or new
+section or form number, e.g. `44AB`, `139(1)` or `3CD`. The CBDT FAQs on the 2025 Act (transition, interplay of the
+two Acts) are collected too.
+
+CBDT notifications and circulars come from the e-filing portal's news list (all its pages, back to January 2026).
+incometaxindia.gov.in builds its own lists of notifications and circulars, the Act text and the tax calendar in
+the browser from internal APIs that refuse automated clients (HTTP 403, "Access Denied"). The e-filing portal's tax
+calendar refuses them too. Those are not collected; put such PDFs in `data/inbox`.
+
 ### Verification and trust
 
 Every document is a **record** with the same fields (id, law, type, number, title, issued_by, issue_date,

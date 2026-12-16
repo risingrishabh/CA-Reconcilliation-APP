@@ -164,7 +164,7 @@ class Repository:
                                ocr_used, ocr_pages, extraction_quality, extraction_issues, change_summary, fetched_at)
                            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
                         (doc_id, version_no, raw.content_hash, ext.text_hash, raw.mime_type, raw.content,
-                         raw.local_path, ext.raw_text, ext.clean_text, ext.pages, ext.ocr_used, ext.ocr_pages,
+                         raw.local_path, _storable(ext.raw_text), _storable(ext.clean_text), ext.pages, ext.ocr_used, ext.ocr_pages,
                          ext.quality_score, json.dumps(ext.quality_issues), change, raw.fetched_at))
             vid = cur.fetchone()["id"]
             cur.execute("UPDATE documents SET current_version_id=%s, last_changed_at=now() WHERE id=%s",
@@ -323,3 +323,9 @@ def _change_summary(old: str, new: str) -> str:
             removed += 1
     ratio = difflib.SequenceMatcher(None, old[:50000], new[:50000], autojunk=False).ratio()
     return f"{added} line(s) added, {removed} removed; similarity {ratio:.0%}"
+
+
+def _storable(text: str | None) -> str | None:
+    """PostgreSQL text cannot hold NUL bytes or lone UTF-16 surrogates (half an emoji from a broken PDF layer)."""
+    import re
+    return re.sub("[\ud800-\udfff\x00]", "", text) if text else text
