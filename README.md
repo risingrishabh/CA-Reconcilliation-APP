@@ -66,6 +66,18 @@ python -m taxagent web          # http://127.0.0.1:8000
 * **Sync now** runs the agent in the background with live progress and a Cancel button. Later syncs only
   download documents whose listing changed (file or amendment date), so they take minutes, not an hour.
 
+### Published copy (GitHub Pages)
+
+The library is also published as a static website: https://risingrishabh.github.io/CA-Reconcilliation-APP/
+
+GitHub Pages serves files only, so the published copy is a snapshot: it has no Sync button, semantic search or
+review queue, and links to original files go to the official source. The Notifications & Circulars filters run
+in the browser. To refresh it, sync locally, then export and publish the `site/` folder to the `gh-pages` branch:
+
+```bash
+python -m taxagent export-site --out site
+```
+
 ### Sources and coverage
 
 | Law | Source | What is collected |

@@ -35,6 +35,8 @@ log = logging.getLogger(__name__)
 Response = tuple[int, str, bytes, dict[str, str]]
 DOMAINS = ("gst", "income_tax")
 PAGE_SIZE = 50
+# Set by the static-site export (python -m taxagent export-site): no server, so no sync, search or review.
+STATIC: dict[str, Any] = {"on": False, "generated": ""}
 NEW_DAYS = 7
 
 
@@ -210,18 +212,27 @@ SYNC_JS = """
 """
 
 
-def _page(title: str, body: str, active: str = "", params: dict | None = None, q: str = "") -> bytes:
+def _page(title: str, body: str, active: str = "", params: dict | None = None, q: str = "",
+          extra_script: str = "") -> bytes:
     params = params or {}
     dom = _domain(params)
     keep = {"domain": dom} if dom else {}
+    items = [("home", "/", "Overview"), ("guide", "/guide", "Filing guide"), ("laws", "/laws", "Laws"),
+             ("updates", "/updates", "Notifications &amp; Circulars"), ("review", "/review", "Review"), ("runs", "/runs", "Runs")]
     nav = "".join(f'<a href="{h}{_q(keep)}"{" class=on" if active == k else ""}>{t}</a>'
-                  for k, h, t in [("home", "/", "Overview"), ("guide", "/guide", "Filing guide"), ("laws", "/laws", "Laws"),
-                                  ("updates", "/updates", "Notifications &amp; Circulars"),
-                                  ("review", "/review", "Review"), ("runs", "/runs", "Runs")])
+                  for k, h, t in (items[:4] if STATIC["on"] else items))
     path = {"home": "/", "guide": "/laws", "laws": "/laws", "updates": "/updates", "review": "/review", "runs": "/runs"}.get(active, "/")
     seg = "".join(f'<a href="{path}{_q(params, domain=d, page=None)}"{" class=on" if dom == d else ""}>{t}</a>'
                   for d, t in [(None, "All"), ("gst", "GST"), ("income_tax", "Income Tax")])
     hidden_dom = f'<input type="hidden" name="domain" value="{_e(dom)}">' if dom else ""
+    if STATIC["on"]:
+        return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{_e(title)} - Tax Law Library</title>
+<style>{CSS}</style></head><body><header><b>Tax Law Library</b><nav>{nav}</nav>
+<span class="seg" aria-label="Law">{seg}</span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken {_e(STATIC['generated'])}. The official pages
+are linked on every document.</span></div>
+<main>{body}</main>{extra_script}</body></html>""".encode("utf-8")
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{_e(title)} - Tax Law Library</title>
 <style>{CSS}</style></head><body><header><b>Tax Law Library</b><nav>{nav}</nav>
@@ -292,6 +303,8 @@ def page_home(repo, params: dict) -> Response:
           <p class="small muted">Latest notification / circular: {_date(c['latest']) or 'none yet'}</p>
           <p class="small">{COVERAGE[d]}</p></div>""")
     ds, dp = _dom_sql(dom)
+    if not dom and STATIC["on"]:                    # the published site has GST and Income Tax only
+        ds, dp = " AND law_domain = ANY(%s)", (list(DOMAINS),)
     latest = repo.query(f"""SELECT * FROM v_current_documents WHERE doc_type = ANY(%s){ds}
                             ORDER BY publication_date DESC NULLS LAST, document_id DESC LIMIT 15""",
                         (list(UPDATE_DOC_TYPES), *dp))
@@ -569,6 +582,71 @@ def page_updates(repo, params: dict) -> Response:
         <button>Filter</button> <a href="/updates{_q({'domain': dom} if dom else {})}">Clear</a></form>
       {_updates_table(rows, since, show_domain=not dom)}{pager}</div>"""
     return _html("Notifications & Circulars", body, "updates", params)
+
+
+UPDATES_JS = """
+(function(){
+  const rows=JSON.parse(document.getElementById('data').textContent), f=document.getElementById('f'),
+        out=document.getElementById('out'), info=document.getElementById('info'), pager=document.getElementById('pager');
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let page=1;
+  function fill(name,vals){const sel=f.elements[name];vals.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)})}
+  fill('category',[...new Set(rows.map(r=>r.cat).filter(Boolean))].sort().map(c=>[c,c]));
+  fill('year',[...new Set(rows.map(r=>r.date.slice(0,4)).filter(Boolean))].sort().reverse().map(y=>[y,y]));
+  const laws={};rows.forEach(r=>r.laws.forEach((k,i)=>laws[k]=r.lawl[i]));fill('law',Object.entries(laws));
+  const h=new URLSearchParams(location.hash.slice(1));
+  for(const [k,v] of h){if(f.elements[k]){if(f.elements[k].type==='checkbox')f.elements[k].checked=v==='1';else f.elements[k].value=v}}
+  function render(){
+    const v=Object.fromEntries(new FormData(f)), q=(v.q||'').toLowerCase().trim();
+    const hit=rows.filter(r=>(!v.type||r.type===v.type)&&(!v.category||r.cat===v.category)&&(!v.year||r.date.startsWith(v.year))
+      &&(!v.law||v.law.split(',').some(k=>r.laws.includes(k)))&&(!v.new||r.new)
+      &&(!q||(r.num+' '+r.title+' '+r.sum).toLowerCase().includes(q)));
+    const pages=Math.max(1,Math.ceil(hit.length/50));page=Math.min(page,pages);
+    info.textContent=hit.length.toLocaleString('en-IN')+' found, newest first.';
+    out.innerHTML=hit.length?'<table><thead><tr><th>Date</th><th>Number / subject</th><th>Category</th><th>Related law</th></tr></thead><tbody>'+
+      hit.slice((page-1)*50,page*50).map(r=>'<tr><td class="nowrap">'+esc(r.dated)+'</td><td><a href="doc-'+r.id+'.html"><b>'+esc(r.num||r.type)+
+      '</b></a>'+(r.new?' <span class="new">NEW</span>':'')+'<div class="small">'+esc(r.title)+'</div></td><td class="small">'+esc(r.cat)+
+      '</td><td class="small">'+esc(r.lawl.join(', ')||'-')+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Nothing found.</p>';
+    pager.innerHTML=pages>1?(page>1?'<a href="#" data-p="-1">&larr; Newer</a> ':'')+'<span class="muted small">Page '+page+' of '+pages+'</span>'+
+      (page<pages?' <a href="#" data-p="1">Older &rarr;</a>':''):'';
+  }
+  pager.onclick=e=>{const p=e.target.dataset.p;if(p){e.preventDefault();page+=+p;render();scrollTo(0,0)}};
+  f.oninput=()=>{page=1;render()};f.onsubmit=e=>{e.preventDefault()};
+  document.getElementById('clear').onclick=e=>{e.preventDefault();f.reset();page=1;render()};
+  render();
+})();
+"""
+
+
+def page_updates_static(repo, params: dict) -> bytes:
+    """Notifications & Circulars for the static site: all rows embedded as JSON, filtered in the browser."""
+    dom = _domain(params)
+    ds, dp = _dom_sql(dom)
+    if not dom:                                      # GST and Income Tax only
+        ds, dp = " AND law_domain = ANY(%s)", (list(DOMAINS),)
+    rows = repo.query(f"""SELECT document_id, doc_type, document_number, title, doc_category, publication_date,
+                                 related_laws, is_new, left(plain_summary, 300) AS summary
+                          FROM v_current_documents WHERE doc_type = ANY(%s){ds}
+                          ORDER BY publication_date DESC NULLS LAST, document_id DESC""", (list(UPDATE_DOC_TYPES), *dp))
+    data = [{"id": r["document_id"], "type": r["doc_type"], "num": r["document_number"] or "", "title": r["title"] or "",
+             "cat": r["doc_category"] or "", "date": str(r["publication_date"] or ""), "dated": _date(r["publication_date"]),
+             "laws": list(r["related_laws"] or []), "lawl": [LAW_KEY_LABELS.get(k, k) for k in r["related_laws"] or []],
+             "new": bool(r["is_new"]), "sum": r["summary"] or ""} for r in rows]
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    body = f"""<div class="card"><h1>Notifications &amp; Circulars {_domain_badge(dom) if dom else ''}</h1>
+      <p class="muted small"><span id="info"></span> <span class="new">NEW</span> = published by the source since the
+      earlier syncs, collected in the last {NEW_DAYS} days before this snapshot.</p>
+      <form class="filters" id="f">
+        Type <select name="type"><option value="">All</option><option value="notification">Notifications</option>
+        <option value="circular">Circulars</option></select>
+        Related law <select name="law"><option value="">All</option></select>
+        Category <select name="category"><option value="">All</option></select>
+        Year <select name="year"><option value="">All</option></select>
+        <input type="text" name="q" placeholder="Number or words in subject">
+        <label><input type="checkbox" name="new" value="1"> New only</label> <a href="#" id="clear">Clear</a></form>
+      <div id="out"></div><div class="pager" id="pager"></div></div>
+      <script type="application/json" id="data">{blob}</script>"""
+    return _page("Notifications & Circulars", body, "updates", params, extra_script=f"<script>{UPDATES_JS}</script>")
 
 
 def page_document(repo, doc_id: int, params: dict) -> Response:

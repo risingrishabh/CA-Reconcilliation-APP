@@ -146,6 +146,15 @@ def cmd_web(s, a):
     serve(s, host=a.host, port=a.port)
 
 
+def cmd_export_site(s, a):
+    from pathlib import Path
+    from .db import Repository
+    from .export import export_site
+    with Repository(s.database_url, s.embedding_dim) as repo:
+        n = export_site(repo, Path(a.out))
+    print(f"Exported {n:,} pages to {a.out}. Publish the folder on any static host (e.g. GitHub Pages).")
+
+
 def cmd_schedule(s, a):
     from .scheduler import start
     start(s, run_now=a.now)
@@ -180,6 +189,8 @@ def main(argv: list[str] | None = None) -> int:
     x = sub.add_parser("web", help="read-only results viewer in the browser (http://127.0.0.1:8000)")
     x.add_argument("--host", default="127.0.0.1"); x.add_argument("--port", type=int, default=8000)
     x.set_defaults(fn=cmd_web)
+    x = sub.add_parser("export-site", help="write the library as a static website (for GitHub Pages)")
+    x.add_argument("--out", default="site"); x.set_defaults(fn=cmd_export_site)
 
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO,

@@ -386,3 +386,30 @@ def test_filing_guide_cards_are_checked_against_official_pages(settings, repo):
     domestic = page.split("Domestic company: choose the regime")[1].split('<div class="card">')[0]
     assert "Verify:" in domestic and "10-IC" in domestic                   # the fixture page lacks these figures
     assert 'href="/doc/' in domestic                                      # ITR chips link to the collected ITR
+
+
+def test_static_site_export(settings, repo, tmp_path):
+    import re as _re
+    from taxagent import web
+    from taxagent.export import export_site
+    f = DictFetcher({**cbic_routes(), **itportal_routes()})
+    Pipeline(settings, repo, LLMClient(settings), [*_cbic_sources(f), *_it_sources(f)]).run()
+    n = export_site(repo, tmp_path / "site")
+    site = tmp_path / "site"
+    assert not web.STATIC["on"]                                           # live viewer unaffected afterwards
+    names = {p.name for p in site.iterdir()}
+    docs = repo.query("SELECT document_id FROM v_current_documents")
+    assert {f"doc-{d['document_id']}.html" for d in docs} <= names and n == len(names) - 1   # + .nojekyll
+    assert {"index.html", "guide.html", "laws-domain-income_tax.html", "updates.html", ".nojekyll"} <= names
+    for p in site.glob("*.html"):
+        html = p.read_text(encoding="utf-8")
+        assert not _re.search(r'(href|action)="/(?!/)', html), p.name       # only relative links
+        assert "/api/sync" not in html and "Sync now" not in html
+        for target in _re.findall(r'href="([^"#:]+\.html)', html):
+            assert target in names, (p.name, target)                     # no broken internal links
+    upd = (site / "updates.html").read_text(encoding="utf-8")
+    assert '"num": "Notification No. 08/2026-Central Tax"' in upd and "UPDATES_JS" not in upd
+    doc = next(d["document_id"] for d in repo.query(
+        "SELECT document_id FROM v_current_documents WHERE document_number LIKE 'Notification No. 08%%'"))
+    page = (site / f"doc-{doc}.html").read_text(encoding="utf-8")
+    assert 'href="https://taxinformation.cbic.gov.in/content/pdf/' in page   # original -> official file
