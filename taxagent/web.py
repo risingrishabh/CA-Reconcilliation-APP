@@ -44,8 +44,27 @@ _TDS: dict = {"ids": []}
 
 
 def _tds_load(repo) -> None:
-    from . import tds
+    from . import notes, tds
     _TDS["ids"] = tds.tds_ids(repo)
+    _IMP["map"] = notes.impact_map(repo)
+
+
+# Impact of every notification / circular: from its plain-English note (P7), else estimated from number and title
+_IMP: dict = {"map": {}}
+
+
+def _high_ids() -> list[int]:
+    return sorted(i for i, v in _IMP["map"].items() if v["impact"] == "high")
+
+
+def _impact_badge(doc_id: int) -> str:
+    from .notes import IMPACT_HELP
+    v = _IMP["map"].get(doc_id)
+    if not v:
+        return ""
+    est = v["impact_basis"] == "estimated"
+    return (f'<span class="badge i-{v["impact"]}" title="{_e(IMPACT_HELP[v["impact"]])}'
+            f'{" (estimated from the title)" if est else ""}">{v["impact"].capitalize()}{" (est.)" if est else ""}</span>')
 PAGE_SIZE = 50
 # Set by the static-site export (python -m taxagent export-site): no server, so no sync, search or review.
 STATIC: dict[str, Any] = {"on": False, "generated": ""}
@@ -174,6 +193,8 @@ a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{wh
 .chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
 .cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
 .new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
 .b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
 .b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
 dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
@@ -355,7 +376,7 @@ def _updates_table(rows: list[dict], since: datetime, show_domain: bool = True) 
         return '<p class="muted">Nothing here yet.</p>'
     trs = "".join(f"""<tr><td class="nowrap">{_date(r['publication_date'])}</td>
       <td><a href="/doc/{r['document_id']}"><b>{_e(r['document_number'] or (r['doc_type'] or '').title())}</b></a>
-      {' <span class="new">NEW</span>' if _is_new(r, since) else ''}
+      {' <span class="new">NEW</span>' if _is_new(r, since) else ''} {_impact_badge(r['document_id'])}
       <div class="small">{_e(r['title'])}</div></td>
       <td class="small">{_e(r['doc_category'] or r['doc_type'])}</td>
       <td class="small">{', '.join(_e(LAW_KEY_LABELS.get(k, k)) for k in (r.get('related_laws') or [])) or '<span class=muted>-</span>'}</td>
@@ -562,8 +583,30 @@ def page_guide(repo, params: dict) -> Response:
         <p class="small muted">{_e(hb.LAW_NOTE)} Each card says whether its figures still match the official
         e-filing portal page it summarises. The full official pages are under
         <a href="/laws?domain=income_tax">Laws</a>.</p></div>{warn}"""
-            + "".join(card(c) for c in hb.cards_for(tp)))
+            + "".join(card(c) for c in hb.cards_for(tp)) + (_example_card(by_cat) if tp in (None, "company") else ""))
     return _html("Filing guide", body, "guide", {"domain": "income_tax"})
+
+
+def _example_card(by_cat: dict) -> str:
+    """Worked example: domestic company, normal regime + MAT against 115BAA, computed from the portal's own rates."""
+    from . import handbook as hb
+    src = [d for d in by_cat.get("Domestic Company", []) if d["doc_type"] == "guide"]
+    if not src:
+        return ""
+    ex = hb.company_example(src[0]["clean_text"] or "")
+    link = f'<a href="/doc/{src[0]["document_id"]}">Domestic Company page</a>'
+    if "missing" in ex:
+        return (f'<div class="card"><h2>Worked example: company, normal + MAT or 115BAA</h2><p class="bad small">Hidden: '
+                f'the official {link} no longer shows {_e("; ".join(ex["missing"]))}. Re-check the rates first.</p></div>')
+    table = ("<table><thead><tr>" + "".join(f"<th>{_e(h)}</th>" for h in ex["heads"]) + "</tr></thead><tbody>" +
+             "".join("<tr>" + "".join(f"<td>{'<b>' + _e(v) + '</b>' if r[0] == 'Total' else _e(v)}</td>" for v in r) + "</tr>"
+                     for r in ex["rows"]) + "</tbody></table>")
+    return f"""<div class="card"><h2>Worked example: company, normal + MAT or 115BAA (AY {hb.AY})</h2>
+      <p class="small">{_e(" ".join(ex["facts"]))}</p>{table}
+      <p class="summary" style="margin-top:10px">{_e(ex["result"])}</p>
+      <ul class="small">{"".join(f"<li>{_e(c)}</li>" for c in ex["caveats"])}</ul>
+      <p class="small"><span class="ok">&#10003; Every rate used is quoted on the official {link}</span>
+      <span class="muted">(25%, 22%, surcharge 7% / 10%, cess 4%, MAT 15%); the example hides itself if any of them changes.</span></p></div>"""
 
 
 def page_updates(repo, params: dict) -> Response:
@@ -573,7 +616,10 @@ def page_updates(repo, params: dict) -> Response:
     cat, year, text = params.get("category") or None, params.get("year") or None, (params.get("q") or "").strip()
     laws = [k for k in (params.get("law") or "").split(",") if k in LAW_KEY_LABELS]
     new_only = params.get("new") == "1"
+    high_only = params.get("impact") == "high"
     where, args = ["doc_type = ANY(%s)"], [list(UPDATE_DOC_TYPES)]
+    if high_only:
+        where.append("document_id = ANY(%s)"); args.append(_high_ids())
     if dom == "tds":
         where.append("law_domain='income_tax' AND document_id = ANY(%s)"); args.append(_TDS["ids"])
     for cond, val in [("law_domain=%s", dom if dom != "tds" else None), ("doc_type=%s", typ), ("doc_category=%s", cat)]:
@@ -615,7 +661,7 @@ def page_updates(repo, params: dict) -> Response:
         {f'<a href="/updates{_q(params, page=page + 1)}">Older &rarr;</a>' if page < pages else ''}</div>""" if pages > 1 else "")
     hidden = f'<input type="hidden" name="domain" value="{_e(dom)}">' if dom else ""
     body = f"""<div class="card"><h1>Notifications &amp; Circulars {_domain_badge(dom) if dom else ''}</h1>
-      <p class="muted small">{total:,} found, newest first. <span class="new">NEW</span> = published by the source since your earlier syncs, collected in the last {NEW_DAYS} days.</p>
+      <p class="muted small">{total:,} found, newest first. <span class="new">NEW</span> = published by the source since your earlier syncs, collected in the last {NEW_DAYS} days. {_IMPACT_KEY}</p>
       <form class="filters">{hidden}
         Type <select name="type">{opts(['notification', 'circular'], typ, {'notification': 'Notifications', 'circular': 'Circulars'})}</select>
         Related law <select name="law">{opts(law_opts, ','.join(laws), LAW_KEY_LABELS)}</select>
@@ -623,10 +669,15 @@ def page_updates(repo, params: dict) -> Response:
         Year <select name="year">{opts(years, year)}</select>
         <input type="text" name="q" value="{_e(text)}" placeholder="Number or words in subject">
         <label><input type="checkbox" name="new" value="1"{' checked' if new_only else ''}> New only</label>
+        <label title="High = changes tax, a rate or a due date"><input type="checkbox" name="impact" value="high"{' checked' if high_only else ''}> High impact only</label>
         <button>Filter</button> <a href="/updates{_q({'domain': dom} if dom else {})}">Clear</a></form>
       {_updates_table(rows, since, show_domain=not dom)}{pager}</div>"""
     return _html("Notifications & Circulars", body, "updates", params)
 
+
+_IMPACT_KEY = ('Impact: <span class="badge i-high">High</span> changes tax, a rate or a due date; '
+               '<span class="badge i-medium">Medium</span> a procedure or form; <span class="badge i-low">Low</span> administrative. '
+               '"est." = estimated from the title, no note written yet.')
 
 UPDATES_JS = """
 (function(){
@@ -643,13 +694,13 @@ UPDATES_JS = """
   function render(){
     const v=Object.fromEntries(new FormData(f)), q=(v.q||'').toLowerCase().trim();
     const hit=rows.filter(r=>(!v.type||r.type===v.type)&&(!v.category||r.cat===v.category)&&(!v.year||r.date.startsWith(v.year))
-      &&(!v.law||v.law.split(',').some(k=>r.laws.includes(k)))&&(!v.new||r.new)
+      &&(!v.law||v.law.split(',').some(k=>r.laws.includes(k)))&&(!v.new||r.new)&&(!v.impact||r.imp===v.impact)
       &&(!q||(r.num+' '+r.title+' '+r.sum).toLowerCase().includes(q)));
     const pages=Math.max(1,Math.ceil(hit.length/50));page=Math.min(page,pages);
     info.textContent=hit.length.toLocaleString('en-IN')+' found, newest first.';
     out.innerHTML=hit.length?'<table><thead><tr><th>Date</th><th>Number / subject</th><th>Category</th><th>Related law</th></tr></thead><tbody>'+
       hit.slice((page-1)*50,page*50).map(r=>'<tr><td class="nowrap">'+esc(r.dated)+'</td><td><a href="doc-'+r.id+'.html"><b>'+esc(r.num||r.type)+
-      '</b></a>'+(r.new?' <span class="new">NEW</span>':'')+'<div class="small">'+esc(r.title)+'</div></td><td class="small">'+esc(r.cat)+
+      '</b></a>'+(r.new?' <span class="new">NEW</span>':'')+(r.imp?' <span class="badge i-'+r.imp+'">'+r.imp.charAt(0).toUpperCase()+r.imp.slice(1)+(r.est?' (est.)':'')+'</span>':'')+'<div class="small">'+esc(r.title)+'</div></td><td class="small">'+esc(r.cat)+
       '</td><td class="small">'+esc(r.lawl.join(', ')||'-')+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Nothing found.</p>';
     pager.innerHTML=pages>1?(page>1?'<a href="#" data-p="-1">&larr; Newer</a> ':'')+'<span class="muted small">Page '+page+' of '+pages+'</span>'+
       (page<pages?' <a href="#" data-p="1">Older &rarr;</a>':''):'';
@@ -676,11 +727,13 @@ def page_updates_static(repo, params: dict) -> bytes:
     data = [{"id": r["document_id"], "type": r["doc_type"], "num": r["document_number"] or "", "title": r["title"] or "",
              "cat": r["doc_category"] or "", "date": str(r["publication_date"] or ""), "dated": _date(r["publication_date"]),
              "laws": list(r["related_laws"] or []), "lawl": [LAW_KEY_LABELS.get(k, k) for k in r["related_laws"] or []],
-             "new": bool(r["is_new"]), "sum": r["summary"] or ""} for r in rows]
+             "new": bool(r["is_new"]), "sum": r["summary"] or "",
+             "imp": (_IMP["map"].get(r["document_id"]) or {}).get("impact", ""),
+             "est": (_IMP["map"].get(r["document_id"]) or {}).get("impact_basis") == "estimated"} for r in rows]
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     body = f"""<div class="card"><h1>Notifications &amp; Circulars {_domain_badge(dom) if dom else ''}</h1>
       <p class="muted small"><span id="info"></span> <span class="new">NEW</span> = published by the source since the
-      earlier syncs, collected in the last {NEW_DAYS} days before this snapshot.</p>
+      earlier syncs, collected in the last {NEW_DAYS} days before this snapshot. {_IMPACT_KEY}</p>
       <form class="filters" id="f">
         Type <select name="type"><option value="">All</option><option value="notification">Notifications</option>
         <option value="circular">Circulars</option></select>
@@ -688,7 +741,9 @@ def page_updates_static(repo, params: dict) -> bytes:
         Category <select name="category"><option value="">All</option></select>
         Year <select name="year"><option value="">All</option></select>
         <input type="text" name="q" placeholder="Number or words in subject">
-        <label><input type="checkbox" name="new" value="1"> New only</label> <a href="#" id="clear">Clear</a></form>
+        <label><input type="checkbox" name="new" value="1"> New only</label>
+        <label title="High = changes tax, a rate or a due date"><input type="checkbox" name="impact" value="high"> High impact only</label>
+        <a href="#" id="clear">Clear</a></form>
       <div id="out"></div><div class="pager" id="pager"></div></div>
       <script type="application/json" id="data">{blob}</script>"""
     return _page("Notifications & Circulars", body, "updates", params, extra_script=f"<script>{UPDATES_JS}</script>")
@@ -799,6 +854,7 @@ def page_document(repo, doc_id: int, params: dict) -> Response:
         {f"<h3>Reviewer</h3><p>{_e(x.get('reviewer'))}: {_e(x.get('review_notes'))}</p>" if x.get('reviewer') else ''}</div>"""
                   if x.get("summary_id") else "")
     back = "/laws" if is_law or is_guide else "/updates"
+    pnote = "" if is_law or is_guide or not x["is_current"] else _note_card(repo, x)
     vbox = _verification_html(repo, doc_id) if x["is_current"] else ""
     if is_guide:
         tps = x.get("taxpayer_types") or []
@@ -824,7 +880,8 @@ def page_document(repo, doc_id: int, params: dict) -> Response:
     elif is_law:
         body = head + related + text_card + f'<div class="card"><h2>Details</h2>{dl(meta)}</div>' + summary + validation
     else:
-        body = head + summary + related + f'<div class="card"><h2>Extracted metadata</h2>{dl(meta)}</div>' + text_card + validation
+        body = (head + pnote + summary.replace("<h2>Summary ", "<h2>Automatic extract ", 1) + related
+                + f'<div class="card"><h2>Extracted metadata</h2>{dl(meta)}</div>' + text_card + validation)
     body += (f'<div class="card"><h2>Source and extraction</h2>{dl(src)}</div>'
              f"""<div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
              <th>Effective</th><th>Changes</th></tr></thead><tbody>{hist_rows}</tbody></table></div>""")
@@ -832,6 +889,33 @@ def page_document(repo, doc_id: int, params: dict) -> Response:
                  "laws" if is_law or is_guide else "updates",
                  {"domain": x.get("law_domain")} if x.get("law_domain") in DOMAINS else {},
                  extra_script="" if STATIC["on"] else f"<script>{VERIFY_JS}</script>")
+
+
+def _note_card(repo, x: dict) -> str:
+    """The plain-English note (P7) for a notification / circular, with its check label and the official source."""
+    from datetime import date as _dt
+    from . import notes
+    rr = repo.query("SELECT reviewer, verified_hash, verified_at FROM record_reviews WHERE document_id=%s",
+                    (x["document_id"],))
+    info = notes.for_row({"url": x["url"], "content_hash": x["content_hash"], "document_number": x.get("document_number"),
+                          "title": x.get("title"), **(rr[0] if rr else {"reviewer": None})})
+    src = x["detail_page_url"] if "#" in (x.get("url") or "") and x.get("detail_page_url") else x.get("url")
+    link = f'<a href="{_e(src)}" target="_blank" rel="noreferrer noopener">official source</a>'
+    imp = (f'<span class="badge i-{info["impact"]}">{info["impact"].capitalize()} impact'
+           f'{" (estimated)" if info["impact_basis"] == "estimated" else ""}</span> '
+           f'<span class="small muted">{_e(notes.IMPACT_HELP[info["impact"]])}</span>')
+    if info.get("state") != "current":
+        why = (_e(info["label"]) if info.get("state") == "changed" else
+               "No plain-English note written for this item yet: read the official text.")
+        return f'<div class="card pnote"><h2>Plain-English note</h2><p>{imp}</p><p class="small muted">{why} ({link})</p></div>'
+    n = info["note"]
+    tags = "".join(f'<span class="tag">{_e(notes.tag_label(t))}</span>' for t in n.get("applies_to") or [])
+    eff = f' &middot; effective {_date(_dt.fromisoformat(n["effective_date"]))}' if n.get("effective_date") else ""
+    return f"""<div class="card pnote"><h2>Plain-English note</h2><p>{imp}</p>
+      <p class="summary">{_e(n["summary_plain"])}</p>
+      <h3>CA action</h3><p>{_e(n["ca_action"])}</p>
+      <h3>Who is affected</h3><p>{tags or '<span class=muted>-</span>'}</p>
+      <p class="lbl">{_e(info["label"])}{eff} &middot; written from the {link}; check it before relying on it.</p></div>"""
 
 
 def _fmt_check(v) -> str:

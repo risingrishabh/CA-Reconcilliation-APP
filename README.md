@@ -97,6 +97,21 @@ published site) lists them all.
   refuses automated access is listed, not worked around. Run it weekly.
 - `last_checked` is the latest date the source was confirmed, by a sync or by a successful link check.
 
+### Plain-English notes and impact
+
+Recent notifications and circulars carry a short note, written from the official text: 2 to 3 sentences on what it
+says, the **CA action** (what to do, for whom, by when), **who is affected**, and an **impact** level:
+High = changes tax, a rate or a due date; Medium = a procedure or a form; Low = administrative.
+
+- Notes live in `taxagent/notes.json`, keyed by the official URL, with the hash of the version they were written
+  from. If the source changes, the note is held back until it is rewritten.
+- Each note says "AI summary, not yet checked by a CA" until the record is signed off; then "AI summary, checked by
+  CA (name) on date". Every note links to its source.
+- Items without a note get an impact estimated from their number and title, marked "est.".
+- **High impact only** on Notifications &amp; Circulars (`/updates?impact=high`) shows only high-impact items.
+- The filing guide has a worked example for a domestic company: normal regime plus MAT against section 115BAA,
+  computed from the rates on the official portal page. It hides itself if any of those rates changes there.
+
 ### Published copy (GitHub Pages)
 
 The library is also published as a static website: https://risingrishabh.github.io/CA-Reconcilliation-APP/

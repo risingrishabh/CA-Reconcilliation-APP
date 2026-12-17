@@ -1,0 +1,835 @@
+{
+ "_about": "Plain-English notes (P7). Written by AI from the official text of each item on 2026-12-17; 'not yet checked' until a CA signs the record off. Keyed by the document's official URL; content_hash is the version the note was written from, so a changed source hides the note until it is rewritten.",
+ "written_on": "2026-12-17",
+ "notes": {
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-167-2026.pdf": {
+   "record_id": "cbdt-notification-167-2026",
+   "number": "Notification No. 167/2026",
+   "issue_date": "2026-12-14",
+   "content_hash": "560dbb7172ca4ae7b9b7edeeed2bdafa732ceb51df2bc8fbeb4de0fe4b2f1ef2",
+   "impact": "medium",
+   "applies_to": [
+    "foreign-company",
+    "data-centre"
+   ],
+   "summary_plain": "Notification 167/2026 (Income-tax (Twelfth Amendment) Rules, 2026, under the Income-tax Act, 2025) inserts rules 281C and 281D and Forms 173C and 173D. A foreign company claiming exemption under Schedule IV [Table: Sl. No. 13C] furnishes Form 173C, and a specified data centre furnishes Form 173D under Schedule IV [Note 3(c)(ii)], for every tax year on or before the return due date in section 263(1)(c), electronically with digital signature, verified by a chartered accountant or authorised person.",
+   "ca_action": "Foreign companies relying on that exemption and the related data centres: file Form 173C / 173D for each tax year by the return due date under section 263(1)(c); the form is verified by a chartered accountant or the authorised signatory.",
+   "effective_date": "2026-12-14"
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-166-2026.pdf": {
+   "record_id": "cbdt-notification-166-2026",
+   "number": "Notification No. 166/2026",
+   "issue_date": "2026-12-09",
+   "content_hash": "7e9462176d112a1eb8701c6201aefa2623450837816c2f6412d167b3b15860fd",
+   "impact": "low",
+   "applies_to": [
+    "new-development-bank"
+   ],
+   "summary_plain": "Notification 166/2026 is a corrigendum dated 9 December 2026 to G.S.R. 1011(E) of 27 November 2026 (the Ninth Amendment Rules that inserted Form No. 180A). In Part B of Form 180A, Sl. No. 9 now reads \"Total interest paid/credited during the year in India:\".",
+   "ca_action": "Only for the New Development Bank's Form 180A: use the corrected wording of Sl. No. 9.",
+   "effective_date": "2026-12-09"
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-162-2026.pdf": {
+   "record_id": "cbdt-notification-162-2026",
+   "number": "Notification No. 162/2026",
+   "issue_date": "2026-12-04",
+   "content_hash": "c45a56f7255e54c0e56928856d689038450d73aa97c433d4f69b5fcba5e3d780",
+   "impact": "medium",
+   "applies_to": [
+    "non-resident"
+   ],
+   "summary_plain": "Notification 162/2026, the Income-tax (Removal of Difficulties) Second Order, 2026, deals with assessments still running under the Income-tax Act, 1961. For AY 2026-27 or any earlier year where relief under section 90 of the 1961 Act is claimed on a certificate of residence, residence is verified as laid down in rule 75 of the Income-tax Rules, 2026; para 3 of the Order covers cases where those documents are not already on record.",
+   "ca_action": "Non-resident clients with pending assessments for AY 2026-27 or earlier claiming treaty relief: keep the documents in revised rule 75 (Forms 41 / 41A) ready for the Assessing Officer.",
+   "effective_date": "2026-12-04"
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-161-2026.pdf": {
+   "record_id": "cbdt-notification-161-2026",
+   "number": "Notification No. 161/2026",
+   "issue_date": "2026-12-04",
+   "content_hash": "4c1cd99035269b45059799727021a12db7546a075e765520f22efb0b87ceb994",
+   "impact": "medium",
+   "applies_to": [
+    "non-resident"
+   ],
+   "summary_plain": "Notification 161/2026 (Income-tax (Eleventh Amendment) Rules, 2026) substitutes rule 75 of the Income-tax Rules, 2026 for non-residents claiming double taxation relief under section 159(1) and (2) of the Income-tax Act, 2025. Besides the tax residency certificate under section 159(8)(a), income from transfer of an investment made before 1 April 2017 needs the documents in Form No. 41A; once furnished the Assessing Officer accepts residence for that tax year. Investments made on or after 1 April 2017 have their own set of documents in the rule.",
+   "ca_action": "Non-resident clients claiming treaty benefit on gains from investments: collect the TRC and Form 41 / 41A documents before the return is filed for the tax year.",
+   "effective_date": "2026-12-04"
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-No-163-2026.pdf": {
+   "record_id": "cbdt-notification-163-2026",
+   "number": "Notification No. 163/2026",
+   "issue_date": "2026-12-04",
+   "content_hash": "ad4b7e03808d46d1a130d63132b0794d870875870c5dfa62943605b82c45a8a9",
+   "impact": "low",
+   "applies_to": [
+    "government"
+   ],
+   "summary_plain": "Notification 163/2026 specifies the Joint Secretary (Budget), Department of Economic Affairs, under section 258(1)(b) of the Income-tax Act, 2025, so that information can be shared for the NSSF Review Committee's review of Public Provident Fund and Sukanya Samriddhi account holders.",
+   "ca_action": "No action for taxpayers. Be aware PPF and Sukanya Samriddhi account data may be shared for this review.",
+   "effective_date": "2026-12-04"
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-No-155-2026.pdf": {
+   "record_id": "cbdt-notification-155-2026",
+   "number": "Notification No. 155/2026",
+   "issue_date": "2026-11-27",
+   "content_hash": "5b9f64c4e7b17db7ed3f991f1b4b8bddcfa28cec88313aa9eeefac0924f9a0c6",
+   "impact": "low",
+   "applies_to": [
+    "new-development-bank"
+   ],
+   "summary_plain": "Notification 155/2026 (Income-tax (Ninth Amendment) Rules, 2026) inserts rule 288A and Form No. 180A. The New Development Bank furnishes Form 180A for every tax year, by the return due date in section 263(1)(c), to claim exemption under Schedule VII [Table: Sl. No. 49] of the Income-tax Act, 2025, with digital signature and verification by a chartered accountant or authorised signatory.",
+   "ca_action": "Only for the New Development Bank: file Form 180A each tax year by the return due date. Note the later corrigendum (Notification 166/2026) to Sl. No. 9.",
+   "effective_date": "2026-11-27"
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-153-2026.pdf": {
+   "record_id": "cbdt-notification-153-2026",
+   "number": "Notification No. 153/2026",
+   "issue_date": "2026-11-25",
+   "content_hash": "9cd6529b7e3b0c6a79bba2a27672f94d1039225b60699ceea6f2d1733c503aad",
+   "impact": "high",
+   "applies_to": [
+    "tp-assessee"
+   ],
+   "summary_plain": "Notification 153/2026, the Income-tax (Removal of Difficulties) Order, 2026, sets the transfer pricing tolerance range for AY 2026-27 under the third proviso to section 92C(2) of the Income-tax Act, 1961. Where the arm's length price differs from the actual price by not more than one per cent. of the actual price for wholesale trading, or three per cent. in all other cases, the actual price is treated as the arm's length price.",
+   "ca_action": "For clients with international or specified domestic transactions in FY 2025-26: apply the 1% (wholesale trading) / 3% (others) range in the Form 3CEB working and in replies to the TPO.",
+   "effective_date": "2026-11-25"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010839": {
+   "record_id": "cbic-notification-central-tax",
+   "number": "Corrigendum (Central Tax)",
+   "issue_date": "2026-11-25",
+   "content_hash": "59ec18cf255e1adeaac315cfd959794c55cd2a6cfdd64271a8564bd88284d24b",
+   "impact": "medium",
+   "applies_to": [
+    "gst-registered"
+   ],
+   "summary_plain": "Corrigendum dated 25 November 2026 to the CGST (Amendment) Rules, 2026 (G.S.R. 919(E), 26 October 2026, notification 05/2026-Central Tax). On page 118 it changes line 11 to end with \"10A; or\" and inserts two more items: \"(f) does not conduct any business from the declared place of business; or (g) issues invoice or bill without supply of goods or services or both\" in violation of the Act or rules.",
+   "ca_action": "Read it with notification 05/2026-Central Tax: two more grounds are added to the list on page 118 of those rules. Warn GST clients that operating away from the declared place of business, or invoicing without supply, falls in that list.",
+   "effective_date": null
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010838": {
+   "record_id": "cbic-notification-08-2026-central-tax",
+   "number": "Notification No. 08/2026-Central Tax",
+   "issue_date": "2026-11-25",
+   "content_hash": "1ffd501571369f6120f0705f4882e02ad7de9300bc76d0ea6f21ca48fd577200",
+   "impact": "medium",
+   "applies_to": [
+    "gst-registered",
+    "composition"
+   ],
+   "summary_plain": "Notification 08/2026-Central Tax (CGST Second Amendment Rules, 2026) rewrites rule 20(5) and 20(6). Where a person applying to cancel registration has filed the returns due under rule 20(2) and 20(3) on time and paid all tax, interest, fee, penalty and other dues, the common portal cancels the registration electronically from the date asked for and sends FORM GST REG-38. If those returns (or FORM GST CMP-08 where applicable) are not filed, or dues are unpaid, the application goes to the proper officer.",
+   "ca_action": "For clients closing a GSTIN from 1 December 2026: file every pending return (and CMP-08 for composition dealers) and clear all dues before applying, so the portal cancels it automatically; otherwise expect an officer's examination.",
+   "effective_date": "2026-12-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010830": {
+   "record_id": "cbic-notification-23",
+   "number": "Corrigendum (Central Tax)",
+   "issue_date": "2026-11-19",
+   "content_hash": "5e436ec764873c7fbf394367e3ca03328b6ae9fde93c11123fd8bbff3e65efc8",
+   "impact": "low",
+   "applies_to": [
+    "gst-registered"
+   ],
+   "summary_plain": "Corrigendum dated 18 November 2026 to the English text of the CGST (Amendment) Rules, 2026 (G.S.R. 919(E), 26 October 2026). It corrects clause lettering, spellings (\"Aadhar\" to \"Aadhaar\") and wording on pages 113 to 120, for example \"permission\" becomes \"consent\" and \"shall keep and maintain\" becomes \"shall keep and maintain the books of accounts and records\".",
+   "ca_action": "No filing action. When quoting the amended registration rules from notification 05/2026-Central Tax, use the corrected wording.",
+   "effective_date": null
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-11/Notification-No-141-2026.pdf": {
+   "record_id": "cbdt-notification-141-2026",
+   "number": "Notification No. 141/2026",
+   "issue_date": "2026-11-04",
+   "content_hash": "384fa9068d15d5b67abf933f3e6b3b715a8cef7a5af8ca6a8a635fbd38a77061",
+   "impact": "high",
+   "applies_to": [
+    "ifsc-unit",
+    "deductor"
+   ],
+   "summary_plain": "Notification 141/2026 (4 November 2026) says no tax is deducted under section 393(1)[Table: S.No. 7] of the Income-tax Act, 2025 on dividend paid by an IFSC unit primarily engaged in aircraft leasing to another such IFSC unit. The payee gives the payer a statement-cum-declaration in Form No. 1(N) for the tax year; the payer reports these payments in its TDS statement under section 397(3)(b) read with rule 219.",
+   "ca_action": "IFSC aircraft-leasing units: the payee files Form 1(N) with the payer before payment; the payer stops deducting from receipt of it and shows the payments as non-deduction in the quarterly TDS statement.",
+   "effective_date": null
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-10/Notification-No-139-2026.pdf": {
+   "record_id": "cbdt-notification-139-2026",
+   "number": "Notification No. 139/2026",
+   "issue_date": "2026-10-30",
+   "content_hash": "0208d78845ccc95b0bd3701877ecfb30ecaca552ac4eae94156116699382aa9a",
+   "impact": "medium",
+   "applies_to": [
+    "trust"
+   ],
+   "summary_plain": "Notification 139/2026 (Income-tax (Eighth Amendment) Rules, 2026) inserts rule 189A and Form No. 112A for the merger of registered non-profit organisations with the same or similar objects under sections 352(4) [Table: Sl. No. 8] and 354A of the Income-tax Act, 2025. Conditions include: no merger between a regularly and a provisionally registered NPO, no undisputed outstanding demand, objects not amended for five years after the merger, assets, liabilities and obligations passing to the merged NPO, and no benefit to related persons.",
+   "ca_action": "Trust and NPO clients planning a merger: check every rule 189A condition first and intimate the merger in Form 112A.",
+   "effective_date": "2026-10-30"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010813": {
+   "record_id": "cbic-notification-07-2026-central-tax",
+   "number": "Notification No. 07/2026-Central Tax",
+   "issue_date": "2026-10-28",
+   "content_hash": "d474a568ff57046c353fd7473e2102d2f64aa842b4578f7f91c1d21febc8c7e5",
+   "impact": "high",
+   "applies_to": [
+    "gst-registered",
+    "scrap-trade",
+    "gst-tds-deductor"
+   ],
+   "summary_plain": "Notification 07/2026-Central Tax substitutes clause (d) of notification 50/2018-Central Tax (persons who must deduct GST TDS under section 51). From 1 November 2026, any registered person receiving any of these goods from another registered person must deduct: used cooking oil (heading 1518), waste and scrap of plastics (3915), waste and scrap of tyres (4004), metal scrap (Chapters 72 to 81) and electrical and electronics waste and scrap (8549).",
+   "ca_action": "Clients buying these goods from registered suppliers: from 1 November 2026 deduct GST TDS under section 51, take GST TDS registration if not already held, and file GSTR-7. Suppliers: check the TDS credit in their ledger.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010812": {
+   "record_id": "cbic-notification-06-2026-central-tax",
+   "number": "Notification No. 06/2026-Central Tax",
+   "issue_date": "2026-10-28",
+   "content_hash": "4d892227aaec600c94b9ebbd7fbee0a9e88f2675269676c436a67ec5414d1ce2",
+   "impact": "high",
+   "applies_to": [
+    "scrap-trade",
+    "unregistered-supplier"
+   ],
+   "summary_plain": "Notification 06/2026-Central Tax substitutes the proviso to notification 5/2017-Central Tax (exemption from registration under section 23(2) for persons whose supplies are all under reverse charge). From 1 November 2026 that exemption does not apply to anyone supplying used cooking oil (1518), plastic waste and scrap (3915), tyre waste and scrap (4004), metal scrap (Chapters 72 to 81) or electrical and electronics waste and scrap (8549).",
+   "ca_action": "Suppliers of these goods who relied on the reverse-charge exemption must check whether they now need GST registration from 1 November 2026 and apply in REG-01 if so.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010810": {
+   "record_id": "cbic-notification-05-2026-union-territory-tax-rate",
+   "number": "Notification No. 05/2026-Union Territory Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "f01097569f493dfc6369742e8b9b3a39c716a10071e40c5787bd82ea5c2b34f7",
+   "impact": "medium",
+   "applies_to": [
+    "exporter"
+   ],
+   "summary_plain": "Notification 05/2026-Union Territory Tax (Rate): amends the Explanation in notification 26/2018 (CT Rate / UT Rate) or 27/2018 (IT Rate) of 31 December 2018, from 1 November 2026: \"Nominated Agency\" now means the entities in Appendix 4B of the Handbook of Procedures, as amended by the DGFT from time to time.",
+   "ca_action": "Clients using this concessional route: confirm the supplier is listed in Appendix 4B of the DGFT Handbook of Procedures before claiming the benefit.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010809": {
+   "record_id": "cbic-notification-04-2026-union-territory-tax-rate",
+   "number": "Notification No. 04/2026-Union Territory Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "1ad0bffea46a2b85d3178734bde898dd1a53e9054c8236797496f9fc3759787d",
+   "impact": "high",
+   "applies_to": [
+    "scrap-trade",
+    "recipient-rcm"
+   ],
+   "summary_plain": "Notification 04/2026-Union Territory Tax (Rate): amends the reverse-charge list for goods (notification 4/2017 of the same tax) from 1 November 2026. Supplies of used cooking oil (1518), waste and scrap of plastics (3915), waste and scrap of tyres (4004) and electrical and electronics waste and scrap (8549) by any unregistered person now attract reverse charge in the hands of the registered recipient.",
+   "ca_action": "Registered buyers of these goods from unregistered sellers: pay GST under reverse charge from 1 November 2026, issue self-invoices and show it in GSTR-3B.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010808": {
+   "record_id": "cbic-notification-03-2026-union-territory-tax-rate",
+   "number": "Notification No. 03/2026-Union Territory Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "332bac36548e48b6d97eaad1f4523906c3b4030729c05d98a0276d973c7589d5",
+   "impact": "high",
+   "applies_to": [
+    "agri-produce-trade"
+   ],
+   "summary_plain": "Notification 03/2026-Union Territory Tax (Rate): amends the goods exemption list (notification 10/2025 of the same tax, 17 September 2025) from 1 November 2026 by inserting S. No. 87A: psyllium seeds (Isobgul / Isobgol), tariff item 1211 90, are exempt.",
+   "ca_action": "Traders and processors of psyllium seeds: stop charging GST on these supplies from 1 November 2026 and review ITC reversal on exempt supplies.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010807": {
+   "record_id": "cbic-notification-02-2026-union-territory-tax-rate",
+   "number": "Notification No. 02/2026-Union Territory Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "9607555011bd4bf47f870cdbf1591a928726060afd976d7820bc4187d3145ea0",
+   "impact": "high",
+   "applies_to": [
+    "gst-registered",
+    "fertiliser-trade",
+    "tyre-trade"
+   ],
+   "summary_plain": "Notification 02/2026-Union Territory Tax (Rate): amends the GST goods rate schedules (notification 09/2025 of the same tax, 17 September 2025) from 1 November 2026. The Schedule I fertiliser entry (S. No. 237) now expressly includes sea-weed extract based bio-stimulants registered under Schedule VI of the Fertiliser Control Order, 1985; new S. No. 272A puts \"Retreaded tractor tyres\" (4012) in Schedule I; Schedule II S. No. 138 now excludes retreaded tractor tyres. Schedule I is 2.5% CGST / 2.5% UTGST / 5% IGST and Schedule II is 9% / 9% / 18%.",
+   "ca_action": "Tyre retreaders and fertiliser / bio-stimulant traders: change invoice rates from 1 November 2026 (retreaded tractor tyres to Schedule I) and update HSN masters.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010806": {
+   "record_id": "cbic-notification-05-2026-integrated-tax-rate",
+   "number": "Notification No. 05/2026-Integrated Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "a25bb2b9cf560f8071f5d853dd422370904ee2a2f4e8e373effa2accbd6cfcc5",
+   "impact": "medium",
+   "applies_to": [
+    "exporter"
+   ],
+   "summary_plain": "Notification 05/2026-Integrated Tax (Rate): amends the Explanation in notification 26/2018 (CT Rate / UT Rate) or 27/2018 (IT Rate) of 31 December 2018, from 1 November 2026: \"Nominated Agency\" now means the entities in Appendix 4B of the Handbook of Procedures, as amended by the DGFT from time to time.",
+   "ca_action": "Clients using this concessional route: confirm the supplier is listed in Appendix 4B of the DGFT Handbook of Procedures before claiming the benefit.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010805": {
+   "record_id": "cbic-notification-04-2026-integrated-tax-rate",
+   "number": "Notification No. 04/2026-Integrated Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "643446d8a91353de91fdc162146ffdf86e80a56e5837036fe52abccb592ab527",
+   "impact": "high",
+   "applies_to": [
+    "scrap-trade",
+    "recipient-rcm"
+   ],
+   "summary_plain": "Notification 04/2026-Integrated Tax (Rate): amends the reverse-charge list for goods (notification 4/2017 of the same tax) from 1 November 2026. Supplies of used cooking oil (1518), waste and scrap of plastics (3915), waste and scrap of tyres (4004) and electrical and electronics waste and scrap (8549) by any unregistered person now attract reverse charge in the hands of the registered recipient.",
+   "ca_action": "Registered buyers of these goods from unregistered sellers: pay GST under reverse charge from 1 November 2026, issue self-invoices and show it in GSTR-3B.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010804": {
+   "record_id": "cbic-notification-03-2026-integrated-tax-rate",
+   "number": "Notification No. 03/2026-Integrated Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "bb25b7f2629a1b4f30676ddbcf2d565788a35e728bb7287101a45c0ab38f9d2d",
+   "impact": "high",
+   "applies_to": [
+    "agri-produce-trade"
+   ],
+   "summary_plain": "Notification 03/2026-Integrated Tax (Rate): amends the goods exemption list (notification 10/2025 of the same tax, 17 September 2025) from 1 November 2026 by inserting S. No. 87A: psyllium seeds (Isobgul / Isobgol), tariff item 1211 90, are exempt.",
+   "ca_action": "Traders and processors of psyllium seeds: stop charging GST on these supplies from 1 November 2026 and review ITC reversal on exempt supplies.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010803": {
+   "record_id": "cbic-notification-02-2026-integrated-tax-rate",
+   "number": "Notification No. 02/2026-Integrated Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "9c683885fa60abb7186c4be5223e849d28abf04630c36ac2ac2ba936ed705bf8",
+   "impact": "high",
+   "applies_to": [
+    "gst-registered",
+    "fertiliser-trade",
+    "tyre-trade"
+   ],
+   "summary_plain": "Notification 02/2026-Integrated Tax (Rate): amends the GST goods rate schedules (notification 09/2025 of the same tax, 17 September 2025) from 1 November 2026. The Schedule I fertiliser entry (S. No. 237) now expressly includes sea-weed extract based bio-stimulants registered under Schedule VI of the Fertiliser Control Order, 1985; new S. No. 272A puts \"Retreaded tractor tyres\" (4012) in Schedule I; Schedule II S. No. 138 now excludes retreaded tractor tyres. Schedule I is 2.5% CGST / 2.5% UTGST / 5% IGST and Schedule II is 9% / 9% / 18%.",
+   "ca_action": "Tyre retreaders and fertiliser / bio-stimulant traders: change invoice rates from 1 November 2026 (retreaded tractor tyres to Schedule I) and update HSN masters.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010802": {
+   "record_id": "cbic-notification-05-2026-central-tax-rate",
+   "number": "Notification No. 05/2026-Central Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "977f7aea44cd13eb23a9e31da4280e87b2ac655d9a4ffe76b6076a6d01b96d6a",
+   "impact": "medium",
+   "applies_to": [
+    "exporter"
+   ],
+   "summary_plain": "Notification 05/2026-Central Tax (Rate): amends the Explanation in notification 26/2018 (CT Rate / UT Rate) or 27/2018 (IT Rate) of 31 December 2018, from 1 November 2026: \"Nominated Agency\" now means the entities in Appendix 4B of the Handbook of Procedures, as amended by the DGFT from time to time.",
+   "ca_action": "Clients using this concessional route: confirm the supplier is listed in Appendix 4B of the DGFT Handbook of Procedures before claiming the benefit.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010801": {
+   "record_id": "cbic-notification-04-2026-central-tax-rate",
+   "number": "Notification No. 04/2026-Central Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "d7169bcb5811f90f3f3fcc054dfee8f3bb34aab8ff268b54e81ab1d85365f1c5",
+   "impact": "high",
+   "applies_to": [
+    "scrap-trade",
+    "recipient-rcm"
+   ],
+   "summary_plain": "Notification 04/2026-Central Tax (Rate): amends the reverse-charge list for goods (notification 4/2017 of the same tax) from 1 November 2026. Supplies of used cooking oil (1518), waste and scrap of plastics (3915), waste and scrap of tyres (4004) and electrical and electronics waste and scrap (8549) by any unregistered person now attract reverse charge in the hands of the registered recipient.",
+   "ca_action": "Registered buyers of these goods from unregistered sellers: pay GST under reverse charge from 1 November 2026, issue self-invoices and show it in GSTR-3B.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010800": {
+   "record_id": "cbic-notification-03-2026-central-tax-rate",
+   "number": "Notification No. 03/2026-Central Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "5858ac83d8cf82d84b519728d8ae07eecf12a3a6fb89b76c5e829a24930a7836",
+   "impact": "high",
+   "applies_to": [
+    "agri-produce-trade"
+   ],
+   "summary_plain": "Notification 03/2026-Central Tax (Rate): amends the goods exemption list (notification 10/2025 of the same tax, 17 September 2025) from 1 November 2026 by inserting S. No. 87A: psyllium seeds (Isobgul / Isobgol), tariff item 1211 90, are exempt.",
+   "ca_action": "Traders and processors of psyllium seeds: stop charging GST on these supplies from 1 November 2026 and review ITC reversal on exempt supplies.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010799": {
+   "record_id": "cbic-notification-02-2026-central-tax-rate",
+   "number": "Notification No. 02/2026-Central Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "d63921629333385abe25473b7f186c9aaa745486f5bb12dd72dc926004e583e1",
+   "impact": "high",
+   "applies_to": [
+    "gst-registered",
+    "fertiliser-trade",
+    "tyre-trade"
+   ],
+   "summary_plain": "Notification 02/2026-Central Tax (Rate): amends the GST goods rate schedules (notification 09/2025 of the same tax, 17 September 2025) from 1 November 2026. The Schedule I fertiliser entry (S. No. 237) now expressly includes sea-weed extract based bio-stimulants registered under Schedule VI of the Fertiliser Control Order, 1985; new S. No. 272A puts \"Retreaded tractor tyres\" (4012) in Schedule I; Schedule II S. No. 138 now excludes retreaded tractor tyres. Schedule I is 2.5% CGST / 2.5% UTGST / 5% IGST and Schedule II is 9% / 9% / 18%.",
+   "ca_action": "Tyre retreaders and fertiliser / bio-stimulant traders: change invoice rates from 1 November 2026 (retreaded tractor tyres to Schedule I) and update HSN masters.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010797": {
+   "record_id": "cbic-notification-10-2026-union-territory-tax-rate",
+   "number": "Notification No. 10/2026-Union Territory Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "89aec64aae993566c102f1bd2627e1c54a0860d58ce78de5de38bf70218ec699",
+   "impact": "medium",
+   "applies_to": [
+    "toll-concessionaire"
+   ],
+   "summary_plain": "Notification 10/2026-Union Territory Tax (Rate): special procedure under section 148 (CGST / IGST / UTGST versions) from 1 November 2026 for Toll-Operate-Transfer concessions. A concessionaire supplying operation and maintenance services to the concessioning authority pays tax on the amount charged or debited from the Escrow Account towards O&M expenses, in the tax period in which it is so charged or debited.",
+   "ca_action": "TOT concessionaires: from 1 November 2026, pay GST on O&M services for the period in which the escrow debit happens, and align the escrow statements with GSTR-1 / 3B.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010796": {
+   "record_id": "cbic-notification-09-2026-union-territory-tax-rate",
+   "number": "Notification No. 09/2026-Union Territory Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "ced786b1f58c1cbd2cacad61b92ac6b83e5372e083c1cc1aba98724b764a67e8",
+   "impact": "high",
+   "applies_to": [
+    "e-commerce-operator",
+    "delivery-services"
+   ],
+   "summary_plain": "Notification 09/2026-Union Territory Tax (Rate): amends the section 9(5) notification (17/2017 CT Rate / UT Rate, 14/2017 IT Rate) from 1 November 2026: e-commerce operators pay the tax on delivery services (other than postal and courier) supplied through them, except where the supplier is itself liable to registration under section 22(1) of the CGST Act.",
+   "ca_action": "E-commerce operators with delivery partners: from 1 November 2026 pay GST on delivery services supplied through the platform by suppliers not liable to register under section 22(1); suppliers liable to register keep charging GST themselves.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010795": {
+   "record_id": "cbic-notification-08-2026-union-territory-tax-rate",
+   "number": "Notification No. 08/2026-Union Territory Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "66a120ca9245e7544964019e2f5f921b89e92aac22cfbefce6f712e4c91bf918",
+   "impact": "high",
+   "applies_to": [
+    "recipient-rcm"
+   ],
+   "summary_plain": "Notification 08/2026-Union Territory Tax (Rate): amends the reverse-charge list for services (13/2017 CT Rate / UT Rate, 10/2017 IT Rate) from 1 November 2026: in serial number 15, column (3), the figure \"6\" becomes \"9\" (CGST / UTGST) and \"12\" becomes \"18\" (IGST).",
+   "ca_action": "Read entry 15 of the reverse-charge services list and update the rate figure in client billing and RCM working from 1 November 2026.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010794": {
+   "record_id": "cbic-notification-07-2026-union-territory-tax-rate",
+   "number": "Notification No. 07/2026-Union Territory Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "8c5c549bb2399c839d74d72148631241c7b79e7823e7b954e1ae3c3b011ac2e2",
+   "impact": "high",
+   "applies_to": [
+    "gta-transport",
+    "e-commerce-operator",
+    "warehousing",
+    "air-transport",
+    "shipping-company"
+   ],
+   "summary_plain": "Notification 07/2026-Union Territory Tax (Rate): amends the services exemption notification (12/2017 CT Rate / UT Rate, 9/2017 IT Rate) from 1 November 2026. New or changed exemptions: helicopter seat-share transport from or to airports and helipads in the North-Eastern States or Bagdogra; storage or warehousing of cereals, pulses, fruits, vegetables and seeds meant for sowing; services by the Seamen's Provident Fund Organisation; grant of toll rights by government bodies; curing of coffee for cultivators. The GTA exemption no longer applies to goods supplied through an e-commerce operator, \"goods transport agency\" and \"seed\" are redefined, and the IGST version also exempts imports of services by an Indian establishment of a foreign shipping company from a related person without consideration.",
+   "ca_action": "Review GTA, warehousing, helicopter, toll and shipping clients' taxable versus exempt supplies from 1 November 2026; GTAs moving goods sold through e-commerce operators must start charging GST.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010793": {
+   "record_id": "cbic-notification-06-2026-union-territory-tax-rate",
+   "number": "Notification No. 06/2026-Union Territory Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "6258b6995706b6b9bdd22ee29dcd1176b83cdb9df675c010e815f9559cecc15d",
+   "impact": "high",
+   "applies_to": [
+    "hotel-restaurant-catering"
+   ],
+   "summary_plain": "Notification 06/2026-Union Territory Tax (Rate): amends the services rate notification (11/2017 CT Rate / UT Rate, 8/2017 IT Rate) from 1 November 2026, on the 57th GST Council meeting. For hotel accommodation, restaurant and outdoor catering at the low rate without ITC, credit is now allowed on input services in the same line of business (for example hotel accommodation bought from another hotel), but only up to tax at 2.5% CGST / UTGST (5% IGST); any higher tax charged by that supplier is not creditable. The notification gives a worked illustration.",
+   "ca_action": "Hotel, restaurant and catering clients on the low rate: from 1 November 2026, take ITC on same-line input services only up to the 2.5% / 5% level and keep the rest as cost; reconcile with GSTR-2B.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010792": {
+   "record_id": "cbic-notification-10-2026-integrated-tax-rate",
+   "number": "Notification No. 10/2026-Integrated Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "e412bd4cde627b983cfe44686c14558b96c2e56405ca3ec2c3ea55820948bfab",
+   "impact": "medium",
+   "applies_to": [
+    "toll-concessionaire"
+   ],
+   "summary_plain": "Notification 10/2026-Integrated Tax (Rate): special procedure under section 148 (CGST / IGST / UTGST versions) from 1 November 2026 for Toll-Operate-Transfer concessions. A concessionaire supplying operation and maintenance services to the concessioning authority pays tax on the amount charged or debited from the Escrow Account towards O&M expenses, in the tax period in which it is so charged or debited.",
+   "ca_action": "TOT concessionaires: from 1 November 2026, pay GST on O&M services for the period in which the escrow debit happens, and align the escrow statements with GSTR-1 / 3B.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010791": {
+   "record_id": "cbic-notification-09-2026-integrated-tax-rate",
+   "number": "Notification No. 09/2026-Integrated Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "c0c0f6462fe8975497a1760cf0efce87ebfd5f8978aac7e57eba46d1b2955861",
+   "impact": "high",
+   "applies_to": [
+    "e-commerce-operator",
+    "delivery-services"
+   ],
+   "summary_plain": "Notification 09/2026-Integrated Tax (Rate): amends the section 9(5) notification (17/2017 CT Rate / UT Rate, 14/2017 IT Rate) from 1 November 2026: e-commerce operators pay the tax on delivery services (other than postal and courier) supplied through them, except where the supplier is itself liable to registration under section 22(1) of the CGST Act.",
+   "ca_action": "E-commerce operators with delivery partners: from 1 November 2026 pay GST on delivery services supplied through the platform by suppliers not liable to register under section 22(1); suppliers liable to register keep charging GST themselves.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010790": {
+   "record_id": "cbic-notification-08-2026-integrated-tax-rate",
+   "number": "Notification No. 08/2026-Integrated Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "25cb0e34a4bb52d5e3286b8b3b6cbb206cbfa42b50de8a582e08f5299a2ecb5c",
+   "impact": "high",
+   "applies_to": [
+    "recipient-rcm"
+   ],
+   "summary_plain": "Notification 08/2026-Integrated Tax (Rate): amends the reverse-charge list for services (13/2017 CT Rate / UT Rate, 10/2017 IT Rate) from 1 November 2026: in serial number 15, column (3), the figure \"6\" becomes \"9\" (CGST / UTGST) and \"12\" becomes \"18\" (IGST).",
+   "ca_action": "Read entry 15 of the reverse-charge services list and update the rate figure in client billing and RCM working from 1 November 2026.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010789": {
+   "record_id": "cbic-notification-07-2026-integrated-tax-rate",
+   "number": "Notification No. 07/2026-Integrated Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "50111ccb8690aa11aa3e6ba8ed7bfbf3dabe7996e8321af191d0209a7b0af4dc",
+   "impact": "high",
+   "applies_to": [
+    "gta-transport",
+    "e-commerce-operator",
+    "warehousing",
+    "air-transport",
+    "shipping-company"
+   ],
+   "summary_plain": "Notification 07/2026-Integrated Tax (Rate): amends the services exemption notification (12/2017 CT Rate / UT Rate, 9/2017 IT Rate) from 1 November 2026. New or changed exemptions: helicopter seat-share transport from or to airports and helipads in the North-Eastern States or Bagdogra; storage or warehousing of cereals, pulses, fruits, vegetables and seeds meant for sowing; services by the Seamen's Provident Fund Organisation; grant of toll rights by government bodies; curing of coffee for cultivators. The GTA exemption no longer applies to goods supplied through an e-commerce operator, \"goods transport agency\" and \"seed\" are redefined, and the IGST version also exempts imports of services by an Indian establishment of a foreign shipping company from a related person without consideration.",
+   "ca_action": "Review GTA, warehousing, helicopter, toll and shipping clients' taxable versus exempt supplies from 1 November 2026; GTAs moving goods sold through e-commerce operators must start charging GST.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010788": {
+   "record_id": "cbic-notification-06-2026-integrated-tax-rate",
+   "number": "Notification No. 06/2026-Integrated Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "e95259042b61ea27ea0f4ced963d0bd77455b10eb05fc2b53067505d14d9bf39",
+   "impact": "high",
+   "applies_to": [
+    "hotel-restaurant-catering"
+   ],
+   "summary_plain": "Notification 06/2026-Integrated Tax (Rate): amends the services rate notification (11/2017 CT Rate / UT Rate, 8/2017 IT Rate) from 1 November 2026, on the 57th GST Council meeting. For hotel accommodation, restaurant and outdoor catering at the low rate without ITC, credit is now allowed on input services in the same line of business (for example hotel accommodation bought from another hotel), but only up to tax at 2.5% CGST / UTGST (5% IGST); any higher tax charged by that supplier is not creditable. The notification gives a worked illustration.",
+   "ca_action": "Hotel, restaurant and catering clients on the low rate: from 1 November 2026, take ITC on same-line input services only up to the 2.5% / 5% level and keep the rest as cost; reconcile with GSTR-2B.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010787": {
+   "record_id": "cbic-notification-10-2026-central-tax-rate",
+   "number": "Notification No. 10/2026-Central Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "fe14356be227c13f0d53c20c5e35deb5c494e15aeb1c69df0bf8fcb6d984acd2",
+   "impact": "medium",
+   "applies_to": [
+    "toll-concessionaire"
+   ],
+   "summary_plain": "Notification 10/2026-Central Tax (Rate): special procedure under section 148 (CGST / IGST / UTGST versions) from 1 November 2026 for Toll-Operate-Transfer concessions. A concessionaire supplying operation and maintenance services to the concessioning authority pays tax on the amount charged or debited from the Escrow Account towards O&M expenses, in the tax period in which it is so charged or debited.",
+   "ca_action": "TOT concessionaires: from 1 November 2026, pay GST on O&M services for the period in which the escrow debit happens, and align the escrow statements with GSTR-1 / 3B.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010786": {
+   "record_id": "cbic-notification-09-2026-central-tax-rate",
+   "number": "Notification No. 09/2026-Central Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "7c02b00e250ce7f8dc9606db55b5693e91bc5e74ecf59f38a390968c315bd07a",
+   "impact": "high",
+   "applies_to": [
+    "e-commerce-operator",
+    "delivery-services"
+   ],
+   "summary_plain": "Notification 09/2026-Central Tax (Rate): amends the section 9(5) notification (17/2017 CT Rate / UT Rate, 14/2017 IT Rate) from 1 November 2026: e-commerce operators pay the tax on delivery services (other than postal and courier) supplied through them, except where the supplier is itself liable to registration under section 22(1) of the CGST Act.",
+   "ca_action": "E-commerce operators with delivery partners: from 1 November 2026 pay GST on delivery services supplied through the platform by suppliers not liable to register under section 22(1); suppliers liable to register keep charging GST themselves.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010785": {
+   "record_id": "cbic-notification-08-2026-central-tax-rate",
+   "number": "Notification No. 08/2026-Central Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "41eda59aaf8c99f550d7b788bdd9f5b07a6ecaf93eaa858f753997993ae44a83",
+   "impact": "high",
+   "applies_to": [
+    "recipient-rcm"
+   ],
+   "summary_plain": "Notification 08/2026-Central Tax (Rate): amends the reverse-charge list for services (13/2017 CT Rate / UT Rate, 10/2017 IT Rate) from 1 November 2026: in serial number 15, column (3), the figure \"6\" becomes \"9\" (CGST / UTGST) and \"12\" becomes \"18\" (IGST).",
+   "ca_action": "Read entry 15 of the reverse-charge services list and update the rate figure in client billing and RCM working from 1 November 2026.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010784": {
+   "record_id": "cbic-notification-07-2026-central-tax-rate",
+   "number": "Notification No. 07/2026-Central Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "eab052821f07750266c73b7a948de7526a1cfe5b4768007db201a15696693076",
+   "impact": "high",
+   "applies_to": [
+    "gta-transport",
+    "e-commerce-operator",
+    "warehousing",
+    "air-transport",
+    "shipping-company"
+   ],
+   "summary_plain": "Notification 07/2026-Central Tax (Rate): amends the services exemption notification (12/2017 CT Rate / UT Rate, 9/2017 IT Rate) from 1 November 2026. New or changed exemptions: helicopter seat-share transport from or to airports and helipads in the North-Eastern States or Bagdogra; storage or warehousing of cereals, pulses, fruits, vegetables and seeds meant for sowing; services by the Seamen's Provident Fund Organisation; grant of toll rights by government bodies; curing of coffee for cultivators. The GTA exemption no longer applies to goods supplied through an e-commerce operator, \"goods transport agency\" and \"seed\" are redefined, and the IGST version also exempts imports of services by an Indian establishment of a foreign shipping company from a related person without consideration.",
+   "ca_action": "Review GTA, warehousing, helicopter, toll and shipping clients' taxable versus exempt supplies from 1 November 2026; GTAs moving goods sold through e-commerce operators must start charging GST.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010783": {
+   "record_id": "cbic-notification-06-2026-central-tax-rate",
+   "number": "Notification No. 06/2026-Central Tax (Rate)",
+   "issue_date": "2026-10-28",
+   "content_hash": "f341d8691ba436524f11d6b3494a963a822b7658f00b99d7ee71057009bec1a2",
+   "impact": "high",
+   "applies_to": [
+    "hotel-restaurant-catering"
+   ],
+   "summary_plain": "Notification 06/2026-Central Tax (Rate): amends the services rate notification (11/2017 CT Rate / UT Rate, 8/2017 IT Rate) from 1 November 2026, on the 57th GST Council meeting. For hotel accommodation, restaurant and outdoor catering at the low rate without ITC, credit is now allowed on input services in the same line of business (for example hotel accommodation bought from another hotel), but only up to tax at 2.5% CGST / UTGST (5% IGST); any higher tax charged by that supplier is not creditable. The notification gives a worked illustration.",
+   "ca_action": "Hotel, restaurant and catering clients on the low rate: from 1 November 2026, take ITC on same-line input services only up to the 2.5% / 5% level and keep the rest as cost; reconcile with GSTR-2B.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003358": {
+   "record_id": "cbic-circular-266-12-2026-gst",
+   "number": "Circular No. 266/12/2026-GST",
+   "issue_date": "2026-10-28",
+   "content_hash": "371f456faf9d22d73e9473e53e9e6865d67cf406e2bc13d2574b43a60a5c00d9",
+   "impact": "high",
+   "applies_to": [
+    "gst-registered",
+    "research-institution",
+    "shipping-company",
+    "vehicle-leasing",
+    "bank-nbfc"
+   ],
+   "summary_plain": "Circular 266/12/2026-GST (28 October 2026) clarifies several services. For the R&D exemption under Entry 44A of notification 12/2017-CT(R), a certificate from the head of the institution that the work is research and development, not consultancy, may suffice. Past GST on imports of services by an Indian establishment of a foreign shipping company from related persons without consideration is regularised \"as is where is\" (exempt from 1 November 2026); statutory and ancillary recoveries in motor vehicle leasing are part of the leasing supply; TRAI is not \"Government\" under section 2(53); notional interest under Fund Transfer Pricing in banks is \"interest\" for the exemption; NBFC lending services to a bank under co-lending are taxable at the contract value.",
+   "ca_action": "Research institutions: keep the head-of-institution certificate on file for each grant. Vehicle lessors: tax recoveries at the leasing rate. NBFCs in co-lending: charge GST on the contract value to the bank. Suppliers to TRAI: do not treat it as Government.",
+   "effective_date": null
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003357": {
+   "record_id": "cbic-circular-265-11-2026-gst",
+   "number": "Circular No. 265/11/2026-GST.",
+   "issue_date": "2026-10-28",
+   "content_hash": "555135a684e18fe654775f6fcd159082ca75ed1130460f2776f6a2e3d9f9b565",
+   "impact": "high",
+   "applies_to": [
+    "gst-registered",
+    "manufacturer-trader",
+    "used-car-dealer"
+   ],
+   "summary_plain": "Circular 265/11/2026-GST (28 October 2026, on the 57th GST Council meeting) clarifies classification: sublimation paper falls under heading 4809 at 18% GST; S. No. 497 of Schedule I and S. No. 616 of Schedule II of notification 09/2025-C.T.R. cover all toys of heading 9503 (dolls, scale models, puzzles and others), not only wheeled toys; sea-weed extract based bio-stimulants registered under the Fertiliser Control Order fall under heading 3101. It also addresses the no-ITC condition of the margin scheme for used motor vehicles, and past disputes on sublimation paper and bio-stimulants are regularised on an \"as is where is\" basis.",
+   "ca_action": "Clients dealing in sublimation paper, toys, bio-stimulants or used vehicles: check the rate and HSN used on invoices against this circular; for past periods the Council recommends \"as is where is\" for sublimation paper and bio-stimulants. Read para 3 for the margin scheme answer before advising used-car dealers.",
+   "effective_date": null
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-10/Notification-no-137-2026.pdf": {
+   "record_id": "cbdt-notification-137-2026",
+   "number": "Notification No. 137/2026",
+   "issue_date": "2026-10-27",
+   "content_hash": "33fee8ba3c40216aac539dae046e9d2a05d587b99c81ea448d5d6f1263e65994",
+   "impact": "medium",
+   "applies_to": [
+    "fpi",
+    "non-resident"
+   ],
+   "summary_plain": "Notification 137/2026 (Income-tax (Seventh Amendment) Rules, 2026) inserts rule 281A and Form No. 173A: an assessee claiming exemption under Schedule IV (Table: Sl. Nos. 13D and 13E) of the Income-tax Act, 2025 on interest and capital gains from Government securities furnishes the information in Form 173A (ISIN, type of security, holdings, purchases and sales). The listing calls these rules \"proposed\" and the stored copy has the date and G.S.R. number blank.",
+   "ca_action": "FPI clients claiming this exemption: prepare the Form 173A data, but confirm the final gazetted rules (date and G.S.R. number) before relying on them.",
+   "effective_date": null
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010782": {
+   "record_id": "cbic-notification-05-2026-central-tax",
+   "number": "Notification No. 05/2026-Central Tax",
+   "issue_date": "2026-10-26",
+   "content_hash": "89352f70dce7a5f87252b301eaca69ecff5f0dda1974ef5ecfe6464f151f9819",
+   "impact": "high",
+   "applies_to": [
+    "gst-registered",
+    "composition",
+    "e-commerce-seller",
+    "isd",
+    "exporter",
+    "non-resident-taxable-person"
+   ],
+   "summary_plain": "Notification 05/2026-Central Tax makes the CGST (Amendment) Rules, 2026: in force 1 November 2026 save as stated, with some parts from 1 December 2026, 1 January 2027 and 1 April 2027. New rule 14B lets an e-commerce seller register in another State by declaring the e-commerce operator's warehouse as principal place of business, if output tax on supplies to registered persons does not exceed two lakh fifty thousand rupees per month. Registration rules 19 to 23A, ISD rules 39 and 54(1A), refund rules 89 to 92, rule 86A and many forms (REG, GSTR-4, GSTR-5, GSTR-6, GSTR-9/9C, RFD-01, DRC) are replaced or amended; rule 62(5) changes \"April\" to \"June\" and rule 63 changes \"twenty\" to \"thirteen\".",
+   "ca_action": "Go through the rules part by part with each client type: e-commerce sellers (rule 14B), non-resident taxable persons (rule 63 and GSTR-5 now 13th), composition dealers (rule 62 and GSTR-4), ISDs, exporters claiming refunds (new RFD-01 from 1 December 2026) and anyone facing rule 86A blocking (from 1 April 2027). Diary each effective date.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010781": {
+   "record_id": "cbic-notification-04-2026-central-tax",
+   "number": "Notification No. 04/2026-Central Tax",
+   "issue_date": "2026-10-26",
+   "content_hash": "dd6b8dc0336d89f8a244848df186b2a560cbfb42dcaadd214f29927f7369c5c5",
+   "impact": "medium",
+   "applies_to": [
+    "e-invoice-taxpayer",
+    "recipient-rcm",
+    "importer-of-services"
+   ],
+   "summary_plain": "Notification 04/2026-Central Tax amends notification 13/2020-Central Tax (e-invoicing under rule 48(4)). From 1 January 2027 e-invoicing covers supplies to registered persons, exports, supplies received from an unregistered person where the recipient pays tax under reverse charge, and import of services.",
+   "ca_action": "Clients already under e-invoicing: set up e-invoice (IRN) generation for reverse-charge purchases from unregistered persons and for import of services before 1 January 2027; update ERP and billing software.",
+   "effective_date": "2027-01-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010780": {
+   "record_id": "cbic-notification-03-2026-central-tax",
+   "number": "Notification No. 03/2026-Central Tax",
+   "issue_date": "2026-10-26",
+   "content_hash": "693e751ae7e7f71ef07c4c232898ab2bfdf1405e0e16b39625c0aad99bc89881",
+   "impact": "medium",
+   "applies_to": [
+    "gst-registered"
+   ],
+   "summary_plain": "Notification 03/2026-Central Tax (S.O., 26 October 2026) appoints 1 November 2026 as the date on which sections 153 to 155 of the Finance Act, 2026 (4 of 2026) come into force. The notification itself does not say what those sections change.",
+   "ca_action": "Read sections 153 to 155 of the Finance Act, 2026 (the GST amendments) and apply them to transactions from 1 November 2026. The Act text is not in this library yet.",
+   "effective_date": "2026-11-01"
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003355": {
+   "record_id": "cbic-circular-264-10-2026-gst",
+   "number": "Circular No. 264/10/2026-GST",
+   "issue_date": "2026-10-26",
+   "content_hash": "16d09479e5630400de3872c8ca74e0023a562b136349b04708419af8518bbc98",
+   "impact": "high",
+   "applies_to": [
+    "exporter"
+   ],
+   "summary_plain": "Circular 264/10/2026-GST (26 October 2026) follows court decisions on rule 96(10) of the CGST Rules. It clarifies that the omission of rule 96(10) is effective retrospectively from 23.10.2017, and the same treatment applies to the omission of rules 89(4A) and 89(4B); officers are to deal with pending proceedings accordingly.",
+   "ca_action": "Exporters with pending refund disputes or demands under rule 96(10), 89(4A) or 89(4B): cite this circular in replies and appeals, and check whether earlier refunds denied on these grounds can be pursued.",
+   "effective_date": null
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003354": {
+   "record_id": "cbic-circular-263-09-2026-gst",
+   "number": "Circular No. 263/09/2026-GST",
+   "issue_date": "2026-10-26",
+   "content_hash": "6c05d4b23bbc6354c0ee84c08a6d6c7b45b56b46730e3af96daf0f09a7ac6ceb",
+   "impact": "medium",
+   "applies_to": [
+    "exporter"
+   ],
+   "summary_plain": "Circular 263/09/2026-GST (26 October 2026) clarifies receipt of export proceeds. Payment for export of services received in convertible foreign exchange or in repatriable INR accounts such as SNRR or INR Nostro accounts meets condition (iv) of section 2(6) of the IGST Act; stock brokers paid through repatriable INR accounts (SNRR, NRE) may also qualify. It also covers non-realisation within the RBI period and later write-off by RBI.",
+   "ca_action": "Exporters of services: for refunds or zero-rating, keep bank certificates showing receipt in SNRR, Nostro or other repatriable accounts; track realisation within the RBI period to avoid repaying refunds with interest.",
+   "effective_date": null
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003353": {
+   "record_id": "cbic-circular-262-08-2026-gst",
+   "number": "Circular No. 262/08/2026-GST",
+   "issue_date": "2026-10-26",
+   "content_hash": "e176ccc15e0faddee3d4d5293d71ee08534d8823f62003a7ba7db1b0cf6f2c15",
+   "impact": "high",
+   "applies_to": [
+    "motor-dealer"
+   ],
+   "summary_plain": "Circular 262/08/2026-GST (26 October 2026) revisits para 4.6 of Circular 231/25/2024-GST on demo vehicles. It clarifies that ITC on demo vehicles is not blocked under section 17(5)(a) for a dealer working in the dealer-agency model.",
+   "ca_action": "Vehicle dealers in the dealer-agency model: review demo vehicles on which ITC was not taken or was reversed, and claim it within the section 16(4) time limit where the other conditions are met.",
+   "effective_date": null
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003352": {
+   "record_id": "cbic-circular-261-07-2026-gst",
+   "number": "Circular No. 261/07/2026-GST",
+   "issue_date": "2026-10-26",
+   "content_hash": "9e711391324c96fc180bd20934e7821a2431e5a76bf33d776fac7b4ee0bf7fd9",
+   "impact": "medium",
+   "applies_to": [
+    "bank-nbfc"
+   ],
+   "summary_plain": "Circular 261/07/2026-GST (26 October 2026) clarifies section 17(4), the option for banks and financial institutions including NBFCs to take fifty percent of eligible ITC. If one registration engaged in deposits, loans or advances opts, all such registrations of that entity must comply; the second-proviso relaxation applies only to supplies from a same-PAN registration that has also opted; and it sets out how to report the availment and permanent reversal in Table 4 of FORM GSTR-3B.",
+   "ca_action": "Bank and NBFC clients: confirm every GSTIN engaged in lending follows the same 17(4) choice, and correct GSTR-3B reporting (Table 4(B)(1) reversal) from the next return.",
+   "effective_date": null
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003351": {
+   "record_id": "cbic-circular-260-06-2026-gst",
+   "number": "Circular No. 260/06/2026-GST",
+   "issue_date": "2026-10-26",
+   "content_hash": "3e01e18e781c590b040282c355bf1e88f6bd42d2c3d7e7aa55c747d0a1317470",
+   "impact": "medium",
+   "applies_to": [
+    "isd",
+    "multi-state-business"
+   ],
+   "summary_plain": "Circular 260/06/2026-GST (26 October 2026) clarifies Input Service Distributor issues under section 2(61), section 20 and rules 39 and 54(1A). There is no bar on more than one ISD registration for separate verticals or places of business in a State or UT; the ISD may distribute credit only to the distinct person to whom it is attributable; excess distribution is recovered from recipients with interest, and wrong distribution attracts a penalty of ten thousand rupees or the tax involved, whichever is higher.",
+   "ca_action": "Multi-location clients: review ISD distribution keys so credit goes only to the GSTIN it belongs to, and check whether a separate ISD registration per vertical suits them.",
+   "effective_date": null
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003350": {
+   "record_id": "cbic-circular-259-05-2026-gst",
+   "number": "Circular No. 259/05/2026-GST",
+   "issue_date": "2026-10-26",
+   "content_hash": "1ed2cbbd0b58a7923964da7bb98623bd0684d20ecbbcb7af9fca5b17334fa09c",
+   "impact": "medium",
+   "applies_to": [
+    "appellant"
+   ],
+   "summary_plain": "Circular 259/05/2026-GST (26 October 2026) clarifies pre-deposit for appeals under section 107(6) and 112(8). \"Admitted amount\" is the part of tax, interest, fine, fee and penalty the taxpayer accepts and does not challenge; it is paid in full with 10% of the tax in dispute. Amounts are worked out separately for each appeal level from the actual date of each payment, and a refund is released after adjusting any demand confirmed for the Revenue.",
+   "ca_action": "When filing a GST appeal (APL-01 or before the Tribunal), work out the admitted amount and 10% of the disputed tax as this circular explains, and keep payment dates for each level to claim interest on refund.",
+   "effective_date": null
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003349": {
+   "record_id": "cbic-circular-258-04-2026-gst",
+   "number": "Circular No. 258/04/2026-GST",
+   "issue_date": "2026-10-26",
+   "content_hash": "d8a494179b50eda19441ffa7357b33ccbf0f87874cb43591584eec6052e793d9",
+   "impact": "medium",
+   "applies_to": [
+    "gst-registered",
+    "appellant"
+   ],
+   "summary_plain": "Circular 258/04/2026-GST (26 October 2026) gives guidelines to officers on demand, adjudication and appeal proceedings. It covers pre-SCN intimation in Part A of FORM GST DRC-01A, notices in DRC-01 and DRC-02 on the portal, personal hearing, adjournments (not more than three times), no demand confirmed on grounds other than those in the notice, and reasoned, speaking orders.",
+   "ca_action": "For clients facing notices: reply to DRC-01A intimations, ask for a personal hearing in writing, and cite this circular if an order goes beyond the notice or does not deal with the submissions.",
+   "effective_date": null
+  },
+  "https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003348": {
+   "record_id": "cbic-circular-257-03-2026-gst",
+   "number": "Circular No. 257/03/2026-GST",
+   "issue_date": "2026-10-26",
+   "content_hash": "a9a6269ff66725a9cc672f879d107a74224c1932437f503206b8f222287f3a98",
+   "impact": "medium",
+   "applies_to": [
+    "registration-applicant"
+   ],
+   "summary_plain": "Circular 257/03/2026-GST (26 October 2026) gives guidelines for people applying for GST registration in FORM GST REG-01, to cut queries and rejections. It lists common deficiencies (identity details, proof of principal place of business, constitution of business, authorised signatory), restates that registration is to be issued within the time in rule 9 and is deemed approved if the officer does not act in time, and answers frequent questions on documents.",
+   "ca_action": "Before filing REG-01 for a client, check identity, address proof, constitution documents and authorised-signatory details against this circular; legible uploads and consistent details avoid queries.",
+   "effective_date": null
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-10/Notification-no-134-2026.pdf": {
+   "record_id": "cbdt-notification-134-2026",
+   "number": "Notification No. 134/2026",
+   "issue_date": "2026-10-08",
+   "content_hash": "37a9f125d86040566e7429320d710fb032ae1e3f864ee64ecbff6dbf7f3bacd4",
+   "impact": "medium",
+   "applies_to": [
+    "assessee-with-penalty"
+   ],
+   "summary_plain": "Notification 134/2026 (Income-tax (Sixth Amendment) Rules, 2026) amends rule 231 to cover \"imposition or waiver\" and substitutes Form No. 161, the application for waiver of penalty under section 440(2) of the Income-tax Act, 2025. The form asks for the order details, under-reported income, tax on it, and additional income-tax of 100% or 120% of that tax in lieu of penalty, with payment details.",
+   "ca_action": "Clients with an assessment order showing under-reported income: if seeking waiver of penalty, compute the additional income-tax and file the new Form 161 with payment details within the time the Act allows.",
+   "effective_date": "2026-10-08"
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-10/Notification-133-2026.pdf": {
+   "record_id": "cbdt-notification-133-2026",
+   "number": "Notification No. 133/2026",
+   "issue_date": "2026-09-30",
+   "content_hash": "be6fe4e04e59bd725bd9d2762dfd87124d69b4d0f383645b431ca4029bb31c26",
+   "impact": "low",
+   "applies_to": [
+    "officers"
+   ],
+   "summary_plain": "Notification 133/2026 amends the 1988 notification under section 238 of the Income-tax Act, 2025, so that Joint and Additional Commissioners of Income-tax (Appeals) are subordinate to the Principal Chief Commissioner or Chief Commissioner in whose jurisdiction they work.",
+   "ca_action": "No action for taxpayers; administrative change in the appeals hierarchy.",
+   "effective_date": "2026-09-30"
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Circular-7-2026.pdf": {
+   "record_id": "cbdt-circular-07-2026",
+   "number": "Circular No. 07/2026",
+   "issue_date": "2026-09-28",
+   "content_hash": "62e34ef5e8c82fcd12342cfd0aa28ed723aa90a141620117dff7017962ab2cda",
+   "impact": "high",
+   "applies_to": [
+    "auditee"
+   ],
+   "summary_plain": "Circular 07/2026 (28 September 2026), under section 119 of the Income-tax Act, 1961 read with section 536 of the 2025 Act, extends the due date for the return for AY 2026-27 (PY 2025-26) for persons in Sl. No. 2 of the table below Explanation 2 to section 139(1) from 31.10.2026 to 21.11.2026. The specified date for the audit report for AY 2026-27 is consequently extended to 21.10.2026.",
+   "ca_action": "For audit cases covered by Sl. No. 2: upload the tax audit report by 21.10.2026 and the return by 21.11.2026; diary both and tell clients the new dates.",
+   "effective_date": null
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Notification-no-121-2026.pdf": {
+   "record_id": "cbdt-notification-121-2026",
+   "number": "Notification No. 121/2026",
+   "issue_date": "2026-09-22",
+   "content_hash": "068796bd328586a848cda17e03fb07401a44c1f2066fc4d2c512e3afc5cbd85f",
+   "impact": "medium",
+   "applies_to": [
+    "deductor",
+    "individual",
+    "huf",
+    "non-resident"
+   ],
+   "summary_plain": "Notification 121/2026 (Income-tax (Fifth Amendment) Rules, 2026), in force from 1 October 2026, amends rules 215, 218 and 219 and Forms 132 and 141. A resident individual or HUF who must deduct tax under section 393(2)[Table: Sl. No. 17] on consideration for an immovable property bought from a non-resident is brought into the same challan-cum-statement route, and Form 132 gets the option \"Transfer of immovable property by a non-resident to a resident individual or Hindu undivided family\".",
+   "ca_action": "Individuals and HUFs buying property from a non-resident from 1 October 2026: deduct tax and deposit it through the challan-cum-statement (Form 132 / 141 route) and issue the TDS certificate as the amended rules 218 and 219 require.",
+   "effective_date": "2026-10-01"
+  },
+  "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Notification-3-of-2026.pdf": {
+   "record_id": "cbdt-notification-3-2026",
+   "number": "Notification No. 3/2026",
+   "issue_date": "2026-09-21",
+   "content_hash": "309139f3b8b1545117e1ac74575154b79cac22bd55b3201d54ada11e111e1b15",
+   "impact": "medium",
+   "applies_to": [
+    "reporting-entity"
+   ],
+   "summary_plain": "Notification No. 3 of 2026 of the Directorate of Income Tax (Systems) lays down how reporting persons register and file Form No. 98 under rule 160 of the Income-tax Rules, 2026, for Form No. 97 declarations received. Form 98 is due by 31 October for declarations received by 30 September and by 30 April for declarations received by 31 March; registration is through the Reporting Portal on the e-filing site, which generates an ITDREIN.",
+   "ca_action": "Banks and others who receive Form 97 declarations: register on the Reporting Portal, get the ITDREIN, and file Form 98 by 31 October and 30 April.",
+   "effective_date": null
+  }
+ }
+}

@@ -169,3 +169,67 @@ def check(card: dict, texts: list[str]) -> tuple[list[str], list[str]]:
 
 def cards_for(group: str | None) -> list[dict]:
     return [c for c in CARDS if not group or group in c["groups"] or "all" in c["groups"]]
+
+
+# ------------------------------------------------------------------ worked example (P7)
+# Domestic company, AY 2026-27: normal regime (with MAT) against section 115BAA, on set figures. Every rate used is
+# copied from the official portal page "Domestic Company" (incometax.gov.in, return-applicable); the example is only
+# shown while each quoted phrase is still on the stored copy of that page.
+EXAMPLE_RATES = {   # rate: phrase that must appear on the official page
+    "normal": (0.25, "Total Turnover or Gross Receipts during the previous year 2020-21 does not exceed ₹ 400 crores 25%"),
+    "baa": (0.22, "If opted for Section 115BAA of the Income Tax Act, 1961 22%"),
+    "sur_normal": (0.07, "7% - Taxable income above ₹ 1 crore"),
+    "sur_baa": (0.10, "10% - If Company opting for taxability u/s 115BAA"),
+    "cess": (0.04, "Health and Education cess @ 4%"),
+    "mat": (0.15, "Minimum Alternate Tax (MAT) at 15% of book profit"),
+}
+EXAMPLE = dict(total_income=5_00_00_000, book_profit=9_00_00_000)
+
+
+def _inr(n: float) -> str:
+    """Indian digit grouping: 13910000 -> 1,39,10,000."""
+    s = f"{round(n):d}"
+    head, tail = s[:-3], s[-3:]
+    while len(head) > 2:
+        tail, head = f"{head[-2:]},{tail}", head[:-2]
+    return f"Rs {head + ',' if head else ''}{tail}"
+
+
+def company_example(page_text: str) -> dict | None:
+    """The worked example, or None when any quoted rate phrase is no longer on the official page."""
+    hay = _norm(page_text)
+    missing = [p for _, p in EXAMPLE_RATES.values() if _norm(p) not in hay]
+    if missing:
+        return {"missing": missing}
+    r = {k: v[0] for k, v in EXAMPLE_RATES.items()}
+    ti, bp = EXAMPLE["total_income"], EXAMPLE["book_profit"]
+
+    def tax(base: float, rate: float, sur: float) -> list[float]:
+        t = base * rate
+        s = t * sur
+        c = (t + s) * r["cess"]
+        return [t, s, c, t + s + c]
+
+    normal = tax(ti, r["normal"], r["sur_normal"])
+    mat = tax(bp, r["mat"], r["sur_normal"])
+    baa = tax(ti, r["baa"], r["sur_baa"])
+    mat_applies = normal[0] < mat[0]                 # normal tax below 15% of book profit
+    payable_normal = mat if mat_applies else normal
+    rows = [
+        ["Tax on income", f"25% of {_inr(ti)} = {_inr(normal[0])}", f"15% of {_inr(bp)} = {_inr(mat[0])}", f"22% of {_inr(ti)} = {_inr(baa[0])}"],
+        ["Surcharge", f"7% = {_inr(normal[1])}", f"7% = {_inr(mat[1])}", f"10% = {_inr(baa[1])}"],
+        ["Health and education cess 4%", _inr(normal[2]), _inr(mat[2]), _inr(baa[2])],
+        ["Total", _inr(normal[3]), _inr(mat[3]), _inr(baa[3])],
+    ]
+    return {"rows": rows, "heads": ["", "Normal regime", "MAT (section 115JB)", "Section 115BAA"],
+            "facts": [f"Domestic company, turnover in PY 2020-21 not above Rs 400 crore, total income {_inr(ti)} "
+                      f"(the same under both regimes: no deductions that 115BAA would take away), book profit {_inr(bp)}."],
+            "result": (f"Normal regime: normal tax {_inr(normal[0])} is less than 15% of book profit ({_inr(mat[0])}), so MAT is "
+                       f"payable: {_inr(payable_normal[3])}." if mat_applies else
+                       f"Normal regime: normal tax is not below 15% of book profit, so normal tax is payable: {_inr(normal[3])}.")
+                      + f" Section 115BAA: {_inr(baa[3])}, and MAT does not apply. Difference: {_inr(payable_normal[3] - baa[3])} "
+                        f"in favour of {'115BAA' if baa[3] < payable_normal[3] else 'the normal regime'} for this year.",
+            "caveats": ["One year only. Not shown: MAT credit, marginal relief and the deductions given up under 115BAA: "
+                        "work these out from the Act before advising a switch.",
+                        "The 115BAA option and Form 10-IC are covered in the card above."],
+            "phrases": [p for _, p in EXAMPLE_RATES.values()]}

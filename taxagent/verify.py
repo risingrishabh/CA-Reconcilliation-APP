@@ -67,7 +67,7 @@ def _language(text: str) -> str:
 def records(repo, domains: tuple[str, ...] = ("gst", "income_tax"), document_id: int | None = None) -> list[dict[str, Any]]:
     """Every current document (or one) as a record in the library's common schema, newest first."""
     rows = repo.query("""
-        SELECT c.*, d.detail_page_url, d.last_seen_at, v.content_hash, m.rule_references, m.issuing_authority,
+        SELECT c.*, c.url AS doc_url, d.detail_page_url, d.last_seen_at, v.content_hash, m.rule_references, m.issuing_authority,
                m.amends_or_supersedes, sm.action_required, sm.review_status AS summary_review,
                left(v.clean_text, 6000) AS head,
                rr.status AS r_status, rr.superseded_by AS r_superseded_by, rr.reviewer, rr.notes AS review_notes,
@@ -94,6 +94,7 @@ def records(repo, domains: tuple[str, ...] = ("gst", "income_tax"), document_id:
             rid = f"{_slug(ISSUER.get(x['source'], x['source']))}-{x['doc_type']}-{x['document_id']}"
         ids.add(rid)
         rec = _record(x, rid)
+        _apply_note(rec, x)
         if x["document_id"] in tds or x["source"] == "incometaxindia_pages":
             rec["law"] = LAW_KEY                      # CBDT records on TDS / TCS
         out.append(rec)
@@ -138,6 +139,24 @@ def _record(x: dict, rid: str) -> dict[str, Any]:
         "verified_by": x.get("reviewer"),
         "verified_on": _iso(x.get("verified_at")),
     }
+
+
+def _apply_note(rec: dict, x: dict) -> None:
+    """Fill summary_plain, ca_action, applies_to, impact from the plain-English note (P7) when it was written from
+    this version of the source; otherwise keep the automatic fields and give an estimated impact."""
+    from . import notes
+    info = notes.for_row({"url": x["doc_url"], "content_hash": x.get("content_hash"), "document_number": x.get("document_number"),
+                          "title": x.get("title"), "reviewer": x.get("reviewer"), "verified_hash": x.get("verified_hash"),
+                          "verified_at": x.get("verified_at")})
+    rec["impact"], rec["impact_basis"] = info["impact"], info["impact_basis"]
+    if info.get("state") == "current":
+        n = info["note"]
+        rec.update(summary_plain=n["summary_plain"], ca_action=n["ca_action"], applies_to=list(n["applies_to"]),
+                   summary_checked=info["label"])
+        if "effective_date" in n:                    # as stated in the source (null = not stated)
+            rec["effective_date"] = n["effective_date"]
+    elif info.get("state") == "changed":
+        rec["summary_checked"] = info["label"]
 
 
 def verification(x: dict) -> dict[str, str]:
