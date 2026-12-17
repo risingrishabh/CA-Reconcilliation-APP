@@ -1,0 +1,966 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 39/2018-Central Tax - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 39/2018-Central Tax</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Seeks to make amendments (Eighth Amendment, 2018) to the CGST Rules, 2017</p>
+      <p class="small muted">04 Sep 2018
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-39-2018-central-tax</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notification-39-2018-central_tax-English.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.99 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 39/2018-Central Tax) issued by the Ministry of Finance concerns section(s) 29(2), 2(112), 143(4), 3, 164 of the GST Acts. G.S.R……(E).- using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely:- These rules may be called the Central Goods and Services Tax (Eighth Amendment) Rules, 2018. It is effective from 23 October 2017.</p>
+        <h3>Key points</h3><ul><li>G.S.R……(E).- using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely:-</li><li>These rules may be called the Central Goods and Services Tax (Eighth Amendment) Rules, 2018.</li><li>(i) the value of exempt supplies other than zero-rated supplies; and</li><li>As you have filed all the pending returns which were due on the date of issue of the aforesaid notice, and have made full payment of tax along with applicable interest and late fee, the proceedings initiated for cancellation of registration are hereby dropped.</li><li>I hereby solemnly affirm and declare that the information given hereinabove is true and correct to the best of my knowledge and belief and nothing has been concealed therefrom.</li></ul><h3>Conditions</h3><ul><li>In the Central Goods and Services Tax Rules, 2017, (called the rules), in rule 22, in sub-rule (4), the following proviso shall be inserted, namely:- &quot;Provided that where the person instead of replying to the notice served under sub-rule</li><li>In the rules, in rule 36, in sub-rule (2), the following proviso shall be inserted, namely:- &quot;Provided that if the document does not contain all the specified particulars but contains the details of the amount of tax charged, description of goods or services, total value of supply of goods or services or both, GSTIN of the supplier and recipient and place of supply in case of inter-State supply, input tax credit may be availed by such registered person.&quot;.</li><li>In the rules, in rule 55, in sub-rule (5), after the words &quot;completely knocked down condition&quot;, the words &quot;or in batches or lots&quot; shall be inserted.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Central Tax</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 39/2018-Central Tax</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>04 Sep 2018</dd><dt>Effective</dt><dd>23 Oct 2017</dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">29(2)</span> <span class="chip">2(112)</span> <span class="chip">143(4)</span> <span class="chip">3</span> <span class="chip">164</span> <span class="chip">29</span> <span class="chip">2</span> <span class="chip">17(5)</span> <span class="chip">143</span></dd><dt>Rules</dt><dd><span class="chip">22</span> <span class="chip">36</span> <span class="chip">55</span> <span class="chip">89</span> <span class="chip">96</span> <span class="chip">138A</span> <span class="chip">45</span> <span class="chip">80</span> <span class="chip">37</span> <span class="chip">39</span> <span class="chip">42</span> <span class="chip">43</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">business_and_profession</span> <span class="chip cat">assessment_and_reassessment</span> <span class="chip cat">exemptions</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="chip">2017-18</span> <span class="chip">2016-17</span></dd><dt>Amends / supersedes</dt><dd><span class="chip">Notification No. 29/2018</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notification-39-2018-central_tax-English.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 36,298 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>[To be published in the Gazette of India, Extraordinary, Part II, Section 3, Sub-section
+(i)]
+Government of India
+Ministry of Finance
+Department of Revenue
+Central Board of Indirect Taxes and Customs
+
+Notification No. 39/2018 – Central Tax
+
+New Delhi, the 4th September, 2018
+
+G.S.R……(E).- In exercise of the powers conferred by section 164 of the Central Goods and
+Services Tax Act, 2017 (12 of 2017), the Central Government hereby makes the following
+rules further to amend the Central Goods and Services Tax Rules, 2017, namely:-
+
+(1) These rules may be called the Central Goods and Services Tax (Eighth Amendment)
+Rules, 2018.
+
+(2) Save as otherwise provided in these rules, they shall come into force on the date of their
+publication in the Official Gazette.
+
+2. In the Central Goods and Services Tax Rules, 2017, (hereinafter referred to as the said
+rules), in rule 22, in sub-rule (4), the following proviso shall be inserted, namely:-
+&quot;Provided that where the person instead of replying to the notice served under sub-rule
+(1) for contravention of the provisions contained in clause (b) or clause (c) of sub-section
+(2) of section 29, furnishes all the pending returns and makes full payment of the tax dues
+along with applicable interest and late fee, the proper officer shall drop the proceedings
+and pass an order in FORM GST-REG 20.&quot;.
+3. In the said rules, in rule 36, in sub-rule (2), the following proviso shall be inserted,
+namely:-
+&quot;Provided that if the said document does not contain all the specified particulars
+but contains the details of the amount of tax charged, description of goods or
+services, total value of supply of goods or services or both, GSTIN of the supplier
+and recipient and place of supply in case of inter-State supply, input tax credit
+may be availed by such registered person.&quot;.
+
+4. In the said rules, in rule 55, in sub-rule (5), after the words &quot;completely knocked
+down condition&quot;, the words &quot;or in batches or lots&quot; shall be inserted.
+
+5. In the said rules, in rule 89, in sub-rule (4), for clause (E), the following clause shall
+be substituted, namely:-
+&#x27;(E) &quot;Adjusted Total Turnover&quot; means the sum total of the value of-
+(a) the turnover in a State or a Union territory, as defined under clause
+(112) of section 2, excluding the turnover of services; and
+
+(b) the turnover of zero-rated supply of services determined in terms of
+clause (D) above and non-zero-rated supply of services,
+excluding-
+(i) the value of exempt supplies other than zero-rated supplies; and
+(ii) the turnover of supplies in respect of which refund is claimed under
+sub-rule (4A) or sub-rule (4B) or both, if any,
+during the relevant period.&#x27;.
+6. In the said rules, with effect from the 23rd October, 2017, in rule 96, for sub-rule (10),
+the following sub-rule shall be substituted, namely:-
+&quot;(10) The persons claiming refund of integrated tax paid on exports of goods or
+services should not have -
+(a) received supplies on which the benefit of the Government of India,
+Ministry of Finance notification No. 48/2017-Central Tax, dated the 18th
+Section 3, Sub-section (i),vide number G.S.R 1305 (E), dated the 18th
+October, 2017 or notification No. 40/2017-Central Tax (Rate), dated the
+23rd October, 2017 published in the Gazette of India, Extraordinary, Part
+II, Section 3, Sub-section (i),vide number G.S.R 1320 (E), dated the 23rd
+October, 2017 or notification No. 41/2017-Integrated Tax (Rate), dated the
+23rd October, 2017 published in the Gazette of India, Extraordinary, Part
+II, Section 3, Sub-section (i), vide number G.S.R 1321 (E), dated the 23rd
+October, 2017 has been availed; or
+(b) availed the benefit under notification No. 78/2017-Customs, dated the 13th
+Section 3, Sub-section (i), vide number G.S.R 1272(E), dated the 13th
+October, 2017 or notification No. 79/2017-Customs, dated the 13th
+Section 3, Sub-section (i),vide number G.S.R 1299 (E), dated the 13th
+October, 2017.&quot;.
+
+7. In the said rules, in rule 138A, in sub-rule (1), after the proviso the following proviso
+shall be inserted, namely:-
+&quot;Provided further that in case of imported goods, the person in charge of a
+conveyance shall also carry a copy of the bill of entry filed by the importer of such
+goods and shall indicate the number and date of the bill of entry in Part A of FORM
+GST EWB-01.&quot;.
+
+8. In the said rules, for FORM GST REG-20, the following FORM shall be
+substituted, namely:-
+
+&quot;FORM GST REG-20
+[See rule 22(4)]
+
+Reference No. - Date -
+
+To
+
+Name
+Address
+GSTIN/UIN
+
+Show Cause Notice No. Date-
+
+Order for dropping the proceedings for cancellation of registration
+
+This has reference to your reply filed vide ARN ---------- dated ----- in response
+to the show cause notice referred to above. Upon consideration of your reply
+and/or submissions made during hearing, the proceedings initiated for
+cancellation of registration stands vacated for the following reasons:
+&lt;&lt;text&gt;&gt;
+
+or
+
+The above referred show cause notice was issued for contravention of the
+provisions of clause (b) or clause (c) of sub-section (2) of section 29 of the
+Central Goods Services Tax Act, 2017. As you have filed all the pending returns
+which were due on the date of issue of the aforesaid notice, and have made full
+payment of tax along with applicable interest and late fee, the proceedings
+initiated for cancellation of registration are hereby dropped.
+
+&lt; Name of the Officer&gt;
+
+Designation
+Jurisdiction
+
+Place:
+Date: &quot;.
+
+9. In the said rules, for FORM GST ITC-04, the following FORM shall
+be substituted, namely:-
+&quot;FORM GST ITC-04
+[See rule 45(3)]
+
+Details of goods/capital goods sent to job worker and received back
+
+1. GSTIN -
+2. (a) Legal name -
+(b) Trade name, if any –
+3. Period: Quarter - Year -
+
+4. Details of inputs/capital goods sent for job work (includes inputs/capital goods directly
+sent to place of business /premises of job worker)
+
+GSTIN
+/ State in
+case of
+unregister
+ed job
+n date
+Descripti
+on of
+Taxabl
+e
+value
+Type of
+(Inputs/capit
+al goods)
+Rate of tax (%)
+Centr
+al tax
+
+Stat
+e/
+
+Integrat
+ed tax
+
+Ces
+s
+
+1 2 3 4 5 6 7 8 9 10 11 12
+
+5. Details of inputs/capital goods received back from job worker or sent out from business place of
+job work
+
+(A) Details of inputs/ capital goods received back from job worker to whom such goods were
+sent for job work; and losses and wastes:
+unregistere
+d
+Date of
+n of goods
+No.
+
+1 2* 3* 4 5 6 7* 8* 9 10 11
+
+(B) Details of inputs / capital goods received back from job worker other than the job worker to whom
+such goods were originally sent for job work; and losses and wastes:
+unregistere
+d
+Date of
+n of goods
+No.
+1 2* 3* 4 5 6 7* 8* 9 10 11
+
+(C) Details of inputs/ Capital goods sent to job worker and subsequently supplied from premises of
+job worker; and losses and wastes:
+unregister
+ed
+Invoice
+No. in
+case
+supplie
+d from
+premise
+s of job
+by the
+Princip
+Invoice
+date in
+case
+supplie
+d from
+premise
+s of job
+by the
+Princip
+n of
+no.
+1 2 3 4 5 6 7* 8* 9 10 11
+
+Instructions:
+1. Multiple entry of items for single challan may be filled.
+2. Columns (2) &amp; (3) in Table (A) and Table (B) are mandatory in cases where fresh challan are
+required to be issued by the job worker. Otherwise, columns (2) &amp; (3) in Table (A) and Table
+(B) are optional.
+
+3. Columns (7) &amp; (8) in Table (A), Table (B) and Table (C) may not be filled where one-to-one
+correspondence between goods sent for job work and goods received back after job work is
+not possible.
+
+6. Verification
+I hereby solemnly affirm and declare that the information given hereinabove is true and correct to the
+best of my knowledge and belief and nothing has been concealed therefrom.
+
+Place Name of
+Authorised Signatory ………
+Date Designation
+/Status………………… &quot;.
+
+10. In the said rules, after FORM GSTR-8, the following FORMS shall be
+inserted, namely:-
+
+&quot;FORM GSTR-9
+(See rule 80)
+Annual Return
+Pt. I Basic Details
+1 Financial Year
+2 GSTIN
+3A Legal Name
+3B Trade Name (if any)
+Pt. II Details of Outward and inward supplies declared during the financial year
+(Amount in ₹ in all tables)
+
+Nature of Supplies Taxable Value Central
+1 2 3 4 5 6
+4 Details of advances, inward and outward supplies on which tax is payable as declared in returns
+filed during the financial year
+Supplies made to un-registered
+persons (B2C)
+B Supplies made to registered persons (B2B)
+Zero rated supply (Export) on
+payment of tax (except supplies to
+SEZs)
+D Supply to SEZs on payment of tax
+E Deemed Exports
+
+Advances on which tax has been
+paid but invoice has not been issued
+(not covered under (A) to (E) above)
+G Inward supplies on which tax is to be paid on reverse charge basis
+H Sub-total (A to G above)
+I
+Credit Notes issued in respect of
+transactions specified in (B) to (E)
+above (-)
+J
+Debit Notes issued in respect of
+transactions specified in (B) to (E)
+above (+)
+K Supplies / tax declared through Amendments (+)
+L Supplies / tax reduced through Amendments (-)
+M Sub-total (I to L above)
+N Supplies and advances on which tax is to be paid (H + M) above
+Details of Outward supplies on which tax is not payable as declared in returns filed during the
+financial year
+Zero rated supply (Export) without
+payment of tax
+Supply to SEZs without payment of
+Supplies on which tax is to be paid
+by the recipient on reverse charge
+basis
+D Exempted
+E Nil Rated
+F Non-GST supply
+G Sub-total (A to F above)
+H
+Credit Notes issued in respect of
+transactions specified
+in A to F above (-)
+I
+Debit Notes issued in respect of
+transactions specified
+in A to F above (+)
+J Supplies declared through Amendments (+)
+K Supplies reduced through Amendments (-)
+L Sub-Total (H to K above)
+M
+Turnover on which tax is not to be
+paid (G + L above)
+N
+Total Turnover (including advances)
+(4N + 5M - 4G above)
+Pt. III Details of ITC as declared in returns filed during the financial year
+
+Description Type Central
+
+1 2 3 4 5 6
+6 Details of ITC availed as declared in returns filed during the financial year
+A Total amount of input tax credit availed through FORM GSTR-3B (sum total of Table 4A of FORM GSTR-3B) &lt;Auto&gt; &lt;Auto&gt; &lt;Auto&gt; &lt;Auto&gt;
+Inward supplies (other than imports
+and inward supplies liable to reverse
+charge but includes services received
+from SEZs)
+Inward supplies received from
+unregistered persons liable to reverse
+charge (other than B above) on
+which tax is paid &amp; ITC availed
+Inward supplies received from
+registered persons liable to reverse
+charge (other than B above) on
+which tax is paid and ITC availed
+
+Import of goods (including supplies
+from SEZs)
+F Import of services (excluding inward supplies from SEZs)
+G Input Tax credit received from ISD
+H Amount of ITC reclaimed (other than B above) under the provisions of the Act
+I Sub-total (B to H above)
+J Difference (I - A above)
+K
+Transition Credit through TRAN-I (including revisions if
+any)
+L Transition Credit through TRAN-II
+M Any other ITC availed but not specified above
+N Sub-total (K to M above)
+O Total ITC availed (I + N above)
+7 Details of ITC Reversed and Ineligible ITC as declared in returns filed during the financial year
+A As per Rule 37
+B As per Rule 39
+C As per Rule 42
+D As per Rule 43
+E As per section 17(5)
+F Reversal of TRAN-I credit
+G Reversal of TRAN-II credit
+H Other reversals (pl. specify)
+I Total ITC Reversed (A to H above)
+J Net ITC Available for Utilization (6O - 7I)
+8 Other ITC related information
+A ITC as per GSTR-2A (Table 3 &amp; 5 thereof) &lt;Auto&gt; &lt;Auto&gt; &lt;Auto&gt; &lt;Auto&gt;
+B ITC as per sum total of 6(B) and 6(H) above &lt;Auto&gt;
+
+ITC on inward supplies (other than imports and inward
+supplies liable to reverse charge but includes services
+received from SEZs) received during 2017-18 but availed
+during April to September, 2018
+D Difference [A-(B+C)]
+E ITC available but not availed (out of D)
+F ITC available but ineligible (out of D)
+IGST paid on import of goods (including supplies from
+SEZ)
+H
+IGST credit availed on import of goods (as per 6(E)
+above) &lt;Auto&gt;
+I Difference (G-H)
+J
+ITC available but not availed on import of goods (Equal
+to I)
+K
+Total ITC to be lapsed in current financial year
+(E + F + J) &lt;Auto&gt; &lt;Auto&gt; &lt;Auto&gt; &lt;Auto&gt;
+Pt. IV Details of tax paid as declared in returns filed during the financial year
+
+Description
+
+Tax Payable Paid through cash Paid through ITC
+Central
+1 2 3 4 5 6 7
+Late fee
+Penalty
+Other
+Pt. V Particulars of the transactions for the previous FY declared in returns of April to September of current
+FY or upto date of filing of annual return of previous FY whichever is earlier
+
+Description Taxable Value Central
+1 2 3 4 5 6
+Supplies / tax declared through
+Amendments (+) (net of debit notes)
+Supplies / tax reduced through
+Reversal of ITC availed during
+previous financial year
+ITC availed for the previous
+financial year
+14 Differential tax paid on account of declaration in 10 &amp; 11 above
+1 2 3
+
+Pt. VI Other Information
+15 Particulars of Demands and Refunds
+
+Details Central
+Integrated Tax Cess Interest Penalty Late Fee
+/ Others
+1 2 3 4 5
+claimed
+sanctioned
+Rejected
+Pending
+demand of
+taxes
+taxes paid
+in respect
+of E
+demands
+pending
+out of E
+16 Information on supplies received from composition taxpayers, deemed supply under section 143 and goods sent on approval basis
+
+Details Taxable Value Central
+1 2 3 4 5 6
+Supplies received from Composition
+taxpayers
+B Deemed supply under Section 143
+Goods sent on approval basis but not
+returned
+17 HSN Wise Summary of outward supplies
+HSN
+Code
+UQC Total
+Quantity
+Taxable
+Rate of Tax Central
+1 2 3 4 5 6 7 8 9
+
+18 HSN Wise Summary of Inward supplies
+HSN
+Code
+UQC Total
+Quantity
+Taxable
+Rate of Tax Central
+Tax Cess
+1 2 3 4 5 6 7 8 9
+
+19 Late fee payable and paid
+1 2 3
+A Central Tax
+B State Tax
+
+Verification:
+I hereby solemnly affirm and declare that the information given herein above is true and
+correct to the best of my knowledge and belief and nothing has been concealed there from
+and in case of any reduction in output tax liability the benefit thereof has been/will be passed
+on to the recipient of supply.
+Place Name of Authorised
+Signatory
+Date Designation / Status
+
+Instructions: –
+1. Terms used:
+a. GSTIN: Goods and Services Tax Identification Number
+b. UQC: Unit Quantity Code
+c. HSN: Harmonized System of Nomenclature Code
+
+2. The details for the period between July 2017 to March 2018 are to be provided in this
+return.
+
+3. Part II consists of the details of all outward supplies &amp; advances received during the
+financial year for which the annual return is filed. The details filled in Part II is a
+consolidation of all the supplies declared by the taxpayer in the returns filed during the
+financial year. The instructions to fill Part II are as follows:
+
+4A Aggregate value of supplies made to consumers and unregistered persons on
+which tax has been paid shall be declared here. These will include details of
+supplies made through E-Commerce operators and are to be declared as net of
+credit notes or debit notes issued in this regard. Table 5, Table 7 along with
+respective amendments in Table 9 and Table 10 of FORM GSTR-1 may be
+used for filling up these details.
+4B Aggregate value of supplies made to registered persons (including supplies
+made to UINs) on which tax has been paid shall be declared here. These will
+include supplies made through E-Commerce operators but shall not include
+supplies on which tax is to be paid by the recipient on reverse charge basis.
+Details of debit and credit notes are to be mentioned separately. Table 4A and
+Table 4C of FORM GSTR-1 may be used for filling up these details.
+4C Aggregate value of exports (except supplies to SEZs) on which tax has been
+paid shall be declared here. Table 6A of FORM GSTR-1 may be used for
+4D Aggregate value of supplies to SEZs on which tax has been paid shall be
+declared here. Table 6B of GSTR-1 may be used for filling up these details.
+4E Aggregate value of supplies in the nature of deemed exports on which tax has
+been paid shall be declared here. Table 6C of FORM GSTR-1 may be used for
+4F Details of all unadjusted advances i.e. advance has been received and tax has
+been paid but invoice has not been issued in the current year shall be declared
+here. Table 11A of FORM GSTR-1 may be used for filling up these details.
+4G Aggregate value of all inward supplies (including advances and net of credit
+
+and debit notes) on which tax is to be paid by the recipient (i.e.by the person
+filing the annual return) on reverse charge basis. This shall include supplies
+received from registered persons, unregistered persons on which tax is levied
+on reverse charge basis. This shall also include aggregate value of all import
+of services. Table 3.1(d) of FORM GSTR-3B may be used for filling up these
+4I Aggregate value of credit notes issued in respect of B to B supplies (4B),
+exports (4C), supplies to SEZs (4D) and deemed exports (4E) shall be
+declared here. Table 9B of FORM GSTR-1 may be used for filling up these
+4J Aggregate value of debit notes issued in respect of B to B supplies (4B),
+exports (4C), supplies to SEZs (4D) and deemed exports (4E) shall be
+declared here. Table 9B of FORM GSTR-1 may be used for filling up these
+4K &amp; 4L Details of amendments made to B to B supplies (4B), exports (4C), supplies to
+SEZs (4D) and deemed exports (4E), credit notes (4I), debit notes (4J) and
+refund vouchers shall be declared here. Table 9A and Table 9C of FORM
+GSTR-1 may be used for filling up these details.
+5A Aggregate value of exports (except supplies to SEZs) on which tax has not
+been paid shall be declared here. Table 6A of FORM GSTR-1 may be used for
+5B Aggregate value of supplies to SEZs on which tax has not been paid shall be
+declared here. Table 6B of GSTR-1 may be used for filling up these details.
+5C Aggregate value of supplies made to registered persons on which tax is
+payable by the recipient on reverse charge basis. Details of debit and credit
+notes are to be mentioned separately. Table 4B of FORM GSTR-1 may be
+used for filling up these details.
+5D,5E
+and 5F
+Aggregate value of exempted, Nil Rated and Non-GST supplies shall be
+declared here. Table 8 of FORM GSTR-1 may be used for filling up these
+details. The value of &quot;no supply&quot; shall also be declared here.
+5H Aggregate value of credit notes issued in respect of supplies declared in
+5A,5B,5C, 5D, 5E and 5F shall be declared here. Table 9B of FORM GSTR-1
+5I Aggregate value of debit notes issued in respect of supplies declared in
+5A,5B,5C, 5D, 5E and 5F shall be declared here. Table 9B of FORM GSTR-1
+5J &amp; 5K Details of amendments made to exports (except supplies to SEZs) and supplies
+to SEZs on which tax has not been paid shall be declared here. Table 9A and
+
+Table 9C of FORM GSTR-1 may be used for filling up these details.
+5N Total turnover including the sum of all the supplies (with additional supplies
+and amendments) on which tax is payable and tax is not payable shall be
+declared here. This shall also include amount of advances on which tax is paid
+but invoices have not been issued in the current year. However, this shall not
+include the aggregate value of inward supplies on which tax is paid by the
+recipient (i.e. by the person filing the annual return) on reverse charge basis.
+
+4. Part III consists of the details of all input tax credit availed and reversed in the financial
+year for which the annual return is filed. The instructions to fill Part III are as follows:
+
+6A Total input tax credit availed in Table 4A of FORM GSTR-3B for the
+taxpayer would be auto-populated here.
+6B Aggregate value of input tax credit availed on all inward supplies except those
+on which tax is payable on reverse charge basis but includes supply of services
+received from SEZs shall be declared here. It may be noted that the total ITC
+availed is to be classified as ITC on inputs, capital goods and input services.
+Table 4(A)(5) of FORM GSTR-3B may be used for filling up these details.
+This shall not include ITC which was availed, reversed and then reclaimed in
+the ITC ledger. This is to be declared separately under 6(H) below.
+6C Aggregate value of input tax credit availed on all inward supplies received
+from unregistered persons (other than import of services) on which tax is
+payable on reverse charge basis shall be declared here. It may be noted that the
+total ITC availed is to be classified as ITC on inputs, capital goods and input
+services. Table 4(A)(3) of FORM GSTR-3B may be used for filling up these
+6D Aggregate value of input tax credit availed on all inward supplies received
+from registered persons on which tax is payable on reverse charge basis shall
+be declared here. It may be noted that the total ITC availed is to be classified
+as ITC on inputs, capital goods and input services. Table 4(A)(3) of FORM
+GSTR-3B may be used for filling up these details.
+6E Details of input tax credit availed on import of goods including supply of
+goods received from SEZs shall be declared here. It may be noted that the total
+ITC availed is to be classified as ITC on inputs and capital goods. Table
+4(A)(1) of FORM GSTR-3B may be used for filling up these details.
+6F Details of input tax credit availed on import of services (excluding inward
+supplies from SEZs) shall be declared here. Table 4(A)(2) of FORM GSTR-
+
+3B may be used for filling up these details.
+6G Aggregate value of input tax credit received from input service distributor
+shall be declared here. Table 4(A)(4) of FORM GSTR-3B may be used for
+6H Aggregate value of input tax credit availed, reversed and reclaimed under the
+provisions of the Act shall be declared here.
+6J The difference between the total amount of input tax credit availed through
+FORM GSTR-3B and input tax credit declared in row B to H shall be declared
+here. Ideally, this amount should be zero.
+6K Details of transition credit received in the electronic credit ledger on filing of
+FORM GST TRAN-I including revision of TRAN-I (whether upwards or
+downwards), if any shall be declared here.
+6L Details of transition credit received in the electronic credit ledger after filing
+of FORM GST TRAN-II shall be declared here.
+6M Details of ITC availed but not covered in any of heads specified under 6B to
+6L above shall be declared here. Details of ITC availed through FORM ITC01 and FORM ITC-02 in the financial year shall be declared here.
+7A, 7B,
+7C, 7D,
+7E, 7F,
+7G and
+7H
+Details of input tax credit reversed due to ineligibility or reversals required
+under rule 37, 39,42 and 43 of the CGST Rules, 2017 shall be declared here.
+This column should also contain details of any input tax credit reversed under
+section 17(5) of the CGST Act, 2017 and details of ineligible transition credit
+claimed under FORM GST TRAN-I or FORM GST TRAN-II and then
+subsequently reversed. Table 4(B) of FORM GSTR-3B may be used for filling
+up these details. Any ITC reversed through FORM ITC -03 shall be declared
+in 7H.
+8A The total credit available for inwards supplies (other than imports and inwards
+supplies liable to reverse charge but includes services received from SEZs)
+received during 2017-18 and reflected in FORM GSTR-2A (table 3 &amp; 5 only)
+shall be auto-populated in this table. This would be the aggregate of all the
+input tax credit that has been declared by the corresponding suppliers in their
+FORM GSTR-I.
+8B The input tax credit as declared in Table 6B and 6H shall be auto-populated
+here.
+8C Aggregate value of input tax credit availed on all inward supplies (except
+those on which tax is payable on reverse charge basis but includes supply of
+services received from SEZs) received during July 2017 to March 2018 but
+credit on which was availed between April to September 2018 shall be
+declared here. Table 4(A)(5) of FORM GSTR-3B may be used for filling up
+these details.
+
+8E &amp; 8F Aggregate value of the input tax credit which was available in FORM GSTR2A (table 3 &amp; 5 only) but not availed in any of the FORM GSTR-3B returns
+shall be declared here. The credit shall be classified as credit which was
+available and not availed or the credit was not availed as the same was
+ineligible. The sum total of both the rows should be equal to difference in 8D.
+8G Aggregate value of IGST paid at the time of imports (including imports from
+SEZs) during the financial year shall be declared here.
+8H The input tax credit as declared in Table 6E shall be auto-populated here.
+8K The total input tax credit which shall lapse for the current financial year shall
+be computed in this row.
+
+5. Part IV is the actual tax paid during the financial year. Payment of tax under Table 6.1 of
+FORM GSTR-3B may be used for filling up these details.
+6. Part V consists of particulars of transactions for the previous financial year but declared
+in the returns of April to September of current FY or date of filing of Annual Return for
+previous financial year (for example in the annual return for the FY 2017-18, the
+transactions declared in April to September 2018 for the FY 2017-18 shall be declared),
+whichever is earlier. The instructions to fill Part V are as follows:
+
+10 &amp; 11 Details of additions or amendments to any of the supplies already declared in
+the returns of the previous financial year but such amendments were furnished
+in Table 9A, Table 9B and Table 9C of FORM GSTR-1 of April to September
+of the current financial year or date of filing of Annual Return for the previous
+financial year, whichever is earlier shall be declared here.
+12 Aggregate value of reversal of ITC which was availed in the previous
+financial year but reversed in returns filed for the months of April to
+September of the current financial year or date of filing of Annual Return for
+previous financial year , whichever is earlier shall be declared here. Table
+4(B) of FORM GSTR-3B may be used for filling up these details.
+13 Details of ITC for goods or services received in the previous financial year but
+ITC for the same was availed in returns filed for the months of April to
+September of the current financial year or date of filing of Annual Return for
+the previous financial year whichever is earlier shall be declared here. Table
+4(A) of FORM GSTR-3B may be used for filling up these details.
+
+7. Part VI consists of details of other information. The instructions to fill Part VI are as
+follows:
+
+15A,
+15B,
+15C and
+15D
+Aggregate value of refunds claimed, sanctioned, rejected and pending for
+processing shall be declared here. Refund claimed will be the aggregate value
+of all the refund claims filed in the financial year and will include refunds
+which have been sanctioned, rejected or are pending for processing. Refund
+sanctioned means the aggregate value of all refund sanction orders. Refund
+pending will be the aggregate amount in all refund application for which
+acknowledgement has been received and will exclude provisional refunds
+received. These will not include details of non-GST refund claims.
+15E, 15F
+and 15G
+Aggregate value of demands of taxes for which an order confirming the
+demand has been issued by the adjudicating authority shall be declared here.
+Aggregate value of taxes paid out of the total value of confirmed demand as
+declared in 15E above shall be declared here. Aggregate value of demands
+pending recovery out of 15E above shall be declared here.
+16A Aggregate value of supplies received from composition taxpayers shall be
+declared here. Table 5 of FORM GSTR-3B may be used for filling up these
+16B Aggregate value of all deemed supplies from the principal to the job-worker in
+terms of sub-section (3) and sub-section (4) of Section 143 of the CGST Act
+shall be declared here.
+16C Aggregate value of all deemed supplies for goods which were sent on
+approval basis but were not returned to the principal supplier within one
+eighty days of such supply shall be declared here.
+17 &amp; 18 Summary of supplies effected and received against a particular HSN code to
+be reported only in this table. It will be optional for taxpayers having annual
+turnover upto ₹ 1.50 Cr. It will be mandatory to report HSN code at two digits
+level for taxpayers having annual turnover in the preceding year above ₹ 1.50
+Cr but upto ₹ 5.00 Cr and at four digits&#x27; level for taxpayers having annual
+turnover above ₹ 5.00 Cr. UQC details to be furnished only for supply of
+goods. Quantity is to be reported net of returns. Table 12 of FORM GSTR1 may be used for filling up details in Table 17.
+19 Late fee will be payable if annual return is filed after the due date.
+
+FORM GSTR-9A
+(See rule 80)
+Annual Return (For Composition Taxpayer)
+Pt. I Basic Details
+1 Financial Year
+2 GSTIN
+3A Legal Name &lt;Auto&gt;
+3B Trade Name (if any) &lt;Auto&gt;
+Period of composition scheme during the year
+(From ---- To ----)
+5 Aggregate Turnover of Previous Financial Year
+(Amount in ₹ in all tables)
+Pt. II Details of outward and inward supplies declared in returns filed during the financial year
+
+Description Turnover Rate of
+Central
+State / UT
+1 2 3 4 5 6 7
+6 Details of Outward supplies on which tax is payable as declared in returns filed during the financial year
+A Taxable
+B Exempted, Nil-rated
+C Total
+7 Details of inward supplies on which tax is payable on reverse charge basis (net of debit/credit notes) declared in returns filed during the financial year
+
+Description Taxable
+Central Tax State Tax /
+1 2 3 4 5 6
+Inward supplies liable
+to reverse charge
+received from
+registered persons
+
+Inward supplies liable
+to reverse charge
+received from
+unregistered persons
+
+C Import of services
+D Net Tax Payable on (A), (B) and (C) above
+8 Details of other inward supplies as declared in returns filed during the financial year
+Inward supplies from
+registered persons
+(other than 7A above)
+B Import of Goods
+Pt. III Details of tax paid as declared in returns filed during the financial year
+9 Description Total tax payable Paid
+1 2 3
+
+Late fee
+Penalty
+Pt. IV Particulars of the transactions for the previous FY declared in returns of April to September of current
+FY or upto date of filing of annual return of previous FY whichever is earlier
+
+Description Turnover Central
+1 2 3 4 5 6
+Supplies / tax (outward) declared
+through Amendments (+) (net of
+debit notes)
+Inward supplies liable to reverse
+charge declared through
+Amendments (+) (net of debit notes)
+Supplies / tax (outward) reduced
+through
+
+Inward supplies liable to reverse
+charge reduced through
+
+14 Differential tax paid on account of declaration made in 10, 11, 12 &amp; 13 above
+1 2 3
+Pt. V Other Information
+15 Particulars of Demands and Refunds
+
+Description Central
+Cess Interest Penalty Late Fee
+/ Others
+
+1 2 3 4 5 6 7 8
+claimed
+sanctioned
+Rejected
+Pending
+demand of
+taxes
+
+Total taxes
+paid in
+respect of E
+
+demands
+pending out
+of E above
+16 Details of credit reversed or availed
+
+Description Central
+
+1 2 3 4 5
+Credit reversed on opting in the composition
+scheme (-)
+Credit availed on opting out of the composition
+scheme (+)
+17 Late fee payable and paid
+1 2 3
+A Central Tax
+B State Tax
+
+Verification:
+I hereby solemnly affirm and declare that the information given herein above is true and correct to the
+best of my knowledge and belief and nothing has been concealed there from and in case of any
+reduction in output tax liability the benefit thereof has been/will be passed on to the recipient of
+supply.
+
+Place Signature
+Name of Authorised Signatory
+Date
+Designation / Status
+
+Instructions: –
+1. The details for the period between July 2017 to March 2018 shall be provided in this
+return.
+
+2. Part I consists of basic details of taxpayer. The instructions to fill Part I are as follows :
+
+5 Aggregate turnover for the previous financial year is the turnover of the
+financial year previous to the year for which the return is being filed. For
+example for the annual return for FY 2017-18, the aggregate turnover of FY
+2016-17 shall be entered into this table. It is the sum total of turnover of all
+taxpayers registered on the same PAN.
+
+3. Part II consists of the details of all outward and inward supplies in the financial year for
+which the annual return is filed. The instructions to fill Part II are as follows:
+
+6A Aggregate value of all outward supplies net of debit notes / credit notes, net of
+advances and net of goods returned for the entire financial year shall be
+declared here. Table 6 and Table 7 of FORM GSTR-4 may be used for filling
+up these details.
+6B Aggregate value of exempted, Nil Rated and Non-GST supplies shall be
+declared here.
+7A Aggregate value of all inward supplies received from registered persons on
+which tax is payable on reverse charge basis shall be declared here. Table 4B,
+Table 5 and Table 8A of FORM GSTR-4 may be used for filling up these
+7B Aggregate value of all inward supplies received from unregistered persons
+(other than import of services) on which tax is payable on reverse charge basis
+shall be declared here. Table 4C, Table 5 and Table 8A of FORM GSTR-4
+7C Aggregate value of all services imported during the financial year shall be
+declared here. Table 4D and Table 5 of FORM GSTR-4 may be used for
+8A Aggregate value of all inward supplies received from registered persons on
+which tax is payable by the supplier shall be declared here. Table 4A and
+Table 5 of FORM GSTR-4 may be used for filling up these details.
+8B Aggregate value of all goods imported during the financial year shall be
+
+declared here.
+
+4. Part IV consists of the details of amendments made for the supplies of the previous
+financial year in the returns of April to September of the current FY or date of filing of
+Annual Return for previous financial year (for example in the annual return for the FY
+2017-18, the transactions declared in April to September 2018 for the FY 2017-18 shall
+be declared),whichever is earlier. The instructions to fill Part V are as follows:
+
+10,11,12,13
+and 14
+Details of additions or amendments to any of the supplies already declared in
+the returns of the previous financial year but such amendments were
+furnished in Table 5 (relating to inward supplies) or Table 7 (relating to
+outward supplies) of FORM GSTR- 4 of April to September of the current
+financial year or upto the date of filing of Annual Return for the previous
+financial year, whichever is earlier shall be declared here.
+
+5. Part V consists of details of other information. The instruction to fill Part V are as
+follows:
+
+15A,
+15B, 15C
+and 15D
+Aggregate value of refunds claimed, sanctioned, rejected and pending for
+processing shall be declared here. Refund claimed will be the aggregate value
+of all the refund claims filed in the financial year and will include refunds
+which have been sanctioned, rejected or are pending for processing. Refund
+sanctioned means the aggregate value of all refund sanction orders. Refund
+pending will be the aggregate amount in all refund application for which
+acknowledgement has been received and will exclude provisional refunds
+received. These will not include details of non-GST refund claims.
+15E, 15F
+and 15G
+Aggregate value of demands of taxes for which an order confirming the
+demand has been issued by the adjudicating authority has been issued shall be
+declared here. Aggregate value of taxes paid out of the total value of
+confirmed demand in 15E above shall be declared here. Aggregate value of
+demands pending recovery out of 15E above shall be declared here.
+16A Aggregate value of all credit reversed when a person opts to pay tax under the
+composition scheme shall be declared here. The details furnished in FORM
+ITC-03 may be used for filling up these details.
+16B Aggregate value of all the credit availed when a registered person opts out of
+the composition scheme shall be declared here. The details furnished in
+
+FORM ITC-01 may be used for filling up these details.
+17 Late fee will be payable if annual return is filed after the due date.&quot;;
+
+11. In the said rules, in FORM GST EWB-01, in the Notes, in serial
+number 7, in the Table, against Code 4 in the first column, for the letters
+and word &quot;SKD or CKD&quot; in the second column, the letters and words
+&quot;SKD or CKD or supply in batches or lots&quot; shall be substituted.
+
+[F. No. 349/58/2017-GST (Pt.)]
+
+(Dr. Sreeparvathy S.L)
+Under Secretary to the Government of India
+Note:- The principal rules were published in the Gazette of India, Extraordinary, Part II,
+Section 3, Sub-section (i) vide notification No. 3/2017-Central Tax, dated the 19th June,
+2017, published vide number G.S.R 610 (E), dated the 19th June, 2017 and last amended
+vide notification No. 29/2018-Central Tax, dated the 6th July, 2018, published vide number
+G.S.R 611 (E), dated the 6th July, 2018.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>9/9</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1000759" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1000759</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 10:48:49.274451+00:00</dd><dt>First collected</dt><dd>2026-12-15 10:48:47.395672+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>23</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li><li>removed 70 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-916.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td>23 Oct 2017</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

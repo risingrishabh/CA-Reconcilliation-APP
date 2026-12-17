@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 80/2026 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html">Laws</a><a href="updates-domain-income_tax.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html" class=on>Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-income_tax.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 80/2026</h1>
+      <p><span class="dom d-income_tax">Income Tax</span> 
+      13-Jul-2026 CBDT has issued Notification No. 80/2026 [F. No. 275/19/2026-IT(B)], notifying that specified payments such as interest, dividends, professional fees, commission, brokerage, and other financial service-related income received by eligible IFSC Units shall be exempt from TDS under the Inco</p>
+      <p class="small muted">10 Jul 2026
+      
+      &middot; version 1 collected 16 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>cbdt-notification-80-2026</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-high">High impact (estimated)</span> <span class="small muted">changes tax, a rate or a due date</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/Notification-80-2026.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.98 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 80/2026) issued by the Central Board of Direct Taxes (CBDT) concerns section(s) 2(q), 2(zc), 3(ii), 400(1), 147 of the Income-tax Act. S.O. 3743(E).— using powers under section 400(1) read with section 147 of the Income-tax Act, 2025(30 of 2025) (called the Act), the Central Government hereby notiﬁes that no deduction of tax shall be made under the provisions of the Act as speciﬁed in column (ii) such statement-cum-declaration shall be furnished and veriﬁed in the manner prescribed in the Form, for each tax year out of twenty consecutive tax years for which the payee opts for claiming deduction under section 147 of the Act. It is effective from 01 April 2026.</p>
+        <h3>Key points</h3><ul><li>S.O. 3743(E).— using powers under section 400(1) read with section 147 of the Income-tax Act, 2025(30 of 2025) (called the Act), the Central Government hereby notiﬁes that no deduction of tax shall be made under the provisions of the Act as speciﬁed in column</li><li>(ii) such statement-cum-declaration shall be furnished and veriﬁed in the manner prescribed in the Form, for each tax year out of twenty consecutive tax years for which the payee opts for claiming deduction under section 147 of the Act.</li><li>The above relaxation shall be available to the payee only during the twenty consecutive tax years as declared by the payee in the Form for which deduction under section 147 is being opted and the payer shall be liable to deduct tax on payments as referred above for any other year.</li><li>I ..................(name of the declarant) having Permanent Account Number ............in capacity as ............. of ..............(name of the payee), do hereby declare that the above-mentioned Unit is engaged in the business of ………………. and is eligible for deduction under section 147 of the Income-tax Act, 2025 (30 of 2025).</li><li>(name of the payee) do hereby certify that all the particulars furnished above are correct and complete.</li></ul><h3>Conditions</h3><ul><li>Of regulation 2 of the International Financial Services Centres Authority (Capital Market Intermediaries) Regulations, 2021 and the provisions of regulations 3, 5, 6 and 7 of the regulations shall apply to the International Financial Services Centre Unit speciﬁed against serial number 10 under column (2) of the above table subject to registration of such credit rating agencies by the International Financial Services Centres Authority;</li><li>(e) &quot;debenture trustee&quot; shall have the same meaning as assigned to it in clause (m) of sub-regulation (1) of regulation 2 of the International Financial Services Centres Authority (Capital Market Intermediaries) Regulations, 2021 and the provisions of regulations 3, 5, 6 and 7 of the regulations shall apply to the International Financial Services Centre Unit speciﬁed against serial number 12 under column (2) of the above table subject to registration of such debenture trustee by the International Financial Services Centres Authority;</li><li>The above provisions are subject to the following conditions, namely:-</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd></dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 0.95)</span></dd><dt>Number</dt><dd>Notification No. 80/2026</dd><dt>Issuing authority</dt><dd>Central Board of Direct Taxes (CBDT)</dd><dt>Published / enacted</dt><dd>10 Jul 2026</dd><dt>Effective</dt><dd>01 Apr 2026</dd><dt>Related law</dt><dd>Income-tax Act, 2025 / Rules, 2026</dd><dt>Sections</dt><dd><span class="chip">2(q)</span> <span class="chip">2(zc)</span> <span class="chip">3(ii)</span> <span class="chip">400(1)</span> <span class="chip">147</span> <span class="chip">393(2)</span> <span class="chip">393</span> <span class="chip">393(1)</span> <span class="chip">2</span> <span class="chip">2(61)</span> <span class="chip">147(5)(b)</span> <span class="chip">397(3)(b)</span> <span class="chip">23(1)(a)</span> <span class="chip">265</span></dd><dt>Rules</dt><dd><span class="chip">219</span></dd><dt>Acts</dt><dd><span class="chip">Income-tax Act, 2025</span></dd><dt>Categories</dt><dd><span class="chip cat">assessment_and_reassessment</span> <span class="chip cat">procedure_and_administration</span> <span class="chip cat">business_and_profession</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="chip">Form 1</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/Notification-80-2026.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 14,276 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>8 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(ii)]
+MINISTRY OF FINANCE
+(Department of Revenue)
+(CENTRAL BOARD OF DIRECT TAXES)
+NOTIFICATION
+New Delhi, the 10th July, 2026
+S.O. 3743(E).— In exercise of the powers conferred by section 400(1) read with section 147 of the
+Income-tax Act, 2025(30 of 2025) (hereinafter referred to as the said Act), the Central Government hereby
+notiﬁes that no deduction of tax shall be made under the provisions of the said Act as speciﬁed in column
+(4) of the Table below in respect of the payments, as speciﬁed in column (3) of the said Table, made by any
+payer to a person being a Unit of International Financial Services Centre, (hereinafter referred as the payee),
+as speciﬁed in column (2) of the said Table:-
+List of payments receivable by a Unit of International Financial Services Centre (IFSC)
+TABLE
+Sl.
+No.
+International
+Financial Services Centre (IFSC
+Unit) (Payee)
+Nature of
+receipt
+Relevant TDS provisions
+as per Income- tax Act, 2025
+(1) (2) (3) (4)
+1. Banking Unit Interest income on
+Section 393(2) [Table:
+S.No. 17]
+Professional fees Section 393 (1) [Table: S.
+Referral fees Section 393 (1) [Table:
+Brokerage income Section 393 (1) [Table:
+
+2. IFSC Insurance
+Intermediary office
+Insurance commission Section 393(1)[Table: S.No.
+1(i)]
+3. Finance Company Interest income on
+Section 393(1)[Table: S.No.
+5(ii)&amp;5(iii)]/Section 393(2) [Table:
+S.No. 17]
+Dividend income Section 393 (1) [Table: S.
+4. Finance Unit Interest income on
+Section 393(1)[Table: S.No. 5(ii) &amp;5(iii)]
+/ Section 393(2) [Table: S.No. 17]
+Dividend income Section 393 (1) [Table: S.
+5. Fund
+Management entity
+Professional fee Section 393 (1) [Table: S.
+6. Broker Dealer Dividend Section 393 (1) [Table: S.
+7. Investment
+advisor
+Investment advisory
+fee
+Section 393 (1) [Table: S.
+8. Registered
+Distributor
+Distribution fee and
+Commission fee
+9. Custodian Professional fee Section 393 (1) [Table: S.
+Commission fee Section 393 (1) [Table:
+10. Credit rating
+agency
+Credit rating fee Section 393 (1) [Table: S.
+11. Investment
+banker
+Investment banker fee Section 393 (1) [Table: S.
+12. Debenture
+trustee
+Trusteeship fee Section 393 (1) [Table: S.
+13. International Trade
+Finance Service or &quot;ITFS&quot;
+Commission income Section 393 (1) [Table:
+14. FinTech Entity Technical
+fee/Professional fee
+Section 393 (1) [Table: S.
+Commission income Section 393 (1) [Table:
+
+2. (1) For the purposes of this notification,–
+(a) &quot;Banking Unit&quot; shall have the same meaning as assigned to it in clause (c) of sub-regulation (1) of
+regulation 2 of the International Financial Services Centres Authority (Banking) Regulations, 2020;
+
+10 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(ii)]
+(b) &quot;broker dealer&quot; shall have the same meaning as assigned to it in clause (g) of sub-regulation (1) of
+regulation 2 of the International Financial Services Centres Authority (Capital Market Intermediaries)
+Regulations, 2021 and the provisions of regulations 3, 5, 6 and 7 of the said regulations shall apply to the
+International Financial Services Centre Unit speciﬁed against serial number 6 under column (2) of the said
+(c) &quot;credit rating agency&quot; shall have the same meaning as assigned to it in clause (j) of sub-regulation
+(1) of regulation 2 of the International Financial Services Centres Authority (Capital Market Intermediaries)
+Regulations, 2021 and the provisions of regulations 3, 5, 6 and 7 of the said regulations shall apply to the
+International Financial Services Centre Unit speciﬁed against serial number 10 under column (2) of the above
+table subject to registration of such credit rating agencies by the International Financial Services Centres
+Authority;
+(d) &quot;custodian&quot; shall have the same meaning as assigned to it in clause (l) of sub-regulation (1) of
+regulation 2 of the International Financial Services Centres Authority (Capital Market Intermediaries)
+Regulations, 2021 and the provisions of regulations 3, 5, 6 and 7 of the said regulations shall apply to the
+International Financial Services Centre Unit speciﬁed against serial number 9 under column (2) of the said
+(e) &quot;debenture trustee&quot; shall have the same meaning as assigned to it in clause (m) of sub-regulation (1)
+of regulation 2 of the International Financial Services Centres Authority (Capital Market Intermediaries)
+Regulations, 2021 and the provisions of regulations 3, 5, 6 and 7 of the said regulations shall apply to the
+International Financial Services Centre Unit speciﬁed against serial number 12 under column (2) of the above
+table subject to registration of such debenture trustee by the International Financial Services Centres
+Authority;
+(f) &quot;Finance Company&quot; shall have the same meaning as assigned to it in clause € of sub-regulation (1)
+of regulation 2 of the International Financial Services Centres Authority (Finance Company) Regulations,
+2021;
+(g) &quot;Finance Unit&quot; shall have the same meaning as assigned to it in clause (f) of sub-regulation (1) of
+regulation 2 of the International Financial Services Centres Authority (Finance Company) Regulations, 2021;
+(h) &quot;FinTech Entity&quot; shall have the same meaning as assigned to it in sub-paragraph (i) of paragraph 2
+of the International Financial Services Centres Authority&#x27;s Circular No. 521/IFSCA/FinTech/FE
+Framework/2022-23, dated the 27th April, 2022 and paragraph 12 of the said circular shall apply to the
+International Financial Services Centre Unit speciﬁed, against serial number 14 under column (2) of the said table;
+(i) &quot;fund management entity&quot; shall have the same meaning as assigned to it in clause (p) of subregulation (1) of regulation 2 of the International Financial Services Centres Authority (Fund Management)
+Regulations, 2022 and the provisions of regulations 3, 4 and 5 of the said regulations shall apply to the
+International Financial Services Centre Unit speciﬁed against serial number 5 under column (2) of the said
+(j) &quot;IFSC insurance intermediary oﬃce&quot; shall have the same meaning as assigned to it in clause (s) of
+sub-regulation (1) of regulation 3 of the International Financial Services Centres Authority (Insurance
+Intermediary) Regulations, 2021;
+(k) &quot;International Financial Services Centre&quot; shall have the same meaning as assigned to it in clause (q)
+of section 2 of the Special Economic Zones Act, 2005 (28 of 2005);
+
+(l) &quot;International Trade Finance Service&quot; or &quot;ITFS&quot; shall have the same meaning as assigned to it in
+sub-paragraph (iii) of paragraph 2(B) of the International Financial Services Centres Authority&#x27;s Circular
+No. 388/IFSCA/ITFS platform/2021-22, dated the 9th July, 2021 and paragraph 2€ of the said circular shall
+apply to the International Financial Services Centre Unit speciﬁed against serial number 13 under column (2)
+of the said table;
+(m) &quot;investment adviser&quot; shall have the same meaning as assigned to it in clause (t) of sub-regulation (1)
+of regulation 2 of the International Financial Services Centres Authority (Capital Market Intermediaries)
+Regulations, 2021 (except the persons covered under proviso to clause (f) of sub-regulation (1) of regulation
+3), and the provisions of regulations 3, 5, 6 and 7 of the said regulations shall apply to the International
+Financial Services Centre Unit specified against serial number 7 under column (2) of the said table;
+(n) &quot;investment banker&quot; shall have the same meaning as assigned to it in clause (u) of sub-regulation (1)
+of regulation 2 of the International Financial Services Centres Authority (Capital Market Intermediaries)
+Regulations, 2021 and the provisions of regulations 3, 5, 6 and 7 of the said regulations shall apply to the
+International Financial Services Centre Unit speciﬁed against serial number 11 under column (2) of the said
+(o) &quot;registered distributor&quot; shall have the same meaning as assigned to it in clause (dda) of sub-regulation
+(1) of regulation 2 of the International Financial Services Centres Authority (Capital Market Intermediaries)
+Regulations, 2021 and the provisions of regulations 3, 5, 6 and 7 of the said regulations shall apply to the
+International Financial Services Centre Unit speciﬁed against serial number 8 under column (2) of the said
+(p) &quot;Unit&quot; shall have the same meaning as assigned to it in clause (zc) of section 2 of the Special
+Economic Zones Act, 2005 (28 of 2005);
+(q) the &quot;payee&quot; under all circumstances shall remain an International Financial Services Centre Unit
+within the meaning under section 2(61) and section 147(5)(b) of the said Act;
+(r) the services qualifying under this notiﬁcation shall be the ﬁnancial services under the International
+Financial Services Centres Authority (Banking) Regulations, 2020 or the International Financial Services
+Centres Authority (Insurance Intermediary) Regulations, 2021 or the International Financial Services Centres
+Authority (Finance Company) Regulations, 2021 or the International Financial Services Centres Authority
+(Capital Market Intermediaries) Regulations, 2021 or the International Financial Services Centres Authority
+(Fund Management) Regulations, 2022 or the International Financial Services Centres Authority&#x27;s
+Circular, dated the 9th July, 2021 or the International Financial Services Centres Authority&#x27;s Circular, dated
+the 27th April, 2022;
+(s) the International Financial Services Centre Unit shall be registered under relevant regulation or
+circular of International Financial Services Centres Authority.
+(2) The above provisions are subject to the following conditions, namely:-
+(a) The payee shall –
+(i) furnish a statement-cum-declaration in Form No.1(N) annexed to this notification
+(hereinafter referred to as the said Form) to the payer giving details of the twenty consecutive
+tax years for which the payee opts for claiming deduction under section 147 of the said Act;
+and
+
+12 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(ii)]
+(ii) such statement-cum-declaration shall be furnished and veriﬁed in the manner prescribed in
+the said Form, for each tax year out of twenty consecutive tax years for which the payee opts
+for claiming deduction under section 147 of the said Act.
+(b) The payer shall –
+(i) not deduct tax on payment made or credited to payee after the date of receipt of copy of
+statement- cum- declaration in the said Form from the payee; and
+(ii) also furnish the particulars of all the payments made to payee on which tax has not been
+deducted in pursuance of this notiﬁcation in the statement of deduction of tax referred to in
+section 397(3)(b) of the said Act read with rule 219 of the Income-tax Rules, 2026.
+(3) The above relaxation shall be available to the payee only during the said twenty consecutive tax
+years as declared by the payee in the said Form for which deduction under section 147 is being opted and the
+payer shall be liable to deduct tax on payments as referred above for any other year.
+3. The Principal Director General of Income-tax (Systems) or the Director General of Income-tax
+(Systems), as the case may be, shall lay down procedures, formats and standards for ensuring secure capture
+and transmission of data and uploading of documents and they shall also be responsible for evolving and
+implementing appropriate security, archival and retrieval policies.
+4. This notiﬁcation shall be deemed to have come into force on the 1st day of April, 2026.
+
+FORM No. 1(N)
+Statement-cum-declaration to be furnished by a Unit of International Financial Services Centre
+(payee) to the payer
+PART-A
+1. Name (refer Note 1)
+2. PAN
+3. Name of the unit located in IFSC (refer Note 1)
+4. Address of the unit located in IFSC (refer Note 2)
+5. Contact number Country
+Code
+Number
+6. Email ID
+7. Tax year YYYY-YY
+PART-B
+8. For the purposes of determining &quot;relevant tax year&quot;, the details of permission or registration
+obtained
+(i) Permission or Registration
+Obtained under
+
+(select one)
+(a) section 23(1)(a) of the Banking Regulation Act, 1949 (10 of
+1949); or
+(b) the Securities and Exchange Board of India Act, 1992 (15 of
+1992); or
+(c) the International Financial Services Centre Authority Act,
+2019 (50 of 2019); or
+(d) any other relevant law as mentioned in section 147 of the
+Income-tax Act, 2025 (30 of 2025).
+(ii) Authority
+
+(iii) Date dd/mm/yyyy
+(iv) Reference number
+9. Period for which the deduction is opted to be claimed:
+(i) From tax year :
+(ii) To Tax year :
+10. Initial tax year for which deduction
+was claimed
+YYYY-YY
+
+Statement-cum-Declaration
+I ..................(name of the declarant) having Permanent Account Number ............in capacity as ............. of
+..............(name of the payee), do hereby declare that the above-mentioned Unit is engaged in the business of
+………………. and is eligible for deduction under section 147 of the Income-tax Act, 2025 (30 of 2025).
+I further declare that the above-mentioned International Financial Services Centre Unit has opted to claim
+the said deduction for the period from the tax year………..to the tax year………
+I further declare that the above mentioned Unit continues to be a unit working in International Financial
+Services Centre and continues to be engaged in the business of ............ during the tax year .................. in
+which this statement-cum- declaration is being submitted.
+Verification
+I...................... in capacity as.......... of.................... (name of the payee) do hereby certify that all the
+particulars furnished above are correct and complete.
+
+Place: Signature of the declarant
+Date: Name:
+Designation:
+
+[To be signed by a person competent to sign the return of income as provided in section 265 of the Incometax Act, 2025 (30 of 2025)].
+
+Note:-1. The name shall be provided in full.
+Note:-2. The address shall contain (i) Country/Region, (ii) Flat/Door/Building, (iii) Road/Street/
+Block/Sector, (iv) PIN/ZIP Code, (v) Post Office, (vi) Area/locality, (vii) District, (viii) State
+Note:-3. Some of the information in the form would be pre-filled to the extent possible.
+[Notification No. 80/2026/F.No. 275/19/2026-IT(B)]
+RAJENDRA KUMAR MEENA, Under Secy.
+Explanatory Memorandum: It is hereby certified that no person is being adversely affected by giving
+retrospective effect to this notification.
+
+Uploaded by Dte. of Printing at Government of India Press, Ring Road, Mayapuri, New Delhi-110064
+and Published by the Controller of Publications, Delhi-110054.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>14/14</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.95</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/Notification-80-2026.pdf" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/Notification-80-2026.pdf</a></dd><dt>Source</dt><dd>incometax_portal_updates</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-16 12:52:24.298077+00:00</dd><dt>First collected</dt><dd>2026-12-16 12:52:24.557779+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>6</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li><li>removed 10 repeated header/footer line(s)</li><li>dropped 13 Hindi-language line(s) (bilingual document)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1694.html">v1</a> (current)</td>
+        <td>16 Dec 2026</td><td></td><td>01 Apr 2026</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

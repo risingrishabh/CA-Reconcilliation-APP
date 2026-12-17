@@ -1,0 +1,625 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 04/2024-Central Tax - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 04/2024-Central Tax</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Seeks to notify special procedure to be followed by a registered person engaged in manufacturing of certain goods.</p>
+      <p class="small muted">05 Jan 2024
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-04-2024-central-tax</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/04-2024-ct-eng.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-needs_review">needs review</span>
+        <span class="small muted">score 0.91 | review: pending | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 04/2024-Central Tax) issued by the Ministry of Finance concerns section(s) 3, 148 of the GST Acts. If details of any machine are amended subsequently, then fresh certificate for such machine shall be uploaded. Amendment to the details of machines.</p>
+        <h3>Key points</h3><ul><li>If details of any machine are amended subsequently, then fresh certificate for such machine shall be uploaded.</li><li>Amendment to the details of machines.</li><li>I hereby solemnly affirm and declare that the information given hereinabove is true and correct to the best of my knowledge and belief and nothing has been concealed therefrom.</li><li>Amendment to the details of the machine already provided in Table 6 or amended thereafter to be provided.</li><li>Certificate of chartered engineer shall also be uploaded for the machines whose details have been amended if the particulars given in the certificate uploaded earlier undergoes any change and the details of the documents uploaded should be given in Table 10.</li></ul><h3>Conditions</h3><ul><li>Provided that where the registered person has submitted or declared the production capacity of his manufacturing unit or his machines, to any other government department or any other agency or organisation, before the issuance of this notification, the latest such certificate for the manufacturing unit or the machines, as the case may be, shall be furnished by the registered person in Table 7 of FORM GST SRM-I on the common portal, within thirty days of issuance of this notification.</li><li>Certificate of chartered engineer shall also be uploaded for the machines whose details have been amended if the particulars given in the certificate uploaded earlier undergoes any change and the details of the documents uploaded should be given in Table 10.</li><li> Single Certificate of chartered engineer to be uploaded in pdf format for all machines in the format as per FORM GST SRM-III after entering the particulars of the machines.  Certificate of chartered engineer, in the format as per FORM GST SRM-III, shall also be uploaded for the machines whose details have been amended if the particulars given in the certificate uploaded earlier undergoes any change.  Document in pdf format providing details of the intimation of the machines furnished to other department have to be uploaded.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Central Tax</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 04/2024-Central Tax</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>05 Jan 2024</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">3</span> <span class="chip">148</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span> <span class="chip cat">assessment_and_reassessment</span> <span class="chip cat">business_and_profession</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/04-2024-ct-eng.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 18,502 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>[TO BE PUBLISHED IN THE GAZETTE OF INDIA, EXTRAORDINARY, PART II, SECTION 3, SUBSECTION (ii)]
+
+GOVERNMENT OF INDIA
+MINISTRY OF FINANCE
+DEPARTMENT OF REVENUE
+CENTRAL BOARD OF INDIRECT TAXES AND CUSTOMS
+
+NOTIFICATION
+NO. 04/2024–CENTRAL TAX
+
+New Delhi, the 5th January,2024
+
+S.O…(E).—In exercise of the powers conferred by section 148 of the Central Goods and Services Tax Act, 2017
+(12 of 2017) (hereinafter referred to as the said Act), the Central Government, on the recommendations of the
+Council, hereby notifies the following special procedure to be followed by a registered person engaged in
+manufacturing of the goods, the description of which is specified in the corresponding entry in column (3) of the
+Schedule appended to this notification, and falling under the tariff item, sub-heading, heading or Chapter, as the
+case may be, as specified in the corresponding entry in column (2) of the said Schedule, namely:—
+
+1. Details of Packing Machines.– (1) All the registered persons engaged in manufacturing of the goods
+mentioned in Schedule to this notification shall furnish the details of packing machines being used for filling and
+packing of packages in FORM GST SRM-I, electronically on the common portal,within thirty days of coming
+into effect of this notification.
+(2) Any person intending to manufacture goods as mentioned in the Schedule to this notification, and who has
+been granted registration after the issuance of this notification, shall furnish the details of packing machines
+being used for filling and packing of packages in FORM GST SRM-I on the common portal, within fifteen
+days of grant of such registration.
+(3) The details of any additional filling and packing machine being installed at the registered place of business
+shall be furnished, electronically on the common portal, by the said registered person within twenty four
+hours of such installation in PART (B) of Table 6 of FORM GST SRM-I.
+(4) If any change is to be made in the declared capacity of the machines, the same shall be furnished,
+electronically on the common portal, by the said registered person within twenty four hours of such change in
+Table 6A of FORM GST SRM-I.
+(5) Upon furnishing of such details in FORM GST SRM-I, a unique registration number shall be generated for
+each machine, the details of which have been furnished by the registered person, on the common portal.
+(6) In case, the said registered person has submitted or declared the production capacity of his manufacturing unit
+or his machines, to any other government department or any other agency or organisation, the same shall be
+furnished by the said registered person in Table 7 of FORM GST SRM-I on the common portal, within
+fifteen days of filing such declaration or submission:
+Provided that where the said registered person has submitted or declared the production capacity of his
+manufacturing unit or his machines, to any other government department or any other agency or organisation,
+before the issuance of this notification, the latest such certificate in respect of the manufacturing unit or the
+machines, as the case may be, shall be furnished by the said registered person in Table 7 of FORM GST
+SRM-I on the common portal, within thirty days of issuance of this notification.
+(7) The details of any existing filling and packing machine disposed of from the registered place of business shall
+be furnished, electronically on the common portal, by the said registered person within twenty four hours of
+such disposal in Table 8 of FORM GST SRM-I.
+
+2. Special Monthly Statement.– The registered person shall submit a special statement for each month in FORM
+GST SRM-II, electronically on the common portal, on or before the tenth day of the month succeeding such month.
+
+3. Certificate of Chartered Engineer.– (1) The taxpayer shall upload a certificate of Chartered Engineer FORM
+GST SRM-III in respect of machines declared by him, as per para 1 of this notification, in Table 6 of FORM GST
+SRM-I.
+(2) If details of any machine are amended subsequently, then fresh certificate in respect of such machine shall be
+uploaded.
+4. This notification shall come into effect from 1st day of April, 2024.
+
+Schedule
+
+S.
+Chapter
+/Heading /Subheading
+/Tariff item.
+Description of Goods.
+(1) (2) (3)
+1. 2106 90 20 Pan-masala
+2. 2401 Unmanufactured tobacco (without lime tube)–
+bearing a brand name
+3. 2401 Unmanufactured tobacco (with lime tube)–bearing a
+brand name
+4. 2401 30 00 Tobacco refuse, bearing a brand name
+5. 2403 11 10 &#x27;Hookah&#x27; or &#x27;gudaku&#x27; tobacco bearing a brand name
+6. 2403 11 10 tobacco used for smoking &#x27;hookah&#x27; or known as &#x27;hookah&#x27;
+tobacco or &#x27;gudaku&#x27; not bearing a brand name
+7. 2403 11 90 Other water pipe smoking tobacco not bearing a brand name.
+8. 2403 19 10 Smoking mixtures for pipes and cigarettes
+9. 2403 19 90 Other smoking tobacco bearing a brand name
+10. 2403 19 90 Other smoking tobacco not bearing a brand name
+11. 2403 91 00 &quot;Homogenised&quot; or &quot;reconstituted&quot; tobacco, bearing a brand name
+12. 2403 99 10 Chewing tobacco (without lime tube)
+13. 2403 99 10 Chewing tobacco (with lime tube)
+14. 2403 99 10 Filter khaini
+15. 2403 99 20 Preparations containing chewing tobacco
+16. 2403 99 30 Jarda scented tobacco
+17. 2403 99 40 Snuff
+18. 2403 99 50 Preparations containing snuff
+19. 2403 99 60 Tobacco extracts and essence bearing a brand name
+20. 2403 99 60 Tobacco extracts and essence not bearing a brand
+21. 2403 99 70 Cut tobacco
+22. 2403 99 90 Pan masala containing tobacco&#x27;Gutkha&#x27;
+23. 2403 99 90 All goods, other than pan masala containing tobacco
+&#x27;gutkha&#x27;, bearing a brand name
+
+24. 2403 99 90 All goods, other than pan masala containing tobacco
+&#x27;gutkha&#x27;, not bearing a brand name
+
+Explanation.– (1) In this Schedule, &quot;tariff item&quot;, &quot;heading&quot;, &quot;sub-heading&quot; and &quot;Chapter&quot; shall mean
+respectively, a tariff item, heading, sub-heading and Chapter as specified in the First Schedule to the Customs
+Tariff Act, 1975 (51 of 1975).
+
+(2) The rules for the interpretation of the First Schedule to the said Customs Tariff Act,1975,
+including the section and chapter notes and the General Explanatory notes of the First Schedule shall, so
+far as may be, apply to the interpretation of this notification.
+
+(3) For the purposes of this notification, the phrase &quot;brand name&quot; means brand name ortrade name,
+whether registered or not, that is to say, a name or a mark, such as symbol, monogram, label, signature or
+invented word or writing which is used in relation to such specified goods for the purpose of indicating, or
+so as to indicate a connection in the course of trade between such specified goods and some person using
+such name or mark with or without any indication of the identity of that person.
+
+FORM GST SRM-I
+Registration and disposal of packing machines of pan masala and tobacco products
+
+1. GSTIN
+2. Legal name
+3. Trade name, if any
+4. ARN
+5. Date of filing
+
+6. Details of the machines
+Make, if
+available
+.
+Mod
+el
+no.,
+avail
+able.
+manufa
+-cturer.
+purchase.
+place of
+tracks
+.
+-s which
+track (No.
+which can
+be packed
+to be
+consumpti
+-on
+no. of
+(to be
+autogenerate
+-d by
+system).
+Work
+-ing
+status
+(Y/N)
+
+6A. Amendment to the details of machines.
+(1) (2) (3) (4) (5) (6) (7) (8) (9)
+
+(10)
+
+(11)
+(8x10)
+(12) (13) (14)
+Part (A) Existing
+
+Part (B) Newly Added
+
+no. of
+machine.
+Ma
+-ke.
+Mode
+-l no.
+manufacturer.
+Mac
+-hine
+purch
+-ase.
+of place
+trac
+-ks.
+-s
+each track
+(No. of
+which can
+be packed
+package to
+be packed.
+consumption
+Working
+status
+(Y/N).
+change
+in any
+param
+ete-r
+listed.
+(1) (2) (3) (4) (5) (6) (7) (8) (9) (10) (11) (12)
+(9x11)
+
+(13) (14) (15)
+
+7.Details of the intimation of the machines furnished to other departments.
+
+Date of intimation. Name of Govt. department / any
+other agency or organisation.
+Details of declaration
+(to be uploaded as pdf).
+(1) (2) (3) (4)
+
+8. Disposal of the packing machines.
+
+Registrat
+ion no. of
+machine.
+Make. Model
+Name of
+manufacturer.
+Machine no.
+purch
+-ase.
+of place
+No. of
+tracks.
+track
+(No. of
+particula
+r weight
+package)
+packi
+-ng
+capac
+-ity
+machi
+-ne
+specif
+-ic
+weigh
+-t of
+packa
+-ge to
+be
+packe
+-d.
+disposal.
+Reason
+disposal
+(Supplied/
+Condemned).
+(1) (2) (3) (4) (5) (6) (7) (8) (9) (10) (11) (12) (13) (14)
+
+9. Product details.
+
+Sr. no. Brand name. Packing type.
+
+Quantity in grams in
+each package.
+HSN. Description of the product.
+(1) (2) (3) (4) (5) (6)
+
+10. Details of the Documents uploaded.
+
+1. Certificate of chartered engineer.
+2. Information given to other departments
+3. Any other document to be mentioned by taxpayer.
+
+11. Verification
+
+I hereby solemnly affirm and declare that the information given hereinabove is true and correct to the best of my
+knowledge and belief and nothing has been concealed therefrom.
+
+Signature of Authorised Signatory
+Designation / Status
+Place
+Instructions to Form GST SRM-1
+
+1.Terms used:
+(i) GSTIN: Goods and Services Tax Identification Number
+(ii) HSN: Harmonized System of Nomenclature
+(iii) MRP: Maximum Retail Price
+(iv) KWH: Kilo Watt Hour
+(v) Packing type: Pouch, Zipper etc.
+
+2. Table 6: Details of existing machines should be provided in Part-A and details of new machines added thereafter
+have to be provided in Part-B. Column wise details of the information to be provided is given in the table below:
+Column no. Description
+
+(2). Make of the machine, if available should be provided as to whether it is semi-automatic or
+automatic .
+(3). Mention model number of the machine, if available.
+(4). Name of the manufacturer of the machine to be provided.
+(5). Machine number to be provided.
+(6). Date of purchase as mentioned on the invoice or any other document in lieu thereof, issued by
+supplier, have to be provided.
+(7). Address of the place where machine has been installed has to be selected from the drop down
+provided for the same based on the details of places of business provided by the manufacturer in
+FORM GST REG-01.
+(8). Number of tracks associated with the machine to be provided.
+(9). Weight of package which can be packed by the machine (in grams) is to be declared here. The
+registered person can enter multiple entries of the same for each machine.
+(10). Packing capacity of each track has to be provided in terms of number of packages which can be
+packed by the machine on the said track per hour for the particular weight of package declared in
+column 9.
+(11). Total packing capacity of the machine for a specific weight of package which can be packed
+would be computed by System based on information provided in column 8,9 &amp;10.
+(12). Electricity consumption capacity of the machine to be provided in KWH.
+(13). Unique registration no. of the machine would be generated by System after filing the form.
+Structure of the unique no. will be GSTIN followed by three digits.
+(14). Whether the machine is working or is at standby. Accordingly, Y or N to be selected from the
+drop down menu.
+
+3. Table 6A: Amendment to the details of the machine already provided in Table 6 or amended thereafter to be
+provided. After entering registration number of the machine assigned by the System in column 12 of Table 6 ,
+other details of the machine would be auto-populated. The same can be edited wherever required. Certificate of
+chartered engineer shall also be uploaded for the machines whose details have been amended if the particulars
+given in the certificate uploaded earlier undergoes any change and the details of the documents uploaded should be
+given in Table 10. Any such change in any of the details of the machine including its working status which needs
+to be amended, has to be communicated within twenty four hours of the said change carried out by the registered
+person.
+
+4. Table 7: Details of the intimation of the machines furnished to other department have to be provided.
+Documents should be uploaded in pdf format after making entries and the details of the documents uploaded
+should be given in Table 10.
+
+5. Table 8: Details of the machines disposed of (supplied /condemned) shall be provided. After entering registration
+number assigned to the machine by the System, other details would be auto-populated. Date of disposal and reason
+for the same to be provided.
+6. Table 9: Details of the brands, packing type, HSN and description of the products manufactured to be provided in
+this table. If there is any change in the information already furnished in this table, the details need to be amended
+accordingly.
+
+7. Table 10: List of Documents uploaded:
+
+ Single Certificate of chartered engineer to be uploaded in pdf format for all machines in the format as per
+FORM GST SRM-III after entering the particulars of the machines.
+ Certificate of chartered engineer, in the format as per FORM GST SRM-III, shall also be uploaded for the
+machines whose details have been amended if the particulars given in the certificate uploaded earlier
+undergoes any change.
+ Document in pdf format providing details of the intimation of the machines furnished to other department
+have to be uploaded.
+
+FORM GST SRM-II
+Monthly Statement of inputs used and the final goods produced by the manufacturer of goods specified in the
+Schedule
+
+1. GSTIN
+2. Legal name
+3. Trade name, if any
+4. Financial year
+5. Tax period
+6. ARN
+7. Date of filing
+
+8. Details of inputs
+Serial
+number.
+HSN. Description. Unit.
+(UQC)
+Opening
+balance.
+
+Quantity
+procured.
+Value of the
+quantity
+procured
+(Rs.).
+Quantity
+consumed.
+
+Closing
+balance.
+
+Waste
+generated.
+(1) (2) (3) (4) (5) (6) (7) (8) (9) (10)
+
+9. Details of production
+Brand
+name.
+registration
+number.
+type.
+Quantity in
+grams in each
+package.
+HSN. Description
+product.
+Number
+MRP per
+package packed.
+(Rs.)
+Total value (in
+MRP )of the
+packages packed
+by machine.
+(Rs.)
+
+(1) (2) (3) (4) (5) (6) (7) (8) (9)
+(7x8)
+
+10. Power consumption
+
+Sr. No. Meter / DG
+set no.
+Initial meter reading on first
+Final meter reading on the last day of
+the month.
+Consumption (KWH).
+(1) (2) (3) (4) (5)
+(A) Electricity meter reading
+
+(B) DG set meter reading
+
+(C) Solar power having battery
+
+(D) Others
+
+11. Details of grid integrated solar power
+Sr. No. Initial meter reading on first
+Final meter reading on the last
+Generation/Export /
+Import /Consumption
+(1) (2) (3) (4)
+(A) Solar meter reading (Generation)
+
+(B) Power meter reading (Import of electricity)
+
+(C) Power meter reading (Export of electricity)
+
+(D) Net consumption [A+B-C]
+
+12. Verification
+I hereby solemnly affirm and declare that the information given hereinabove is true and correct to the best of my
+knowledge and belief and nothing has been concealed therefrom.
+
+Signature of Authorised Signatory
+Designation / Status
+Place
+Instruction to Form GST SRM-II
+1.Terms used:
+(i) GSTIN: Goods and Services Tax Identification Number
+(ii) HSN: Harmonized System of Nomenclature
+(iii) MRP: Maximum Retail Price
+(iv) KWH: Kilo Watt Hour
+(v) DG set: Diesel Generator set used for power generation
+(vi) Packing type: Pouch, Zipper etc.
+
+2. Table 8: Details of inputs used for manufacturing the goods specified in Schedule appended with the
+notification, have to be provided. Column wise details of the information to be provided are given in the table
+below:
+Column
+Description
+(1).
+(2). HSN at minimum 4 digit level of the inputs used for manufacturing to be reported.
+(3). Description of the goods as per HSN to be provided.
+(4). Unit of measurement of the goods to be selected from the drop down.
+(5). Quantity available in the beginning of the month to be reported for the first time.
+From next month onwards, the information will be auto-populated from the closing
+balance of the previous month.
+(6). Quantity procured during the month have to be reported.
+(7). Value of the quantity procured have to be provided.
+(8). Quantity consumed have to be reported.
+(9). Closing balance should be the sum of quantity reported in col. 5 &amp; 6 reduced by
+quantity reported in col. 8 (5+6-8)
+(10). Waste generated, if any to be reported.
+
+3. Table 9: Details of the products manufactured to be reported brand wise, machine wise and package wise.
+Column wise details of the information to be provided is given in the table below:
+
+Column
+Description
+
+1. Brand reported in table 9 of Form GST SRM-I to be selected from drop down for
+reporting production during the tax period.
+2. Registration number of the machine assigned by System to be reported.
+3. Packing type viz. pouch, zipper etc. manufactured during the tax period to be
+reported.
+4. Description of the packing (Quantity in grams in each pack) to be reported.
+5. HSN, at 8 digit level, of the goods manufactured during the tax period to be reported.
+6. Description of the product manufactured during the tax period to be reported.
+7. Number of packages packed during the tax period to be reported.
+8. Maximum Retail Price (MRP) in Rs. per package packed to be reported.
+9. Total value in MRP of the packages packed during the tax period will be computed
+by System based on the information provided in col. 6&amp;7.
+
+4. Table 10: Power consumption during the month to be reported. Initial reading of the electricity meter in the
+beginning of the month to be reported for the first month. From the next month onwards, the final reading reported
+at the end of previous month will become initial reading of the month. Reading of DG set used, if any should also be
+reported separately. For reporting the reading of more than one electricity meter or DG set, separate rows to be used.
+Also, electricity meter reading is to be given of the main meter of the manufacturing unit in case separate meter for
+machines is not available. Solar power mentioned at PART C pertains to only that generated through batteries not
+integrated with the grid.
+5. Table 11. Here, details of the power consumed from solar power integrated with the grid is to be reported.
+
+FORM GST SRM-III
+Certificate of Chartered Engineer
+
+1. GSTIN -
+2. Details of the machines for which certificate has been issued -
+Make
+, if
+available.
+Mod
+el
+no.,
+available
+Name of
+manufact
+-urer.
+no. assigned
+by System (in
+cases where
+the amendment
+in specification
+machines in
+Table 6A to be
+done).
+purchase,
+avail
+-able.
+trac
+-ks.
+track (No.
+packed for
+a
+
+weight
+to be
+consumption
+the machine
+Remark
+s if any.
+(1) (2) (3) (4) (5) (6) (7) (8) (9)
+
+(10)
+
+(11)
+(8x10)
+(12) (13)
+
+This is to certify that I have examined --- (no.) machines and the above details are true and correct to the best
+of my knowledge and belief and nothing has been concealed therefrom.
+
+Signature
+Name –
+Registration number –
+Address –
+Mobile no. –
+Date:
+Place:
+
+[F.No.CBIC-20001/7/2023-GST]
+
+(Raghavendra Pal Singh)
+Director</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><ul><li>publication_date 2024-01-05 not found in source text</li></ul>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>0.5</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>2/2</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="bad">fail</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1009983" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1009983</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 10:24:11.501337+00:00</dd><dt>First collected</dt><dd>2026-12-15 10:24:09.114722+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>12</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 40 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-207.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

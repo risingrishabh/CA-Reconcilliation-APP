@@ -1,0 +1,2182 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Salaried Individuals for AY 2026-27 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html" class=on>Laws</a><a href="updates-domain-income_tax.html">Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="laws.html">All</a><a href="laws-domain-gst.html">GST</a><a href="laws-domain-income_tax.html" class=on>Income Tax</a><a href="laws-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="laws-domain-income_tax-taxpayer-individual_huf.html">&larr; Income Tax law</a></p>
+          <div class="card"><h1>Salaried Individuals for AY 2026-27</h1>
+          <p><span class="dom d-income_tax">Income Tax</span> <span class="chip">Individual / HUF</span>
+          <span class="chip">AY 2026-27</span></p>
+          <p class="small muted">Source: Income Tax Department e-filing portal &middot; version 1 collected
+          15 Dec 2026 &middot; <a href="https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1" target="_blank" rel="noreferrer noopener">official page</a></p>
+          <div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>income-tax-department-guide-salaried-individuals-for-ay-2026-27</code></span></div></div><div class="card"><h2>Return forms for this taxpayer</h2><ul><li><a href="doc-1641.html">ITR-1 (SAHAJ) for AY 2026-27</a></li><li><a href="doc-1642.html">ITR-1: validation rules for AY 2026-27</a></li><li><a href="doc-1643.html">ITR-2 for AY 2026-27</a></li><li><a href="doc-1644.html">ITR-2: validation rules for AY 2026-27</a></li><li><a href="doc-1645.html">ITR-3 for AY 2026-27</a></li><li><a href="doc-1646.html">ITR-3: validation rules for AY 2026-27</a></li><li><a href="doc-1647.html">ITR-4 (SUGAM) for AY 2026-27</a></li><li><a href="doc-1648.html">ITR-4: validation rules for AY 2026-27</a></li></ul></div><div class="card portal"><h1>Salaried Individuals for AY 2026-27</h1>
+<div>
+<div><h2><span>Returns and Forms Applicable for Salaried Individuals for AY 2026-27</span></h2>
+<p> </p>
+<p><b>Disclaimer:</b> The content on this page is only to give an overview and general guidance and is not exhaustive. For complete details and guidelines please refer to the Income Tax Act, 1961 Forms, Rules and Notifications. </p>
+<p> </p></div>
+<div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="5">
+<ol>
+<li><span><span><span><b><span>ITR-1 (SAHAJ) – Applicable only for Individual</span></b></span></span></span></li>
+</ol>
+<p> </p>
+</td>
+</tr>
+<tr>
+<td colspan="5">
+<p><span><span><span><span>This return is applicable for a Resident (other than Not Ordinarily Resident) Individual having Total Income from any of the following sources up to ₹ 50 lakh</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<table>
+<tbody>
+<tr>
+<td><span><span><span>Salary / Pension</span></span></span></td>
+<td><span><span><span>One House Property</span></span></span></td>
+<td><span><span><span>Other sources (Interest, Family Pension, Dividend etc.)</span></span></span></td>
+<td><span><span><span>Agricultural Income up to ₹ 5,000</span></span></span></td>
+<td><span><span><span>Capital Gain income u/s 112 A (Income Tax Act,1961) up to ₹ 1,25,000</span></span></span></td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="5">
+<p><span><span><span><span>Note: ITR-1 cannot be used by a person who:</span></span></span></span></p>
+<p><span><span><span><span>a) </span></span></span></span><span><span><span><span>is a Director in a company </span></span></span></span></p>
+<p><span><span><span><span>b) has short term capital gain</span></span></span></span></p>
+<p><span><span><span><span>c) has Long-term capital gain u/s 112A of Income Tax Act,1961 exceeding </span>₹<span>1,25,000</span></span></span></span></p>
+<p><span><span><span><span>d) has held any unlisted equity shares at any time during the previous year </span></span></span></span></p>
+<p><span><span><span><span>e) has any asset (including financial interest in any entity) located outside India </span></span></span></span></p>
+<p><span><span><span><span>f) has signing authority in any account located outside India </span></span></span></span></p>
+<p><span><span><span><span>g) has income from any source outside India </span></span></span></span></p>
+<p><span><span><span><span>h) is a person in whose case tax has been deducted u/s 194N of Income Tax Act,1961</span></span></span></span></p>
+<p><span><span><span><span>i) is a person in whose case payment or deduction of tax has been deferred on ESOP</span></span></span></span></p>
+<p><span><span><span><span>j) has any brought forward loss or loss to be carried forward under any head of income</span></span></span></span></p>
+<p><span><span><span><span>k) has total income exceeding </span>₹<span>50 lakhs  (excluding LTCG u/s 112A upto </span>₹<span>1,25,000)</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>2. ITR-2 - Applicable for Individual (Not eligible for ITR 1) and HUF</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><span><span><span><span>This return is applicable for Individual and Hindu Undivided Family (HUF)</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td><span><span><span>Having Income under any head other than Profits and Gains of Business or Profession.</span></span></span></td>
+<td><span><span><span>Who is not eligible to file ITR-1</span></span></span></td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><span>​​<b>3. ITR-3- Applicable for Individual and HUF</b></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><span><span><span><span>This return is applicable for Individual and Hindu Undivided Family (HUF)</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td><span><span><span>Having Income under the heads Salary/Pension, House Property, Profits or Gains of Business or Profession, Capital Gains or Income from Other Sources.</span></span></span></td>
+<td><span><span><span>Who is not eligible to file ITR-1, ITR-2 or ITR-4</span></span></span></td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="5">
+<p><span><span><span><b><span>4. ITR-4 (SUGAM) – Applicable for Individual, HUF and Firm (other than LLP)</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="5">
+<p><span><span><span><span>This return is applicable for an Individual or Hindu Undivided Family (HUF), who is Resident other than Not Ordinarily Resident or a Firm (other than LLP) which is a Resident having Total Income under Business or Profession which is computed on a presumptive basis (u/s 44AD / 44ADA / 44AE of Income Tax Act,1961) and income from any of the following sources:</span></span></span></span></p>
+<p> </p>
+</td>
+</tr>
+<tr>
+<td>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td><span><span><span>Salary / Pension</span></span></span></td>
+<td><span><span><span>One House Property</span></span></span></td>
+<td><span><span><span>Other sources (Interest, Family Pension, Dividend etc.)</span></span></span></td>
+<td><span><span><span>Agricultural Income up to ₹ 5,000</span></span></span></td>
+<td><span><span><span>Capital Gain income u/s 112 A (Income Tax Act,1961) up to ₹ 1,25,000</span></span></span></td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</td>
+</tr>
+<tr>
+<td colspan="5">
+<p><span><span><span><b><span>Note 1:</span></b></span></span></span></p>
+<p><span><span><span><span>ITR-4 cannot be used by a person who:</span></span></span></span></p>
+<ol>
+<li><span><span><span><span>is a Director in a company</span></span></span></span></li>
+<li><span><span><span><span>has short term capital gains </span></span></span></span></li>
+<li><span><span><span><span>has Long-term capital gain u/s 112A of Income Tax Act,1961 exceeding ₹1,25,000</span></span></span></span></li>
+<li><span><span><span><span>has held any unlisted equity shares at any time during the previous year </span></span></span></span></li>
+<li><span><span><span><span>has any asset (including financial interest in any entity) located outside India</span></span></span></span></li>
+<li><span><span><span><span>has signing authority in any account located outside India </span></span></span></span></li>
+<li><span><span><span><span>has income from any source outside India </span></span></span></span></li>
+<li><span><span><span><span>is a person in whose case payment or deduction of tax has been deferred on ESOP</span></span></span></span></li>
+<li><span><span><span><span>who has any brought forward loss or loss to be carried forward under any head of income</span></span></span></span></li>
+<li><span><span><span><span>has total income exceeding ₹50 lakhs (excluding LTCG u/s 112A upto ₹1,25,000)</span></span></span></span></li>
+</ol>
+<p> </p>
+<p><span><span><span> </span></span></span><span><span><span><b><span>Note 2: </span></b></span></span></span></p>
+<p><span><span><span><span>ITR-4 (Sugam) is not mandatory. It is a simplified return form to be used by an Assessee, at his option, if he is eligible to declare Profits and Gains from Business or Profession on presumptive basis u/s 44AD, 44ADA or 44AE of Income Tax Act,1961.</span></span></span></span></p>
+<p> </p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<div><p> </p>
+<h2><span><span><span>Forms Applicable (As per Income Tax Act,1961):</span></span></span></h2></div>
+<div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>1. Form 12BB - Particulars of claims by an employee for deduction of tax (u/s 192 of Income Tax Act,1961)</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Provided by</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>An Employee to his Employer(s)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Evidence or particulars of HRA, LTC, Deduction of Interest on home loan, Tax Saving Claims / Deductions on eligible payments or investments for the purpose of calculating Tax to be Deducted at Source (TDS)  </span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><b>2. Form 16 - Certificate of Tax Deducted at Source on Salary (u/s 203 of the Income Tax Act, 1961)</b></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><b>Provided by</b></p>
+</td>
+<td>
+<p><b>Details provided in the form</b></p>
+</td>
+</tr>
+<tr>
+<td>
+<p>An Employer(s) to his Employee at the end of the financial year</p>
+</td>
+<td>
+<p>Income of employee, Deductions / Exemptions and Tax Deducted at Source for the purpose of Computing Tax Payable / Refundable</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</div>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>3. Form 16A – Certificate u/s 203 of the Income Tax Act, 1961 for TDS on Income other than Salary</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Provided by</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deductor to Deductee</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Form 16A is a Tax Deducted at Source (TDS) Certificate issued quarterly that captures the amount of TDS, Nature of Payments and the TDS Payments deposited with the Income Tax Department</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>4. Form 67- Statement of Income from a country or specified territory outside India and Foreign Tax Credit</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Submitted by</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Taxpayer on or before the due date specified for furnishing the ITRs u/s 139(1) of Income Tax Act,1961.</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Income from a country or specified territory outside India and Foreign Tax Credit claimed</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><b><span>5. Form 26 AS</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>AIS (Annual information Statement)</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Provided by:</span></b></span></span></span></p>
+<p><span><span><span><span>Income Tax Department (It is available on e-Filing Portal:</span></span></span></span></p>
+<p><span><span><span><span>Login &gt; e-File &gt; Income Tax Return &gt; View Form 26AS)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Provided by:</span></b></span></span></span></p>
+<p><span><span><span><span>Income Tax Department (It can be accessed after logging on to Income Tax e-Filing portal)</span></span></span></span></p>
+<p><span><span><span>Login to e-filing portal &gt; AIS</span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Details provided in the form:</span></b></span></span></span></p>
+<p><span><span><span><span>Tax Deducted / Collected at Source.</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form:</span></b></span></span></span></p>
+<ul>
+<li><span><span><span><span><span>Tax Deducted / Collected at Source</span></span></span></span></span></li>
+<li><span><span><span><span><span>SFT Information</span></span></span></span></span></li>
+<li><span><span><span><span><span>Payment of taxes</span></span></span></span></span></li>
+<li><span><span><span><span><span>Demand / Refund</span></span></span></span></span></li>
+</ul>
+<p><span><span><span><span>Other information (like Pending/Completed proceedings, GST Information, Information received from foreign government etc.)</span></span></span></span></p>
+<p> </p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>6. Form 15G - Declaration by resident taxpayer (not being a Company or Firm) claiming certain receipts without deduction of tax</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Submitted by</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>A Resident Individual less than 60 years or HUF or any other Person (other than Company / Firm) to Bank for not deducting TDS on Interest Income, if the income is below basic exemption limit</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Estimated Income for the FY</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+</div>
+</div>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>7. Form 15H - Declaration to be made by a resident individual (who is 60 years age or more) claiming certain receipts without deduction of tax</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Submitted by</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>A Resident Individual, 60 years or more to Bank for not deducting TDS on Interest Income</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Estimated Income for the FY</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+</div>
+</div>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>8. Form 10E - Form for furnishing particulars of Income for claiming relief u/s 89(1) of Income Tax Act,1961</span></b><span> <b>when Salary is paid in arrears or advance</b></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Submitted by Individual for claiming relief in ITR u/s 89(1)</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>An Employee in the Income Tax Department</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>1.Arrears / Advance Salary</span></span></span></span></p>
+<p><span><span><span><span>2.Gratuity</span></span></span></span></p>
+<p><span><span><span><span>3.Compensation for Termination</span></span></span></span></p>
+<p><span><span><span><span>4.Commutation of Pension</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+<div><div>
+<h4>Tax Slabs for AY 2026-27***</h4>
+<p><strong>New Tax Regime Vs Old Tax Regime:</strong></p>
+<p>The Finance Act 2023 has amended the provisions of Section 115BAC w.e.f AY 2024-25 to make new tax regime the default tax regime for the assessee being an Individual, HUF, AOP (not being co-operative societies), BOI and or Artificial Juridical Person. However, the eligible taxpayers have the option to opt out of default tax regime and choose to be taxed under old tax regime. The old tax regime refers to the system of income tax calculation and slabs that existed before the introduction of the new tax regime. In the old tax regime, taxpayers have the option to claim various tax deductions and exemptions. However, in default tax regime, tax rates are lower with very few deductions compared to old tax regime.</p>
+<p><strong>Non-business case:</strong></p>
+<p>In "Non-business cases", option to change the default tax regime can be exercised every year directly in the ITR and such ITR is required to be filed on or before the due date specified under section 139(1)<span><span><span>of the Income Tax Act,1961. </span></span></span> </p>
+<p><strong>Business case:</strong></p>
+<p>In case of eligible taxpayers having income from business and profession, if assessee wants to opt out of default tax regime, (New Tax regime),they have to furnish Form-10-IEA on or before the due date u/s 139(1) <span><span><span>of the Income Tax Act,1961 </span></span></span>for furnishing the return of income. Also, for the purpose of withdrawal of such option i.e. re-entering into default tax regime (New Tax regime) shall also be done by way of furnishing Form No.10-IEA on or before the due date specified u/s 139(1)<span><span><span>of the Income Tax Act,1961 </span></span></span> for furnishing return of income. However, option to withdraw <span><span><span>from the</span></span></span> old tax regime and re-enter into default tax regime (New Tax regime) ,is available only in subsequent AY and is available only once in lifetime for eligible taxpayers having income from business and profession.</p>
+<p> </p>
+</div></div>
+<div>
+<div> <div>
+<div>1.Tax rates for Individual (resident or non-resident) less than 60 years of age anytime during the previous year are as below:</div>
+<div><div>
+<div>
+<div>
+<div>
+<div> </div>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span><span>Old Tax Regime</span></span></b></span></span></span></p>
+</td>
+<td colspan="2">
+<p><span><span><span><b><span><span>New Tax Regime u/s 115BAC of Income Tax Act,1961</span></span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span><span>Income Tax Slab</span></span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span><span>Income Tax Rate</span></span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span><span>Income Tax Slab</span></span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span><span>Income Tax Rate</span></span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span><span>Up to ₹ 2,50,000   </span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>Nil</span></span></span></span></span></p>
+<p><span><span><span> </span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>Up to ₹ 4,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>Nil</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span><span>₹ 2,50,001 </span>–<br/>
+<span>₹ 5,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>5% above ₹ 2,50,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>₹ 4,00,001 </span>–<br/>
+<span>₹ 8,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>5% above ₹ 4,00,000</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span><span>₹ 5,00,001 </span>–<br/>
+<span>₹ 10,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>₹ 12,500 + 20% above<br/>
+			₹ 5,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>₹ 8,00,001 </span>–<br/>
+<span>₹ 12,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>₹ 20,000 + 10% above ₹ 8,00,000</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span><span>Above<br/>
+			₹ 10,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>₹ 1,12,500 + 30% above<br/>
+			₹ 10,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>₹ 12,00,001 </span>–<span> ₹ 16,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>₹ 60,000 + 15% above ₹ 12,00,000</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2"> </td>
+<td>
+<p><span><span><span><span><span>₹ 16,00,001 - ₹ 20,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>₹ 1,20,000 + 20% above ₹ 16,00,000</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><span><span><span> </span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>₹ 20,00,001 - ₹ 24,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>₹ 2,00,000 + 25% above ₹ 20,00,000</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><span><span><span> </span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span> Above ₹ 24,00,000</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>₹ 3,00,000 + 30% above ₹ 24,00,000</span></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div>2. Tax rates for Individual (resident or non-resident), 60 years or more but less than 80 years of age anytime during the previous year are as under:</div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Old Tax Regime</span></b></span></span></span></p>
+</td>
+<td colspan="2">
+<p><span><span><span><b><span>New Tax Regime u/s 115BAC of Income Tax Act,1961</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Income Tax Slab</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Income Tax Rate</span></b></span></span></span></p>
+<p> </p>
+</td>
+<td>
+<p><span><span><span><b><span>Income Tax Slab</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Income Tax Rate</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Up to </span></span></span></span></p>
+<p><span><span><span><span>₹ 3,00,000   </span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Nil</span></span></span></span></p>
+<p> </p>
+</td>
+<td>
+<p><span><span><span><span>Up to </span></span></span></span></p>
+<p><span><span><span><span>₹ 4,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Nil</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>₹ 3,00,001 </span></span></span></span><span><span><span><span>– </span></span></span></span><br/>
+<span><span><span><span>₹ 5,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>5% above ₹ 3,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 4,00,001 –</span></span></span></span><br/>
+<span><span><span><span>₹ 8,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>5% above ₹ 4,00,000</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>₹ 5,00,001 – </span></span></span></span><br/>
+<span><span><span><span>₹ 10,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 10,000 + 20% above ₹ 5,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 8,00,001 –<br/>
+			₹ 12,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 20,000 + 10% above </span></span></span></span><br/>
+<span><span><span><span>₹ 8,00,000</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Above </span></span></span></span><br/>
+<span><span><span><span>₹ 10,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 1,10,000 + 30% above ₹ 10,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 12,00,001 –<br/>
+			₹ 16,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 60,000 + 15% above<br/>
+			₹ 12,00,000</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p> </p>
+</td>
+<td>
+<p><span><span><span><span>₹ 16,00,001 –<br/>
+			₹ 20,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 1,20,000 + 20% above<br/>
+			₹ 16,00,000</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p> </p>
+</td>
+<td>
+<p><span><span><span><span>₹ 20,00,001 –<br/>
+			₹ 24,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 2,00,000 + 25% above<br/>
+			₹ 20,00,000</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p> </p>
+</td>
+<td>
+<p><span><span><span><span>Above<br/>
+			₹ 24,00,000</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 3,00,000 + 30% above<br/>
+			₹ 24,00,000</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div>3.Tax rates for Individual (resident or non-resident) 80 years of age or more anytime during the previous year are as under:</div>
+<div><p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td>
+<table>
+<tbody>
+<tr>
+<td colspan="3">
+<p><b>Old Tax Regime</b></p>
+</td>
+<td colspan="3">
+<p><b>New Tax Regime u/s 115BAC of Income Tax Act,1961</b></p>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<td>
+<p><b>Income Tax Slab</b></p>
+</td>
+<td>
+<p><b>Income Tax Rate</b></p>
+</td>
+<td>
+<p><b>Income Tax Slab</b></p>
+</td>
+<td>
+<p><b>Income Tax Rate</b></p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Up to<br/>
+						₹ 5,00,000    </p>
+</td>
+<td>
+<p>Nil</p>
+</td>
+<td>
+<p>Up to ₹ 4,00,000</p>
+</td>
+<td>
+<p>Nil</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>₹ 5,00,001 –<br/>
+						₹ 10,00,000**</p>
+</td>
+<td>
+<p>20% above ₹ 5,00,000</p>
+</td>
+<td>
+<p>₹ 4,00,001 – <br/>
+						₹ 8,00,000**</p>
+</td>
+<td>
+<p>5% above <br/>
+						₹ 4,00,000</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>above ₹ 10,00,000</p>
+</td>
+<td>
+<p>₹ 1,00,000 + 30% above<br/>
+						₹ 10,00,000</p>
+</td>
+<td>
+<p>₹ 8,00,001 – <br/>
+						₹ 12,00,000</p>
+</td>
+<td>
+<p>₹ 20,000 + 10% above<br/>
+						₹ 8,00,000</p>
+</td>
+</tr>
+<tr>
+<td>
+<p> </p>
+</td>
+<td>
+<p> </p>
+</td>
+<td>
+<p>₹ 12,00,001 – <br/>
+						₹ 16,00,000</p>
+</td>
+<td>
+<p>₹ 60,000 + 15% above <br/>
+						₹ 12,00,000</p>
+</td>
+</tr>
+<tr>
+<td>
+<p> </p>
+</td>
+<td> </td>
+<td>₹ 16,00,001 – <br/>
+						₹ 20,00,000</td>
+<td>₹ 1,20,000 + 20% above <br/>
+						₹ 16,00,000</td>
+</tr>
+<tr>
+<td> </td>
+<td>
+<p> </p>
+</td>
+<td>
+<p>₹ 20,00,001 –<br/>
+						₹ 24,00,000</p>
+</td>
+<td>₹ 2,00,000 + 25% above <br/>
+						₹ 20,00,000</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>Above<br/>
+						₹ 24,00,000</td>
+<td>₹ 3,00,000 + 30% above<br/>
+						₹ 24,00,000</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div><div>
+<div>
+<div>
+<h4>Applicable Surcharge Rates:</h4>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><b>Income Limit</b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b>Surcharge Rate on the amount of Income Tax  </b></span></span></span></p>
+<p><span><span><span><b>(New Tax Regime)</b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b>Surcharge Rate on the amount of Income Tax</b></span></span></span></p>
+<p><span><span><span><b>(Old Tax Regime)</b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>Up to Rs. 50 lakhs</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>Nil</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>Nil</span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>Rs. 50 lakhs to Rs. 1 Crore</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>10%</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>10%</span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>Rs. 1 Crore to Rs. 2 Crores</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>15%</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>15%</span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>Rs. 2 Crores to Rs. 5 Crores</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>25%</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>25%</span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>Above Rs. 5 Crores</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>25%</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>37%</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><b>*Note:</b> The enhanced surcharge of 25% &amp; 37%, as the case may be, is not levied, from income chargeable to tax under sections 111A, 112, 112A and Dividend Income. Hence, the maximum rate of surcharge on tax payable on such incomes shall be 15%, except when the income is taxable under section 115A, 115AB, 115AC, 115ACA and 115E.</p>
+</div>
+</div>
+</div>
+<p><br/>
+**<span><span><span>Applicable </span></span></span><strong>Rebate u/s 87A</strong> <span><span><span>of Income Tax Act,1961</span></span></span>: Resident Individuals are also eligible for a Rebate of up to 100% of income tax subject to a maximum limit depending on tax regimes as under:</p>
+<div>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><b> Tax Regime</b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b>Rebate Limit</b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b>Rebate condition</b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>New Tax Regime</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>₹ 60,000</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>Taxable income shall not exceed 12,00,000</span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>Old Tax Regime</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>₹ 12,500</span></span></span></p>
+</td>
+<td>
+<p><span><span><span>Taxable income shall not exceed 5,00,000</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p>***<strong>Note</strong> : Health &amp; Education cess @ 4% to be paid on the amount of income tax plus Surcharge (if any) in both the regimes.</p>
+<p>Marginal relief can be claimed from surcharge if the amount of income earned <span><span><span>exceeds </span></span></span>₹50 lakhs, ₹ 1 crore, ₹ 2 crores or ₹ 5 crores respectively under old tax regime and the amount of income earned exceeding ₹ 50 lakhs, ₹ 1 crore, ₹ 2 crores respectively under new tax regime as under:</p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Net Income Range</span></b></span></span></span></p>
+</td>
+<td rowspan="2">
+<p> </p>
+<p><span><span><span><b><span>Marginal Relief</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Exceeds (</span></b>₹<b><span>)</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Does not exceed (</span></b>₹<b><span>)</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>50 Lakhs</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>1 Crore</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Amount payable as income tax and surcharge shall not exceed the total amount payable as income tax on total income of </span>₹<span> 50 Lakhs by more than the amount of income that exceeds </span>₹<span> 50 Lakhs</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>1 Crore</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>2 Crores</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Amount payable as income tax and surcharge shall not exceed the total amount payable as income tax on total income of </span>₹<span> 1 crore by more than the amount of income that exceeds </span>₹<span> 1 crore</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>2 Crores</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>5 Crores</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Amount payable as income tax and surcharge shall not exceed the total amount payable as income tax on total income of </span>₹<span> 2 crores by more than the amount of income that exceeds </span>₹<span> 2 crores</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>5 Crores</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>-</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Amount payable as income tax and surcharge shall not exceed the total amount payable as income tax on total income of </span>₹<span> 5 crores by more than the amount of income that exceeds </span>₹<span> 5 crores.</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</div></div>
+</div>
+</div>
+</div>
+<div><h2>Investments / Payments / Incomes on which I can get tax benefit</h2>
+<h6>A.Deductions will be available to a taxpayer opting for the New Tax Regime u/s 115BAC<span><span><span><b><span> </span></b><span>of Income tax Act,1961</span></span></span></span></h6></div>
+<div>
+<div> <div>
+<div><p> </p>
+<p>1.<b> Section 24(b) – Deduction from Income from House Property on interest paid on housing loan:</b></p>
+<table>
+<tbody>
+<tr>
+<td colspan="4">
+<p><b>Section 24(b) – Deduction from Income from House Property on interest paid on housing loan</b></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><b>Nature of Property</b></p>
+</td>
+<td>
+<p><b>Purpose of loan</b></p>
+</td>
+<td>
+<p><b>Allowable (Maximum limit)</b></p>
+</td>
+<td>
+<p><b>Details Required to fill in ITR</b></p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Let Out</p>
+</td>
+<td>
+<p>Construction or purchase of house property</p>
+</td>
+<td>
+<p>Actual value without any limit (But loss if any under the head “Income from house property” cannot be set off against any other heads in schedule CYLA and cannot be carry forward to further years)</p>
+</td>
+<td>
+<ul>
+<li>Loan taken from bank / Other than bank</li>
+<li>Name of the bank / institution / person from whom the loan is taken</li>
+<li>Loan Account Number of the bank / institution.</li>
+<li>Date of sanction of loan</li>
+<li>Total Amount of loans</li>
+<li>Loan outstanding as on last date of financial year</li>
+<li>Interest on borrowed capital u/s 24(b)</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p></div>
+</div>
+</div>
+</div>
+<div>
+<div> <div>
+<div><p> </p>
+<p><strong>2. Tax deductions specified under Chapter VIA of the Income Tax Act,1961</strong></p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80CCD (2)</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Deduction towards contribution made by an employer to the Pension Scheme of Central Government</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>For all categories of employers</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction limit of 14% of salary</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80CCH</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Deduction in respect of contribution to Agnipath Scheme</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Where an assessee, being an individual enrolled in the Agnipath Scheme and subscribing to the Agniveer Corpus Fund on or after the 1st day of November 2022, has in the previous year paid or deposited any amount in his account in the said fund</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Allowed a deduction in the computation of total income, of the whole of the amount so paid or deposited</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Where the Central Government makes any contribution to the account of an assessee in the Agniveer Corpus Fund</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Allowed a deduction in the computation of total income of the whole of the amount so contributed </span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div><div>
+<p> </p>
+<p><strong>B.Tax deductions available to a taxpayer opting for the Old Tax Regime</strong></p>
+<p><span><span><span><b><span>Section 24(b) of Income Tax Act, 1961 – Deduction from Income from House Property on interest paid on housing loan</span></b><span> &amp; housing improvement loan. In case of self- occupied property, the upper limit for deduction of interest paid on housing loan is ₹ 2 lakh. Interest on loan u/s 24(b) allowable is tabulated below:</span></span></span></span></p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><b><span>Nature of Property</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>When loan was taken</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Purpose of loan</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Allowable (Maximum limit)</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details Required</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td rowspan="4">
+<p><span><span><span><span>Self-Occupied</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>On or after 1/04/1999</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Construction or purchase of house property </span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 2,00,000</span></span></span></span></p>
+</td>
+<td rowspan="5">
+<ul>
+<li><span><span><span><span>Loan taken from bank / Other than bank</span></span></span></span></li>
+<li><span><span><span><span>Name of the bank / institution / person from whom the loan is taken</span></span></span></span></li>
+<li><span><span><span><span>Loan Account Number of the bank / institution .</span></span></span></span></li>
+<li><span><span><span><span>Date of sanction of loan</span></span></span></span></li>
+<li><span><span><span><span>Total Amount of loan</span></span></span></span></li>
+<li><span><span><span><span>Loan outstanding as on last date of financial year</span></span></span></span></li>
+<li><span><span><span><span>Interest on borrowed capital u/s 24(b)</span></span></span></span></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>On or after 1/04/1999</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>For Repairs of house property </span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 30,000</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Before 1/04/1999</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Construction or purchase of house property </span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 30,000</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Before 1/04/1999</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>For Repairs of house property </span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 30,000</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Let Out</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Any time</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Construction or purchase of house property </span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Actual value without any limit.</span></span></span></span></p>
+<p><span><span><span><span>Maximum loss allowed to set off during the AY is Rs.2,00,000 against other heads of income and balance can be carry forward to future years up to 8 Assessment years.</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div>2.Tax deductions specified under Chapter VIA of the Income Tax Act, 1961 </div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="3">
+<p><span><span><span><b><span>Section 80C, 80CCC, 80CCD (1)</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="3">
+<p><strong><span><span><span><span>Deduction towards payments made to</span></span></span></span></strong></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>80C</span></span></span></span></p>
+</td>
+<td>
+<ul>
+<li><span><span><span><span>Life Insurance Premium</span></span></span></span></li>
+<li><span><span><span><span>Provident Fund</span></span></span></span></li>
+<li><span><span><span><span>Subscription to certain equity shares</span></span></span></span></li>
+<li><span><span><span><span>Tuition Fees</span></span></span></span></li>
+<li><span><span><span><span>National Savings Certificate</span></span></span></span></li>
+<li><span><span><span><span>Housing Loan Principal</span></span></span></span></li>
+<li><span><span><span><span>Other various items</span></span></span></span></li>
+</ul>
+</td>
+<td>
+<p><span><span><span><span>Combined deduction limit of <b>₹ 1,50,000</b></span></span></span></span></p>
+<p> </p>
+<p><span><span><span><span>Details to be filled in ITR for each eligible payment: </span></span></span></span></p>
+<ul>
+<li><span><span><span><span><span>Policy number or document identification number</span></span></span></span></span></li>
+<li><span><span><span><span><span>Amount eligible for deduction u/s 80C</span></span></span></span></span></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>80CCC</span></span></span></span></p>
+</td>
+<td>
+<p><span><span>Annuity plan of LIC or another insurer towards Pension Scheme</span></span></p>
+</td>
+<td>
+<p> </p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>80CCD (1)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Pension Scheme of Central Government</span></span></span></span></p>
+</td>
+<td>
+<p> </p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div><div>
+<div>
+<div>
+<div> </div>
+<div>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80CCD(1B)</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction towards payments made to Pension Scheme of Central Government, excluding deduction claimed under 80CCD (1)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction limit of <b>₹ 50,000</b></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><span><span><span><b><span>Please Note:</span></b><br/>
+<span>1. Taxpayers claiming deduction u/s 80C, must provide the details as below:</span></span></span></span></p>
+<ul>
+<li><span><span><span><span><span>Amount eligible for deduction u/s 80C</span></span></span></span></span></li>
+<li><span><span><span><span><span>Policy number or document identification number</span></span></span></span></span></li>
+</ul>
+<p><br/>
+<span><span><span><span>2. Taxpayers claiming deduction u/s 80CCD (1),80CCD (1B) must provide the details as below:</span></span></span></span></p>
+<ul>
+<li><span><span><span><span><span>Amount of contribution</span></span></span></span></span></li>
+<li><span><span><span><span><span>PRAN of taxpayer</span></span></span></span></span></li>
+</ul>
+<p> </p>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80CCD (2)</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><strong><span><span><span><span>Deduction towards contribution made by an employer to the Pension Scheme of Central Government</span></span></span></span></strong></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>If the Employer is a PSU or Others</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction limit of <b>10%</b> of salary</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>If the Employer is Central or State Government</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction limit of <b>14%</b> of salary </span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</div>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80CCH</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><strong><span><span><span><span>Deduction in respect of contribution to Agnipath Scheme</span></span></span></span></strong></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Where an assessee, being an individual enrolled in the Agnipath Scheme and subscribing to the Agniveer Corpus Fund on or after the 1st day of November 2022, has in the previous year paid or deposited any amount in his account in the said fund</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Allowed a deduction in the computation of total income, of the whole of the amount so paid or deposited</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Where the Central Government makes any contribution to the account of an assessee in the Agniveer Corpus Fund </span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Allowed a deduction in the computation of total income of the whole of the amount so contributed </span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80D</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><strong><span><span><span><span>Deduction towards payments made to Health Insurance Premium &amp; Preventive Health check up</span></span></span></span></strong></p>
+</td>
+</tr>
+<tr>
+<td rowspan="2">
+<p><span><span><span><span>For Self / Spouse or Dependent Children</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>₹ 25,000</span></b><span> (₹ 50,000 if any person is a Senior Citizen)</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>₹ 5,000</span></b><span> for preventive health checkup, included in above limit</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td rowspan="2">
+<p><span><span><span><span>For Parents</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>₹ 25,000 </span></b><span>(₹50,000 if any person is a Senior Citizen)</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>₹ 5,000</span></b><span> for preventive health checkup, included in above limit</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><span><span><span><span>Deduction towards Medical Expenditure incurred on a Senior Citizen, if no premium is paid on health insurance coverage</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>For Self/    Spouse or Dependent Children</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>Deduction limit of <b>₹ 50,000</b></span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>For Parents</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>Deduction limit of <b>₹ 50,000</b></span></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><span><span><span><b><span>Note: </span></b></span></span></span></p>
+<p><span><span><span><span>Taxpayers claiming deduction u/s 80 D, must provide the details as below: </span></span></span></span></p>
+<ul>
+<li><span><span><span><span><span>Name of the Insurer (Insurance Company)</span></span></span></span></span></li>
+<li><span><span><span><span><span>Policy Number</span></span></span></span></span></li>
+<li><span><span><span><span><span>Health Insurance amount</span></span></span></span></span></li>
+</ul></div>
+</div>
+</div>
+<div> <div>
+<div><div>
+<div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80DD</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction towards payments made towards maintenance or medical treatment of a Disabled Dependent or Paid / Deposited any amount under relevant approved scheme</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Flat deduction of </span></span></span></span><strong><span><span><span><span>₹ 75,000</span></span></span></span></strong></p>
+<p><span><span><span><span>available for a person with Disability, irrespective of expense incurred.</span></span></span></span></p>
+<p> </p>
+<p><span><span><span><span>The deduction is </span></span></span></span><strong><span><span><span><span>₹ 1,25,000</span></span></span></span></strong></p>
+<p><span><span><span><span>if the person has Severe Disability (80% or more).</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><span><span><span><span>Please note: For claiming deduction u/s 80DD, below details need to be provided in ITR:</span></span></span></span></p>
+<ul>
+<li><span><span><span><span>Nature Of Disability</span></span></span></span></li>
+<li><span><span><span><span>Type of Disability</span></span></span></span></li>
+<li><span><span><span><span>Amount of Deduction</span></span></span></span></li>
+<li><span><span><span><span>Type of dependent</span></span></span></span></li>
+<li><span><span><span><span>PAN of the Dependent</span></span></span></span></li>
+<li><span><span><span><span>Aadhaar of the Dependent</span></span></span></span></li>
+<li><span><span><span><span>Acknowledgement no. of form 10 IA filed in case of autism, cerebral palsy, or multiple disabilities.</span></span></span></span></li>
+<li><span><span><span><span>UDID number (if available)</span></span></span></span></li>
+</ul>
+<p> </p>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><div>
+<div>
+<div>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80DDB</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction towards payments made towards Medical treatment of Self or Dependent for specified diseases</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction limit of <b>₹ 40,000 </b>(₹ 1,00,000 if Senior Citizen)</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><div> </div>
+<div>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80E</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction towards interest payments made on loan for higher education of Self or relative</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Total amount paid towards interest on loan taken</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><span><span><span><b><span>Note:</span></b></span></span></span></p>
+<p><span><span><span><span>For claiming deduction under section 80E, details below need to be provided in ITR:</span></span></span></span></p>
+<ul>
+<li><span><span><span><span>Loan taken from bank / institution</span></span></span></span></li>
+<li><span><span><span><span>Name of the institution / bank from which the loan is taken</span></span></span></span></li>
+<li><span><span><span><span>Loan Account Number of the bank / institution</span></span></span></span></li>
+<li><span><span><span><span>Date of sanction of loan</span></span></span></span></li>
+<li><span><span><span><span>Total Amount of loans</span></span></span></span></li>
+<li><span><span><span><span>Loan outstanding as on last date of financial year</span></span></span></span></li>
+<li><span><span><span><span>Interest u/s 80E</span></span></span></span></li>
+</ul>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><div>
+<div> </div>
+<div>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section <span>80EE</span></span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction towards interest payments made on loan taken for acquisition of residential house property where the loan is sanctioned between 1st April 2016 to 31st March 2017</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction limit of <b>₹ 50,000 </b>on the interest paid on loan taken</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><span><span><span><b><span>Note:</span></b><br/>
+<span>For claiming deduction under section 80EE, details below need to be provided in ITR:</span></span></span></span></p>
+<ul>
+<li><span><span><span><span>Loan taken from bank / institution</span></span></span></span></li>
+<li><span><span><span><span>Name of the institution / bank from which the loan is taken</span></span></span></span></li>
+<li><span><span><span><span>Loan Account Number of the bank / institution</span></span></span></span></li>
+<li><span><span><span><span>Date of sanction of loan</span></span></span></span></li>
+<li><span><span><span><span>Total Amount of loans</span></span></span></span></li>
+<li><span><span><span><span>Loan outstanding as on last date of financial year</span></span></span></span></li>
+<li><span><span><span><span>Interest u/s <span>80EE</span></span></span></span></span></li>
+</ul>
+</div>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><div>
+<div>
+<div>
+<div> </div>
+<div>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80EEA</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction available only to individuals towards interest payments made on loan taken for acquisition of residential house property for the first time where the loan is sanctioned between 1st April 2019 to 31st March 2022 &amp; deduction should not have been claimed u/s 80EE</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction limit of <b>₹ 1,50,000 </b>on the interest paid on loan take</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><span><span><span><b><span>Note:</span></b><br/>
+<span>For claiming deduction under section 80EEA, details below need to be provided in ITR:</span></span></span></span></p>
+<ul>
+<li><span><span><span><span>Stamp value of residential house property    </span></span></span></span></li>
+<li><span><span><span><span>Loan taken from bank / institution</span></span></span></span></li>
+<li><span><span><span><span>Name of the institution / bank from which the loan is taken</span></span></span></span></li>
+<li><span><span><span><span>Loan Account Number of the bank / institution</span></span></span></span></li>
+<li><span><span><span><span>Date of sanction of loan</span></span></span></span></li>
+<li><span><span><span><span>Total Amount of loans</span></span></span></span></li>
+<li><span><span><span><span>Loan outstanding as on last date of financial year</span></span></span></span></li>
+<li><span><span><span><span>Interest u/s <span>80EEA</span></span></span></span></span></li>
+</ul>
+<p><span><span><span><span>Please note that the deduction u/s 80EEA can be claimed only if the limit in section 24(b) is exhausted. Also, either 80EE or 80EEA can be claimed by taxpayers based on loan sanction date and other eligible conditions. </span></span></span></span></p>
+<p> </p>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><div> </div>
+<div>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80EEB</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction towards interest payments made on loan for purchase of Electric Vehicle where the loan is sanctioned between 1st April 2019 to 31st March 2023</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction limit of <b>₹ 1,50,000</b> on the interest paid on loan taken</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><span><span><span><span>Note:<br/>
+For claiming deduction under section 80EEB, details below need to be provided in ITR:</span></span></span></span></p>
+<ul>
+<li><span><span><span><span>Loan taken from bank / institution</span></span></span></span></li>
+<li><span><span><span><span>Name of the institution / bank from which the loan is taken</span></span></span></span></li>
+<li><span><span><span><span>Loan Account Number of the bank / institution</span></span></span></span></li>
+<li><span><span><span><span>Date of sanction of loan</span></span></span></span></li>
+<li><span><span><span><span>Total Amount of loans</span></span></span></span></li>
+<li><span><span><span><span>Loan outstanding as on last date of financial year</span></span></span></span></li>
+<li><span><span><span><span>Interest u/s <span>80EEB</span></span></span></span></span></li>
+<li><span><span><span><span>Vehicle Registration number</span></span></span></span></li>
+</ul>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80G</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><strong><span><span><span><span>Deduction towards Donations made to prescribed Funds, Charitable Institutions, etc. </span></span></span></span></strong><strong><span><span><span><span>Donations are eligible for deduction under the below categories</span></span></span></span></strong></p>
+</td>
+</tr>
+<tr>
+<td rowspan="2">
+<p><span><span><span><span>Without any limit</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><strong>100%</strong> deduction</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>50%</span></b><span> deduction</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td rowspan="2">
+<p><span><span><span><span><span>Subject to qualifying limit</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>100% </span></b><span>deduction</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>50% </span></b><span>deduction</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Note:</span></b><span> No deduction shall be allowed under this section in respect of donations made in cash exceeding ₹ 2000/-</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><div> </div>
+<div> </div>
+<div>
+<table>
+<tbody>
+<tr>
+<td colspan="3">
+<p><span><span><span><b><span>Section 80GG</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="3">
+<p><strong><span><span><span><span>Deduction towards rent paid for house &amp; applicable to only those who are self-employed or for whom HRA is not part of Salary Least of the following shall be allowed as deduction</span></span></span></span></strong></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Rent paid reduced by 10% of Total Income before this deduction</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>₹ 5,000 per month</span></span></span></span></p>
+<p><span><span><span><span>                 </span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>25% of Total Income (excluding long term capital gains, short term capital gains under section 111A or income under section 115A or 115D)</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="3">
+<p><span><span><span><span><b><span>Note:</span></b><span> For claiming deduction u/s 80GG, it is mandatory to file mandatorily Form 10BA and enter the acknowledgement number of Form 10BA in Schedule 80GG while filing the return of Income.</span></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><b>Section 80GGA</b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>Deduction towards Donations made for Scientific Research or Rural Development</span></span></span></p>
+<p><span><span><span>Donations are eligible for deduction under the below categories</span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>Research Association or University, College or other Institution for</span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<ul>
+<li><span><span><span>Scientific Research</span></span></span></li>
+<li><span><span><span>Social Science or Statistical Research</span></span></span></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>Association or Institution for </span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<ul>
+<li><span><span><span>Rural Development</span></span></span></li>
+<li><span><span><span>Conservation of Natural Resources or for Afforestation</span></span></span></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>PSU or Local Authority or an association or institution approved by the National Committee for carrying out any eligible project</span></span></span></p>
+<p><span><span><span>Funds notified by Central Government for</span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<ul>
+<li><span><span><span>Afforestation</span></span></span></li>
+<li><span><span><span>Rural Development</span></span></span></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span>National Urban Poverty Eradication Fund as setup and notified by Central Government </span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b>Note:</b> No deduction shall be allowed under this Section in respect of donation made in cash exceeding ₹ 2000/- or if Gross Total Income includes income from Profit / Gains of Business / Profession</span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80GGC</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction towards contribution made to Political Party or Electoral Trust</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>No deduction will be allowed if any contribution is made in cash.</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><div>
+<p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80TTA</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction on interest received on saving bank accounts by Non-Senior Citizens</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction limit of <b>₹ 10,000/-</b></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</div></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80TTB</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction on interest received on deposits by Resident Senior Citizens</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction limit of <b>₹ 50,000/-</b></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span> Section 80U</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deductions for a resident individual taxpayer with Disability</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Flat <b>₹ 75,000 </b>deduction for a person with Disability, irrespective of expense incurred</span></span></span></span></p>
+<p><span><span><span><span>Flat <b>₹ 1,25,000 </b>deduction for a person with Severe Disability (80% or more), irrespective of expense incurred </span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><span><span><span><b><span>Note: </span></b></span></span></span></p>
+<p><span><span><span><span>For claiming deduction u/s 80U, below details need to be provided:</span></span></span></span></p>
+<ul>
+<li><span><span><span><span>Nature Of Disability</span></span></span></span></li>
+<li><span><span><span><span>Type of Disability</span></span></span></span></li>
+<li><span><span><span><span>Amount of Deduction</span></span></span></span></li>
+<li><span><span><span><span>Acknowledgement no. of Form 10IA filed in case of autism, cerebral palsy, or multiple disabilities.</span></span></span></span></li>
+<li><span><span><span><span>UDID number (if available)</span></span></span></span></li>
+</ul></div>
+</div>
+</div>
+</div>
+</div>
+<p><small>Source: <a href="https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</a></small></p></div><div class="card"><h2>Details</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd>Salaried Employees</dd><dt>Taxpayers</dt><dd>Individual / HUF</dd><dt>Type</dt><dd>guide <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd></dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd></dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>Income-tax Act, 1961 / Rules, 1962</dd><dt>Sections</dt><dd><span class="chip">112</span> <span class="chip">112A</span> <span class="chip">194N</span> <span class="chip">44AD</span> <span class="chip">44ADA</span> <span class="chip">44AE</span> <span class="chip">192</span> <span class="chip">203</span> <span class="chip">139(1)</span> <span class="chip">89(1)</span> <span class="chip">115BAC</span> <span class="chip">111A</span> <span class="chip">115A</span> <span class="chip">115AB</span> <span class="chip">115AC</span> <span class="chip">115ACA</span> <span class="chip">115E</span> <span class="chip">87A</span> <span class="chip">24(b)</span> <span class="chip">80CCD</span> <span class="chip">80CCH</span> <span class="chip">80C</span> <span class="chip">80CCC</span> <span class="chip">80CCD(1B)</span> <span class="chip">80D</span> <span class="chip">80</span> <span class="chip">80DD</span> <span class="chip">80DDB</span> <span class="chip">80E</span> <span class="chip">80EE</span> <span class="chip">80EEA</span> <span class="chip">80EEB</span> <span class="chip">80G</span> <span class="chip">80GG</span> <span class="chip">115D</span> <span class="chip">80GGA</span> <span class="chip">80GGC</span> <span class="chip">80TTA</span> <span class="chip">80TTB</span> <span class="chip">80U</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="chip">Income-tax Act, 1961</span> <span class="chip">Income-tax Act,1961</span> <span class="chip">Finance Act 2023</span></dd><dt>Categories</dt><dd><span class="chip cat">deductions</span> <span class="chip cat">tax_rates_and_regime</span></dd><dt>Assessment years</dt><dd><span class="chip">2026-27</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="chip">Form 12BB</span> <span class="chip">Form 16</span> <span class="chip">Form 16A</span> <span class="chip">Form 67</span> <span class="chip">Form 26</span> <span class="chip">Form 26AS</span> <span class="chip">Form 15G</span> <span class="chip">Form 15H</span> <span class="chip">Form 10E</span> <span class="chip">Form 10-IEA</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Summary <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.95 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This guide concerns section(s) 112, 112A, 194N, 44AD, 44ADA of the Income-tax Act. Income of employee, Deductions / Exemptions and Tax Deducted at Source for the purpose of Computing Tax Payable / Refundable A Resident Individual less than 60 years or HUF or any other Person (other than Company / Firm) to Bank for not deducting TDS on Interest Income, if the income is below basic exemption limit</p>
+        <h3>Key points</h3><ul><li>Income of employee, Deductions / Exemptions and Tax Deducted at Source for the purpose of Computing Tax Payable / Refundable</li><li>A Resident Individual less than 60 years or HUF or any other Person (other than Company / Firm) to Bank for not deducting TDS on Interest Income, if the income is below basic exemption limit</li><li>The Finance Act 2023 has amended the provisions of Section 115BAC w.e.f AY 2024-25 to make new tax regime the default tax regime for the taxpayer being an Individual, HUF, AOP (not being co-operative societies), BOI and or Artificial Juridical Person.</li><li>In the old tax regime, taxpayers have the option to claim various tax deductions and exemptions.</li><li>Deduction towards Donations made to prescribed Funds, Charitable Institutions, etc.</li></ul><h3>Conditions</h3><ul><li>A Resident Individual less than 60 years or HUF or any other Person (other than Company / Firm) to Bank for not deducting TDS on Interest Income, if the income is below basic exemption limit</li><li>Resident Individuals are also eligible for a Rebate of up to 100% of income tax subject to a maximum limit depending on tax regimes as under:</li><li>Marginal relief can be claimed from surcharge if the amount of income earned exceeds ₹50 lakhs, ₹ 1 crore, ₹ 2 crores or ₹ 5 crores respectively under old tax regime and the amount of income earned exceeding ₹ 50 lakhs, ₹ 1 crore, ₹ 2 crores respectively under new tax regime as under:</li><li>If the Employer is a PSU or Others</li><li>If the Employer is Central or State Government</li><li>If the person has Severe Disability (80% or more).</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Validation</h2><h3>Issues</h3><ul><li>publication date could not be determined</li></ul>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>40/40</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.6</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="bad">fail</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</a></dd><dt>Source</dt><dd>incometax_portal_guides</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 13:11:49.431794+00:00</dd><dt>First collected</dt><dd>2026-12-15 13:11:49.427292+00:00</dd><dt>Format</dt><dd>text/html</dd><dt>Pages</dt><dd>1</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 31 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1627.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

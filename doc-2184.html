@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GSTN advisory 660 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>GSTN advisory 660</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Filing of Annexure-B for Refund Applications involving Accumulated ITC using the offline utility in GST portal</p>
+      <p class="small muted">18 May 2026
+      
+      &middot; version 1 collected 17 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-17</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>gstn-advisories-advisory-gstn-advisory-660</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://www.gst.gov.in/newsandupdates/read/660" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.95 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This advisory (GSTN advisory 660) concerns section(s) 54(3), 17(5) of the GST Acts. In order to bring uniformity, taxpayers are required to furnish Annexure-B through this prescribed utility going forward.</p>
+        <h3>Key points</h3><ul><li>In order to bring uniformity, taxpayers are required to furnish Annexure-B through this prescribed utility going forward.</li></ul><h3>Conditions</h3><p class="muted">None</p>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>GSTN advisory</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>advisory <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>GSTN advisory 660</dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd>18 May 2026</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">54(3)</span> <span class="chip">17(5)</span></dd><dt>Rules</dt><dd><span class="chip">38</span> <span class="chip">42</span> <span class="chip">43</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">tax_rates_and_regime</span> <span class="chip cat">capital_gains</span> <span class="chip cat">income_from_salary</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.gst.gov.in/newsandupdates/read/660" target="_blank">Open the original document</a> <span class="muted">&middot; 7,968 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>Filing of Annexure-B for Refund Applications involving Accumulated ITC using the offline utility in GST portal
+GSTN News and Updates · 18 May 2026
+
+Until now, while filing refund applications under specific categories involving accumulated Input Tax Credit (ITC), taxpayers were uploading Annexure-B in a PDF format, in terms of extant guidelines. In order to further automate the refund filing process and
+enable system-based verification of invoices and documents, a standardized Annexure-B Offline Utility has now been deployed on the portal. In order to bring uniformity, taxpayers are required to furnish Annexure-B through this prescribed utility going forward.
+
+Taxpayers are advised to carefully note the following instructions while filing refund applications under the below mentioned refund categories where refund is claimed on account of accumulated Input Tax Credit (ITC).
+
+1. Introduction of Annexure-B in Offline Utility for following categories
+
+Annexure-B is required to be furnished through an offline utility for the following refund categories:
+
+• Exports of Goods/Services without payment of tax (accumulated ITC) (excluding electricity)
+• Supplies made to SEZ Unit/SEZ Developer without payment of tax
+• ITC accumulated due to Inverted Tax Structure [Clause (ii) of first proviso to section 54(3)]
+• Export of Electricity without payment of tax (accumulated ITC)
+2. Annexure-B Offline Utility
+
+An offline utility in Excel format has been introduced to enable taxpayers to enter invoice-wise details of inward supplies for which refund is claimed. The details in the offline utility are required to be reported HSN/SAC-wise, by segregating invoices into separate line items based on distinct HSN/SAC codes and categories of input supplies (Inputs, Input Services, Capital Goods), wherever applicable.
+
+Further, all other columns in the utility must be filled specifically with respect to the HSN/SAC code and category of input supply reported in that line item, including the corresponding taxable value, tax amount, and whether such ITC is blocked under section
+17(5) of the CGST Act or otherwise. A maximum of 10,000 entries can be made in one offline utility file. If there are more than 10,000 entries, the user should use multiple offline utility files to enter the data.
+
+3. Structure of Annexure-B Offline Utility
+
+The utility contains the following two tables:
+
+• Table 1 – Reversal Details
+• Table 2 – HSN/SAC-wise Inward Invoice Details for which ITC has been claimed in GSTR-3B
+4. Reporting of Invoices with Multiple Categories / HSN-SAC Codes
+
+In cases where a single invoice includes: Multiple categories of supplies such as Inputs, Input Services, and Capital Goods, and/or Multiple HSN/SAC codes
+
+• Taxpayers are required to split the invoice into separate line items in the offline utility.
+• Each line item must represent only one category of input supply mapped to one HSN/SAC code.
+• Invoice value and tax amounts must be proportionately distributed across such line items.
+A specific note has been added in the Read Me section (Point 6) of the utility for taxpayer guidance. Users are requested to read these instructions clearly before entering the data in the utility to avoid validation errors.
+
+5. Duplicate Document Validation
+
+(Validation is applied separately for each type of inward supply and each document type):
+
+• Supplier GSTIN
+• Invoice Number
+• Invoice Date
+• Category of Input Supply
+• HSN/SAC
+For the same invoice, where the category of input supply and HSN/SAC are identical, only one line item should be reported.
+
+Multiple entries under identical parameters will not be accepted.
+
+6. Reporting of ITC Reversals
+
+Taxpayers are required to correctly report ITC reversals as applicable:
+
+• Reversals made under Rules 38, 42, 43 of the CGST Rules and section 17(5) shall be reported as per the corresponding month&#x27;s GSTR-3B.
+• Other ITC reversals reflected in Table 4(B)(2) of GSTR-3B shall also be reported accordingly.
+• In cases where multiple offline utility files are used, reversal amounts shall be entered only in the final utility file, with all previous utility files reflecting reversal amounts as zero. The system recalculates the consolidated Net ITC after upload of all JSON files. Taxpayers are advised to review the consolidated summary carefully prior to submission.
+7. Uploading Annexure-B JSON File
+
+Upon generation of the Annexure-B JSON file, the taxpayer shall upload the same on the RFD-01 screen by clicking on the hyperlink &quot;Click to upload the Statement of invoices (Unutilized ITC)&quot; and proceed further for validation.
+
+8. Post-Upload Validation and Reports
+
+• Uploaded invoices shall be validated with GSTR-2B.
+• Where validation against GSTR-2B is performed, results shall be displayed in the Valid documents sheet, indicating whether the invoices are present in GSTR-2B or not.
+• In respect of invoices pertaining to GSTR-2B periods up to October 2024 or earlier, the system will not carry out validation with GSTR-2B data. However, taxpayers will be allowed to enter details of such invoices in the utility and upload on the portal. In such cases, the system will display a generic message indicating that the invoices are not validated, however, these invoices will be part of the validated documents. This is an expected system behavior and shall not be treated as an error. Taxpayers may proceed with filing the refund application in such scenarios.
+• Any mismatches or validation failures in invoices pertaining to November 2024 or later period, shall be reflected in an Invalid documents Report.
+9. Following details may be noted in respect of the Annexure B offline utility, namely :
+
+• Copy-paste functionality has been enabled for dropdown values in the offline utility. While using this feature, users must ensure that the value that user if copying and pasting must match with the exact dropdown value. Any deviation, including leading or trailing spaces, may result in validation errors. Additionally, users should not paste data into any frozen/protected fields, as this may lead to processing or validation issues.
+• Before using the newly downloaded utility, users should ensure that any previous version of the Annexure B Offline Utility is completely closed. Keeping an older version open simultaneously may cause issues with the enhanced copy-paste functionality.
+• Users are advised to avoid using unnecessary spaces while entering or copy-pasting data (for example, extra spaces after supplier name or in other fields), as such inconsistencies may result in errors during JSON generation or upload.
+• Users are requested to ensure that no changes are made directly to the JSON file after it has been generated. In case any modifications are required, the same should be made in the offline utility, followed by revalidation and generation of a fresh JSON file for upload. Further, the name of the JSON file should not be altered after creation, as this may lead to upload issues.
+10. Line-Item Upload Limit in offline utility uploaded with Refund Applications
+
+Present system functionality allows taxpayers to enter up to 10,000 line items in one offline utility file and upload up to 25 such files, i. e. a total of 2,50,000 line items can be entered in a single refund application. In cases where the number of line items exceeds this limit, taxpayers should upload up to 2,50,000 line items through the offline utility, and the remaining invoices can be submitted as supporting documents after converting them into PDF format. Approaches to support higher-volume data ingestion are being evaluated and will be implemented in upcoming enhancements.
+
+Taxpayers are requested to ensure accurate reporting in the offline utility to facilitate smooth and timely processing of refund applications. A detailed user manual along with screenshots explaining the process will be shared shortly.
+
+Thanks,
+
+Team GSTNSource: https://www.gst.gov.in/newsandupdates/read/660</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>2/2</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.6</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="bad">fail</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.gst.gov.in/newsandupdates/read/660" rel="noreferrer noopener" target="_blank">https://www.gst.gov.in/newsandupdates/read/660</a></dd><dt>Source</dt><dd>gstn_advisories</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-17 10:37:44.613377+00:00</dd><dt>First collected</dt><dd>2026-12-17 10:37:44.611706+00:00</dd><dt>Format</dt><dd>text/html</dd><dt>Pages</dt><dd>1</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><p class="muted">None</p></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-2184.html">v1</a> (current)</td>
+        <td>17 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Source health - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index.html">Overview</a><a href="guide.html">Filing guide</a><a href="laws.html">Laws</a><a href="updates.html">Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html" class=on>Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="health.html" class=on>All</a><a href="health.html">GST</a><a href="health.html">Income Tax</a><a href="health.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><div class="card"><h1>Source health</h1>
+      <p class="small muted">Every record links to its official source. The link check opens each one (politely, a few
+      seconds apart per site); last run: 16 Dec 2026 15:30 IST. A site that refuses automated access is listed, not worked around.
+      A record stays <b>unverified</b> until a CA checks it against the source and signs it off; if the source file changes
+      afterwards it goes back to the review queue. Records missing a source link or last-checked date: <b>0</b>.</p>
+      <div class="stats"><div class="stat"><div>2,141</div><span>Records</span></div><div class="stat"><div>1,639</div><span>Links checked</span></div><div class="stat"><div>1,594</div><span>Opened</span></div><div class="stat"><div>0</div><span>Broken</span></div><div class="stat"><div>45</div><span>Refused / no answer</span></div><div class="stat"><div>0</div><span>Verified by a CA</span></div><div class="stat"><div>0</div><span>Source changed since verified</span></div><div class="stat"><div>2,141</div><span>Not yet verified</span></div></div>
+      <p class="small"><a href="records.json">Download every record (JSON)</a> &middot; fields: id, law, type, number, title,
+      issued_by, issue_date, effective_date, act_version, sections, rules, forms, applies_to, summary_plain, ca_action,
+      amends, superseded_by, status, source_url, source_pdf_hash, language, last_checked.</p></div>
+      <div class="card"><h2>Links that need attention (45)</h2><table><thead><tr><th>Record</th><th>Result</th><th>Detail</th><th>Official link</th><th>Checked</th></tr></thead>
+        <tbody><tr><td><a href="doc-29.html">Notification No. 05/2026-Central Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn_05_CTR_En.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn_05</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-52.html">Notification No. 10/2026-Union Territory Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn_10_UTTR_En.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn_10</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-54.html">Notification No. 04/2026-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/central-tax-04-gst-27102026.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/central-ta</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-190.html">Notification No. 01/2024-Compensation Cess (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Cess01-2024.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Cess01-202</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-239.html">Notification No. 14/2023-Union Territory Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/14-2023-UTTR-eng.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/14-2023-UT</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-274.html">Notification No. 30/2023-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/gst-ct-30-2023.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/gst-ct-30-</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-337.html">Notification No. 03/2023-Union Territory Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/gst-uttr03-2023.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/gst-uttr03</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-343.html">Notification No. 14/2022-Central Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/14_2022-ctr-eng.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/14_2022-ct</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-404.html">Notification No. 07/2022-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/07_2022_CT_Eng.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/07_2022_CT</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-414.html">Notification No. 02/2022-Union Territory Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/02_2022_UT_Eng.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/02_2022_UT</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-473.html">Notification No. 8/2021-Union territory Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-08-2021-utgst-rate.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-08</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-476.html">Notification No. 35/2021-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-35-central-tax-english-2021.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-35</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-526.html">Notification No. 01/2021-Union Territory Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notification-01-2021-Union-Territory-Tax-English.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notificati</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-528.html">Notification No. 06/2021-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-06-central-tax-english-2021.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-06</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-543.html">Corrigendum (Central Tax)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-86-central-tax-english-2020-corr.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-86</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-546.html">Notification No. 83/2020-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-83-central-tax-english-2020.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-83</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-569.html">Notification No. 04/2020-Central Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-04-2020-cgst-rate-english.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-04</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-571.html">Notification No. 04/2020-Union Territory Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-04-2020-utgst-rate-english.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-04</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-578.html">Notification No. 64/2020-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-64-central-tax-english-2020.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-64</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-579.html">Notification No. 63/2020-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-63-central-tax-english-2020.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-63</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-587.html">Notification No. 56/2020-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-56-central-tax-english-2020.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-56</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-588.html">Corrigendum (Central Tax)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-50-central-tax-english-2020-corr.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-50</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-634.html">Notification No. 22/2020-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-22-central-tax-english-2020.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-22</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-654.html">Notification No. 07/2020-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-07-central-tax-english-2020.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-07</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-656.html">Notification No. 04/2020-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-04-central-tax-english-2020.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-04</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-659.html">Notification No. 03/2020-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-03-central-tax-english-2020.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-03</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-666.html">Notification No. 29/2019-Union Territory Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-29-2019-utgst-rate-english.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-29</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-704.html">Notification No. 46/2019-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ReadTimeout: HTTPSConnectionPool(host=&#x27;taxinformation.cbic.gov.in&#x27;, port=443): Read timed out. (read timeout=60.0)</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-46-central-tax-english-2019.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-46</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-891.html">Notification No. 59/2018-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-59-central-tax-english-2018.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-59</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-926.html">Notification No. 34/2018-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notification-34-2018-central_tax-English.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notificati</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-977.html">Notification No. 9/2018-Union Territory Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notification-9-2018-Union-Territory-Tax-English.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notificati</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-986.html">Notification No. 18 /2018-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notification-18-2018-central_tax-English.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notificati</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-998.html">Corrigendum (Central Tax (Rate))</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/central_Tax6_corrigendum.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/central_Ta</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1012.html">Notification No. 2/2018-Integrated Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-02-2018-igst-rate-english.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-02</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1056.html">Notification No. 60/2017-Central Tax</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-60-central-tax-english.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-60</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1129.html">Notification No. 39/2017-Integrated Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ReadTimeout: HTTPSConnectionPool(host=&#x27;taxinformation.cbic.gov.in&#x27;, port=443): Read timed out. (read timeout=60.0)</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-39-igst-rate-english.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-39</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1285.html">Notification No. 5/2017-Integrated Tax (Rate)</a>
+        <div class="small muted">cbic_gst_notifications</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notification_20for_20restriction_20of_20ITC_20IGST-5.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/Notificati</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1362.html">Circular No. 229/23/2024-GST</a>
+        <div class="small muted">cbic_gst_circulars</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/Circular-No-229-2024.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/Circular-No-22</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1475.html">Circular No. 116/35/2019-GST</a>
+        <div class="small muted">cbic_gst_circulars</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-116.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1485.html">Circular No. 108/27/2019-GST</a>
+        <div class="small muted">cbic_gst_circulars</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-108.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1490.html">Circular No. 106/25/2019-GST</a>
+        <div class="small muted">cbic_gst_circulars</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-106.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1496.html">Circular No. 100/19/2019-GST</a>
+        <div class="small muted">cbic_gst_circulars</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, RemoteDisconnected(&#x27;Remote end closed connection without response&#x27;))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-100.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1502.html">Circular No. 94/13/2019-GST</a>
+        <div class="small muted">cbic_gst_circulars</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-94.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1508.html">Circular No. 89/08/2019-GST</a>
+        <div class="small muted">cbic_gst_circulars</div></td><td>error</td>
+        <td class="small">ReadTimeout: HTTPSConnectionPool(host=&#x27;taxinformation.cbic.gov.in&#x27;, port=443): Read timed out. (read timeout=60.0)</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-89.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr><tr><td><a href="doc-1512.html">Circular No. 86/05/2019-GST</a>
+        <div class="small muted">cbic_gst_circulars</div></td><td>error</td>
+        <td class="small">ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;An existing connection was forcibly closed by the remote host&#x27;, None, 10054, None))</td><td class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-86.pdf" target="_blank" rel="noreferrer noopener">https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circular-cgst-</a></td>
+        <td class="small nowrap">16 Dec 2026</td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

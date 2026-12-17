@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 51/2023-Central Tax - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 51/2023-Central Tax</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Seeks to make amendments (Third Amendment, 2023) to the CGST Rules, 2017 in supersession of Notification No. 45/2023 dated 06.09.2023</p>
+      <p class="small muted">29 Sep 2023
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-51-2023-central-tax</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/51_ENG.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.99 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 51/2023-Central Tax) issued by the Ministry of Finance concerns section(s) 25(1), 25(3), 3, 164, 25 of the GST Acts. G.S.R…(E).- using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government, on the recommendations of the Council and in supersession of the Central Goods and Services Tax Rules (Third Amendment) Rules, 2023, hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely: Short title and commencement. -(1) These rules may be called the Central Goods and Services Tax (Third Amendment) Rules, 2023. It is effective from 01 October 2023.</p>
+        <h3>Key points</h3><ul><li>G.S.R…(E).- using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government, on the recommendations of the Council and in supersession of the Central Goods and Services Tax Rules (Third Amendment) Rules, 2023, hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely:</li><li>Short title and commencement. -(1) These rules may be called the Central Goods and Services Tax (Third Amendment) Rules, 2023.</li><li>I hereby solemnly affirm and declare that the information given here above is true and correct to the best of my knowledge and belief and nothing has been concealed therefrom.</li><li>I, _ …………………………. hereby declare that I am authorised to sign on behalf of the Registrant.</li><li>Amendments to taxable outward supplies of online information and database access or retrieval services to non-taxable online recipient in India</li></ul><h3>Conditions</h3><ul><li>Provided that every person being an Input Service Distributor shall make a separate application for registration as such Input Service Distributor.&quot;</li><li>Provided that any amount returned or refunded by the supplier to the player for any reasons whatsoever, including player not using the amount paid or deposited with the supplier for participating in any event, shall not be deductible from the value of supply of online money gaming.</li><li>Provided that any amount returned or refunded by the casino to the player on return of token, coins, chips, or tickets, as the case may be, or otherwise, shall not be deductible from the value of the supply of actionable claims in casino.</li><li>In the rules, in rule 46, in clause (f), in the proviso, after the words &quot;Provided that&quot; the words &quot;in cases involving supply of online money gaming or in cases&quot; shall be inserted.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Central Tax</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 51/2023-Central Tax</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>29 Sep 2023</dd><dt>Effective</dt><dd>01 Oct 2023</dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">25(1)</span> <span class="chip">25(3)</span> <span class="chip">3</span> <span class="chip">164</span> <span class="chip">25</span> <span class="chip">51</span> <span class="chip">52</span> <span class="chip">14</span> <span class="chip">14A</span></dd><dt>Rules</dt><dd><span class="chip">8</span> <span class="chip">14</span> <span class="chip">31A</span> <span class="chip">31B</span> <span class="chip">31C</span> <span class="chip">46</span> <span class="chip">64</span> <span class="chip">87</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">income_from_house_property</span> <span class="chip cat">capital_gains</span> <span class="chip cat">tax_rates_and_regime</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/51_ENG.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 11,368 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>[To be published in the Gazette of India, Extraordinary, Part II, Section 3, Sub-section (i)]
+Government of India
+Ministry of Finance
+(Department of Revenue)
+Central Board of Indirect Taxes and Customs
+
+Notification
+No. 51/2023 – Central Tax
+
+New Delhi, dated the 29th September, 2023
+G.S.R…(E).- In exercise of the powers conferred by section 164 of the Central Goods and Services
+Tax Act, 2017 (12 of 2017), the Central Government, on the recommendations of the Council and in
+supersession of the Central Goods and Services Tax Rules (Third Amendment) Rules, 2023, hereby
+makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely:
+—
+1. Short title and commencement. -(1) These rules may be called the Central Goods and Services Tax
+(Third Amendment) Rules, 2023.
+(2) Save as otherwise provided in these rules, they shall come into force on the 1st day of October,
+2023.
+2. In the Central Goods and Services Tax Rules, 2017 (hereinafter referred to as the said rules), in rule
+8, for sub-rule (1), the following sub-rule shall be substituted, namely:–
+&quot;(1) Every person who is liable to be registered under sub-section (1) of section 25 and every person
+seeking registration under sub-section (3) of section 25 (hereafter in this Chapter referred to as &quot;the
+applicant&quot;), except–
+(i) a non-resident taxable person;
+(ii) a person required to deduct tax at source under section 51;
+(iii) a person required to collect tax at source under section 52;
+(iv) a person supplying online information and database access or retrieval services from a
+place outside India to a non-taxable online recipient referred to in section 14 or a person
+supplying online money gaming from a place outside India to a person in India referred to in
+section 14A under the Integrated Goods and Services Tax Act, 2017 (13 of 2017),
+shall, before applying for registration, declare his Permanent Account Number, State or Union territory
+in Part A of FORM GST REG-01 on the common portal, either directly or through a Facilitation
+Centre notified by the Commissioner:
+
+Provided that every person being an Input Service Distributor shall make a separate
+application for registration as such Input Service Distributor.&quot;
+3. In the said rules, in rule 14, –
+(i) in the heading, after the words &quot;online recipient&quot; the letters and words &quot;or to a person
+supplying online money gaming from a place outside India to a person in India&quot; shall be
+inserted;
+(ii) in sub-rule (1), after the words &quot;online recipient&quot; the letters and words &quot;or any person
+supplying online money gaming from a place outside India to a person in India&quot; shall be
+inserted.
+4. In the said rules, after rule 31A, the following rules shall be inserted, namely:-
+&quot;31B. Value of supply in case of online gaming including online money gaming.–
+Notwithstanding anything contained in this chapter, the value of supply of online gaming,
+including supply of actionable claims involved in online money gaming, shall be the total
+amount paid or payable to or deposited with the supplier by way of money or money&#x27;s worth,
+including virtual digital assets, by or on behalf of the player:
+
+Provided that any amount returned or refunded by the supplier to the player for any
+reasons whatsoever, including player not using the amount paid or deposited with the supplier
+for participating in any event, shall not be deductible from the value of supply of online
+money gaming.
+
+31C. Value of supply of actionable claims in case of casino.– Notwithstanding anything
+contained in this chapter, the value of supply of actionable claims in casino shall be the total
+amount paid or payable by or on behalf of the player for –
+(i) purchase of the tokens, chips, coins or tickets, by whatever name called, for use in casino;
+or
+(ii) participating in any event, including game, scheme, competition or any other activity or
+process, in the casino, in cases where the token, chips, coins or tickets, by whatever name
+called, are not required:
+
+Provided that any amount returned or refunded by the casino to the player on return
+of token, coins, chips, or tickets, as the case may be, or otherwise, shall not be deductible from
+the value of the supply of actionable claims in casino.
+
+Explanation.- For the purpose of rule 31B and rule 31C, any amount received by the player by
+winning any event, including game, scheme, competition or any other activity or process,
+which is used for playing by the said player in a further event without withdrawing, shall not
+
+be considered as the amount paid to or deposited with the supplier by or on behalf of the said
+player.&quot;
+5. In the said rules, in rule 46, in clause (f), in the proviso, after the words &quot;Provided that&quot; the words &quot;in
+cases involving supply of online money gaming or in cases&quot; shall be inserted.
+6. In the said rules, for rule 64, the following rule shall be substituted, namely: –
+&quot;64. Form and manner of submission of return by persons providing online information
+and data base access or retrieval services and by persons supplying online money
+gaming from a place outside India to a person in India.- Every registered person either
+providing online money gaming from a place outside India to a person in India, or providing
+online information and data base access or retrieval services from a place outside India to a
+non-taxable online recipient referred to in section 14 of the Integrated Goods and Services Tax
+Act, 2017 (13 of 2017) or to a registered person other than a non-taxable online recipient,
+shall file return in FORM GSTR-5A on or before the twentieth day of the month succeeding
+the calendar month or part thereof.&quot;
+7. In the said rules, in rule 87, in sub-rule (3), in the second proviso, for the words and figures &quot;section
+14&quot;, the words, letters, brackets and figures &quot;section 14, or a person supplying online money gaming
+from a place outside India to a person in India as referred to in section 14A,&quot; shall be substituted.
+8. In the said rules, in FORM GST REG-10, –
+(i) for the heading, the following heading shall be substituted, namely—
+&quot;Application for registration of person supplying online money gaming from a place outside
+India to a person in India or for registration of person supplying online information and
+database access or retrieval services from a place outside India to a non-taxable online
+recipient in India.&quot;;
+
+(ii) in Part A, in the table, after serial number (ii) and the entries relating thereto, the following
+serial number and entries shall be inserted, namely:
+
+&quot;(ii a) Type of supply (a) Supply of online money gaming
+(b) Supply of online information and
+database access or retrieval services
+(c) Both (a) and (b) above&quot;
+
+(iii) in Part B, in the table, —
+
+(a) for serial numbers 2 and 3 and the entries relating thereto, the following serial
+numbers and entries shall be substituted, namely:
+
+&quot;2. Date of commencement of the online service
+or online money gaming in India.
+DD/MM/YYYY
+3 Uniform Resource Locators (URLs) of the website/platform/name of the
+application, etc, as applicable through which online money gaming or
+online information and database access or retrieval services are provided:
+1.
+2.
+3.&quot;
+
+(b) for serial number 7 and the entries relating thereto, the following serial number and
+entries shall be substituted, namely:
+
+&quot;7 Declaration
+I hereby solemnly affirm and declare that the information given herein
+above is true and correct to the best of my knowledge and belief and
+nothing has been concealed therefrom.
+
+I, _ …………………………. hereby declare that I am authorised to sign
+on behalf of the Registrant. I would charge and collect tax liable from
+the non-taxable online recipient located in taxable territory(in case of
+online information and database access or retrieval services) and/or
+from the recipient located in taxable territory (in case of online money
+gaming) and deposit the same with Government of India.
+Signature
+Place: Name of Authorised Signatory:
+Date: Designation:&quot;
+
+(iv) in the Instructions, in item 2, after the words and figures &quot;section 14&quot;, the words and figures
+&quot;or section 14A, as the case may be,&quot; shall be inserted.
+
+9. In the said rules, for FORM GSTR-5A, the following form shall be substituted namely:–
+
+&quot;FORM GSTR-5A
+[See rule 64]
+Details of supplies of online information and database access or retrieval services by a person
+located outside India made to non-taxable online recipient (as defined in Integrated Goods and
+Services Tax Act, 2017) and to registered persons in India and details of supplies of online money
+gaming by a person located outside India to a person in India
+1. GSTIN of the supplier-
+2. (a) Legal name of the registered person -
+(b) Trade name, if any -
+3. Name of the Authorised representative in India filing the return –
+4. Period: Month - ______ Year –
+4(a) ARN:
+4(b) Date of ARN:
+5. Taxable outward supplies of online information and database access or retrieval services made to
+non-taxable online recipient in India
+Place of supply (State/UT) Rate of tax Taxable value Integrated tax Cess
+1 2 3 4 5
+
+5A. Amendments to taxable outward supplies of online information and database access or retrieval
+services to non-taxable online recipient in India
+Month Place of supply
+Rate of tax Taxable value Integrated tax Cess
+1 2 3 4 5 6
+
+5B. Taxable outward supplies of online information and database access or retrieval services made to
+registered persons in India, other than non-taxable online recipient, on which tax is to be paid by the
+said registered persons on reverse charge basis
+
+GSTIN Taxable Value
+1 2
+
+5C. Amendments to the taxable outward supplies of online information and database access or retrieval
+services made to registered persons in India, other than non-taxable online recipient, on which tax is to
+be paid by the said registered persons on reverse charge basis
+
+5D. Supplies of online money gaming made to a person in India
+Place of supply
+Rate of tax Taxable
+value
+Integrated tax Cess
+1 2 3 4 5
+
+5E. Amendments to supplies of online money gaming made to a person in India
+
+Month Place of
+supply
+Rate of
+tax
+Taxable
+value
+Integrated
+tax
+Cess
+1 2 3 4 5 6
+
+6. Calculation of interest, or any other amount
+Month Original
+GSTIN
+Revised GSTIN Taxable value
+1 2 3 4
+
+Sr.
+No
+Description Place of
+supply(State/UT)
+Amount due (Interest/ Other)
+Integrated tax Cess
+1 2 3 4 5
+1. Interest
+2. Others
+Total
+
+7. Tax, interest, and any other amount payable and paid
+Sr. No. Description Amount payable Debit
+entry no.
+Amount paid
+Integrated Tax Cess Integrated Tax Cess
+1 2 3 4 5 6 7
+1. Tax Liability (based
+on Table 5, 5A, 5D
+and 5E)
+
+2. Interest (based on
+Table 6)
+
+3. Others (based on
+Table 6)
+
+Verification
+I hereby solemnly affirm and declare that the information given herein above is true and correct to the
+best of my knowledge and belief and nothing has been concealed therefrom.
+
+Signature
+
+Place Name of Authorised Signatory
+
+Date Designation /Status&quot;
+
+[F. No. CBIC-20016/29/2023-GST]
+
+(Raghavendra Pal Singh)
+Director
+Note: The principal rules were published in the Gazette of India, Extraordinary, Part II, Section 3, Subsection (i) vide notification No. 3/2017-Central Tax, dated the 19th June, 2017, published vide number
+
+G.S.R. 610(E), dated the 19th June, 2017 and were last amended, vide notification No. 38/2023 -Central
+Tax, dated the 4th August 2023, vide number G.S.R. 590 (E), dated the 4th August 2023.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>9/9</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1009873" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1009873</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 10:25:35.607317+00:00</dd><dt>First collected</dt><dd>2026-12-15 10:25:33.579410+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>8</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li><li>removed 2 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-249.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td>01 Oct 2023</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

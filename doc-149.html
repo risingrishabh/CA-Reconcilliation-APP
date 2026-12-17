@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 28/2024-Central Tax - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 28/2024-Central Tax</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Seeks to appoint common adjudicating authority for Show cause notices issued by DGGI.</p>
+      <p class="small muted">27 Nov 2024
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-28-2024-central-tax</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-low">Low impact (estimated)</span> <span class="small muted">administrative (appointments, jurisdiction)</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/28-2024-ct-eng.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 1.00 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 28/2024-Central Tax) issued by the Ministry of Finance concerns section(s) 3, 5, 73, 74, 122 of the GST Acts. Show Cause Notice Number, Date and To 11199 ; 02.09.2023 issued by</p>
+        <h3>Key points</h3><ul><li>Show Cause Notice Number, Date and</li><li>To 11199 ; 02.09.2023 issued by</li><li>To 11199 ; 02.09.2023 issued by the</li></ul><h3>Conditions</h3><p class="muted">None</p>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Central Tax</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 28/2024-Central Tax</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>27 Nov 2024</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">3</span> <span class="chip">5</span> <span class="chip">73</span> <span class="chip">74</span> <span class="chip">122</span> <span class="chip">125</span> <span class="chip">127</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span> <span class="chip cat">business_and_profession</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/28-2024-ct-eng.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 11,683 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>[TO BE PUBLISHED IN THE GAZETTE OF INDIA, EXTRAORDINARY, PART II, SECTION 3,
+SUB-SECTION (ii)]
+
+GOVERNMENT OF INDIA
+MINISTRY OF FINANCE
+(DEPARTMENT OF REVENUE)
+CENTRAL BOARD OF INDIRECT TAXES AND CUSTOMS
+
+NOTIFICATION
+No. 28/2024–Central Tax
+
+New Delhi, the 27th November, 2024.
+
+S.O …(E).— In exercise of the powers conferred by section 5 of the Central Goods and Services Tax Act,
+2017 (12 of 2017) and section 3 of the Integrated Goods and Services Tax Act, 2017 (13 of 2017), the
+Central Board of Indirect Taxes and Customs, hereby appoint officers mentioned in column (4) of the Table
+below for passing an order or decision in respect of notices mentioned in column (3) of the said Table,
+issued to the noticees mentioned in column (2) of the said Table, by the officers of Directorate General
+of Goods and Services Tax Intelligence under sections 73, 74, 122, 125 and 127 of Central Goods and
+Services Tax Act 2017, namely:—
+
+TABLE
+S.
+No.
+Name of Noticee and
+Address
+Show Cause Notice Number, Date and
+Issuing Authority
+Name of the
+Adjudicating
+Authority
+(1) (2) (3) (4)
+1 Memo Technology
+to 11199 ; 02.09.2023 issued by
+
+Joint Commissioner
+or Additional
+Commissioner,
+Central Goods and
+Services Tax and
+Central Excise
+Thane
+Commissionerate
+[holding the charge
+of Adjudication of
+DGGI cases].
+
+Shellify Info Technology
+to 11199 ; 02.09.2023 issued by the
+Rocketfy Technology
+to 11199; 02.09.2023 issued by the
+
+Grape Info Technology
+to 11199 ; 02.09.2023 issued by the
+2 Belz Tech Private Limited
+(27AAJCB4139P2Z4)
+Shop No. 19, Building Sai
+Darshan, Akruti Nirman,
+MIDC Marol, Pocket 10,
+Andheri, Maharashtra400093 ; M/s. Belz Tech
+Private Ltd.
+(27AAJCB4139P1Z5)
+Shubh Grih, Sector-E,
+CA-1, Flat No. 007,
+Behind Shetron Factory,
+Mumbai Nashik Highway,
+Village Khativali West,
+Kalyan, Thane,
+Maharashtra-421601 and
+DGGI/INV/GST/3110/2022/Gr-C/11279
+to 11286 ; 05.09.2023 issued by the
+3 Bytechat Business
+Solutions Pvt. Ltd. ;
+Basement, Ground, BH
+333, C/o Satya Pal Singh,
+Sector-12, Pratap Vihar,
+Ghaziabad, Uttar Pradesh
+201009 and others
+DGGI/INV/GST/3110/2022/Gr-C/11287
+to 11292 ; 05.09.2023 issued by the
+4 Par Online Services
+Private Limited ; 501,
+Raaj Chambers, Old
+Nagardas Road, Near
+Andheri Station Subway
+East, Andheri East,
+Mumbai Suburban,
+Maharashtra-400069 and
+DGGI/INV/GST/3110/2022/Gr-C/11293
+to 11302 ; 05.09.2023 issued by the
+Havefun Solutions Private
+Limited ; 501, Raaj
+Chambers, Old Nagardas
+Road, Near Andheri
+Station Subway East,
+Andheri East, Mumbai
+Suburban, Maharashtra400069 and others
+DGGI/INV/GST/3110/2022/Gr-C/11293
+to 11302 ; 05.09.2023 issued by the
+5 Surflour E-Commerce
+Private Limited ; Tajpur,
+Near Guru Ravidass
+Mandir, Post Office
+Khoja, Tehsil
+Nawanshehar, Indian Oil
+Petrol Pump, Tajpur,
+Shaheed Bhagat Singh
+Nagar, Punjab-144518
+DGGI/INV/GST/3110/2022/Gr-C/11303
+to 11310 ; 05.09.2023 issued by the
+
+6 Technopress Private
+Limited ; Jawahar Marg,
+1, Adinath Dadawadi,
+Station Road, Baghana,
+Neemuch, Madhya
+Pradesh-458441 and
+Yescom Gaming Solution
+Private Limited ; 102/16,
+Luniyapura, Mhow,
+Indore, Madhya Pradesh453441 and others
+Yescom Technology
+Private Limited ; 82,
+Adarsh Navin Nagar, 82,
+Shajapur, Madhya
+Pradesh-465001 and
+7 Libradeck Private Limited
+; 2nd Floor, Plot No. 42,
+Thirugana Sambandhar
+Street, Madipakkam,
+Chennai, Chengalpattu,
+Tamil Nadu-600091 and
+DGGI/INV/GST/3110/2022/Gr-C/11338
+to 11344 ; 06.09.2023 issued by the
+8 Magical Paradise Tech
+Private Limited ; No 58,
+GM Arcade, 4th Floor,
+5th Block, JNC Road,
+Bangalore, Bengaluru
+Urban, Karnataka-560095
+DGGI/INV/GST/3110/2022/Gr-C/11345
+to 11351 ; 06.09.2023 issued by the
+9 Virtual Silver Technology
+Floor, Flat Number 202,
+66, Khasra Number 54/10,
+Jonapur, South Delhi,
+Delhi-110047 and others
+DGGI/INV/GST/3110/2022/Gr-C/11352
+to 11358 ; 06.09.2023 issued by the
+10 Brizley Enterprises
+Private Limited ; Ground
+Floor, RZ-18-19, South
+Extn. Part-1, One Shop
+Uttam Nagar, New Delhi110059 and others
+DGGI/INV/GST/3110/2022/Gr-C/11359
+to 11365 ; 06.09.2023 issued by the
+11 Lefin Infotech Pvt. Ltd. ;
+C/o Bholanath Dey,
+Rameswarpalli,
+Bethuadahari,
+Jagadanandapur, Nadia,
+West Bengal -741126 and
+DGGI/INV/GST/3110/2022/Gr-C/11366
+to 11372 ; 06.09.2023 issued by the
+
+12 Kulpoon Business
+Solutions Private Limited
+; Ground Floor, B-8,
+Sector-92, Noida, Uttar
+Pradesh-201301 and
+DGGI/INV/GST/3110/2022/Gr-C/11373
+to 11379 ; 06.09.2023 issued by the
+13 MatamaalSolutio Private
+Limited ; C/o Fayaz
+Ahmad Ganie, Mehjoor
+Nagar, Srinagar, Jammu
+&amp; Kashmir-190015 and
+DGGI/INV/GST/3110/2022/Gr-C/ 11380
+to 11386 ; 06.09.2023 issued by the
+14 Baba Nanak Financial
+Services Limited ; Office
+No 201, 2nd Floor, Dada
+Techchand Bhuvan,
+Bakery Lane, Mumbai,
+Thane, Maharashtra400603 and others
+DGGI/INV/GST/3110/2022/Gr-C/11396
+to 11402 ; 11.09.2023 issued by the
+15 Agiledev Private Limited
+; Office No. 113 and
+113/B, Plot-43, NBC
+Complex, Sector 11, CBD
+Belapur, Navi Mumbai,
+Thane, Maharashtra400614 and others
+DGGI/INV/GST/3110/2022/Gr-C/11403
+to 11411 ; 11.09.2023 issued by the
+Bitware Private Limited ;
+Office No. 113 and
+113/B, Plot-43, NBC
+Complex, Sector 11, CBD
+Belapur, Navi Mumbai,
+Thane, Maharashtra400614 and others
+DGGI/INV/GST/3110/2022/Gr-C/11403
+to 11411 ; 11.09.2023 issued by the
+16 Klazex Technologies
+Floor, 159/301/A, KP
+Towers, Arcot Road,
+Vadapalani, Chennai,
+Tamil Nadu-600026 and
+DGGI/INV/GST/3110/2022/Gr-C/11545
+to 11551; 15.09.2023 issued by the
+17 Leo Games Private
+Limited ; Basement, Old
+No. 150/8, New No. 2/9,
+CISIONS Complex,
+Montieth Road, Egmore,
+Chennai, Tamil Nadu600008 and others
+DGGI/INV/GST/3110/2022/Gr-C 11552
+to 11558; 15.09.2023 issued by the
+18 Aasanvish Technology
+Private Limited ; Shop
+No. 1, 15-88/2, Wadi-eHuda, Pahadi Shareef
+Road, Hyderabad,
+Rangareddy, Telangana500005 and others
+DGGI/INV/GST/3110/2022/Gr-C/11559
+to 11565 ; 15.09.2023 issued by the
+
+19 Esmaster E-Commerce
+Private Limited ; C/o
+Durgesh Nandani, Khasra
+No. 35, Mayavihar,
+Jamalpur Kalan,
+Haridwar, Uttarakhand249404 and others
+DGGI/INV/GST/3110/2022/Gr-C/11566
+to 11572 ; 15.09.2023 issued by the
+Frukzella Enterprises
+Private Limited ; B-15/9,
+Filfilly Tradex Private
+Limited ; B-15/9,
+Onery Tradex Private
+Limited ; B-15/9,
+21 Didatech Private Limited ;
+First Floor, H-294, Plot
+2A, Kehar Singh Estate,
+Saidulajab, Lane-2, Saket,
+South Delhi, Delhi110030 and others
+DGGI/INV/GST/3110/2022/Gr-C/11582
+to 11591 ; 16.09.2023 issued by the
+Spherisol Technology
+Private Limited ; First
+Floor, H-294, Plot 2A,
+Kehar Singh Estate,
+Saidulajab, Lane-2, Saket,
+South Delhi, Delhi110030 and others
+DGGI/INV/GST/3110/2022/Gr-C/11582
+to 11591; 16.09.2023 issued by the
+Lairee Trademart Pvt.
+Ltd. ; B-19, A-2/42,
+Basement Gupta Palace,
+Rajouri Garden, Delhi-
+110027 and others
+Rilino Trademart Private
+Plot No. 110, Pocket-K,
+Sector-2, Bawana DSIDC
+City, Delhi-110039 and
+
+Urrite Tradex Private
+WZ-63, Shop No. 1,
+Tagore Garden, Village
+Tatarpur, New Delhi110027 and others
+Sohmee Tradex Private
+WZ-63, Shop No. 1,
+Tagore Garden, Village
+Tatarpur, New Delhi110027 and others
+Moppomobi Technologies
+Private Limited ; NA, D2, Gautam Buddha Nagar,
+Uttar Pradesh, 201301
+DGGI/INV/GST/3110/2022/Gr-C/11607
+to 11612 ; 16.09.2023 issued by the
+24 Infonix Data Private
+Limited ; 1st Floor, No.
+87, 4th Cross Street,
+Thirumalai Nagar, 1st
+Main Road Corner,
+Perungudi, Chennai,
+Kancheepuram, Tamil
+Nadu-600096 and others
+DGGI/INV/GST/3110/2022/Gr-C/11782
+to 11788 ; 26.09.2023 issued by the
+25 Talenberry E-Commerce
+Pvt. Ltd. ; Ground Floor,
+BH 333, Bhawrao Devras
+Colony, Sector-12, Pratap
+Vihar, Ghaziabad, Uttar
+Pradesh-201009 and
+DGGI/INV/GST/3110/2022/Gr-C/11789
+to 11795 ; 26.09.2023 issued by the
+26 Normetrics Business
+Solution Pvt. Ltd. ;
+Second floor, 66, Khasra
+No. 54/10, Jonapur, New
+Delhi, South Delhi, Delhi110047 and others
+DGGI/INV/GST/3110/2022/Gr-C/11796
+to 11804 ; 26.09.2023 issued by the
+Pioero Business Solution
+floor, 66, Khasra No.
+54/10, Jonapur, New
+Delhi, South Delhi, Delhi110047 and others
+DGGI/INV/GST/3110/2022/Gr-C/11796
+to 11804 ; 26.09.2023 issued by the
+27 LPD Ecommerce Private
+Limited ; 786, Desk No
+11/1F, 1st Floor, Nomads
+Properties Private
+Limited, 9th A Main
+Road, 1st Stage,
+Indiranagar, Bengaluru
+Urban, Karnataka-560038
+DGGI/INV/GST/3110/2022/Gr-C/11874
+to 11880 ; 27.09.2023 issued by the
+
+28 Fox Digital Media Private
+Limited ; 2nd Floor, 253254, Tower B-2, Spaze IT
+Park, Sohna Road,
+Gurugram, Haryana122001 and others
+DGGI/INV/GST/3110/2022/Gr-C/11881
+to 11887 ; 27.09.2023 issued by the
+29 Joymotion India Private
+Limited ; First Floor
+Back Side, KH-27/1,
+Kapashera, Near
+AppuGhar, Delhi, South
+West Delhi, Delhi-110037
+DGGI/INV/GST/3110/2022/Gr-C/12172
+to 12178 ; 09.10.2023 issued by the
+30 Wildinfo Technology
+Private Limited ;
+Rameswar Pally,
+Bethuadahari,
+Jagadanandapur, Nadia,
+West Bengal -741126 and
+DGGI/INV/GST/3110/2022/Gr-C/12165
+to 12171 ; 09.10.2023 issued by the
+31 Greadax Business
+Solution Private Limited
+; BH-258, Sector -12,
+Pratap Vihar, Ghaziabad,
+Uttar Pradesh-201001 and
+Mixsoft Business Solution
+Private Limited ; Room
+No 203, 2-A/3, Kundan
+Mansion, Asaf Ali Road,
+Central Delhi-110002 and
+Obshine Business
+Solution Private Limited ;
+Ground Floor, H. No.
+1/11393-B-1-C, Subhash
+Park, Shahdara, Delhi110032 and others
+Spinfluence Business
+Solutions Private Limited
+; 98, Ahir Mohalla, Pole
+No. 272, Nangloi, West
+Delhi, Delhi-110041 and
+32 TFG Technologies Private
+Limited ; Level-4,
+Tower-A, Plot No. 70,
+401 Res Cowork-04,
+Godrej Eternia, Industrial
+Area, Phase-1,
+Chandigarh-160002
+DGGI/INV/GST/3110/2022/Gr-C 12468
+to 12474 ; 16.10.2023 issued by the
+
+33 Dream Makers
+Technologies Private
+Limited ; Cabin No. SF
+203, H-213, Sector 63,
+Noida, Gautam Buddha
+Nagar, Uttar Pradesh201301
+DGGI/INV/GST/3110/2022/Gr-C 12475
+to 12481; 16.10.2023 issued by the
+34 Ironfly ; First Floor, Plot
+No-WZ-39-B, KH No177, Village Palam, Near
+Sector 25, Dwarka, New
+Delhi, South West Delhi,
+Delhi-110077 and others
+DGGI/INV/GST/3110/2022/Gr-C/12523
+to 12529; 20.10.2023 issued by the
+Deputy Director, DGGI, Delhi Zonal
+35 Comdotpro Technology
+Private Limited ; Fourth
+Floor, 15, Pratap Nagar,
+Mayur Vihar Phase 1,
+New Delhi, South East
+Delhi, Delhi-110091 and
+DGGI/INV/GST/3110/2022/Gr-C/12743
+to 12750; 27.10.2023 issued by the
+36 Aacelerate Fintech
+Private Limited ; S/F,
+Plot No.-B-244, Sector-7,
+Palam Extension,
+Dwarka, New Delhi110045 and others
+Boris Fintech Private
+Limited ; Plot No.-B-244,
+Sector-7, Palam
+Extension, Dwarka, New
+Delhi-110045 and others
+Januja Enterprise Private
+Limited ; F-643-A, Palam
+Extension, Sector-7,
+Dwarka, New Delhi110077 and others
+37 Fun Game Tech Private
+Limited ; No. 58, GM
+Arcade, 4th Floor, 5th
+Block Industrial Layout,
+JNC Road, Koramangala,
+Bengaluru Urban,
+Karnataka-560095 and
+DGGI/INV/GST/3110/2022/Gr-C/12773
+to 12779 ; 27.10.2023 issued by the
+38 Pojun Network
+Technology Private
+Limited; C/o Shambhu
+Sharan Singh, Vill.
+Hanspura, Block-Haspura,
+Hanspura, Aurangabad,
+Bihar-824120
+
+Saminfo Scientech Private
+Limited ; Sonahathu, 96,
+Vill Bangali, Haspura,
+Aurangabad, Bihar824115
+Warix Infotech Private
+Limited ; Bangali Bigha,
+56, Haspura, Sonhathu
+Mandir, Aurangabad,
+Bihar-824115
+39 Shuijing Technology
+Private Limited ;
+Gurukripa School Ke
+Pass, No 01, Allahabad
+Road, Chitrakoot Dham,
+Chitrakoot, Uttar Pradesh210205 and others
+DGGI/INV/GST/3110/2022/Gr-C/12516
+to 12522 ; 20.10.2023 issued by the Sr.
+Intelligence Officer, DGGI, Delhi Zonal
+40 Trendsbeat Technology
+Private Limited ; 0, Tara
+Colony, Maheshwari
+Petrol Pump Ke Pichhe,
+Chomu, Jaipur,
+Rajasthan-303702 and
+DGGI/INV/GST/3110/2022/Gr-C/12509
+to 12515 ; 20.10.2023 issued by the Sr.
+Intelligence Officer, DGGI, Delhi Zonal
+
+[F. No. CBIC-20010/22/2024-GST]
+
+(Raushan Kumar)
+Under Secretary</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>7/7</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010228" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1010228</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 10:21:59.663054+00:00</dd><dt>First collected</dt><dd>2026-12-15 10:21:57.574548+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>9</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 26 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-149.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

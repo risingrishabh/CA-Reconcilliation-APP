@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 121/2026 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html">Laws</a><a href="updates-domain-income_tax.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html" class=on>Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-income_tax.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 121/2026</h1>
+      <p><span class="dom d-income_tax">Income Tax</span> 
+      Income-tax (Fifth Amendment) Rules</p>
+      <p class="small muted">22 Sep 2026
+      
+      &middot; version 1 collected 16 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>cbdt-notification-121-2026</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact</span> <span class="small muted">a procedure or a form</span></p>
+      <p class="summary">Notification 121/2026 (Income-tax (Fifth Amendment) Rules, 2026), in force from 1 October 2026, amends rules 215, 218 and 219 and Forms 132 and 141. A resident individual or HUF who must deduct tax under section 393(2)[Table: Sl. No. 17] on consideration for an immovable property bought from a non-resident is brought into the same challan-cum-statement route, and Form 132 gets the option &quot;Transfer of immovable property by a non-resident to a resident individual or Hindu undivided family&quot;.</p>
+      <h3>CA action</h3><p>Individuals and HUFs buying property from a non-resident from 1 October 2026: deduct tax and deposit it through the challan-cum-statement (Form 132 / 141 route) and issue the TDS certificate as the amended rules 218 and 219 require.</p>
+      <h3>Who is affected</h3><p><span class="tag">TDS deductors</span><span class="tag">Individuals</span><span class="tag">HUFs</span><span class="tag">Non-residents</span></p>
+      <p class="lbl">AI summary, not yet checked by a CA &middot; effective 01 Oct 2026 &middot; written from the <a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Notification-no-121-2026.pdf" target="_blank" rel="noreferrer noopener">official source</a>; check it before relying on it.</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.99 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 121/2026) issued by the Central Board of Direct Taxes (CBDT) concerns section(s) 533, 395(4)(a), 397(3)(a), 393(1), 393(2) of the Income-tax Act. (b) of the Income-tax Act, 2025 (30 of 2025), the Central Board of Direct Taxes hereby makes the following rules further to amend the Income-tax Rules, 2026, namely: –– These rules may be called the Income-tax (Fifth Amendment) Rules, 2026. It is effective from 01 October 2026.</p>
+        <h3>Key points</h3><ul><li>(b) of the Income-tax Act, 2025 (30 of 2025), the Central Board of Direct Taxes hereby makes the following rules further to amend the Income-tax Rules, 2026, namely: ––</li><li>These rules may be called the Income-tax (Fifth Amendment) Rules, 2026.</li><li>(iv) in Note 3, in clause (c), after the words &quot;Assessing Officer&quot;, the words, figures and brackets &quot;or under section 395(6) issued by the prescribed income-tax authority, as the case may be&quot; shall be inserted;</li><li>The Income-tax Rules, 2026 were published in the Gazette of India, Extraordinary, Part II, Section 3, subsection(i) vide number G.S.R. 198(E), dated the 20th March, 2026 and was last amended vide notification G.S.R. 822(E), dated the 17th September, 2026.</li></ul><h3>Conditions</h3><ul><li>This field is mandatory, if the deductee is a resident.</li><li>Tax residency certificate is a certificate of being resident in any country or specified territory outside India from the Government of that country or specified territory if the law of that country or specified territory provides for issuance of such certificate.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd></dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 0.95)</span></dd><dt>Number</dt><dd>Notification No. 121/2026</dd><dt>Issuing authority</dt><dd>Central Board of Direct Taxes (CBDT)</dd><dt>Published / enacted</dt><dd>22 Sep 2026</dd><dt>Effective</dt><dd>01 Oct 2026</dd><dt>Related law</dt><dd>Income-tax Act, 2025 / Rules, 2026</dd><dt>Sections</dt><dd><span class="chip">533</span> <span class="chip">395(4)(a)</span> <span class="chip">397(3)(a)</span> <span class="chip">393(1)</span> <span class="chip">393(2)</span> <span class="chip">3(i)</span> <span class="chip">202(1)</span> <span class="chip">197(1)</span> <span class="chip">196</span> <span class="chip">395(1)</span> <span class="chip">395(2)</span> <span class="chip">395(6)</span> <span class="chip">3</span></dd><dt>Rules</dt><dd><span class="chip">215</span> <span class="chip">218</span> <span class="chip">219</span> <span class="chip">217</span></dd><dt>Acts</dt><dd><span class="chip">Income-tax Act, 2025</span></dd><dt>Categories</dt><dd><span class="chip cat">tds_tcs</span> <span class="chip cat">procedure_and_administration</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="chip">Form 132</span> <span class="chip">Form 141</span> <span class="chip">Form 145</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Notification-no-121-2026.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 9,518 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>MINISTRY OF FINANCE
+(Department of Revenue)
+(CENTRAL BOARD OF DIRECT TAXES)
+NOTIFICATION
+New Delhi, the 22nd September, 2026
+INCOME-TAX
+G.S.R. 830(E).— In exercise of the powers conferred by section 533 read with sections 395(4)(a) and 397(3)(a) and
+(b) of the Income-tax Act, 2025 (30 of 2025), the Central Board of Direct Taxes hereby makes the following rules
+further to amend the Income-tax Rules, 2026, namely: ––
+1. (1) These rules may be called the Income-tax (Fifth Amendment) Rules, 2026.
+(2) They shall come into force on the 1st day of October, 2026.
+2. In the Income-tax Rules, 2026, ––
+(a) in rule 215(1), in the Table, against serial number 3, for the entries in column B, the following shall be
+substituted, namely:–
+&quot;(i) Deduction under section 393(1)––
+(a) [Table: Sl. No. (2)(i)];
+(b) [Table: Sl. No. (3)(i)];
+(c) [Table: Sl. No. (6)(ii)]; and
+(d) [Table: Sl. No. (8)(vi)].
+
+(ii) Deduction under section 393(2)[Table: Sl. No. 17] in respect of a transaction, where a resident individual
+or Hindu undivided family is required to deduct tax at source on any consideration for the transfer of any
+immovable property.&quot;;
+(b) in rule 218(3),–
+(i) in the opening portion, after the words, figures and brackets &quot;where any sum is deducted under section
+393(1)&quot;, the word, brackets and figure &quot;and (2)&quot; shall be inserted;
+(ii) in clause (d), after the brackets, words, figures and letters &quot;(section 393(1)[Table: Sl. No. (8)(vi)]);&quot;, the
+word &quot;or&quot; shall be inserted;
+(iii) after clause (d), the following clause shall be inserted, namely:–
+&quot;(e) any consideration for transfer of any immovable property (being a sum of the nature specified in section
+393(2)[Table: Sl. No. 17]) and where such consideration is paid or credited by a resident individual or Hindu
+undivided family.&quot;;
+(c) in rule 219,–
+(i) in sub-rule (5),–
+(A)in clause (c), the word &quot;and&quot; shall be omitted;
+(B) in clause (d), for the brackets, word, letters and figures &quot;[Table Sl. No. (8)(vi)].&quot;, the brackets, words,
+letters and figures &quot;[Table Sl. No. (8)(vi)]; and&quot; shall be substituted;
+(C) after clause (d), the following clause shall be inserted, namely:–
+&quot;(e) section 393(2) [Table Sl. No. 17], where a resident individual or Hindu undivided family is required to
+deduct tax at source on any consideration on transfer of any immovable property.&quot;;
+(ii) in sub-rule (8), for the word, brackets and figure &quot;sub-section (1)&quot;, the word, brackets and figure &quot;subsection (7)&quot; shall be substituted;
+(d) in Appendix III,–
+(I) in Form No. 132,–
+(i) for the brackets, words, figures and letters &quot;[See rule 215(1) [Table: Sl.No.2]]&quot;, the brackets, words, figures
+and letters &quot;[See rule 215(1)[Table: Sl. No. 3]]&quot; shall be substituted ;
+(ii) in the Table, in PART A,–
+
+8 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+(A) against serial number 7, in the third column, after the entries &quot; □ Transfer of virtual digital asset&quot;, the
+following entries shall be inserted, namely:–
+&quot; □ Transfer of immovable property by a non-resident to a resident individual or Hindu undivided family&quot;;
+(B) against serial number 10, in the third column, the brackets, words and figure &quot;(refer Note 3)&quot; shall be
+inserted;
+(iii) in the Table, in PART B, in the sub-heading, for the figures &quot;132&quot;, the figures &quot;141&quot; shall be substituted;
+(iv) for Notes 3 and 4, the following Notes shall be substituted, namely:–
+&quot;3. This field is mandatory, if the deductee is a resident.
+4. Some of the information in the Form would be pre-filled to the extent possible.
+5. Amounts to be filled in ₹ unless otherwise provided.&quot;;
+(II) in Form No. 141,–
+(i) in the heading, after the words, figures, brackets and letters &quot;section 393(1)[Table Sl. Nos. 2(i), 3(i), 6(ii)
+and 8(vi)]&quot;, the words, figures, brackets and letters &quot;and section 393(2) [Table Sl. No. 17]&quot; shall be inserted;
+(ii) in PART A, against serial number 6, in the third column, after the entries, &quot;○ Transfer of virtual digital
+asset&quot;, the following entries shall be inserted, namely:–
+&quot; ○ Transfer of any immovable property by a non-resident to a resident individual or Hindu undivided family&quot;;
+(iii) in PART B, after Schedule D, the following Schedule shall be inserted, namely:–
+&quot; Schedule E: TDS on any consideration on transfer of any immovable property covered under section 393(2)[Table: Sl.
+No. 17]
+Particulars
+1.
+(i)
+Address of property transferred/to be
+transferred
+(refer Note 2)
+(ii) Type of immovable property
+(select one)
+o Land (other than agricultural land)
+o Building or part of a building
+o Both
+(iii) Details of all buyers
+Sl.
+No.
+Permanent Account Number Name Proportion of total sale consideration to be paid/credited
+by the buyer (%)
+(i) (refer
+Note 1)
+
+(ii) (refer
+Note 1)
+
+… Total: 100%
+(iv) Details of all deductees (sellers): (refer Note 4)
+(refer Note 6)
+Sl.
+No.
+(A)
+Permanent
+Account
+Number,
+if
+available
+(B)
+Name
+(C)
+Status
+(D)
+Contact
+(E)
+Email id
+(F)
+Address
+in the
+country
+or
+specified
+territory
+outside
+India of
+which
+is a
+resident
+(G)
+Tax
+residency
+certificate
+(H)
+Tax
+Identification
+(I)
+Proportion of
+total sale
+consideration to
+be
+received/debited
+by the seller (%)
+(J)
+(i) (refer
+1)
+7)
+Note 2)
+Note 8)
+
+(refer Note 9)
+
+(ii) (refer
+1)
+7)
+Note 2)
+Note 8)
+
+(refer Note 9)
+… Total: 100%
+2. Date of agreement (dd/mm/yyyy)
+3. Date of registration (if available) (dd/mm/yyyy)
+4. Total Stamp Duty Value of the property
+5. Total sale consideration in respect of the
+property
+
+6. Is the payment being made in lumpsum or
+instalments?
+(Lumpsum / Instalments)
+(a) If in instalments, whether first, subsequent
+or last instalment
+(select one)
+o First instalment
+o Subsequent instalment
+o Last instalment
+
+(b) In case of subsequent or last instalment,
+please mention the previous acknowledgement
+number
+
+(c) In case of last instalment, total consideration
+paid/credited (including payment in this
+instalment)
+
+7. Transaction Details
+(i) PAN of the deductee (seller)
+(ii) Name of the deductee (seller)
+(iii) Whether deductee (seller) opting out of
+taxation regime u/s 202(1) for the
+relevant tax year? (if applicable)
+Yes/No
+(iv) Type of capital gains in the hands of
+deductee (seller)
+(Long Term Capital Gains as referred to in section 197(1)/Short Term
+Capital Gains excluding those referred to in section 196)
+(v)
+
+In respect of
+mentioned in
+row (ii)
+Proportionate amount
+of stamp duty value
+
+Total amount
+paid/credited in
+previous instalments,
+if any
+
+Amount paid/credited
+in present transaction
+
+Date of credit /
+payment
+
+Amount on which tax
+is liable to be deducted
+
+Rate at which tax
+deducted at source
+(refer Note 3)
+
+Certificate Number u/s
+395(1) of the Act, if
+obtained by the
+
+Certificate Number u/s
+395(2) of the Act, if
+obtained by the
+deductor
+
+Amount of tax
+deducted at source
+(refer Note 10)
+
+Date of deduction
+
+10 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+Unique
+acknowledgement
+number of the
+corresponding Form
+No. 145, if applicable
+
+(Repeat rows (i) to (v) if required)&quot;;
+
+(iv) in Note 3, in clause (c), after the words &quot;Assessing Officer&quot;, the words, figures and brackets &quot;or under section
+395(6) issued by the prescribed income-tax authority, as the case may be&quot; shall be inserted;
+(v) for the Notes 6, 7 and 8, the following Notes shall be substituted, namely:–
+&quot;6. (a) Contact Number, Email id and Address in the country or specified territory outside India of which
+deductee is a resident is to be mandatorily provided whether PAN of the non-resident is available or not.
+(b) In case of non-availability of PAN of the non-resident, details as mentioned in column no. (H) and (I) of
+Sl. No. 1(iv) of Schedule E are required to be furnished as per rule 217 for ensuring that tax is not deducted at
+higher rate.
+7. Fill one of the following in column 1(iv)(D) of Schedule E:
+Sl. No. Status Description
+1 01 Company, other than domestic company
+2 02 Individual
+3 03 Hindu undivided family
+4 04 Association of Persons (AOP) except in case of AOP consisting of only
+companies as its members
+5 05 Association of Persons (AOP) consisting of only companies as its
+members
+6 06 Co-operative society
+7 07 Firm
+8 08 Body of individuals
+9 09 Artificial juridical person
+10 10 Others
+
+8. Tax residency certificate is a certificate of being resident in any country or specified territory outside India from the
+Government of that country or specified territory if the law of that country or specified territory provides for issuance
+of such certificate.
+9. Tax identification number of the deductee in the country or specified territory of his residence and in case no such
+number is available, then a unique number on the basis of which the deductee is identified by the Government of that
+country or the specified territory of which he claims to be a resident.
+10. Amount of tax deducted at source shall include surcharge, if applicable, and cess.
+11. In case of more than one deductor, each deductor has to file separate form.
+12. Some of the information in the form would be pre-filled to the extent possible.
+13. Amounts to be filled in ₹ unless otherwise provided.&quot;.
+
+[ No. 121/2026 / F. No. 370142/29/2026-TPL]
+UTKARSH GUPTA, Under Secy.
+
+Note: The Income-tax Rules, 2026 were published in the Gazette of India, Extraordinary, Part II, Section 3, subsection(i) vide number G.S.R. 198(E), dated the 20th March, 2026 and was last amended vide notification G.S.R. 822(E),
+dated the 17th September, 2026.
+
+Uploaded by Dte. of Printing at Government of India Press, Ring Road, Mayapuri, New Delhi-110064
+and Published by the Controller of Publications, Delhi-110054.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>13/13</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.95</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Notification-no-121-2026.pdf" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Notification-no-121-2026.pdf</a></dd><dt>Source</dt><dd>incometax_portal_updates</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-16 12:52:03.718279+00:00</dd><dt>First collected</dt><dd>2026-12-16 12:52:04.000249+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>4</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 4 repeated header/footer line(s)</li><li>dropped 2 Hindi-language line(s) (bilingual document)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1688.html">v1</a> (current)</td>
+        <td>16 Dec 2026</td><td></td><td>01 Oct 2026</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

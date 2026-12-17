@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Circular No. 207/01/2024-GST - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Circular No. 207/01/2024-GST</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Reduction of Government Litigation – fixing monetary limits for filing appeals or applications by the Department before GSTAT, High Courts and Supreme Court</p>
+      <p class="small muted">26 Jun 2024
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-circular-207-01-2024-gst</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/Circular-No-207-01-2024.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-needs_review">needs review</span>
+        <span class="small muted">score 0.91 | review: pending | model: offline-rules</span></h2>
+        <p class="summary">This circular (Circular No. 207/01/2024-GST) issued by the Ministry of Finance concerns section(s) 120(4), 120, 168 of the GST Acts. Central Board of Indirect Taxes and Customs To, The Principal Chief Commissioners / Chief Commissioners / Principal Commissioners /Commissioners of Central Tax (All) The Principal Directors General/ Directors General of Central Tax (All)</p>
+        <h3>Key points</h3><ul><li>Central Board of Indirect Taxes and Customs</li><li>To, The Principal Chief Commissioners / Chief Commissioners / Principal Commissioners /Commissioners of Central Tax (All) The Principal Directors General/ Directors General of Central Tax (All)</li><li>Reduction of Government Litigation – fixing monetary limits for filing appeals or applications by the Department before GSTAT, High Courts and Supreme Court - reg.</li></ul><h3>Conditions</h3><ul><li>Accordingly, using powers under Section 120 of the CGST Act read with section 168 of the CGST Act, the Board, on the recommendations of the GST Council, fixes the following monetary limits below which appeal or application or Special Leave Petition, as the case may be, shall not be filed by the Central Tax officers before Goods and Service Tax Appellate Tribunal (GSTAT), High Court and Supreme Court under the provisions of CGST Act, subject to the exclusions mentioned in para 4 below:</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Circulars CGST</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>circular <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Circular No. 207/01/2024-GST</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>26 Jun 2024</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">120(4)</span> <span class="chip">120</span> <span class="chip">168</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">appeals_and_penalties</span> <span class="chip cat">procedure_and_administration</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/Circular-No-207-01-2024.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 9,688 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>Circular No. 207/1/2024-GST
+
+F. No. CBIC-20001/4/2024-GST
+Government of India
+Ministry of Finance
+Department of Revenue
+Central Board of Indirect Taxes and Customs
+GST Policy Wing
+****
+North Block, New Delhi,
+Dated the 26thJune 2024
+To,
+The Principal Chief Commissioners / Chief Commissioners /
+Principal Commissioners /Commissioners of Central Tax (All)
+The Principal Directors General/ Directors General of Central Tax (All)
+
+Madam/Sir,
+
+Subject: Reduction of Government Litigation – fixing monetary limits for filing appeals
+or applications by the Department before GSTAT, High Courts and Supreme Court -
+reg.
+Reference is invited to the National Litigation Policy which was conceived with the
+aim of optimizing the utilization of judicial resources and expediting the resolution of
+pending cases. It underscores the importance of prudent litigation practices by establishing
+thresholds for filing appeals in Revenue matters. Specifically, the Policy mandates that
+appeals should not be pursued when the amount involved is below a specified monetary limit
+set by Revenue authorities. Furthermore, it discourages filing appeals in cases where
+established precedents from Tribunals and High Courts have settled the matter and have not
+been contested in the Supreme Court.
+1.1 Section 120 of the Central Goods and Services Tax Act, 2017 (hereinafter referred as
+&quot;the CGST Act&quot;) provides for power to the the Central Board of Indirect Taxes &amp; Customs
+(hereinafter referred to as &quot;the Board&quot;) for fixing the monetary limits for filing of appeal or
+application by the tax authorities as below:
+&quot;120. Appeal not to be filed in certain cases. —
+
+(1) The Board may, on the recommendations of the Council, from time to time, issue
+orders or instructions or directions fixing such monetary limits, as it may deem fit, for
+the purposes of regulating the filing of appeal or application by the officer of the
+central tax under the provisions of this Chapter.
+(2) Where, in pursuance of the orders or instructions or directions issued under subsection (1), the officer of the central tax has not filed an appeal or application against
+any decision or order passed under the provisions of this Act, it shall not preclude
+such officer of the central tax from filing appeal or application in any other case
+involving the same or similar issues or questions of law.
+(3) Notwithstanding the fact that no appeal or application has been filed by the officer
+of the central tax pursuant to the orders or instructions or directions issued under
+sub-section (1), no person, being a party in appeal or application shall contend that
+the officer of the central tax has acquiesced in the decision on the disputed issue by
+not filing an appeal or application.
+(4) The Appellate Tribunal or court hearing such appeal or application shall have
+regard to the circumstances under which appeal or application was not filed by the
+officer of the central tax in pursuance of the orders or instructions or directions
+issued under sub-section (1).&quot;
+2. Accordingly, in exercise of the powers conferred by Section 120 of the CGST Act
+read with section 168 of the CGST Act, the Board, on the recommendations of the GST
+Council, fixes the following monetary limits below which appeal or application or Special
+Leave Petition, as the case may be, shall not be filed by the Central Tax officers before
+Goods and Service Tax Appellate Tribunal (GSTAT), High Court and Supreme Court under
+the provisions of CGST Act, subject to the exclusions mentioned in para 4 below:
+Appellate Forum Monetary Limit (amount
+involved in Rs.)
+GSTAT 20,00,000/-
+High Court 1,00,00,000/-
+Supreme Court 2,00,00,000/-
+
+3. While determining whether a case falls within the above monetary limits or not, the
+following principles are to be considered:
+i. Where the dispute pertains to demand of tax (with or without penalty and/or
+interest), the aggregate of the amount of tax in dispute (including CGST,
+SGST/UTGST, IGST and Compensation Cess) only shall be considered while
+applying the monetary limit for filing appeal.
+ii. Where the dispute pertains to demand of interest only, the amount of interest shall
+be considered for applying the monetary limit for filing appeal.
+iii. Where the dispute pertains to imposition of penalty only, the amount of penalty
+shall be considered for applying the monetary limit for filing appeal.
+iv. Where the dispute pertains to imposition of late fee only, the amount of late fee
+shall be considered for applying the monetary limit for filing appeal.
+v. Where the dispute pertains to demand of interest, penalty and/or late fee (without
+involving any disputed tax amount), the aggregate of amount of interest, penalty
+and late fee shall be considered for applying the monetary limit for filing appeal.
+vi. Where the dispute pertains to erroneous refund, the amount of refund in dispute
+(including CGST, SGST/UTGST, IGST and Compensation Cess) shall be
+considered for deciding whether appeal needs to be filed or not.
+vii. Monetary limit shall be applied on the disputed amount of tax/interest/penalty/late
+fee, as the case may be, in respect of which appeal or application is contemplated
+to be filedin a case.
+viii. In a composite order which disposes more than one appeal/demand notice, the
+monetary limits shall be applicable on the total amount of tax/interest/penalty/late
+fee, as the case may be, and not on the amount involved in individual appeal or
+demand notice.
+
+4. EXCLUSIONS
+Monetary limits specified above for filing appeal or application by the department
+before GSTAT or High Court and for filing Special Leave Petition or appeal before the
+Supreme Court shall be applicable in all cases, except in the following circumstances where
+the decision to file appeal shall be taken on merits irrespective of the said monetary limits:
+
+i. Where any provision of the CGST Act or SGST/UTGST Act or IGST Act or GST
+(Compensation to States) Act has been held to be ultra vires to the Constitution of
+India; or
+ii. Where any Rules or regulations made under CGST Act or SGST/UTGST Act or
+IGST Act or GST (Compensation to States) Act have been held to be ultra vires the
+parent Act; or
+iii. Where any order, notification, instruction, or circular issued by the Government or
+the Board has been held to be ultra vires of the CGST Act or SGST/UTGST Act or
+IGST Act or GST (Compensation to States) Actor the Rules made thereunder;or
+iv. Where the matter is related to -
+a. Valuation of goods or services; or
+b. Classification of goods or services; or
+c. Refunds; or
+d. Place of Supply; or
+e. Any other issue,
+which is recurring in nature and/or involves interpretation of the provisions of the
+Act /the Rules/ notification/circular/order/instruction etc; or
+v. Where strictures/adverse comments have been passed and/or cost has been imposed
+against the Government/Department or their officers; or
+vi. Any other case or class of cases, where in the opinion of the Board, it is necessary
+to contest in the interest of justice or revenue.
+5. It is pertinent to mention that an appeal should not be filed merely because the
+disputed tax amount involved in a case exceeds the monetary limits fixed above. Filing of
+appeal in such cases is to be decided on merits of the case. The officers concerned shall keep
+in mind the overall objective of reducing unnecessary litigation and providing certainty to
+taxpayers on their tax assessment while taking a decision regarding filing an appeal.
+6. Attention is drawn to sub-sections (2), (3) &amp; (4) of section 120 of the CGST Act,
+which provide that in cases where it is decided not to file appeal in pursuance of these
+instructions, such cases shall not have any precedent value. In such cases, the Reviewing
+Authorities shall specifically record that &quot;even though the decision is not acceptable, appeal
+is not being filed as the amount involved is less than the monetary limit fixed by the Board.&quot;
+6.1 Non-filing of appeal based on the above monetary limits, shall not preclude the tax
+officer from filing appeal or application in any other case involving the same or similar issues
+in which the tax in dispute exceeds the monetary limit or case involving the questions of law.
+
+6.2 Further, it is re-iterated that in such cases where appeal is not filed solely on the basis
+of the above monetary limits, there will be no presumption that the Department has
+acquiesced in the decision on the disputed issues in the case of same taxpayers or in case of
+any other taxpayers. Accordingly, in case any prior order is being cited or relied upon by the
+taxpayer, claiming that the same has been accepted by the Department, it must be checked as
+to whether such order was accepted only on account of the monetary limit before following
+them in the name of judicial discipline.
+6.3 Also, in respect of such cases where no appeal is filed based on the monetary limit,
+the Departmental representatives/counsels must make every effort to bring to the notice of the
+GSTAT or the Court, as the case may be, that the appeal in such cases was not filed only for
+the reason of the amount of the tax in dispute being less than the specified monetary limit
+and, therefore, no inference shall be drawn that the decisions rendered therein were
+acceptable to the Department. Accordingly, they should draw the attention of the GSTAT or
+the Court towards the provisions of sub-section (4) of section 120 of the CGST Act, 2017 as
+reproduced in para 1.1 above.
+7. The above may be brought to the notice of all concerned.
+8. Difficulties, if any, in implementation of thiscircular may be informed to the Board
+(gst-cbec@gov.in).
+9. Hindi version will follow.
+
+(Sanjay Mangal)
+Principal Commissioner (GST)</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><ul><li>publication_date 2024-06-26 not found in source text</li></ul>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>0.5</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>3/3</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="bad">fail</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003214" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003214</a></dd><dt>Source</dt><dd>cbic_gst_circulars</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 11:06:40.349248+00:00</dd><dt>First collected</dt><dd>2026-12-15 11:06:38.980014+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>5</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><p class="muted">None</p></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1383.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

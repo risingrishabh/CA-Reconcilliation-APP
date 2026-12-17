@@ -1,0 +1,747 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 16/2019-Central Tax - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 16/2019-Central Tax</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Seeks to make Second Amendment (2019) to CGST Rules.</p>
+      <p class="small muted">29 Mar 2019
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-16-2019-central-tax</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-16-central-tax-english-2019.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.99 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 16/2019-Central Tax) issued by the Ministry of Finance concerns section(s) 50(1), 2(e), 2(zn), 2(zk), 2(k) of the GST Acts. G.S.R……(E). - using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely:- These rules may be called the Central Goods and Services Tax (Second Amendment) Rules, 2019. It is effective from 01 April 2019.</p>
+        <h3>Key points</h3><ul><li>G.S.R……(E). - using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely:-</li><li>These rules may be called the Central Goods and Services Tax (Second Amendment) Rules, 2019.</li><li>In the Central Goods and Services Tax Rules, 2017 (called the rules), in rule 41, in sub-rule (1), after the proviso, the following explanation shall be inserted, namely: - &quot;Explanation: - For the purpose of this sub-rule, it is hereby clarified that the &quot;value of assets&quot; means the value of the entire assets of the business, whether or not input tax credit has been availed thereon.&quot;.</li><li>For the purpose of this clause, it is hereby clarified that in case of supply of services covered by clause (b) of paragraph 5 of Schedule II of the Act, value of T4 shall be zero during the construction phase because inputs and input services will be commonly used for construction of apartments booked on or before the date of issuance of completion certificate or first occupation of the project, whichever is earlier, and those which are not booked</li><li>E= aggregate carpet area of the apartments, construction of which is exempt from tax plus aggregate carpet area of the apartments, construction of which is not exempt from tax, but are identified by the promoter to be sold after issue of completion certificate or first occupation, whichever is earlier;</li></ul><h3>Conditions</h3><ul><li>B. in clause (g), after the letter and figure &quot;FORM GSTR-2&quot;, the words, letters and figure &quot;and at summary level in FORM GSTR-3B&quot; shall be inserted; c. in clause (h),- i. for the brackets and letter &quot;(g)&quot;, the brackets and letter &quot;(f)&quot; shall be substituted; d. in clause (i),- i. before the proviso, the following proviso shall be inserted, namely:- &quot;Provided that in case of supply of services covered by clause (b) of paragraph 5 of Schedule II of the Act, the value of „E/F‟ for a tax period shall be calculated for each project separately, taking value of E and F as under:-</li><li>(B) Before the proviso the following proviso shall be inserted, namely,- &quot;Provided that in case of supply of services covered by clause (b) of paragraph 5 of the Schedule II of the Act, the value of „E/F‟ for a tax</li><li>(xi) &quot;an apartment booked on or before the date of issuance of completion certificate or first occupation of the project&quot; shall mean an apartment which meets all the following three conditions, namely-</li><li>Provided that the input tax credit on account of central tax, State tax or Union territory tax shall be utilised towards payment of integrated tax, central tax, State tax or Union territory tax, as the case may be, only after the input tax credit available on account of integrated tax has first been utilised fully.&quot;.</li><li>Place of Supply (POS) details shall be required only if the demand is created under</li><li>Place of Supply (POS) details shall be required only if the demand is created under</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Central Tax</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 16/2019-Central Tax</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>29 Mar 2019</dd><dt>Effective</dt><dd>01 Apr 2019</dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">50(1)</span> <span class="chip">2(e)</span> <span class="chip">2(zn)</span> <span class="chip">2(zk)</span> <span class="chip">2(k)</span> <span class="chip">62(1)</span> <span class="chip">64(1)</span> <span class="chip">64(2)</span> <span class="chip">73(3)</span> <span class="chip">74(3)</span> <span class="chip">73(5)</span> <span class="chip">74(5)</span> <span class="chip">74(8)</span> <span class="chip">129(1)</span> <span class="chip">73(9)</span> <span class="chip">74(9)</span> <span class="chip">76(3)</span> <span class="chip">29(2)</span> <span class="chip">3</span> <span class="chip">164</span> <span class="chip">50</span> <span class="chip">2</span> <span class="chip">20</span> <span class="chip">62</span> <span class="chip">63</span> <span class="chip">64</span> <span class="chip">52</span> <span class="chip">73</span> <span class="chip">74</span> <span class="chip">76</span> <span class="chip">122</span> <span class="chip">123</span> <span class="chip">124</span> <span class="chip">125</span> <span class="chip">127</span> <span class="chip">129</span> <span class="chip">130</span> <span class="chip">75</span> <span class="chip">161</span> <span class="chip">46</span></dd><dt>Rules</dt><dd><span class="chip">41</span> <span class="chip">42</span> <span class="chip">43</span> <span class="chip">88</span> <span class="chip">88A</span> <span class="chip">100</span> <span class="chip">142</span> <span class="chip">100(1)</span> <span class="chip">100(2)</span> <span class="chip">100(3)</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span> <span class="chip cat">capital_gains</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="chip">Notification No. 3/2019</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-16-central-tax-english-2019.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 35,414 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>[To be published in the Gazette of India, Extraordinary, Part II, Section 3, Sub-section
+(i)]
+Government of India
+Ministry of Finance
+(Department of Revenue)
+Central Board of Indirect Taxes and Customs
+
+Notification No. 16/2019 – Central Tax
+
+New Delhi, the 29th March, 2019
+G.S.R……(E). - In exercise of the powers conferred by section 164 of the Central Goods and
+Services Tax Act, 2017 (12 of 2017), the Central Government hereby makes the following
+rules further to amend the Central Goods and Services Tax Rules, 2017, namely:-
+1. (1) These rules may be called the Central Goods and Services Tax (Second Amendment)
+Rules, 2019.
+(2) Save as otherwise provided in these rules, they shall come into force on the date of their
+publication in the official gazette.
+2. In the Central Goods and Services Tax Rules, 2017 (hereinafter referred to as the said
+rules), in rule 41, in sub-rule (1), after the proviso, the following explanation shall be
+inserted, namely: -
+&quot;Explanation: - For the purpose of this sub-rule, it is hereby clarified that the &quot;value of assets&quot;
+means the value of the entire assets of the business, whether or not input tax credit has been
+availed thereon.&quot;.
+3. With effect from 1st April, 2019, in Rule 42 of the said rules,-
+(a) in sub rule (1),-
+a. in clause (f), the following Explanation shall be inserted, namely:-
+&quot;Explanation: For the purpose of this clause, it is hereby clarified that in case
+of supply of services covered by clause (b) of paragraph 5 of Schedule II of the
+said Act, value of T4 shall be zero during the construction phase because inputs
+and input services will be commonly used for construction of apartments
+booked on or before the date of issuance of completion certificate or first
+occupation of the project, whichever is earlier, and those which are not booked
+by the said date.&quot;
+
+b. in clause (g), after the letter and figure &quot;FORM GSTR-2&quot;, the words, letters
+and figure &quot;and at summary level in FORM GSTR-3B&quot; shall be inserted;
+c. in clause (h),-
+i. for the brackets and letter &quot;(g)&quot;, the brackets and letter &quot;(f)&quot; shall be
+substituted;
+d. in clause (i),-
+i. before the proviso, the following proviso shall be inserted, namely:-
+&quot;Provided that in case of supply of services covered by clause (b) of
+paragraph 5 of Schedule II of the Act, the value of „E/F‟ for a tax period
+shall be calculated for each project separately, taking value of E and F
+as under:-
+
+E= aggregate carpet area of the apartments, construction of which is
+exempt from tax plus aggregate carpet area of the apartments,
+construction of which is not exempt from tax, but are identified by the
+promoter to be sold after issue of completion certificate or first
+occupation, whichever is earlier;
+
+Explanation 1: In the tax period in which the issuance of completion
+certificate or first occupation of the project takes place, value of E shall
+also include aggregate carpet area of the apartments, which have not
+been booked till the date of issuance of completion certificate or first
+occupation of the project, whichever is earlier;
+
+Explanation 2: Carpet area of apartments, tax on construction of which
+is paid or payable at the rates specified for items (i), (ia), (ib), (ic) or
+(id), against serial number 3 of the Table in the notification No.
+11/2017-Central Tax (Rate), published in the Gazette of India,
+Extraordinary, Part II, Section 3, Sub-section (i) dated 28th June, 2017
+vide GSR number 690(E) dated 28th June, 2017, as amended, shall be
+taken into account for calculation of value of „E‟ in view of Explanation
+(iv) in paragraph 4 of the notification No. 11/2017-Central Tax (Rate),
+
+published in the Gazette of India, Extraordinary, Part II, Section 3, Subsection (i) dated 28th June, 2017 vide GSR number 690(E) dated 28th
+June, 2017, as amended.
+
+ii. in the proviso, for the word &quot;Provided&quot;, the words &quot;Provided further&quot;
+shall be substituted;
+e. for the clause (l), the following clause shall be substituted, namely:-
+&quot;(l) the amount „C3„, „D1‟ and „D2‟ shall be computed separately for input tax
+credit of central tax, State tax, Union territory tax and integrated tax and
+declared in FORM GSTR-3B or through FORM GST DRC-03;&quot;;
+f. in the clause (m), for the words &quot;added to the output tax liability of the
+registered person&quot;, the words, letters and figures &quot;reversed by the registered
+person in FORM GSTR-3B or through FORM GST DRC-03&quot; shall be
+substituted;
+(b) in sub rule (2), for the words &quot;The input tax credit&quot;, the words, figures and bracket
+&quot;Except in case of supply of services covered by clause (b) of paragraph 5 of the
+Schedule II of the Act, the input tax credit&quot; shall be substituted;
+(c) in the clause (a) of sub-rule (2), for the words &quot;added to the output tax liability of the
+registered person&quot;, the words, letters and figures &quot;reversed by the registered person in
+FORM GSTR-3B or through FORM GST DRC-03&quot; shall be substituted;
+(d) after sub rule (2), the following sub rules shall be inserted, namely:-
+&quot;(3) In case of supply of services covered by clause (b) of paragraph 5 of the Schedule II of
+the Act, the input tax determined under sub-rule (1) shall be calculated finally, for each
+ongoing project or project which commences on or after 1st April, 2019, which did not
+undergo or did not require transition of input tax credit consequent to change of rates of tax
+on 1st April, 2019 in accordance with notification No. 11/2017- Central Tax (Rate), dated the
+28th June, 2017, published vide GSR No. 690(E) dated the 28th June, 2017, as amended for
+the entire period from the commencement of the project or 1stJuly, 2017, whichever is later,
+to the completion or first occupation of the project, whichever is earlier, before the due date
+for furnishing of the return for the month of September following the end of financial year in
+which the completion certificate is issued or first occupation takes place of the project, in the
+manner prescribed in the said sub-rule, with the modification that value of E/F shall be
+calculated taking value of E and F as under:
+
+E= aggregate carpet area of the apartments, construction of which is exempt from tax plus
+aggregate carpet area of the apartments, construction of which is not exempt from tax, but
+which have not been booked till the date of issuance of completion certificate or first
+occupation of the project, whichever is earlier:
+
+and,-
+
+(a) where the aggregate of the amounts calculated finally in respect of „D1‟ and „D2‟ exceeds
+the aggregate of the amounts determined under sub-rule (1) in respect of „D1‟ and „D2‟, such
+excess shall be reversed by the registered person in FORM GSTR-3B or through FORM
+GST DRC-03 in the month not later than the month of September following the end of the
+financial year in which the completion certificate is issued or first occupation of the project
+takes place and the said person shall be liable to pay interest on the said excess amount at the
+rate specified in sub-section (1) of section 50 for the period starting from the first day of
+April of the succeeding financial year till the date of payment; or
+
+(b) where the aggregate of the amounts determined under sub-rule (1) in respect of „D1‟ and
+„D2‟ exceeds the aggregate of the amounts calculated finally in respect of „D1‟ and „D2‟,
+such excess amount shall be claimed as credit by the registered person in his return for a
+month not later than the month of September following the end of the financial year in which
+the completion certificate is issued or first occupation takes place of the project.
+
+(4) In case of supply of services covered by clause (b) of paragraph 5 of Schedule II of the
+Act, the input tax determined under sub-rule (1) shall be calculated finally, for commercial
+portion in each project, other than residential real estate project (RREP), which underwent
+transition of input tax credit consequent to change of rates of tax on the 1st April, 2019 in
+accordance with notification No. 11/2017- Central Tax (Rate), dated the 28th June, 2017,
+published vide GSR No. 690(E) dated the 28th June, 2017, as amended for the entire period
+from the commencement of the project or 1st July, 2017, whichever is later, to the completion
+or first occupation of the project, whichever is earlier, before the due date for furnishing of
+the return for the month of September following the end of financial year in which the
+
+completion certificate is issued or first occupation takes place of the project, in the following
+manner.
+(a) The aggregate amount of common credit on commercial portion in the project
+(C3aggregate_comm) shall be calculated as under,
+C3aggregate_comm =[aggregate of amounts of C3 determined under sub- rule (1) for the tax
+periods starting from 1st July, 2017 to 31st March, 2019, x (AC / AT)] +
+[ aggregate of amounts of C3 determined under sub- rule (1)for the tax
+periods starting from 1st April, 2019 to the date of completion or first
+occupation of the project, whichever is earlier]
+Where, -
+AC = total carpet area of the commercial apartments in the project
+AT = total carpet area of all apartments in the project
+(b) The amount of final eligible common credit on commercial portion in the project
+(C3final_comm) shall be calculated as under
+C3final_comm =C3aggregate_comm x (E/ F)
+Where, -
+E = total carpet area of commercial apartments which have not been booked till the date
+of issuance of completion certificate or first occupation of the project, whichever is
+earlier.
+F = AC = total carpet area of the commercial apartments in the project
+(c) where, C3aggregate_comm exceeds C3final_comm, such excess shall be reversed by the registered
+person in FORM GSTR-3B or through FORM GST DRC-03 in the month not later
+than the month of September following the end of the financial year in which the
+completion certificate is issued or first occupation takes place of the project and the said
+person shall be liable to pay interest on the said excess amount at the rate specified in
+sub-section (1) of section 50 for the period starting from the first day of April of the
+succeeding financial year till the date of payment;
+(d) where, C3final_comm exceeds C3aggregate_comm, such excess amount shall be claimed as credit
+by the registered person in his return for a month not later than the month of September
+following the end of the financial year in which the completion certificate is issued or
+first occupation takes place of the project.
+
+(5) Input tax determined under sub- rule (1) shall not be required to be calculated finally on
+completion or first occupation of an RREP which underwent transition of input tax credit
+consequent to change of rates of tax on 1st April, 2019 in accordance with notification No.
+11/2017- Central Tax (Rate), dated the 28th June, 2017, published vide GSR No. 690(E) dated
+the 28th June, 2017, as amended.
+
+(6) Where any input or input service are used for more than one project, input tax credit with
+respect to such input or input service shall be assigned to each project on a reasonable basis
+and credit reversal pertaining to each project shall be carried out as per sub-rule (3).&quot;.
+
+4. With effect from 1st April, 2019, in rule 43 of the said rules,-
+(i) in sub rule (1),-
+(a) in clause (a), after the words, letters and figures &quot;FORM GSTR-2&quot;, the
+words, letters and figure &quot;and FORM GSTR-3B&quot; shall be inserted;
+(b) in clause (b), after the letters and figure &quot;FORM GSTR-2&quot;, the words, letters
+and figures &quot;and FORM GSTR-3B&quot; shall be inserted;
+(c) after clause (b), the following explanation shall be inserted, namely: -
+&quot;Explanation: For the purpose of this clause, it is hereby clarified that in case
+of supply of services covered by clause (b) of paragraph 5 of the Schedule II
+of the said Act, the amount of input tax in respect of capital goods used or
+intended to be used exclusively for effecting supplies other than exempted
+supplies but including zero rated supplies, shall be zero during the construction
+phase because capital goods will be commonly used for construction of
+apartments booked on or before the date of issuance of completion certificate
+or first occupation of the project, whichever is earlier, and those which are not
+booked by the said date.&quot;;
+(d) in clause (g),-
+(A) after the letter and words &quot;„F‟ is the total turnover&quot;, the words &quot;in the
+State&quot; shall be inserted;
+(B) Before the proviso the following proviso shall be inserted, namely,-
+&quot;Provided that in case of supply of services covered by clause (b) of
+paragraph 5 of the Schedule II of the Act, the value of „E/F‟ for a tax
+
+period shall be calculated for each project separately, taking value of E
+and F as under:
+
+E= aggregate carpet area of the apartments, construction of which is
+exempt from tax plus aggregate carpet area of the apartments,
+construction of which is not exempt from tax, but are identified by the
+promoter to be sold after issue of completion certificate or first
+occupation, whichever is earlier;
+
+Explanation1: In the tax period in which the issuance of completion
+certificate or first occupation of the project takes place, value of E shall
+also include aggregate carpet area of the apartments, which have not
+been booked till the date of issuance of completion certificate or first
+occupation of the project, whichever is earlier.
+
+Explanation 2: Carpet area of apartments, tax on construction of which
+is paid or payable at the rates specified for items (i), (ia), (ib), (ic) or
+(id), against serial number 3 of the Table in notification No. 11/2017Central Tax (Rate) published in the Gazette of India, Extraordinary,
+Part II, Section 3, Sub-section (i) dated 28th June, 2017 vide GSR No.
+690 (E) dated 28th June, 2017, as amended, shall be taken into account
+for calculation of value of „E‟ in view of Explanation (iv) in paragraph
+4 of the notification No. 11/2017-Central Tax (Rate) published in the
+Gazette of India, Extraordinary, Part II, Section 3, Sub-section (i) dated
+the 28th June, 2017 vide GSR No. 690 (E) dated 28th June, 2017, as
+amended.&quot;;
+
+(C) in the proviso, for the word &quot;Provided&quot;, the words &quot;Provided further&quot;
+shall be substituted;
+(e) after clause (h), the following clause shall be inserted, namely,-
+
+&quot;(i) The amount Te shall be computed separately for input tax credit of central
+tax, State tax, Union territory tax and integrated tax and declared in FORM
+GSTR-3B.&quot;;
+(ii) for sub rule (2) the following sub rules shall be substituted, namely:-
+&quot;(2) In case of supply of services covered by clause (b) of paragraph 5 of schedule II of
+the Act, the amount of common credit attributable towards exempted supplies (Tefinal)
+shall be calculated finally for the entire period from the commencement of the project
+or 1st July, 2017, whichever is later, to the completion or first occupation of the project,
+whichever is earlier, for each project separately, before the due date for furnishing of
+the return for the month of September following the end of financial year in which the
+completion certificate is issued or first occupation takes place of the project, as under:
+Tefinal= [(E1 + E2 + E3) /F] x Tcfinal,
+Where,-
+E1= aggregate carpet area of the apartments, construction of which is exempt from tax
+E2= aggregate carpet area of the apartments, supply of which is partly exempt and
+partly taxable, consequent to change of rates of tax on 1st April, 2019, which shall be
+calculated as under, -
+E2= [Carpet area of such apartments] x [V1/ (V1+V2)],-
+Where,-
+V1 is the total value of supply of such apartments which was exempt from tax;
+and
+V2 is the total value of supply of such apartments which was taxable
+
+E3 = aggregate carpet area of the apartments, construction of which is not exempt from
+tax, but have not been booked till the date of issuance of completion certificate or first
+occupation of the project, whichever is earlier:
+Tcfinal = aggregate of Afinal in respect of all capital goods used in the project and Afinal
+for each capital goods shall be calculated as under,
+Afinal= A x (number of months for which capital goods is used for the project/ 60)
+and,-
+
+(a) where value of Tefinal exceeds the aggregate of amounts of Te determined for each
+tax period under sub-rule (1), such excess shall be reversed by the registered person in
+FORM GSTR-3B or through FORM GST DRC-03 in the month not later than the
+month of September following the end of the financial year in which the completion
+certificate is issued or first occupation takes place of the project and the said person
+shall be liable to pay interest on the said excess amount at the rate specified in subsection (1) of section 50 for the period starting from the first day of April of the
+succeeding financial year till the date of payment; or
+
+(b) where aggregate of amounts of Te determined for each tax period under sub-rule
+(1) exceeds Tefinal, such excess amount shall be claimed as credit by the registered
+person in his return for a month not later than the month of September following the
+end of the financial year in which the completion certificate is issued or first
+occupation takes place of the project.
+Explanation.- For the purpose of calculation of Tcfinal, part of the month shall be
+treated as one complete month.
+
+(3) The amount Tefinal and Tcfinal shall be computed separately for input tax credit of
+central tax, State tax, Union territory tax and integrated tax.
+
+(4) Where any capital goods are used for more than one project, input tax credit with
+respect to such capital goods shall be assigned to each project on a reasonable basis
+and credit reversal pertaining to each project shall be carried out as per sub-rule (2).
+
+(5) Where any capital goods used for the project have their useful life remaining on the
+completion of the project, input tax credit attributable to the remaining life shall be
+availed in the project in which the capital goods is further used;&quot;;
+
+(iii) the Explanation shall be numbered as &quot;Explanation 1&quot; thereof and after Explanation 1
+as so numbered the following Explanation shall be inserted, namely:-
+&quot;Explanation 2: For the purposes of rule 42 and this rule,-
+(i) the term &quot;apartment&quot; shall have the same meaning as assigned to it in clause (e) of
+section 2 of the Real Estate (Regulation and Development) Act, 2016 (16 of 2016);
+
+(ii) the term &quot;project&quot; shall mean a real estate project or a residential real estate
+project;
+
+(iii) the term &quot;Real Estate Project (REP)&quot; shall have the same meaning as assigned to it
+in in clause (zn) of section 2 of the Real Estate (Regulation and Development) Act,
+2016 (16 of 2016);
+
+(iv) the term &quot;Residential Real Estate Project (RREP)&quot; shall mean a REP in which the
+carpet area of the commercial apartments is not more than 15 per cent. of the total
+carpet area of all the apartments in the REP;
+
+(v) the term &quot;promoter&quot; shall have the same meaning as assigned to it in in clause (zk)
+of section 2 of the Real Estate (Regulation and Development) Act, 2016 (16 of 2016);
+
+(vi) &quot;Residential apartment&quot; shall mean an apartment intended for residential use as
+declared to the Real Estate Regulatory Authority or to competent authority;
+
+(vii) &quot;Commercial apartment&quot; shall mean an apartment other than a residential
+apartment;
+
+(viii) the term &quot;competent authority&quot; as mentioned in definition of &quot;residential
+apartment&quot;, means the local authority or any authority created or established under any
+law for the time being in force by the Central Government or State Government or
+Union Territory Government, which exercises authority over land under its
+jurisdiction, and has powers to give permission for development of such immovable
+property;
+
+(ix) the term &quot;Real Estate Regulatory Authority&quot; shall mean the Authority established
+under sub- section (1) of section 20 (1) of the Real Estate (Regulation and
+Development) Act, 2016 (No. 16 of 2016) by the Central Government or State
+Government;
+
+(x) the term &quot;carpet area&quot; shall have the same meaning assigned to it in in clause (k) of
+section 2 of the Real Estate (Regulation and Development) Act, 2016 (16 of 2016);
+
+(xi) &quot;an apartment booked on or before the date of issuance of completion certificate
+or first occupation of the project&quot; shall mean an apartment which meets all the
+following three conditions, namely-
+(a) part of supply of construction of the apartment service has time of supply
+on or before the said date; and
+(b) consideration equal to at least one installment has been credited to the bank
+account of the registered person on or before the said date; and
+(c) an allotment letter or sale agreement or any other similar document
+evidencing booking of the apartment has been issued on or before the said
+date.
+(xii) The term &quot;ongoing project&quot; shall have the same meaning as assigned to it in
+notification No. 11/2017- Central Tax (Rate), dated the 28th June, 2017, published
+vide GSR No. 690(E) dated the 28th June, 2017, as amended;
+
+(xiii) The term &quot;project which commences on or after 1st April, 2019&quot; shall have the
+same meaning as assigned to it in notification No. 11/2017- Central Tax (Rate), dated
+the 28th June, 2017, published vide GSR No. 690(E) dated the 28th June, 2017, as
+amended;&quot;.
+
+5. In the said rules, after rule 88, the following rule shall be inserted, namely: -
+&quot;Rule 88A. Order of utilization of input tax credit.- Input tax credit on account of
+integrated tax shall first be utilised towards payment of integrated tax, and the amount
+remaining, if any, may be utilised towards the payment of central tax and State tax or Union
+territory tax, as the case may be, in any order:
+
+Provided that the input tax credit on account of central tax, State tax or Union territory tax
+shall be utilised towards payment of integrated tax, central tax, State tax or Union territory
+tax, as the case may be, only after the input tax credit available on account of integrated tax
+has first been utilised fully.&quot;.
+
+6. With effect from 1st April, 2019, in the said rules, for rule 100, the following rule shall be
+substituted, namely:–
+&quot;100. Assessment in certain cases.- (1) The order of assessment made under sub-section (1)
+of section 62 shall be issued in FORM GST ASMT-13 and a summary thereof shall be
+uploaded electronically in FORM GST DRC-07.
+(2) The proper officer shall issue a notice to a taxable person in accordance with the
+provisions of section 63 in FORM GST ASMT-14 containing the grounds on which the
+assessment is proposed to be made on best judgment basis and shall also serve a summary
+thereof electronically in FORM GST DRC-01, and after allowing a time of fifteen days to
+such person to furnish his reply, if any, pass an order in FORM GST ASMT-15 and
+summary thereof shall be uploaded electronically in FORM GST DRC-07.
+(3) The order of assessment under sub-section (1) of section 64 shall be issued in FORM
+GST ASMT-16 and a summary of the order shall be uploaded electronically in FORM GST
+DRC-07.
+(4) The person referred to in sub-section (2) of section 64 may file an application for
+withdrawal of the assessment order in FORM GST ASMT–17.
+(5) The order of withdrawal or, as the case may be, rejection of the application under
+sub-section (2) of section 64 shall be issued in FORM GST ASMT-18.&quot;.
+7. With effect from 1st April, 2019, in the said rules, for rule 142, the following rule shall be
+substituted, namely:–
+&quot;142. Notice and order for demand of amounts payable under the Act.- (1) The proper
+officer shall serve, along with the
+(a) notice issued under section 52 or section 73 or section 74 or section 76 or section 122
+or section 123 or section 124 or section 125 or section 127 or section 129 or section 130, a
+summary thereof electronically in FORM GST DRC-01,
+(b) statement under sub-section (3) of section 73 or sub-section (3) of section 74, a
+summary thereof electronically in FORM GST DRC-02, specifying therein the details of the
+amount payable.
+(2) Where, before the service of notice or statement, the person chargeable with tax
+makes payment of the tax and interest in accordance with the provisions of sub-section (5) of
+section 73 or, as the case may be, tax, interest and penalty in accordance with the provisions
+of sub-section (5) of section 74, or where any person makes payment of tax, interest, penalty
+or any other amount due in accordance with the provisions of the Act he shall inform the
+
+proper officer of such payment in FORM GST DRC-03 and the proper officer shall issue an
+acknowledgement, accepting the payment made by the said person in FORM GST DRC–
+04.
+(3) Where the person chargeable with tax makes payment of tax and interest under subsection (8) of section 73 or, as the case may be, tax, interest and penalty under sub-section (8)
+of section 74 within thirty days of the service of a notice under sub-rule (1), or where the
+person concerned makes payment of the amount referred to in sub-section (1) of section 129
+within fourteen days of detention or seizure of the goods and conveyance, he shall intimate
+the proper officer of such payment in FORM GST DRC-03 and the proper officer shall issue
+an order in FORM GST DRC-05 concluding the proceedings in respect of the said notice.
+(4) The representation referred to in sub-section (9) of section 73 or sub-section (9) of
+section 74 or sub-section (3) of section 76 or the reply to any notice issued under any section
+whose summary has been uploaded electronically in FORM GST DRC-01 under sub-rule
+(1) shall be furnished in FORM GST DRC-06.
+(5) A summary of the order issued under section 52 or section 62 or section 63 or section
+64 or section 73 or section 74 or section 75 or section 76 or section 122 or section 123 or
+section 124 or section 125 or section 127 or section 129 or section 130 shall be uploaded
+electronically in FORM GST DRC-07, specifying therein the amount of tax, interest and
+penalty payable by the person chargeable with tax.
+(6) The order referred to in sub-rule (5) shall be treated as the notice for recovery.
+(7) Where a rectification of the order has been passed in accordance with the provisions
+of section 161 or where an order uploaded on the system has been withdrawn, a summary of
+the rectification order or of the withdrawal order shall be uploaded electronically by the
+proper officer in FORM GST DRC-08.&quot;.
+
+8. With effect from 1st April, 2019, in the said rules, for FORM GST DRC-01, the following
+FORM shall be substituted, namely:–
+&quot;FORM GST DRC - 01
+[See rule 100 (2) &amp; 142(1)(a)]
+
+Reference No:
+
+____________GSTIN/Temp. ID
+------------------ Name
+____________Address
+
+Date:
+Tax Period ------------- F.Y. ----------
+
+Act -
+
+Section / sub-section under which SCN is being issued -
+SCN Reference No. ---- Date ----
+
+Summary of Show Cause Notice
+(a) Brief facts of the case :
+(b) Grounds :
+(c) Tax and other dues :
+Period
+
+Supply
+)
+1 2 3 4 5 6 7 8 9 10 11 12
+
+Note -
+2. Column nos. 2, 3, 4 and 5 of the above Table i.e. tax rate, turnover and tax period are
+3. Place of Supply (POS) details shall be required only if the demand is created under
+
+9. With effect from 1st April, 2019, in the said rules, for FORM GST DRC-02, the following
+FORM shall be substituted, namely:–
+&quot;FORM GST DRC -02
+[See rule 142(1)(b)]
+Reference No: Date:
+
+_______________ GSTIN/ID
+----------------------- Name
+_______________ Address
+
+Section /sub-section under which statement is being issued :
+SCN Ref. No. ------- Date –
+Statement Ref. No. ---- Date –
+Summary of Statement :
+(a) Brief facts of the case :
+(b) Grounds :
+(c) Tax and other dues :
+
+Period
+
+Supply
+)
+1 2 3 4 5 6 7 8 9 10 11 12
+
+Note -
+2. Column nos. 2, 3, 4 and 5 of the above Table i.e. tax rate, turnover and tax period are
+3. Place of Supply (POS) details shall be required only if the demand is created under
+
+10. With effect from 1st April, 2019, in the said rules, for FORM GST DRC-07, the
+
+&quot;FORM GST DRC-07
+[See rule 100(1), 100(2), 100(3) &amp; 142(5)]
+Summary of the order
+Reference No. - Date –
+1. Details of order :
+(a) Order No. :
+
+(b) Order date :
+(c) Financial year :
+(d) Tax period: From --- To --------
+2. Issues involved :
+3. Description of goods / services (if applicable):
+
+Sr. No. HSN code Description
+
+4. Section(s) of the Act under which demand is created:
+5. Details of demand :
+
+You are hereby directed to make the payment by &lt;Date&gt; failing which proceedings shall be
+initiated against you to recover the outstanding dues.
+
+1 2 3 4 5 6 7 8 9 10 11 12
+
+--------------------------Name
+
+2. Column nos. 2, 3, 4 and 5 of the Table at serial no. 5 i.e. tax rate, turnover and tax
+period are not mandatory.
+3. Place of Supply (POS) details shall be required only if the demand is created under
+
+11. With effect from 1st April, 2019, in the said rules, for FORM GST DRC-08, the
+&quot;FORM GST DRC - 08
+[See rule 142(7)]
+Summary of Rectification /Withdrawal Order
+
+1. Particulars of order:
+(a) Financial year, if applicable
+(b) Tax period, if any From --- To ----
+(c) Section under which order is
+passed
+
+(d) Original order no.
+(e) Original order date
+(f) Rectification order no.
+(g) Rectification order date
+
+(h) ARN, if applied for rectification
+(i) Date of ARN
+
+2. Your application for rectification of the order referred to above has been examined
+3. It has come to my notice that the above said order requires rectification
+(Reason for rectification as per attached annexure)
+4. The order referred to above (issued under section 129) requires to be
+withdrawn
+5. Description of goods / services (if applicable) :
+
+Sr. No. HSN code Description
+
+6. Section of the Act under which demand is created:
+7. Details of demand, if any, after rectification :
+
+You are hereby directed to make the payment by &lt;Date&gt; failing which proceedings shall be
+initiated against you to recover the outstanding dues.
+
+1 2 3 4 5 6 7 8 9 10 11 12
+
+2. Column nos. 2, 3, 4 and 5 of the Table at serial no. 7 i.e. tax rate, turnover and tax
+period are not mandatory.
+3. Place of Supply (POS) details shall be required only if the demand is created under
+the IGST Act.
+4. Demand table at serial no. 7 shall not be filled up if an order issued under section 129
+is being withdrawn.&quot;.
+
+12. With effect from 1st April, 2019, in the said rules, for FORM GST ASMT-13, the
+&quot;FORM GST ASMT- 13
+[See rule 100(1)]
+
+Tax Period : F.Y. : Return Type :
+Notice Reference No.: Date :
+
+Assessment order under section 62
+(Assessment order under Section 62)
+
+The notice referred to above was issued to you under section 46 of the Act for failure to
+furnish the return for the said tax period. From the records available with the department, it
+has been noticed that you have not furnished the said return till date.
+
+Therefore, on the basis of information available with the department, the amount assessed and
+payable by you is as under:
+Submissions, if any :
+Discussions and Findings :
+Conclusion :
+Amount assessed and payable (Details at Annexure):
+
+Please note that interest has been calculated up to the date of passing the order. While making
+payment, interest for the period between the date of order and the date of payment shall also
+be worked out and paid along with the dues stated in the order.
+
+You are also informed that if you furnish the return within a period of 30 days from
+the date of service of this order, the order shall be deemed to have been withdrawn;
+otherwise, proceedings shall be initiated against you, after the aforesaid period, to recover the
+outstanding dues.
+period
+supply
+)
+1 2 3 4 5 6 7 8 9 10 11 12
+
+2. Column nos. 2, 3, 4 and 5 of the above Table i.e. tax rate, turnover and tax period are
+3. Place of Supply (POS) details shall be required only if demand is created under IGST
+Act.&quot;.
+
+13. With effect from 1st April, 2019, in the said rules, for FORM GST ASMT-15, the
+&quot;FORM GST ASMT - 15
+[See rule 100(2)]
+
+SCN reference no. : Date :
+
+Assessment order under section 63
+The notice referred to above was issued to you to explain the reasons for continuing to
+conduct business as an un-registered person, despite being liable to be registered under the
+
+Act.
+OR
+The notice referred to above was issued to you to explain the reasons as to why you
+should not pay tax for the period …………. as your registration has been cancelled under
+sub-section (2) of section 29 with effect from------------
+Whereas, no reply was filed by you or your reply was duly considered during
+proceedings held on --------- date(s).
+On the basis of information available with the department / record produced during
+proceedings, the amount assessed and payable by you is as under:
+Submissions, if any :
+Conclusion (to drop proceedings or to create demand) :
+Amount assessed and payable :
+
+Please note that interest has been calculated upto the date of passing the order. While making
+payment, interest for the period between the date of order and the date of payment shall also
+be worked out and paid along with the dues stated in the order.
+
+You are hereby directed to make the payment by &lt;&lt; date &gt;&gt; failing which
+proceedings shall be initiated against you to recover the outstanding dues.
+
+Tax Rate Turnover
+
+1 2 3 4 5 6 7 8 9 10 11 12
+
+2. Column nos. 2, 3, 4 and 5 of the above Table i.e. tax rate, turnover and tax period are
+3. Place of Supply (POS) details shall be required only if demand is created under IGST
+Act.&quot;.
+
+14. With effect from 1st April, 2019, in the said rules, for FORM GST ASMT-16, the
+&quot;FORM GST ASMT – 16
+[See rule 100(3)]
+
+Assessment order under section 64
+It has come to my notice that un-accounted for goods are lying in stock at godown-----
+---- (address) or in a vehicle stationed at -------------- (address &amp; vehicle detail) and you were
+not able to, account for these goods or produce any document showing the detail of the
+goods.
+Therefore, I proceed to assess the tax due on such goods as under:
+Discussion &amp; finding :
+Conclusion :
+
+Amount assessed and payable (details at Annexure) :
+
+Please note that interest has been calculated upto the date of passing the order. While
+making payment, interest for the period between the date of order and the date of payment
+shall also be worked out and paid along with the dues stated in the order.
+
+You are hereby directed to make the payment by &lt;&lt; date &gt;&gt; failing which
+proceedings shall be initiated against you to recover the outstanding dues.
+2. Column nos. 2, 3, 4 and 5 of the above Table i.e. tax rate, turnover and tax period are not
+mandatory.
+3. Place of Supply (POS) details shall be required only if demand is created under IGST Act.&quot;.
+
+1 2 3 4 5 6 7 8 9 10 11 12
+
+15. With effect from 1st April, 2019, in the said rules, in FORM GST CPD-02, for the table
+and Note below the table, the following table and Note shall be substituted, namely:–
+&quot;Sr.
+Offence Act Compounding amount
+(Rs.)
+(1) (2) (3) (4)
+
+Note:- (1) In case the offence committed by the taxable person falls in more than one
+category specified in Column (2), the compounding amount shall be the amount specified in
+column (3), which is the maximum of the amounts specified against the categories in which
+the offence sought to be compounded can be categorized.
+(2) This amount will be deposited under minor head &quot;Other&quot;.&quot;.
+
+[F. No. 20/06/17/2018-GST]
+
+(Pramod Kumar)
+Deputy Secretary to the Government of India
+
+Note: The principal rules were published in the Gazette of India, Extraordinary, Part II,
+Section 3, Sub-section (i) vide notification No. 3/2017-Central Tax, dated the 19th June, 2017,
+published vide number G.S.R 610 (E), dated the 19th June, 2017 and last amended vide
+notification No. 3/2019 - Central Tax, dated the 29th January, 2019, published vide number
+G.S.R 63 (E), dated the 29th January, 2019.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>40/40</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1000699" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1000699</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 10:44:24.381424+00:00</dd><dt>First collected</dt><dd>2026-12-15 10:44:22.364494+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>26</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li><li>removed 54 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-793.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td>01 Apr 2019</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

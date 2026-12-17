@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Circular No. 32/06/2018-GST - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Circular No. 32/06/2018-GST</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Clarifications regarding GST in respect of certain services as decided in 25th GST Council meeting.</p>
+      <p class="small muted">12 Feb 2018
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-circular-32-06-2018-gst</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circularno-32-cgst.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.95 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This circular (Circular No. 32/06/2018-GST) issued by the Ministry of Finance concerns section(s) 193 of the GST Acts. Clarifications regarding GST for certain services I am directed to issue clarification with regard to the following issues approved by the GST Council in its 25th meeting held on 18th January 2018:-</p>
+        <h3>Key points</h3><ul><li>Clarifications regarding GST for certain services</li><li>I am directed to issue clarification with regard to the following issues approved by the GST Council in its 25th meeting held on 18th January 2018:-</li><li>Is hostel accommodation provided by Trusts to students covered within the definition of Charitable Activities and thus, exempt under Sl.</li><li>However, services by a hotel, inn, guest house, club or campsite, by whatever name called, for residential or lodging purposes, having declared tariff of a unit of accommodation below one thousand rupees per day or equivalent are exempt.</li><li>Thus, accommodation service in hostels including by Trusts having declared tariff below one thousand rupees per day is exempt. [Sl.</li></ul><h3>Conditions</h3><ul><li>(MPSC) states that subject to the provisions of the PSC, the Contractor shall have exclusive right to carry out Petroleum Operations to recover costs and expenses as provided in this Contract.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Circulars CGST</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>circular <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Circular No. 32/06/2018-GST</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>12 Feb 2018</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">193</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">appeals_and_penalties</span> <span class="chip cat">exemptions</span> <span class="chip cat">tds_tcs</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="chip">Notification No. 1/2018</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circularno-32-cgst.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 9,869 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>F. No. 354/17/2018-TRU
+Government of India
+Ministry of Finance
+Department of Revenue
+Tax research Unit
+****
+Room No. 146G, North Block,
+New Delhi, 12th February 2018
+To,
+The Principal Chief Commissioners/ Chief Commissioners/ Principal Commissioners/
+Commissioner of Central Tax (All) /
+The Principal Director Generals/ Director Generals (All)
+
+Madam/Sir,
+
+Subject: Clarifications regarding GST in respect of certain services
+
+I am directed to issue clarification with regard to the following issues approved by the
+GST Council in its 25th meeting held on 18th January 2018:-
+
+S.
+No.
+Issue Clarification
+1. Is hostel accommodation provided by
+Trusts to students covered within the
+definition of Charitable Activities and
+thus, exempt under Sl. No. 1 of
+notification No. 12/2017-CT (Rate).
+Hostel accommodation services do not fall
+within the ambit of charitable activities as
+defined in para 2(r) of notification No.
+12/2017-CT(Rate). However, services by a
+hotel, inn, guest house, club or campsite,
+by whatever name called, for residential or
+lodging purposes, having declared tariff of
+a unit of accommodation below one
+thousand rupees per day or equivalent are
+exempt. Thus, accommodation service in
+hostels including by Trusts having
+declared tariff below one thousand rupees
+per day is exempt. [Sl. No. 14 of
+notification No. 12/2017-CT(Rate) refers]
+2. Is GST leviable on the fee/amount
+charged in the following
+situations/cases: –
+(1) A customer pays fees while
+registering complaints to Consumer
+Disputes Redressal Commission
+office and its subordinate offices.
+Services by any court or Tribunal
+established under any law for the time
+being in force is neither a supply of goods
+nor services. Consumer Disputes Redressal
+Commissions (National/ State/ District)
+may not be tribunals literally as they may
+not have been set up directly under Article
+
+These fees are credited into State
+Customer Welfare Fund&#x27;s bank
+account.
+(2) Consumer Disputes Redressal
+Commission office and its
+subordinate offices charge penalty
+in cash when it is required.
+(3) When a person files an appeal to
+Consumers Disputes Redressal
+Commission against order of
+District Forum, amount equal to
+50% of total amount imposed by the
+District Forum or Rs 25000/-
+whichever is less, is required to be
+paid.
+323B of the Constitution. However, they
+are clothed with the characteristics of a
+tribunal on account of the following: -
+(1) Statement of objects and reasons as
+mentioned in the Consumer Protection
+Bill state that one of its objects is to
+provide speedy and simple redressal to
+consumer disputes, for which a quasijudicial machinery is sought to be set
+up at District, State and Central levels.
+(2) The President of the District/
+State/National Disputes Redressal
+Commissions is a person who has
+been or is qualified to be a District
+Judge, High Court Judge and Supreme
+Court Judge respectively.
+(3) These Commissions have been vested
+with the powers of a civil court under
+CPC for issuing summons, enforcing
+attendance of defendants/witnesses,
+reception of evidence,
+discovery/production of documents,
+examination of witnesses, etc.
+(4) Every proceeding in these
+Commissions is deemed to be judicial
+proceedings as per sections 193/228 of
+IPC.
+(5) The Commissions have been deemed
+to be a civil court under CrPC.
+(6) Appeals against District Commissions
+lie to State Commission while appeals
+against the State Commissions lie to
+the National Commission. Appeals
+against National Commission lie to
+the Supreme Court.
+In view of the aforesaid, it is hereby
+clarified that fee paid by litigants in the
+Consumer Disputes Redressal
+Commissions are not leviable to GST. Any
+penalty imposed by or amount paid to these
+Commissions will also not attract GST.
+3. Whether the services of elephant or
+camel ride, rickshaw ride and boat ride
+Elephant/ camel joy rides cannot be
+classified as transportation services. These
+
+should be classified under heading
+9964 (as passenger transport service) in
+which case, the rate of tax on such
+services will be 18% or under the
+heading 9996 (recreational, cultural and
+sporting services) treating them as joy
+rides, leviable to GST@ 28%?
+services will attract GST @ 18% with
+threshold exemption being available to
+small service providers. [Sl. No 34(iii) of
+notification No. 11/2017-CT(Rate) dated
+28.06.2017 as amended by notification No.
+1/2018-CT(Rate) dated 25.01.2018 refers]
+4. What is the GST rate applicable on
+rental services of self-propelled access
+equipment (Boom Scissors/
+Telehandlers)? The equipment is
+imported at GST rate of 28% and leased
+further in India where operator is
+supplied by the leasing company, diesel
+for working of machine is supplied by
+customer and transportation cost
+including loading and unloading is also
+paid by the customer.
+Leasing or rental services, with or without
+operator, for any purpose are taxed at the
+same rate of GST as applicable on supply
+of like goods involving transfer of title in
+goods. Thus, the GST rate for the rental
+services in the given case shall be 28%,
+provided the said goods attract GST of
+28%. IGST paid at the time of import of
+these goods would be available for
+discharging IGST on rental services. Thus,
+only the value added gets taxed. [Sl. No
+17(vii) of notification No. 11/2017CT(Rate) dated 28.6.17 as amended
+refers].
+5. Is GST leviable in following cases:
+(1) Hospitals hire senior doctors/
+consultants/ technicians
+independently, without any contract
+of such persons with the patient; and
+pay them consultancy charges,
+without there being any employeremployee relationship. Will such
+consultancy charges be exempt from
+GST? Will revenue take a stand that
+they are providing services to
+hospitals and not to patients and
+hence must pay GST?
+(2) Retention money: Hospitals charge
+the patients, say, Rs.10000/- and pay
+to the consultants/ technicians only
+Rs. 7500/- and keep the balance for
+providing ancillary services which
+include nursing care, infrastructure
+facilities, paramedic care,
+emergency services, checking of
+temperature, weight, blood pressure
+Health care services provided by a clinical
+establishment, an authorised medical
+practitioner or para-medics are exempt. [Sl.
+No. 74 of notification No. 12/2017CT(Rate) dated 28.06.2017 as amended
+refers].
+(1) Services provided by senior doctors/
+consultants/ technicians hired by the
+hospitals, whether employees or not,
+are healthcare services which are
+exempt.
+(2) Healthcare services have been defined
+to mean any service by way of
+diagnosis or treatment or care for
+illness, injury, deformity, abnormality
+or pregnancy in any recognised
+system of medicines in India[para
+2(zg) of notification No. 12/2017CT(Rate)]. Therefore, hospitals also
+provide healthcare services. The
+entire amount charged by them from
+the patients including the retention
+
+etc. Will GST be applicable on such
+money retained by the hospitals?
+(3) Food supplied to the patients:
+Health care services provided by the
+clinical establishments will include
+food supplied to the patients; but
+such food may be prepared by the
+canteens run by the hospitals or may
+be outsourced by the Hospitals from
+outdoor caterers. When outsourced,
+there should be no ambiguity that
+the suppliers shall charge tax as
+applicable and hospital will get no
+ITC. If hospitals have their own
+canteens and prepare their own
+food; then no ITC will be available
+on inputs including capital goods
+and in turn if they supply food to the
+doctors and their staff; such
+supplies, even when not charged,
+may be subjected to GST.
+money and the fee/payments made to
+the doctors etc., is towards the
+healthcare services provided by the
+hospitals to the patients and is exempt.
+(3) Food supplied to the in-patients as
+advised by the doctor/nutritionists is a
+part of composite supply of healthcare
+and not separately taxable. Other
+supplies of food by a hospital to
+patients (not admitted) or their
+attendants or visitors are taxable.
+6. Appropriate clarification may be issued
+regarding taxability of Cost Petroleum.
+As per the Production Sharing
+Contract(PSC) between the Government
+and the oil exploration &amp; production
+contractors, in case of a commercial
+discovery of petroleum, the contractors are
+entitled to recover from the sale proceeds
+all expenses incurred in exploration,
+development, production and payment of
+royalty. Portion of the value of petroleum
+which the contractor is entitled to take in a
+year for recovery of these contract costs is
+called &quot;Cost Petroleum&quot;.
+The relationship of the oil
+exploration and production contractors
+with the Government is not that of partners
+but that of licensor/lessor and
+licensee/lessee in terms of the Petroleum
+and Natural Gas Rules, 1959. Having
+acquired the right to explore, exploit and
+sell petroleum in lieu of royalty and a share
+in profit petroleum, contractors carry out
+the exploration and production of
+
+petroleum for themselves and not as a
+service to the Government. Para 8.1 of the
+Model Production Sharing Contract
+(MPSC) states that subject to the
+provisions of the PSC, the Contractor shall
+have exclusive right to carry out Petroleum
+Operations to recover costs and expenses
+as provided in this Contract. The oil
+exploration and production contractors
+conduct all petroleum operations at their
+sole risk, cost and expense. Hence, cost
+petroleum is not a consideration for service
+to GOI and thus not taxable per se.
+However, cost petroleum may be an
+indication of the value of mining or
+exploration services provided by operating
+member to the joint venture, in a situation
+where the operating member is found to be
+supplying service to the oil exploration and
+production joint venture.
+
+2. Difficulty if any, in the implementation of this circular may be brought to the notice
+of the Board. Hindi version would follow.
+
+Yours Faithfully,
+
+Harsh Singh
+Technical Officer (TRU)
+Email: harshsingh.irs@gov.in</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>1/1</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.6</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="bad">fail</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003034" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003034</a></dd><dt>Source</dt><dd>cbic_gst_circulars</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 11:13:15.871271+00:00</dd><dt>First collected</dt><dd>2026-12-15 11:13:14.186871+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>5</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 1 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1569.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

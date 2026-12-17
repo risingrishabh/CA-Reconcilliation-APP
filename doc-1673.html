@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 167/2026 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html">Laws</a><a href="updates-domain-income_tax.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html" class=on>Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-income_tax.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 167/2026</h1>
+      <p><span class="dom d-income_tax">Income Tax</span> 
+      Income-tax (Twelfth Amendment) Rules</p>
+      <p class="small muted">14 Dec 2026
+      
+      &middot; version 1 collected 16 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>cbdt-notification-167-2026</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact</span> <span class="small muted">a procedure or a form</span></p>
+      <p class="summary">Notification 167/2026 (Income-tax (Twelfth Amendment) Rules, 2026, under the Income-tax Act, 2025) inserts rules 281C and 281D and Forms 173C and 173D. A foreign company claiming exemption under Schedule IV [Table: Sl. No. 13C] furnishes Form 173C, and a specified data centre furnishes Form 173D under Schedule IV [Note 3(c)(ii)], for every tax year on or before the return due date in section 263(1)(c), electronically with digital signature, verified by a chartered accountant or authorised person.</p>
+      <h3>CA action</h3><p>Foreign companies relying on that exemption and the related data centres: file Form 173C / 173D for each tax year by the return due date under section 263(1)(c); the form is verified by a chartered accountant or the authorised signatory.</p>
+      <h3>Who is affected</h3><p><span class="tag">Foreign companies</span><span class="tag">Data centres</span></p>
+      <p class="lbl">AI summary, not yet checked by a CA &middot; effective 14 Dec 2026 &middot; written from the <a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-167-2026.pdf" target="_blank" rel="noreferrer noopener">official source</a>; check it before relying on it.</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.98 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 167/2026) issued by the Central Board of Direct Taxes (CBDT) concerns section(s) 3(i), 533, 11, 263(1)(c), 162 of the Income-tax Act. No. 13C] of the Income-tax Act, 2025 (30 of 2025), the Central Board of Direct Taxes hereby makes the following rules further to amend the Income-tax Rules, 2026, namely: ___ These rules may be called the Income-tax (Twelfth Amendment) Rules, 2026.</p>
+        <h3>Key points</h3><ul><li>No. 13C] of the Income-tax Act, 2025 (30 of 2025), the Central Board of Direct Taxes hereby makes the following rules further to amend the Income-tax Rules, 2026, namely: ___</li><li>These rules may be called the Income-tax (Twelfth Amendment) Rules, 2026.</li><li>Furnishing of information by a foreign company for the purposes of claiming exemption under Schedule IV [Table:</li><li>Information by the foreign company for the purposes of claiming exemption under Schedule IV [Table:</li><li>I, ____________, hereby affirm that the information provided in this form is true and correct to the best of my knowledge.</li></ul><h3>Conditions</h3><ul><li>Conditions to be satisfied by the specified data centre for the purposes of Schedule IV [Note 3(c)(ii)].— (1) For the purposes of Schedule IV [Note 3(c)(ii)] to the Act, a specified data centre shall furnish information in Form No. 173D for every tax year on or before the due date specified in section 263(1)(c) for furnishing the return of income for such tax year.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd></dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 0.95)</span></dd><dt>Number</dt><dd>Notification No. 167/2026</dd><dt>Issuing authority</dt><dd>Central Board of Direct Taxes (CBDT)</dd><dt>Published / enacted</dt><dd>14 Dec 2026</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>Income-tax Act, 2025 / Rules, 2026</dd><dt>Sections</dt><dd><span class="chip">3(i)</span> <span class="chip">533</span> <span class="chip">11</span> <span class="chip">263(1)(c)</span> <span class="chip">162</span> <span class="chip">3</span></dd><dt>Rules</dt><dd><span class="chip">281B</span> <span class="chip">281C</span> <span class="chip">281D</span></dd><dt>Acts</dt><dd><span class="chip">Income-tax Act, 2025</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="chip">Form 173C</span> <span class="chip">Form 173D</span> <span class="chip">Form 173B</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-167-2026.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 9,414 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>6 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+MINISTRY OF FINANCE
+(Department of Revenue)
+(CENTRAL BOARD OF DIRECT TAXES)
+NOTIFICATION
+New Delhi, the 14th December, 2026
+(INCOME-TAX)
+G.S.R. 1064(E).— In exercise of the powers conferred by section 533 read with section 11 and Schedule IV
+[Table: Sl. No. 13C] of the Income-tax Act, 2025 (30 of 2025), the Central Board of Direct Taxes hereby makes the
+following rules further to amend the Income-tax Rules, 2026, namely: ___
+1. (1) These rules may be called the Income-tax (Twelfth Amendment) Rules, 2026.
+(2) They shall come into force on the date of their publication in the Official Gazette.
+2. In the Income-tax Rules, 2026 (hereinafter referred to as the said rules), after rule 281B, the following rules shall
+be inserted, namely: —
+&quot;281C. Furnishing of information by a foreign company for the purposes of claiming exemption
+under Schedule IV [Table: Sl. No. 13C].— (1) For the purposes of Schedule IV [Table: Sl. No. 13C] to
+the Act, a foreign company shall furnish information in Form No. 173C for every tax year on or before the
+due date specified in section 263(1)(c) for furnishing the return of income for such tax year.
+(2) The form referred to in sub-rule (1) shall be furnished in electronic form along with digital signature, duly
+verified by the chartered accountant or the person authorised in this behalf by the foreign company, as the
+case may be, who shall be known as the authorised signatory.
+(3) The Director General of Income-tax (Systems) shall, with the approval of the Board, lay down the data
+structure, standards, format and procedure of furnishing and verification of such Form including any
+modification, if required.
+
+281D. Conditions to be satisfied by the specified data centre for the purposes of Schedule IV
+[Note 3(c)(ii)].— (1) For the purposes of Schedule IV [Note 3(c)(ii)] to the Act, a specified data centre
+shall furnish information in Form No. 173D for every tax year on or before the due date specified in section
+263(1)(c) for furnishing the return of income for such tax year.
+(2) The form referred to in sub-rule (1) shall be furnished in electronic form along with digital signature, duly
+verified by the chartered accountant or the person authorised in this behalf by the specified data centre, as
+the case may be, who shall be known as the authorised signatory.
+(3) The Director General of Income-tax (Systems) shall, with the approval of the Board, lay down the data
+structure, standards, format and procedure of furnishing and verification of such Form including any
+modification, if required.&quot;.
+3. In the said rules, in Appendix III, after Form No. 173B, the following Forms shall be inserted, namely: —
+
+&#x27;FORM NO. 173C
+[See rule 281C]
+Information by the foreign company for the purposes of claiming exemption under Schedule IV [Table: Sl.
+No. 13C]
+Part A: Particulars of the foreign company
+1. Name: (refer Note 1)
+2. Address: (refer Note 2)
+3. Permanent Account Number (PAN):
+4. Tax Identification Number (TIN): (refer Note 3)
+5. Country of Incorporation:
+6. E-mail Id:
+7. Contact Number: Country
+Code
+
+8. Tax Year:
+Part B: Other Details
+9. Details of Specified Data Centre (SDC):
+(iii) Date of commencement of procurement of data centre services
+from SDC:
+
+10. Details of services procured:
+Sl.
+No.
+Particulars of service procured Amount paid/payable to the SDC
+(1) (2) (3)
+1.
+2. (Repeat, if required)
+Total
+11. Details of Indian company operating the SDC:
+(iii) PAN:
+(iv) E-mail Id:
+(v) Whether the Indian company operating the SDC is an
+associated enterprise of the foreign company:
+Yes/No
+Repeat, if required (Data in Sl. Nos. 9 to 11 is to be furnished SDC wise, multiple sets can be filled based
+on the number of SDCs)
+12. Details of the reseller Indian company:
+(iii) PAN:
+(iv) E-mail Id:
+(v) Whether the reseller entity is an associated enterprise of the
+foreign company:
+Yes/No
+
+8 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+13. Total revenue earned from India through the Indian reseller entity:
+14. Other details to be provided as separate enclosure: (refer Note 5)
+
+Verification
+I, ____________, solemnly affirm that to the best of my knowledge and belief, the information provided
+in this form is correct and complete and particulars shown therein are truly stated. I further declare that I
+have not concealed any relevant fact or information.
+
+I also declare that _____________________ (Name of the foreign company) does not own or operate any
+of the physical infrastructure or any resources of the SDC.
+
+I further declare that I am furnishing this form in my capacity as __________ (designation) and that I am
+holding PAN __________ and I am competent to verify and submit this form.
+
+Place: Signature:
+Date: Name:
+Designation:
+
+Notes:
+1. The name shall include full name of the foreign company, SDC, Indian company operating the SDC or the
+Indian reseller entity.
+2. The address shall include flat/door/building, road/street/block/sector, area/locality, post office,
+town/city/district, state, country/specified territory and zip code/pin code.
+3. Tax Identification Number of the foreign company in the country or region of its residence and in case no
+such number is available, then a unique number on the basis of which the foreign company is identified by
+the Government of that country or the region of which it claims to be a resident for the purposes of taxation.
+4. The expression &quot;associated enterprise&quot; shall have the meaning assigned to it in section 162.
+5. With respect to Part B (Sl. No. 14), following details shall be provided as annexures, namely: —
+Annexure Particulars
+A-1 Copy of the agreement between the foreign company and operator of the SDC for the
+procurement of the data centre services.
+A-2 Copy of the agreement between the foreign company and the Indian reseller entity.
+A-3 GST registration of the Indian reseller entity, if available.
+A-4 Group structure of the foreign company, including group parent entity and also
+subsidiary entities having operations in India.
+A-5 Any other relevant information.
+6. Some of the information in the Form would be pre-filled to the extent possible.
+7. The amount mentioned in this Form is to be filled in rupees unless stated otherwise.
+
+FORM NO. 173D
+[See rule 281D]
+Information by the specified data centre for the purposes of Schedule IV [Note 3(c)(ii)]
+Part A: Particulars of the Indian company operating the specified data centre (SDC)
+1. Name: (refer Note 1)
+2. Address: (refer Note 2)
+3. Permanent Account Number (PAN):
+4. E-mail Id:
+5. Contact Number: Country
+Code
+
+6. Whether the SDC is leased or owned:
+Part B: Other Details
+7. Details of the foreign company(ies) to whom the data centre services are provided:
+
+Sl.
+No.
+Name
+(refer Note
+1)
+Address
+(refer
+Note 2)
+PAN, if
+available
+Tax
+Identification
+(TIN) (refer
+Note 3)
+Whether the
+foreign
+company is an
+associated
+enterprise
+(Yes/No)
+Details
+of
+services
+provided
+Amount
+received/receivable
+from the foreign
+company
+(1) (2) (3) (4) (5) (6) (7) (8)
+1.
+2. (Repeat, if
+required)
+
+8. Other details to be provided as separate enclosure: (attach as per Note 5)
+
+Verification
+
+I, ____________, hereby affirm that the information provided in this form is true and correct to the best of my
+knowledge. I have not concealed any relevant fact.
+
+I also declare that _____________________ (Name of the foreign company(ies)) does not own or operate any of the
+physical infrastructure or any resources of the SDC.
+
+I am submitting this form in my capacity as __________ (designation), holding PAN __________ and I am
+competent to verify and submit this form.
+
+Place: Signature:
+Date: Name:
+Designation:
+
+Notes:
+1. The name shall include full name of the foreign company, SDC or the Indian company operating the SDC.
+2. The address shall include flat/door/building, road/street/block/sector, area/locality, post office,
+town/city/district, state, country/specified territory and zip code/pin code.
+3. Tax Identification Number of the foreign company in the country or region of its residence and in case no
+such number is available, then a unique number on the basis of which the foreign company is identified by
+the Government of that country or the region of which it claims to be a resident for the purposes of taxation.
+4. The expression &quot;associated enterprise&quot; shall have the meaning assigned to it in section 162.
+5. With respect to Part B (Sl. No. 8), following details shall be provided as annexures, namely: —
+Annexure Particulars
+A-1 Copy of the agreement between the Indian company operating the SDC and the foreign
+company procuring data centre services from the SDC and providing services to users
+located in India.
+A-2 Any other relevant information.
+6. Some of the information in the Form would be pre-filled to the extent possible.
+7. The amount mentioned in this Form is to be filled in rupees unless stated otherwise.&#x27;.
+
+[Notification No. 167/2026/F. No.370142/38/2026-TPL]
+ROHIT SINGH, Under Secy.
+
+Note: The Income-tax Rules, 2026 were published in the Gazette of India, Extraordinary, Part II, section 3,
+sub-section (i) vide number G.S.R. 198(E), dated the 20th March, 2026 and were last amended vide notification
+number G.S.R. 1032(E), dated the 4th December, 2026.
+
+Uploaded by Dte. of Printing at Government of India Press, Ring Road, Mayapuri, New Delhi-110064
+and Published by the Controller of Publications, Delhi-110054.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>6/6</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.95</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-167-2026.pdf" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-167-2026.pdf</a></dd><dt>Source</dt><dd>incometax_portal_updates</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-16 12:51:33.867112+00:00</dd><dt>First collected</dt><dd>2026-12-16 12:51:34.330631+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>4</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li><li>removed 3 repeated header/footer line(s)</li><li>dropped 15 Hindi-language line(s) (bilingual document)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1673.html">v1</a> (current)</td>
+        <td>16 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

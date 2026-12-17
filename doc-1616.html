@@ -1,0 +1,811 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 26/2022-Central Tax - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 26/2022-Central Tax</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Seeks to make fifth amendment (2022) to CGST Rules</p>
+      <p class="small muted">26 Dec 2022
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-26-2022-central-tax</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/ct26-2022.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.99 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 26/2022-Central Tax) issued by the Ministry of Finance concerns section(s) 25(6D), 107(11), 107(2), 39(1), 107(1) of the GST Acts. (E). –using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government, on the recommendations of the Council, hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely: — Short title and commencement.— (1) These rules may be called the Central Goods and Services Tax (Fifth Amendment) Rules, 2022. It is effective from 01 October 2022.</p>
+        <h3>Key points</h3><ul><li>(E). –using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government, on the recommendations of the Council, hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely: —</li><li>Short title and commencement.— (1) These rules may be called the Central Goods and Services Tax (Fifth Amendment) Rules, 2022.</li><li>(v) after sub-rule (4A), the following sub-rule shall be inserted, namely:- &quot;(4B) The Central Government may, on the recommendations of the Council, by notification specify the States or Union territories wherein the provisions of sub-rule (4A) shall not apply.&quot;;</li><li>But, you or your authorised representative did not attend the personal hearing on scheduled or extended date; and whereas, the undersigned on examination of your reply to show cause notice and based on record available with this office is of the opinion that your registration is liable to be cancelled for following</li><li>(i) in Table 9A, for the words, &quot;If the invoice/Shipping bill details furnished earlier were incorrect&quot;, the words, &quot;Amendment of invoice/Shipping bill details furnished earlier&quot; shall be substituted;</li></ul><h3>Conditions</h3><ul><li>Provided that where the amount of input tax credit is not reversed by the registered person in a return in FORM GSTR-3B on or before the 30th day of November following the end of such financial year during which such input tax credit has been availed, such amount shall be payable by the person along with interest thereon under section 50.</li><li>In the rules, in rule 46, in clause (f), the following proviso shall be inserted, namely:- &quot;Provided that where any taxable service is supplied by or through an electronic commerce operator or by a supplier of online information and database access or retrieval services to a recipient who is unregistered, irrespective of the value of such supply, a tax invoice issued by the registered person shall contain the name and address of the recipient along with its PIN code and the name of the State and the address shall be deemed to be the address on record of the recipient.&quot;.</li><li>In the rules, in rule 46A, the following proviso shall be inserted, namely, - &quot;Provided that the single &quot;invoice-cum-bill of supply&quot; shall contain the particulars as specified under rule 46 or rule 54, as the case may be, and rule 49.&quot;;</li><li>In the rules, in rule 87, in sub-rule (8), the following proviso shall be inserted, namely:- &quot;Provided that where the bank fails to communicate details of Challan Identification Number to the Common Portal, the Electronic Cash Ledger may be updated on the basis of e-Scroll of the Reserve Bank of India in cases where the details of the e-Scroll are in conformity with the details in challan generated in FORM GST PMT-06 on the Common Portal.&quot;.</li><li>Provided that where the decision or order appealed against is not uploaded on the common portal, the appellant shall submit a self-certified copy of the decision or order within a period of seven days from the date of filing of FORM GST APL-01 and a final acknowledgment, indicating appeal number, shall be issued in FORM GST APL-02 by the Appellate Authority or an officer authorised by him in this behalf, and the date of issue of the provisional acknowledgment shall be considered as the date of filing of appeal:</li><li>Provided that where the decision or order appealed against is not uploaded on the common portal, the appellant shall submit a self-certified copy of the decision or order within a period of seven days from the date of filing of FORM GST APL-03 and a final acknowledgment, indicating appeal number, shall be issued in FORM GST APL-02 by the Appellate Authority or an officer authorised by him in this behalf, and the date of issue of the provisional acknowledgment shall be considered as the date of filing of appeal:</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Central Tax</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 26/2022-Central Tax</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>26 Dec 2022</dd><dt>Effective</dt><dd>01 Oct 2022</dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">25(6D)</span> <span class="chip">107(11)</span> <span class="chip">107(2)</span> <span class="chip">39(1)</span> <span class="chip">107(1)</span> <span class="chip">3</span> <span class="chip">164</span> <span class="chip">25</span> <span class="chip">50</span> <span class="chip">37</span> <span class="chip">79</span> <span class="chip">107</span> <span class="chip">39</span> <span class="chip">52</span> <span class="chip">9(5)</span></dd><dt>Rules</dt><dd><span class="chip">8</span> <span class="chip">9</span> <span class="chip">12</span> <span class="chip">37</span> <span class="chip">46</span> <span class="chip">46A</span> <span class="chip">54</span> <span class="chip">49</span> <span class="chip">59</span> <span class="chip">88C</span> <span class="chip">87</span> <span class="chip">88B</span> <span class="chip">89</span> <span class="chip">108</span> <span class="chip">109</span> <span class="chip">109B</span> <span class="chip">138</span> <span class="chip">161</span> <span class="chip">22</span> <span class="chip">109C</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">business_and_profession</span> <span class="chip cat">procedure_and_administration</span> <span class="chip cat">income_from_house_property</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/ct26-2022.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 37,409 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>[TO BE PUBLISHED IN THE GAZETTE OF INDIA, EXTRAORDINARY, PART II, SECTION 3,
+SUB-SECTION (i)]
+GOVERNMENT OF INDIA
+MINISTRY OF FINANCE
+(DEPARTMENT OF REVENUE)
+CENTRAL BOARD OF INDIRECT TAXES AND CUSTOMS
+
+NOTIFICATION
+No. 26/2022 – Central Tax
+New Delhi, the 26th December, 2022
+
+G.S.R... (E). –In exercise of the powers conferred by section 164 of the Central Goods and Services Tax Act,
+2017 (12 of 2017), the Central Government, on the recommendations of the Council, hereby makes the
+following rules further to amend the Central Goods and Services Tax Rules, 2017, namely: —
+
+1. Short title and commencement.— (1) These rules may be called the Central Goods and Services Tax
+(Fifth Amendment) Rules, 2022.
+(2) Save as otherwise provided in these rules, they shall come into force on the date of their publication in the
+Official Gazette.
+
+2. In the Central Goods and Services Tax Rules, 2017 (hereinafter referred to as the said rules), in rule 8,-
+(i) in sub-rule (1), the words and letters, &quot;mobile number, e-mail address,&quot; shall be omitted;
+(ii) in sub-rule (2), in clause (a), after the words &quot;Direct Taxes&quot;, the words &quot;and shall also be verified
+through separate one-time passwords sent to the mobile number and e-mail address linked to the
+Permanent Account Number&quot; shall be inserted;
+(iii) in sub-rule (2), clauses (b) and (c) shall be omitted;
+(iv) for sub-rule (4A), the following sub-rule shall be substituted, namely:-
+&quot;(4A) Every application made under sub-rule (4) by a person, other than a person notified under
+sub-section (6D) of section 25, who has opted for authentication of Aadhaar number and is
+identified on the common portal, based on data analysis and risk parameters, shall be followed by
+biometric-based Aadhaar authentication and taking photograph of the applicant where the
+applicant is an individual or of such individuals in relation to the applicant as notified under subsection (6C) of section 25 where the applicant is not an individual, along with the verification of
+the original copy of the documents uploaded with the application in FORM GST REG-01 at one of
+the Facilitation Centres notified by the Commissioner for the purpose of this sub-rule and the
+application shall be deemed to be complete only after completion of the process laid down under
+this sub-rule.&quot;;
+(v) after sub-rule (4A), the following sub-rule shall be inserted, namely:-
+&quot;(4B) The Central Government may, on the recommendations of the Council, by notification
+specify the States or Union territories wherein the provisions of sub-rule (4A) shall not apply.&quot;;
+
+(vi) in sub-rule (5), after the words, brackets and figure &quot;sub-rule (4)&quot;, the words, brackets, figure and
+letter &quot;or sub-rule (4A)&quot;, shall be inserted.
+
+3. In the said rules, in rule 9, -
+(i) in sub-rule (1), in the proviso, after clause (a), the following clause shall be inserted, namely: -
+&quot;(aa) a person, who has undergone authentication of Aadhaar number as specified in sub-rule (4A)
+of rule 8, is identified on the common portal, based on data analysis and risk parameters, for
+carrying out physical verification of places of business; or&quot;;
+(ii) in sub-rule (2), in the proviso, after clause (a), the following clause shall be inserted, namely: -
+&quot;(aa) a person, who has undergone authentication of Aadhaar number as specified in sub-rule (4A)
+of rule 8, is identified on the common portal, based on data analysis and risk parameters, for
+carrying out physical verification of places of business; or&quot;.
+
+4. In the said rules, in rule 12, in sub-rule (3), after the word, &quot;Where,&quot;, the words, brackets and figure,
+&quot;on a request made in writing by a person to whom a registration has been granted under sub-rule (2) or&quot;, shall
+be inserted.
+
+5. In the said rules, in rule 37, in sub-rule (1), with effect from 1st day of October, 2022, -
+(i) after the words, &quot;value of such supply&quot;, the words, &quot;, whether wholly or partly,&quot; shall be
+inserted;
+(ii) after the words, &quot;shall pay&quot;, the words, &quot;or reverse&quot; shall be inserted;
+(iii) after the words, &quot;in respect of such supply&quot;, the letters and words, &quot;, proportionate to the
+amount not paid to the supplier,&quot; shall be inserted.
+
+6. In the said rules, after rule 37, the following rule shall be inserted, namely: -
+&quot;37A. Reversal of input tax credit in the case of non-payment of tax by the supplier and reavailment thereof.- Where input tax credit has been availed by a registered person in the return in
+FORM GSTR-3B for a tax period in respect of such invoice or debit note, the details of which have
+been furnished by the supplier in the statement of outward supplies in FORM GSTR-1 or using the
+invoice furnishing facility, but the return in FORM GSTR-3B for the tax period corresponding to the
+said statement of outward supplies has not been furnished by such supplier till the 30th day of
+September following the end of financial year in which the input tax credit in respect of such invoice or
+debit note has been availed, the said amount of input tax credit shall be reversed by the said registered
+person, while furnishing a return in FORM GSTR-3B on or before the 30th day of November following
+the end of such financial year:
+Provided that where the said amount of input tax credit is not reversed by the registered person in a
+return in FORM GSTR-3B on or before the 30th day of November following the end of such financial
+year during which such input tax credit has been availed, such amount shall be payable by the said
+person along with interest thereon under section 50.
+
+Provided further that where the said supplier subsequently furnishes the return in FORM GSTR-3B for
+the said tax period, the said registered person may re-avail the amount of such credit in the return in
+FORM GSTR-3B for a tax period thereafter.&quot;.
+
+7. In the said rules, in rule 46, in clause (f), the following proviso shall be inserted, namely:-
+&quot;Provided that where any taxable service is supplied by or through an electronic commerce operator or
+by a supplier of online information and database access or retrieval services to a recipient who is unregistered, irrespective of the value of such supply, a tax invoice issued by the registered person shall
+contain the name and address of the recipient along with its PIN code and the name of the State and
+the said address shall be deemed to be the address on record of the recipient.&quot;.
+
+8. In the said rules, in rule 46A, the following proviso shall be inserted, namely, -
+&quot;Provided that the said single &quot;invoice-cum-bill of supply&quot; shall contain the particulars as specified
+under rule 46 or rule 54, as the case may be, and rule 49.&quot;;
+
+9. In the said rules, in rule 59, in sub-rule (6), after clause (c), the following clause shall be inserted,
+namely:-
+&quot;(d) a registered person, to whom an intimation has been issued on the common portal under the
+provisions of sub-rule (1) of rule 88C in respect of a tax period, shall not be allowed to furnish the
+details of outward supplies of goods or services or both under section 37 in FORM GSTR-1 or using
+the invoice furnishing facility for a subsequent tax period, unless he has either deposited the amount
+specified in the said intimation or has furnished a reply explaining the reasons for any amount
+remaining unpaid, as required under the provisions of sub-rule (2) of rule 88C.&quot;.
+
+10. In the said rules, in rule 87, in sub-rule (8), the following proviso shall be inserted, namely:-
+&quot;Provided that where the bank fails to communicate details of Challan Identification Number to the
+Common Portal, the Electronic Cash Ledger may be updated on the basis of e-Scroll of the Reserve
+Bank of India in cases where the details of the said e-Scroll are in conformity with the details in challan
+generated in FORM GST PMT-06 on the Common Portal.&quot;.
+
+11. In the said rules, after rule 88B, the following rule shall be inserted, namely:-
+&quot;88C. Manner of dealing with difference in liability reported in statement of outward supplies
+and that reported in return.- (1) Where the tax payable by a registered person, in accordance with the
+statement of outward supplies furnished by him in FORM GSTR-1 or using the Invoice Furnishing
+Facility in respect of a tax period, exceeds the amount of tax payable by such person in accordance
+with the return for that period furnished by him in FORM GSTR-3B, by such amount and such
+percentage, as may be recommended by the Council, the said registered person shall be intimated of
+such difference in Part A of FORM GST DRC-01B, electronically on the common portal, and a copy of
+such intimation shall also be sent to his e-mail address provided at the time of registration or as
+amended from time to time, highlighting the said difference and directing him to—
+
+(a) pay the differential tax liability, along with interest under section 50, through FORM GST
+DRC-03; or
+(b) explain the aforesaid difference in tax payable on the common portal,
+within a period of seven days.
+(2) The registered person referred to sub-rule (1) shall, upon receipt of the intimation referred to in that
+sub-rule, either,-
+(a) pay the amount of the differential tax liability, as specified in Part A of FORM GST DRC01B, fully or partially, along with interest under section 50, through FORM GST DRC-03 and
+furnish the details thereof in Part B of FORM GST DRC-01B electronically on the common
+portal; or
+(b) furnish a reply electronically on the common portal, incorporating reasons in respect of
+that part of the differential tax liability that has remained unpaid, if any, in Part B of FORM
+GST DRC-01B,
+within the period specified in the said sub-rule.
+(3) Where any amount specified in the intimation referred to in sub-rule (1) remains unpaid within the
+period specified in that sub-rule and where no explanation or reason is furnished by the registered
+person in default or where the explanation or reason furnished by such person is not found to be
+acceptable by the proper officer, the said amount shall be recoverable in accordance with the provisions
+of section 79.&quot;.
+
+12. In the said rules, in rule 89, in sub-rule (2),-
+(i) after clause (k), the following clauses shall be inserted, namely:-
+&quot;(ka) a statement containing the details of invoices viz. number, date, value, tax paid and
+details of payment, in respect of which refund is being claimed along with copy of such
+invoices, proof of making such payment to the supplier, the copy of agreement or registered
+agreement or contract, as applicable, entered with the supplier for supply of service, the letter
+issued by the supplier for cancellation or termination of agreement or contract for supply of
+service, details of payment received from the supplier against cancellation or termination of
+such agreement along with proof thereof, in a case where the refund is claimed by an
+unregistered person where the agreement or contract for supply of service has been cancelled
+or terminated;
+
+(kb) a certificate issued by the supplier to the effect that he has paid tax in respect of the
+invoices on which refund is being claimed by the applicant; that he has not adjusted the tax
+amount involved in these invoices against his tax liability by issuing credit note; and also, that
+he has not claimed and will not claim refund of the amount of tax involved in respect of these
+invoices, in a case where the refund is claimed by an unregistered person where the agreement
+or contract for supply of service has been cancelled or terminated;&quot;;
+
+(ii) in clause (m), after the proviso, the following proviso shall be inserted, namely:-
+
+&quot;Provided further that a certificate is not required to be furnished in cases where refund is
+claimed by an unregistered person who has borne the incidence of tax.&quot;.
+
+13. In the said rules, in rule 108, for sub-rule (3), the following sub-rule shall be substituted, namely: -
+&quot;(3) Where the decision or order appealed against is uploaded on the common portal, a final
+acknowledgment, indicating appeal number, shall be issued in FORM GST APL-02 by the Appellate
+Authority or an officer authorised by him in this behalf and the date of issue of the provisional
+acknowledgment shall be considered as the date of filing of appeal:
+
+Provided that where the decision or order appealed against is not uploaded on the common portal, the
+appellant shall submit a self-certified copy of the said decision or order within a period of seven days
+from the date of filing of FORM GST APL-01 and a final acknowledgment, indicating appeal number,
+shall be issued in FORM GST APL-02 by the Appellate Authority or an officer authorised by him in this
+behalf, and the date of issue of the provisional acknowledgment shall be considered as the date of filing
+of appeal:
+
+Provided further that where the said self-certified copy of the decision or order is not submitted within a
+period of seven days from the date of filing of FORM GST APL-01, the date of submission of such copy
+shall be considered as the date of filing of appeal.&quot;.
+
+14. In the said rules, for rule 109, the following rule shall be substituted, namely: -
+&quot;109. Application to the Appellate Authority.- (1) An application to the Appellate Authority under subsection (2) of section 107 shall be filed in FORM GST APL-03, along with the relevant documents, either
+electronically or otherwise as may be notified by the Commissioner and a provisional acknowledgment
+shall be issued to the appellant immediately.
+
+(2) Where the decision or order appealed against is uploaded on the common portal, a final
+acknowledgment, indicating appeal number, shall be issued in FORM GST APL-02 by the Appellate
+Authority or an officer authorised by him in this behalf and the date of issue of the provisional
+acknowledgment shall be considered as the date of filing of appeal under sub-rule (1):
+
+Provided that where the decision or order appealed against is not uploaded on the common portal, the
+appellant shall submit a self-certified copy of the said decision or order within a period of seven days
+from the date of filing of FORM GST APL-03 and a final acknowledgment, indicating appeal number,
+shall be issued in FORM GST APL-02 by the Appellate Authority or an officer authorised by him in this
+behalf, and the date of issue of the provisional acknowledgment shall be considered as the date of filing
+of appeal:
+
+Provided further that where the said self-certified copy of the decision or order is not submitted within a
+period of seven days from the date of filing of FORM GST APL-03, the date of submission of such copy
+shall be considered as the date of filing of appeal.&quot;.
+
+15. In the said rules, after rule 109B, the following rule shall be inserted, namely:-
+&quot;109C. Withdrawal of Appeal. - The appellant may, at any time before issuance of show cause notice
+under sub-section (11) of section 107 or before issuance of the order under the said sub-section,
+whichever is earlier, in respect of any appeal filed in FORM GST APL-01 or FORM GST APL-03, file
+an application for withdrawal of the said appeal by filing an application in FORM GST APL-01/03W:
+
+Provided that where the final acknowledgment in FORM GST APL-02 has been issued, the withdrawal
+of the said appeal would be subject to the approval of the appellate authority and such application for
+withdrawal of the appeal shall be decided by the appellate authority within seven days of filing of such
+application:
+
+Provided further that any fresh appeal filed by the appellant pursuant to such withdrawal shall be filed
+within the time limit specified in sub-section (1) or sub-section (2) of section 107, as the case may be.&quot;;
+
+16. In the said rules, in rule 138, in sub-rule (14), in the Annexure, in column (2) of the table, against S.No.
+5, after the brackets, word and figures &quot;(Chapter 71)&quot;, the words, brackets and figures &quot;excepting Imitation
+Jewellery (7117)&quot; shall be inserted.
+
+17. In the said rules, in rule 161, for the word, &quot;order&quot;, the words, &quot;intimation or notice&quot; shall be
+substituted.
+
+18. In the said rules, in FORM GST REG-01, -
+(i) in PART A, in the note, for the words, &quot;Authorised signatory filing the application shall provide his
+mobile number and email address&quot;, the words, &quot;E-mail Id and Mobile Number shall be auto-populated
+from Income Tax database as linked with the Permanent Account Number of the applicant&quot; shall be
+substituted;
+(ii) in the instructions for submission of Application for Registration, paragraph 2 shall be omitted.
+
+19. In the said rules, in FORM GST REG-17, after the words &quot;on merits&quot;, the following shall be inserted,
+namely: -
+&quot; Kindly refer to the supportive document(s) attached for case specific details.&quot;.
+
+20. In the said rules, for FORM GST REG-19, the following form shall be substituted, namely: -
+
+&quot;FORM GST REG-19
+[See rule 22 (3)]
+
+Reference Number Date
+To
+Name
+Address
+GSTIN / UIN
+Application Reference Number (ARN) Date
+Order for Cancellation of Registration
+This has reference to show cause notice issued dated -----
+ Whereas no reply to the show cause notice has been submitted;
+and whereas, the undersigned based on record available with this office is of the opinion that your
+registration is liable to be cancelled for following reason(s): or
+ Whereas reply to the show cause notice has been submitted vide &lt;ARN Number&gt; dated______;
+and whereas, the undersigned on examination of your reply to show cause notice and based on record
+available with this office is of the opinion that your registration is liable to be cancelled for following
+reason(s): or
+ Whereas no reply to the show cause notice has been submitted and on day fixed for personal hearing,
+you did not appear in person or through an authorised representative;
+and whereas, the undersigned based on record available with this office is of the opinion that your
+registration is liable to be cancelled for following reason(s): or
+ Whereas no reply to the show cause notice has been submitted, but you/ your authorised representative
+attended the personal hearing and made a written or verbal submission;
+and whereas, the undersigned on examination of your written or verbal submission made during
+personal hearing and based on record available with this office is of the opinion that your registration is
+liable to be cancelled for following reason(s): or
+ Whereas reply to the show cause notice has been submitted vide &lt;ARN Number&gt; dated______. But,
+you or your authorised representative did not attend the personal hearing on scheduled or extended date;
+and whereas, the undersigned on examination of your reply to show cause notice and based on record
+available with this office is of the opinion that your registration is liable to be cancelled for following
+reason(s): or
+ Whereas reply to the show cause notice has been submitted vide &lt;ARN Number&gt; dated______ and
+you/ your authorised representative attended the personal hearing, made a written/oral submission
+during personal hearing;
+and whereas, the undersigned has examined your reply to show cause notice as well as submissions
+made at the time of personal hearing and is of the opinion that your registration is liable to be cancelled
+for following reason(s):
+i.
+ii.
+The effective date of cancellation of your registration is &lt;&lt;DD/MM/YYYY&gt;&gt;.
+2. Kindly refer to the supportive document(s) attached for case specific details.
+3. It may be noted that a registered person furnishing return under sub-section (1) of section 39 of
+
+the CGST Act, 2017 is required to furnish a final return in FORM GSTR-10 within three months of the
+date of this order.
+4. You are required to furnish all your pending returns.
+5. It may be noted that the cancellation of registration shall not affect the liability to pay tax and
+other dues under this Act or to discharge any obligation under this Act or the rules made thereunder for
+any period prior to the date of cancellation whether or not such tax and other dues are determined before
+or after the date of cancellation.
+
+Place:
+Date:
+Signature
+&lt;Name of the officer&gt;
+Designation
+Jurisdiction&quot;.
+
+21. In the said rules, in FORM GSTR-1, -
+(a) in the box,-
+(i) for the word, &quot;Year&quot;, the words, &quot;Financial Year&quot; shall be substituted;
+(ii) for the word, &quot;Month&quot;, the words, &quot;Tax period&quot; shall be substituted;
+(b) for Table 3, the following table shall be substituted, namely:-
+&quot;3. (a) ARN &lt;Auto&gt;
+(b) Date of ARN &lt;Auto&gt;&quot;
+
+(c) in Table 4A, for the brackets, letters and words, &quot;(i) attracting reverse charge and (ii) supplies made
+through e-commerce operator&quot;, the words, brackets and letters, &quot;attracting reverse charge (including
+supplies made through e-commerce operator attracting TCS)&quot; shall be substituted;
+(d) Table 4C and entries relating thereto shall be omitted;
+(e) In Table 5A, for the figure, letters, words and brackets, &quot;5A. Outward supplies (other than supplies
+made through e-commerce operator, rate wise)&quot;, the words, brackets, letters, &quot;Outward supplies
+(including supplies made through e-commerce operator, rate wise)&quot; shall be substituted;
+(f) Table 5B and entries relating thereto shall be omitted;
+(g) for the Table 7, the following table shall be substituted, namely:-
+
+Rate of tax Total Taxable value Amount
+Integrated Central State Tax/UT Tax Cess
+1 2 3 4 5 6
+7A. Intra-State supplies
+Consolidated rate wise outward supplies [including supplies made through e-commerce operator attracting
+
+TCS]
+
+7B. Inter-State Supplies where invoice value is upto Rs 2.5 Lakh [Rate wise]–Consolidated rate wise
+outward supplies [including supplies made through e-commerce operator attracting TCS]
+Place of Supply (Name of State)
+
+(h) in Table 9, -
+(i) in the heading, for the words and letters &quot;debit notes, credit notes, refund vouchers&quot;, the
+words, &quot;debit and credit notes&quot; shall be substituted;
+(ii) for the words and letter, &quot;Revised details of document or details of original Debit or Credit
+Notes or refund vouchers&quot;, the words and letter, &quot;Revised details of document or details of
+original Debit or Credit Notes&quot; shall be substituted;
+(iii) in the sub-heading, in column no. 2 and 3, the word, &quot;Inv.&quot; shall be omitted;
+(iv) in the sub-heading, in column no. 5 and 6, for the word, &quot;Invoice&quot;, the word &quot;Document&quot; shall
+be substituted;
+(i) in Table 9A, for the words, &quot;If the invoice/Shipping bill details furnished earlier were incorrect&quot;, the
+words, &quot;Amendment of invoice/Shipping bill details furnished earlier&quot; shall be substituted;
+(j) in Table 9B, the words, &quot;/Refund voucher&quot; shall be omitted;
+(k) In Table 9C, for the words and brackets, &quot;Debit Notes/Credit Notes/Refund voucher [amendments
+thereof]&quot;, the words and brackets, &quot;Debit Notes/Credit Notes [Amended]&quot; shall be substituted;
+(l) in Table 10, for the word, &quot;Month&quot;, the words, &quot;Month/Quarter&quot; shall be substituted;
+(m) Table 10A (1) and entries relating thereto shall be omitted;
+(n) Table 10B (1) and entries relating thereto shall be omitted;
+(o) in Table 11, in the heading, after the words, &quot;earlier tax period&quot;, the brackets and words, &quot;(Net of
+refund vouchers, if any)&quot; shall be inserted;
+(p) in Table 12, in the sub-heading, in column no. 3, the brackets and words, &quot;(Optional if HSN is
+provided)&quot; shall be omitted;
+(q) After Table 13 and before Verification, the following tables shall be inserted, namely:-
+
+&quot;14. Details of the supplies made through e-commerce operators on which e-commerce operators are
+liable to collect tax under section 52 of the Act or liable to pay tax u/s 9(5) [Supplier to report]
+Nature of supply GSTIN of
+Net value
+Tax amount
+1 2 3 4 5 6 7
+(a) Supplies on which e-
+
+commerce operator is
+liable to collect tax u/s 52
+(b) Supplies on which ecommerce operator is
+liable to pay tax u/s 9(5)
+
+14A. Amendment to details of the supplies made through e-commerce operators on which e-commerce
+operators are liable to collect tax under section 52 of the Act or liable to pay tax u/s 9(5) [Supplier to
+report]
+Nature of supply Original details Revised
+details
+Net value
+Tax amount
+Month /
+Quarter
+GSTIN of
+GSTIN of
+1 2 3 4 5 6 7 8 9
+(a) Supplies on
+which ecommerce
+operator is liable
+to collect tax u/s
+
+(b) Supplies on
+which ecommerce
+operator is liable
+to pay tax u/s
+9(5)
+
+15. Details of the supplies made through e-commerce operators on which e-commerce operator is liable to
+pay tax u/s 9(5) [e-commerce operator to report]
+Document
+Document
+Rate Value
+State
+/
+1 2 3 4 5 6 7 8 9 10 11 12 13
+Registered Registered
+Unregistered Registered
+
+15A (I). Amendment to details of the supplies made through e-commerce operators on which e-commerce
+operator is liable to pay tax u/s 9(5) [e-commerce operator to report, for registered recipients]
+Original details Revised details Value
+Rate
+State
+/
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+Registered
+
+15A (II). Amendment to details of the supplies made through e-commerce operators on which ecommerce operator is liable to pay tax u/s 9(5) [e-commerce operator to report, for unregistered
+recipients]
+Original details Revised
+details
+Rate Value
+supply GSTIN
+period
+
+1 2 3 4 5 6 7 8 9 10 11
+Registered
+Unregistered &quot;;
+
+(r) For the instructions, the following shall be substituted, namely:-
+&quot;A. General Instructions
+1. Terms used:
+a. GSTIN: Goods and Services Tax Identification Number
+b. UIN: Unique Identity Number
+c. UQC: Unit Quantity Code
+d. HSN: Harmonized System of Nomenclature
+e. POS: Place of Supply (Respective State)
+f. TCS: Tax collection at source by e-commerce operator
+g. SEZ: Special Economic Zone
+h. ECO: E-commerce operator
+i. DTA: Domestic Tariff Area
+j. B to B: Supplies from one registered person to another registered person
+
+k. B to C: Supplies from registered person to unregistered person
+
+2. Quarterly taxpayers filing invoice details through GSTR-1 or IFF for the first two month(s) of
+the quarter shall not repeat such details while filing GSTR-1 of the quarter.
+B.Table specific instructions-
+Sr. No. Table No. Instructions
+1 2 3
+1. 4A i. Supplies made to registered persons including supplies made through ecommerce operator attracting TCS u/s 52, but excluding supplies attracting tax
+on reverse charge basis, shall be reported.
+ii. Supplies made u/s 9(5) for which e-commerce operator is liable to pay tax shall
+not be reported in this table.
+iii. The supplies made by SEZ on cover of a bill of entry shall not be reported by
+SEZ unit /developer.
+2. 4B Supplies made to registered persons, attracting tax on reverse charge basis, shall be
+reported. Supplies made u/s 9(5) for which e-commerce operator is liable to pay tax shall
+not be reported in this table.
+3. 5 Inter-State supplies made to unregistered persons having invoice value more than Rs.
+2.50 lakh shall be reported.
+4. 6A Exports with or without IGST shall be reported. Shipping bill details, if applicable, can
+be provided later through table 9 if such details are not available at the time of filing the
+statement.
+5. 6B Supplies made to SEZ units or SEZ developers, with or without IGST, shall be reported.
+6. 6C Deemed export supplies shall be reported.
+7. 7 Supplies made to unregistered persons other than those reported in table 5 shall be
+reported. Values shall be net of credit and debit notes.
+8. 8 Supplies having no tax liability (Nil rated, exempted and non-GST supplies) shall be
+reported. Supplies made through E-commerce Operator under section 9(5) shall not be
+included under exempted supplies of supplier.
+9. 9A Amendment of values reported in table 4A, 4B, 5, 6A, 6B and 6C shall be reported.
+10. 9B Credit and debit notes issued during the period shall be reported.
+11. 9C Amendment of credit and debit notes reported in table 9B shall be reported.
+12. 10 Amendment of unregistered supplies reported in table 7 shall be reported.
+13. 11(I)A Advances received shall be reported. The values shall be net of refund vouchers, if any.
+14. 11(I)B Advances adjusted during the period shall be reported.
+15. 11(II) Amendment to advances received or adjusted shall be reported.
+16. 12 HSN details as per notifications issued by Government from time to time shall be
+reported.
+17. 13 Details of the documents issued during the period shall be reported.
+
+Sr. No. Table No. Instructions
+1 2 3
+18. 14(a) Details of the supplies reported in any table from 4 to 10, made through e-commerce
+operator on which ECO is liable to collect tax at source (TCS) under section 52, shall be
+reported by the supplier.
+19. 14(b) Details of supplies made through ECO, on which ECO is liable to pay tax u/s 9(5), shall
+be reported by the supplier. Tax on such supplies shall be paid by the ECO and not by
+the supplier.
+20. 14A(a) Amendment to supplies reported in table 14(a) in earlier tax period shall be reported.
+21. 14A(b) Amendment to supplies reported in table 14(b) in earlier tax period shall be reported.
+22. 15 (i) ECO shall report details of the supplies made through him/her on which he/she is
+liable to pay tax u/s 9(5).
+(ii) GSTIN of supplier and recipient, if registered, shall be reported.
+(iii) Details of the documents issued by ECO shall be reported, if recipient is registered.
+23. 15A(I) Amendment to the details reported in table 15 in earlier tax periods in respect of
+registered recipients shall be reported.
+24. 15A(II) Amendment to the details reported in table 15 in earlier tax periods in respect of
+unregistered recipients shall be reported.&quot;.
+
+22. In the said rules, in FORM GST RFD-01, in Annexure 1, after Statement-7, the following statement
+shall be inserted, namely: -
+&quot;Statement-8 [rule 89(2)(ka)]
+Refund Type: Refund for unregistered persons
+
+Sl.
+No
+.
+GS
+TIN
+sup
+plie
+r
+Document/Invoice Details Tax Paid Details of
+payment of
+invoice value
+to the supplier
+Details of
+payment
+received against
+cancellation/
+termination
+Refund
+Amount
+Claimed
+(I+C+S+
+Cess)
+Type
+docu
+ment
+No. Dat
+e
+Taxa
+ble
+Value
+Inte
+grat
+ed
+(I)
+Centr
+al
+Tax(
+C)
+State/
+Tax(S
+)
+Ces
+s
+Dat
+e
+Amoun
+t
+Date Amoun
+t
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+&quot;.
+
+23. In the said rules, in FORM GST APL-02, in the heading, after the word, figures and brackets &quot;rule
+108(3)&quot;, the word, figures and brackets &quot;and 109 (2)&quot;, shall be inserted.
+
+24. In the said rules, after FORM GST APL-03, the following form shall be inserted, namely: -
+
+&quot;FORM GST APL-01/03 W
+[See rule 109C]
+Application for Withdrawal of Appeal Application
+
+1. GSTIN:
+2. Name of Business (Legal) (in case appeal is filed under sub-section (1) of section 107)
+3. Name and designation of the appellant (in case appeal is filed under sub-section (2) of section 107):
+4. Order No.&amp; Date:
+5. ARN of the Appeal &amp; Date:
+6. Reasons for Withdrawal:
+i. Acceptance of order of the adjudicating authority.
+ii. Acceptance of order of a Higher Appellate Authority/ Court on similar subject matter
+iii. Need to file appeal again after rectification of mistakes/omission in the filed appeal
+iv. Amount involved in appeal is less than the monetary limit fixed for Appeal by the
+Board/Commissioner
+v. Any other reason
+7. Declaration (applicable in case appeal is filed under sub-section (1) of section 107):
+I/We &lt;Taxpayer Name&gt; hereby solemnly affirm and declare that the information given herein is true and correct
+to the best of my/ our knowledge and belief and nothing has been concealed therefrom.
+
+Place: Signature
+
+Date: Name of Applicant /Applicant Officer
+Designation/ Status.&quot;.
+
+25. In the said rules, after FORM GST DRC-01A, the following form shall be inserted, namely: -
+
+&quot;FORM GST DRC-01B
+[See rule 88C]
+PART-A (System Generated)
+Intimation of difference in liability reported in statement of outward supplies and that reported in return
+Ref No: Date:
+GSTIN:
+Legal Name:
+
+1. It is noticed that the tax payable by you, in accordance with the statement of outward supplies
+furnished by you in FORM GSTR-1 or using the invoice furnishing facility, exceeds the amount of tax paid by
+you in accordance with the return furnished in FORM GSTR-3B for the period&lt;from&gt;&lt;to&gt; by an amount of Rs.
+…………… The details thereof are as follows:
+Form Type
+Liability declared/ paid (in Rs.)
+IGST CGST SGST/UTGST Cess Total
+FORM GSTR-1 / IFF
+FORM GSTR-3B
+Difference in liability
+2. In accordance with sub-rule (1) of rule 88C, you are hereby requested to either pay the said differential
+tax liability, along with interest under section 50, through FORM GST DRC-03 and furnish the details thereof in
+Part-B of FORM GST DRC-01B, and/or furnish the reply in Part-B of FORM GST DRC-01B incorporating
+reasons in respect of that part of the differential tax liability that has remained unpaid, within a period of seven
+days.
+3. It may be noted that where any amount remains unpaid within a period of seven days and where no
+explanation or reason is furnished by you or where the explanation or reason furnished by you is not found to be
+acceptable by the proper officer, the said amount shall be recoverable in accordance with the provisions of
+section 79 of the Act.
+4. This is a system generated notice and does not require signature.
+PART-B
+Reply by Taxpayer in respect of the intimation of difference in liability
+Reference No. of Intimation: Date:
+A. I have paid the amount of the differential tax liability, as specified in Part A of FORM GST DRC01B, fully or partially, along with interest under section 50, through FORM GST DRC-03, and the details
+thereof are as below:
+ARN of FORM
+GST DRC-03
+Paid Under
+Head
+Tax Period IGST CGST SGST/UTGST CESS
+
+AND/OR
+B. The reasons in respect of that part of the differential tax liability that has remained unpaid, are as under:
+S. No Brief Reasons for Difference Details (Mandatory)
+Excess Liability paid in earlier tax periods in FORM
+GSTR-3B
+
+Some transactions of earlier tax period which could
+not be declared in the FORM GSTR-1/IFF of the said
+tax period but in respect of which tax has already been
+paid in FORM GSTR-3B of the said tax period and
+which have now been declared in FORM GSTR-1/IFF
+of the tax period under consideration
+
+FORM GSTR-1/IFF filed with incorrect details and
+will be amended in next tax period (including
+typographical errors, wrong tax rates, etc.)
+
+Mistake in reporting of advances received and adjusted
+against invoices
+
+5 Any other reasons
+Verification
+I _________________________________________ hereby solemnly affirm and declare that the information
+given hereinabove is true and correct to the best of my knowledge and belief and nothing has been concealed
+therefrom.
+Signature of Authorised Signatory
+Name:
+Designation/Status:
+Place:
+Date:&quot;.
+
+26. In the said rules, for FORM GST DRC-03, the following form shall be substituted, namely:-
+
+&quot;FORM GST DRC- 03
+[See rules 142(2) &amp; 142 (3)]
+Intimation of payment made voluntarily or made against the show cause notice (SCN) or statement [or
+intimation of tax ascertained through FORM GST DRC-01A
+
+1. GSTIN
+2. Name &lt; Auto&gt;
+3. Cause of payment &lt;&lt; drop down&gt;&gt;
+
+3A Shipping bill details of erroneous IGST
+refund (to be enabled only if the
+specified category is chosen in drop
+down menu)
+(i) Shipping Bill/ Bill of Export No. &amp; Date:
+(ii) Amount of IGST paid on export of goods:
+(iii) Notification No. used for procuring inputs at
+concessional rate or exemption:
+(iv) Date of notification:
+(v) Amount of refund received:
+(vi) Amount of erroneous refund to be deposited:
+(vii) Date of credit of refund in Bank Account:
+4. Section under which voluntary
+payment is made
+&lt;&lt; drop down&gt;&gt;
+
+5. Details of show cause notice, if
+payment is made within 30 days of its
+issue, scrutiny, intimation of tax
+ascertained through Form GST DRC01A, audit, inspection or investigation,
+GST RFD-01, others (specify)
+Reference No./ARN Date of issue/filing
+6. Financial Year
+7. Details of payment made including interest and penalty, if applicable
+(Amount in Rs.)
+Sr.
+No.
+Period
+Act
+
+Place
+(POS)
+Tax/
+Interest Penalty, if
+applicable
+Fee Others Total Ledger
+utilised
+(Cash /
+Credit)
+Debit
+entry
+
+Date of
+debit
+entry
+1 2 3 4 5 6 7 8 9 10 11 12 13
+
+8. Reasons, if any - &lt;&lt; Text box&gt;&gt;
+9. Verification-
+I hereby solemnly affirm and declare that the information given hereinabove is true and correct to the best
+of my knowledge and belief and nothing has been concealed therefrom.
+Signature of Authorized Signatory
+Name
+Designation / Status
+Date ……………..
+
+Note -
+1.Payment to be made only in cash for deposit of erroneous refund of unutilised Input Tax Credit (ITC) and for
+deposit of erroneous refund of Integrated Goods and Services Tax (IGST), obtained in contravention of sub-rule
+(10) of rule 96.
+2. ARN of FORM GST RFD-01 to be mentioned mandatorily if cause of payment is selected as – &#x27;deposit of
+erroneous refund of unutilised ITC&#x27;.
+3. Details of shipping bills to be entered in the same pattern in which the details have been entered in the
+returns.&quot;.
+
+27. In the said rules, in FORM GST DRC-25, –
+
+(i) after the words, &quot;Revisional authority/&quot;, the words and letter, &quot;Adjudicating authority or Appellate
+authority under Insolvency &amp; Bankruptcy Code/&quot; shall be inserted;
+(ii) for the words, &quot;before disposal of appeal or revision&quot;, the words, &quot;before disposal of appeal or revision
+or any other proceedings&quot; shall be substituted;
+(iii) after the words, &quot;giving effect of appeal/ revision&quot;, the letters and words, &quot;or any other proceedings&quot;
+shall be inserted.
+
+[F. No. CBIC-20001/2/2022-GST]
+
+(Alok Kumar)
+Director
+
+Note: The principal rules were published in the Gazette of India, Extraordinary, Part II, Section 3, Sub-section
+(i), vide notification No. 3/2017-Central Tax, dated the 19th June, 2017, published, vide number G.S.R. 610(E),
+dated the 19thJune, 2017 and were last amended, vide notification No. 24/2022 -Central Tax, dated the 23rd Nov
+2022, vide number G.S.R. 843 (E), dated the 23rd Nov, 2022.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>15/15</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1009584" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1009584</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 11:16:57.020410+00:00</dd><dt>First collected</dt><dd>2026-12-15 11:16:55.488884+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>18</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li><li>removed 23 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1616.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td>01 Oct 2022</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Forms table (Income-tax Rules, 2026) - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html">Laws</a><a href="updates-domain-income_tax.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html" class=on>Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-income_tax.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Forms table (Income-tax Rules, 2026)</h1>
+      <p><span class="dom d-income_tax">Income Tax</span> 
+      Forms under the Income-tax Rules, 2026 and the Income-tax Rules, 1962 forms they replace</p>
+      <p class="small muted">
+      
+      &middot; version 1 collected 16 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>cbdt-faq-forms-table-income-tax-rules-2026</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://www.incometaxindia.gov.in/faqs-and-guidance-notes-on-forms-as-per-income-tax-rules-2026" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.99 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This faq (Forms table (Income-tax Rules, 2026)) concerns section(s) 2(112), 9(10)(a), 44(3), 44, 51 of the Income-tax Act. No. 7] by the notified Pension Fund 177 | 10BBD | Statement of eligible investment received 178 | 10-II | Statement of exempt income under Schedule VI [Table:</p>
+        <h3>Key points</h3><ul><li>No. 7] by the notified Pension Fund 177 | 10BBD | Statement of eligible investment received 178 | 10-II | Statement of exempt income under Schedule VI [Table:</li></ul><h3>Conditions</h3><ul><li>Paragraph 1(4)] regarding fulfilment of certain conditions by an eligible investment fund | FAQs | Guidance note 173 | 3CEK | Statement to be furnished by an eligible investment fund to the Assessing Officer under section 9(12) [Schedule I:</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-1605.html">The Income-tax Act, 1961</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd>Forms (2026 Rules)</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>faq <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Forms table (Income-tax Rules, 2026)</dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd></dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>Income-tax Act, 2025 / Rules, 2026, Income-tax Act, 1961 / Rules, 1962</dd><dt>Sections</dt><dd><span class="chip">2(112)</span> <span class="chip">9(10)(a)</span> <span class="chip">44(3)</span> <span class="chip">44</span> <span class="chip">51</span> <span class="chip">45(3)(c)</span> <span class="chip">45(2)</span> <span class="chip">45(4)(a)</span> <span class="chip">45(3)(b)</span> <span class="chip">45(4)(b)</span> <span class="chip">46</span> <span class="chip">47(1)(a)</span> <span class="chip">47(1)(b)</span> <span class="chip">59</span> <span class="chip">63</span> <span class="chip">77(4)</span> <span class="chip">127</span> <span class="chip">154</span> <span class="chip">134</span> <span class="chip">138</span> <span class="chip">139</span> <span class="chip">140(8)</span> <span class="chip">141</span> <span class="chip">142</span> <span class="chip">143</span> <span class="chip">144</span> <span class="chip">146</span> <span class="chip">147(4)(a)</span> <span class="chip">151(5)</span> <span class="chip">152(5)</span> <span class="chip">157(1)</span> <span class="chip">158</span> <span class="chip">159(8)</span> <span class="chip">159(1)</span> <span class="chip">159(2)</span> <span class="chip">159</span> <span class="chip">166(9)</span> <span class="chip">166</span> <span class="chip">172</span> <span class="chip">206(1)</span></dd><dt>Rules</dt><dd><span class="chip">7</span> <span class="chip">148</span> <span class="chip">157</span> <span class="chip">159</span> <span class="chip">209</span> <span class="chip">289</span></dd><dt>Acts</dt><dd><span class="chip">Income-tax Act, 2025</span></dd><dt>Categories</dt><dd><span class="chip cat">appeals_and_penalties</span> <span class="chip cat">assessment_and_reassessment</span> <span class="chip cat">capital_gains</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="chip">Form 97</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.incometaxindia.gov.in/faqs-and-guidance-notes-on-forms-as-per-income-tax-rules-2026" target="_blank">Open the original document</a> <span class="muted">&middot; 26,578 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>Forms under the Income-tax Rules, 2026 and the Income-tax Rules, 1962 forms they replace
+Source: https://www.incometaxindia.gov.in/faqs-and-guidance-notes-on-forms-as-per-income-tax-rules-2026
+Form No. (IT Rules 2026) | Form No. (IT Rules 1962) | Description | FAQs | Guidance note
+1 | 3BB | Monthly Statement to be furnished by a stock exchange in respect of transactions in which client codes have been modified after registering in the system for the month of ……. | FAQs | Guidance note
+2 | 5B | Application for notification of a zero coupon bond under section 2(112) | FAQs | Guidance note
+3 | 5BA | Certificate of an accountant under rule 7 for entity issuing zero coupon bond | FAQs | Guidance note
+4 | 3CT | Income attributable to assets located in India under section 9(10)(a) | FAQs | Guidance note
+5 | 3AF | Statement regarding preliminary expenses incurred by the assessee to be furnished under Section 44(3) | FAQs | Guidance note
+6 | 3AE | Audit Report for claiming deduction for certain preliminary expenses under section 44 or expenditure for prospecting certain minerals under section 51 | FAQs | Guidance note
+7 | 3CG | Application for approval of scientific research programme under section 45(3)(c) | FAQs | Guidance note
+8 | 3CH | Order of approval of Scientific Research Programme under section 45(3)(c) | FAQs | Guidance note
+9 | 3CI | Receipt of payment for carrying out scientific research under section 45(3)(c) | FAQs | Guidance note
+10 | 3CJ | Report to be submitted by the prescribed authority to the Chief Commissioner of Income-tax having jurisdiction over the sponsor after approval of scientific research programme under section 45(3)(c) | FAQs | Guidance note
+11 | 3CK | Application for entering into an agreement with the Department of Scientific and Industrial research for cooperation in In-house research development facility | FAQs | Guidance note
+12 | 3CL | Report to be submitted by the prescribed authority to the Chief Commissioner of Income-tax having jurisdiction over the company | FAQs | Guidance note
+13 | 3CLA | Report from an accountant to be furnished under Section 45(2) relating to in-house scientific research and development facilityy | FAQs | Guidance note
+14 | 3CM | Order of approval of in-house research and development facility under section 45(2) | FAQs | Guidance note
+15 | New Form | Statement to be filed by research association, university, college or other institution or company (&quot;donee&quot;) under section 45(4)(a) | FAQs | Guidance note
+16 | New Form | Certificate of donation under section 45(4)(a) made to the research association, university, college or other institution or company | FAQs | Guidance note
+17 | 3CF | Application for approval of a company under section 45(3)(b) and of a research association, university, college or other institution under section 45(4)(b) | FAQs | Guidance note
+18 | 3CN | Application for notification of affordable housing project as specified business under section 46 | FAQs | Guidance note
+19 | 3CS | Application for notification of a semiconductor wafer fabrication manufacturing unit as specified business under section 46 | FAQs | Guidance note
+20 | 3C-O | Application for approval of agricultural extension project under section 47(1)(a) | FAQs | Guidance note
+21 | 3CP | Form for notification of agricultural extension project under section 47(1)(a) | FAQs | Guidance note
+22 | 3CQ | Application for approval of skill development project under section 47(1)(b) | FAQs | Guidance note
+23 | 3CR | Form for notification of skill development project under section 47(1)(b) | FAQs | Guidance note
+24 | 3CE | Audit Report under section 59 for computation of royalty and fee for technical services in the case of nonresident (not being a company) or a foreign company | FAQs | Guidance note
+25 | 3C | Form of daily case register | FAQs | Guidance note
+26 | 3CA, 3CB, 3CD | Audit report and Statement of particulars required to be furnished under section 63 | FAQs | Guidance note
+27 | 5C | Details of amount attributed to capital asset remaining with the specified entity | FAQs | Guidance note
+28 | 3CEA | Report of an accountant to be furnished by an assessee under section 77(4) of the Act relating to the computation of capital gains in the case of slump sale | FAQs | Guidance note
+29 | 62 | Certificate from the principal officer of the amalgamated company and duly verified by an accountant regarding achievement of the prescribed level of production and continuance of such level of production in subsequent years | FAQs | Guidance note
+30 | 10-IA | Certificate of the medical authority for certifying &#x27;person with disability&#x27;, ‗severe disability&#x27;,&#x27;autism&#x27;,
+‗cerebral palsy&#x27; and &#x27;multiple disability&#x27; for purposes of section 127 and section 154 of the Act. | FAQs | Guidance note
+31 | 10BA | Declaration to be filed by the assessee for claiming deduction under section 134 of the Act for rents paid | FAQs | Guidance note
+32 | New Form | Audit report under section 46, 138, 139, 140(8), 141, 142, 143 and 144 of the Act | FAQs | Guidance note
+33 | 56FF | Particulars to be furnished in respect of units established under Special Economic Zone for claiming deduction under section 144 of the Act | FAQs | Guidance note
+34 | 10DA | Report for deduction in respect of additional employee cost under section 146 of the Act | FAQs | Guidance note
+35 | 10CCF | Report for deduction in respect of income of Offshore Banking Units and Units of International Financial Services Centre under section 147(4)(a) of the Act | FAQs | Guidance note
+36 | 10CCD | Certificate under section 151(5) of the Act for authors of certain books in receipt of royalty income | FAQs | Guidance note
+37 | 10CCE | Certificate under section 152(5) of the Act for Patentees in receipt of royalty income | FAQs | Guidance note
+38 | 10H | Certificate of foreign inward remittance | FAQs | Guidance note
+39 | 10E | Form for claiming relief under section 157(1) of the Act in case of receipt of additional salary, or gratuity or Retrenchment Compensation or commutation of pension | FAQs | Guidance note
+40 | 10-EE | Exercise of option for relief from taxation in income from retirement benefit account maintained in a notified country under section 158 of the Act | FAQs | Guidance note
+41 | 10F | Information to be provided under section 159(8) | FAQs | Guidance note
+42 | 10FA | Application for Certificate of residence for the purposes of an agreement under section 159(1) and 159(2) | FAQs | Guidance note
+43 | 10FB | Certificate of residence for the purposes of section 159 | FAQs | Guidance note
+44 | 67 | Statement of income from a country or region outside India and Foreign Tax Credit | FAQs | Guidance note
+45 | New Form | Intimation of settlement of dispute regarding foreign tax for which credit has not been claimed | FAQs
+46 | New Form | Exercise of option for determination of arm&#x27;s length price (ALP) under section 166(9) | FAQs | Guidance note
+47 | New Form | Certificate of an accountant under section 166 | FAQs | Guidance note
+48 | 3CEB | Report from an accountant to be furnished under section 172 relating to international transaction(s) and/or specified domestic transaction(s) | FAQs | Guidance note
+49 | 3CEFA, 3CEFB &amp; 3CEFC | Application for opting for Safe Harbour | FAQs | Guidance note
+50 | 3CEC | Application for a pre-filing consultation | FAQs | Guidance note
+51 | 3CED &amp; 3CEDA | Application for an Advance Pricing Agreement (APA) | FAQs | Guidance note
+52 | 3CEF | Annual Compliance Report on Advance Pricing Agreement | FAQs | Guidance note
+53 | 3CEEA | Form for filing particulars of past years for calculating relief in tax payable under section 206(1) | FAQs | Guidance note
+54 | New Form | Application for Renewal of an Advance Pricing Agreement (APA) | FAQs | Guidance note
+55 | 34F | Form of application for an assessee, resident in India, seeking to invoke mutual agreement procedure provided for in agreements with other countries or specified territories | FAQs | Guidance note
+56 | 3CEAA | Information and document to be furnished by the person who is a constituent entity under section 171(4) | | Guidance note
+57 | 3CEAB | Intimation by a designated constituent entity, resident in India, of an international group, for the purposes of section 171(4)
+58 | 3CEAC | Intimation by a constituent entity, resident in India, of an international group, the parent entity of which is not resident in India, for the purposes of section 511(1)
+59 | 3CEAD | Report by a parent entity or an alternate reporting entity or any other constituent entity, resident in India, for the purposes of section 511(2) or section 511(4)
+60 | 3CEAE | Intimation on behalf of the international group for the purposes of section 511(5)
+61 | 10FC | Authorisation for claiming deduction in respect of any payment made to any financial institution located in a notified jurisdictional area | FAQs | Guidance note
+62 | 3CEG | Form for making the reference to the Commissioner of Income-tax by the Assessing Officer under section 274(1)
+63 | 3CEH | Form for returning the reference made under section 274
+64 | 3CEI | Form for making reference to the Approving Panel and for recording the satisfaction by the Commissioner before making a reference to the Approving Panel under section 274(4)
+65 | 3CFA | Form for opting for taxation of income by way of royalty in respect of patent | FAQs | Guidance note
+66 | 29B | Report for Computation of Book Profit for the purposes of section 206(1) of the Act | FAQs | Guidance note
+67 | 29C | Report for computation of adjusted total income and alternate minimum tax for the purposes of section 206(2) of the Act | FAQs | Guidance note
+68 | 10-IG | Statement of exempt income under Schedule VI [Table: Sl. Nos. 1 to 4] | FAQs | Guidance note
+69 | 10-IH | Statement of income of a specified fund eligible for concessional taxation under section 210(2) of the Act | FAQs | Guidance note
+70 | 10-IK | Annual Statement of exempt income and income taxable at concessional rate for an investment division of an offshore banking unit | FAQs | Guidance note
+71 | 10-IL | Verification by an accountant for computation of exempt income of specified fund, attributable to the investment division of an offshore banking unit, for purposes of Schedule VI to the Act | FAQs | Guidance note
+72 | 64E | Statement of income paid or credited by a securitisation trust to be furnished under section 221 | FAQs | Guidance note
+73 | 64F | Statement of income distributed by a securitisation trust to be provided to the investor under section 221 | FAQs | Guidance note
+74 | 64 | Statement of income paid or credited by Venture Capital Company or Venture Capital Fund to be furnished under section 222 | FAQs | Guidance note
+75 | New Form | Statement of income paid or credited by Venture Capital Company or Venture Capital Fund to be provided to the person who is liable to tax under section 222 | FAQs | Guidance note
+76 | 64A | Statement of income paid or credited by business trust to be furnished under section 223 | FAQs | Guidance note
+77 | 64B | Statement of income distributed by a business trust to be provided to the unit holder under section 223 | FAQs | Guidance note
+78 | 64C | Statement of income distributed by an investment fund to be provided to the unit holder under section 224 | FAQs | Guidance note
+79 | 64D | Statement of income paid or credited by investment fund to be furnished under section 224 | FAQs | Guidance note
+80 | 65 | Application for *exercising/renewing option for the tonnage tax scheme under * section 231(1) or 231(10) | FAQs | Guidance note
+81 | 66 | Audit Report under section 232(21) for tonnage tax scheme | FAQs | Guidance note
+82 | 45 | Warrant of authorisation under section 247 of the Income-tax Act, 2025 (30 of 2025) and rule 148 of the Income-tax Rules, 2026
+83 | 45A | Warrant of authorisation under section 247(2) of the Income-tax Act, 2025 (30 of 2025)
+84 | 45B | Warrant of authorisation under section 247(3) of the I n c ome - t a x Act, 2025 (30 of 2025)
+85 | 6C | Application under section 247(5) or 247(9) of the Income-tax Act, 2025 (30 of 2025)
+86 | 45C | Warrant of authorisation under section 248(1) of the Income-tax Act, 2025 (30 of 2025)
+87 | 45D | Information to be furnished to the Income-tax authority under section 254 of the Income-tax Act, 2025 ( 30 of 2025)
+88 | 46 | Application for information under section 258(2)(a) of the Act | FAQs | Guidance note
+89 | 47 | Form for furnishing information under section 258(2) of the Act | FAQs | Guidance note
+90 | 48 | Refusal to supply information under section 258(2)(a) of the Act. | FAQs | Guidance note
+91 | 49 | Refusal to supply information under section 258(2)(a) of the Act. | FAQs | Guidance note
+92 | 49BA | Quarterly statement to be furnished by specified fund or stock broker in respect of a non-resident referred to in rule 157 for the quarter of ________________ of ___________ (Financial Year) | FAQs | Guidance note
+93 | 49A | Application for Allotment of Permanent Account Number | FAQs | Guidance note
+94 | 49A | Application for Allotment of Permanent Account Number [For an Indian Company / an Entity incorporated in India/ an Unincorporated Entity formed in India] | FAQs | Guidance note
+95 | 49AA | Application for Allotment of Permanent Account Number [For an Individual not being a Citizen of India] | FAQs | Guidance note
+96 | 49AA | Application for Allotment of Permanent Account Number [For an Entity incorporated outside India/ an Unincorporated Entity formed outside India] | FAQs | Guidance note
+97 | 60 | Form for declaration to be filed by any person (other than a company or firm) or a foreign company covered by sub-rule (2) to rule 159 , who does not have a permanent account number and who enters into any transaction specified in rule 159
+98 | 61 | Statement containing particulars of declaration received in Form No. 97
+99 | 35 | Appeal to the Joint commissioner of Income-tax (Appeals) or the Commissioner of Income-tax (Appeals) | FAQs | Guidance note
+100 | 6B | Audit report under section 268(5) | FAQs | Guidance note
+101 | 6D | Inventory Valuation report under section 268(5) | FAQs | Guidance note
+102 | 71 | Application under section 288(1) [Table: Sl. No. 11] for credit of tax deduction at source | FAQs | Guidance note
+103 | 7 | Notice of demand under section 289 of the Act | FAQs | Guidance note
+104 | 10A | Application for provisional registration or provisional approval | FAQs | Guidance note
+105 | 10AB | Application for registration of non-profit organisation under section 332 or approval under section 354 | FAQs | Guidance note
+106 | 10AC | Order for provisional registration under section 332 or provisional approval under section 354 Rejection of application | FAQs | Guidance note
+107 | 10AD | Order for grant of registration under section 332 or approval under section 354 or rejection of application or cancellation of registration or approval granted | FAQs | Guidance note
+108 | 9A | Exercise of option under section 341(7) in respect of amount applied for charitable or religious purposes | FAQs | Guidance note
+109 | 10 | Statement of accumulation or setting apart of income under section 342(1) | FAQs | Guidance note
+110 | New Form | Application for change of purpose of accumulation or setting apart of income under section 342(5) | FAQs | Guidance note
+111 | New Form | Order under section 342(6) on the request for change of purpose of accumulation or setting apart of income
+112 | 10B &amp; 10BB | Audit report under section 348 in the case of a registered non-profit organisation (NPO) | FAQs | Guidance note
+113 | 10BD | Statement or Correction Statement to be filed by Donee under section 354(1) | FAQs | Guidance note
+114 | 10BE | Certificate of donation under section 354(1)(g) | FAQs | Guidance note
+115 | 36 | Form of appeal to the Appellate Tribunal | FAQs | Guidance note
+116 | 36A | Form of memorandum of cross-objections to the Appellate Tribunal | FAQs | Guidance note
+117 | 8 | Declaration under section 375(1) of the Act to be made by an assessee claiming that identical question of law is pending before the High Court or the Supreme Court | FAQs | Guidance note
+118 | 8A | In the High Court of _______ or Income-tax Appellate Tribunal _______ | FAQs | Guidance note
+119 | 34BC | Application to the Dispute Resolution Committee under section 379 of the Act | FAQs | Guidance note
+120 | 34C,34D,34DA,34E and 34EA | Form of application for obtaining an advance ruling section 383(1) of the Act | FAQs | Guidance note
+121 | 15G, 15H. | Declaration under section 393(6) for receipt of certain incomes without deduction of tax | FAQs | Guidance note
+122 | 12B and 12BAA | Form for furnishing details of income under section 392(4)(a) for the purposes of making deduction where income is chargeable under the head &quot;Salaries&quot; | FAQs | Guidance note
+123 | 12BA | Statement showing particulars of perquisites, other fringe benefits or amenities and profits in lieu of salary with value thereof | FAQs | Guidance note
+124 | 12BB | Statement showing particulars of claims by an employee for deduction of tax under section 392(5)(b) | FAQs | Guidance note
+125 | 12BBA | Declaration to be furnished by Specified Senior Citizen for deduction of tax under Section 393(1) [Table: Sl. No. 8(iii)] | FAQs | Guidance note
+126 | 15C, 15D | Application by a person specified in rule 209 for a certificate under section 395(1), for receipt of certain sums without deduction of tax | FAQs | Guidance note
+127 | 27C. | Declaration under section 394(2) to be made by a buyer for obtaining goods without collection of tax | FAQs | Guidance note
+128 | 13 | Application for issuance of certificate for lower or nil deduction of income-tax under section 395(1) and lower collection of income-tax under section 395(3) | FAQs | Guidance note
+129 | 15E. | Application by a person for a certificate under section 395(2) and 400(3) for determination of appropriate proportion of sum (other than salary) payable to non-resident, chargeable to tax in case of the recipient. | FAQs | Guidance note
+130 | 16. | Certificate under section 395 for tax deducted at source on salary paid to an employee under section 392 or pension or interest income of specified senior citizen under section 393(1) | FAQs | Guidance note
+131 | 16A. | Certificate under section 395(4) for tax deducted at source other than on salary paid to an employee under section 392 or pension or interest income of specified senior citizen under section 393(1) | FAQs | Guidance note
+132 | 16B, 16C, 16D, 16E | Certificate under section 395(4) for tax deducted at source | FAQs | Guidance note
+133 | 27D. | Certificate under section 395(4) for tax collected at source | FAQs | Guidance note
+134 | 49B(1) | Form for application for allotment of Tax Deduction and Collection Account Number [TAN] under section 397 | FAQs | Guidance note
+135 | 49B(2) | Form for application for allotment of Tax Deduction and Collection Account Number [TAN] under section 397 | FAQs | Guidance note
+136 | New Form | Application for allotment of Accounts Office Identification Number (AIN) | FAQs | Guidance note
+137 | 24G | TDS/TCS Book Adjustment Statement | FAQs | Guidance note
+138 | 24Q. | Quarterly statement of deduction of tax under section 397(3)(b) of the Act in respect of salary paid to employee under section 392, or income of specified senior citizen under section 393(1) [Table: Sl. No. 8(iii)], for the quarter ended ……….. (June/September/December/March) ……. (Tax Year)] | FAQs | Guidance note
+139 | 26B. | Form to be filed by the deductor, if he claims refund of sum paid under Chapter XIX of the Act | FAQs | Guidance note
+140 | 26Q. | Quarterly statement of deduction of tax under section 397(3)(b) in respect of payments made other than salary for the quarter ended…………………………(June/September/December/March) ………………. (Tax Year)] | FAQs | Guidance note
+141 | 26QB, 26QC, 26QD, 26QE | Challan-cum-statement of deduction of tax under section 393(1) [Table Sl. No. 2(i), 3(i), 6(ii) and 8(vi)] | FAQs | Guidance note
+142 | 26QF | Quarterly statement of tax deposited in relation to transfer of virtual digital asset under section 393(1) [ Table: S. No. 8(vi)] to be furnished by an Exchange for the quarter ending ……. June/September/December/March of Tax Year | FAQs | Guidance note
+143 | 27EQ. | Quarterly statement of collection of tax at source under section 397(3)(b) for the quarter ended………………………….. (June/September/December/March) ……………………….. (Tax Year) | FAQs | Guidance note
+144 | 27Q. | Quarterly statement of deduction of tax under section 397(3)(b) in respect of payments other than salary made to non-residents for quarter ended…………………………(June/September/December/March) ……………. (Tax Year)] | FAQs | Guidance note
+145 | 15CA. | Information to be furnished for payments to a non-resident not being a company, or to a foreign company | FAQs | Guidance note
+146 | 15CB. | Certificate of an accountant for payments to a non-resident, not being a company or to a foreign company | FAQs | Guidance note
+147 | 15CC. | Quarterly statement to be furnished by an authorised dealer in respect of remittances made for the quarter of ………….. of (Tax Year) | FAQs | Guidance note
+148 | 15CD. | Quarterly statement to be furnished by a unit of an International Financial Services Centre, as referred to in section 147(1)(b), in respect of remittances, made for the quarter of ………….. of (Tax Year) | FAQs | Guidance note
+149 | 26A. | Form for furnishing accountant certificate under section 398(2) for person responsible for deduction of tax not to be deemed to be an assessee in default | FAQs | Guidance note
+150 | 27BA | Form for furnishing accountant certificate under section 398(2) for person responsible for collection of tax as per section 394(1)[Table: Sl. No. 1 to 5 and 9] not to be deemed to be an assessee in default | FAQs | Guidance note
+151 | 28 | Notice of demand under section 289 of the Act for payment of advance tax under section 407(2) or 407(5) of the Act | FAQs | Guidance note
+152 | 28A | Intimation to the Assessing Officer under section 407(8) regarding the notice of demand under section 289 of the Act for payment of advance tax under section 407(2)/407(5) of the Act | FAQs | Guidance note
+153 | 57 | Certificate under section 413 or 414. | FAQs | Guidance note
+154 | 30A | Form of undertaking to be furnished under section 420(1) | FAQs | Guidance note
+155 | 30B | No Objection Certificate for a person not domiciled in India under section 420(1) | FAQs | Guidance note
+156 | 30C | Form for furnishing the details under section 420(3) | FAQs | Guidance note
+157 | New form | Form for furnishing the certificate under section 420(4) | FAQs | Guidance note
+158 | 31 | Application for Certificate under section 420(5) | FAQs | Guidance note
+159 | 33 | Clearance Certificate under section 420(5) | FAQs | Guidance note
+160 | 29D | Application by a person under section 434 for refund of tax deducted | FAQs | Guidance note
+161 | 68 | Form of application under section 440(2) | FAQs | Guidance note
+162 | 49C | Annual Statement under section 505 | FAQs | Guidance note
+163 | 49D | Information and Documents to be furnished by an Indian concern under section 506 | FAQs | Guidance note
+164 | 52A. | Statement to be furnished under section 507 by a person carrying on production of a cinematograph film or engaged in specified activity or both | FAQs | Guidance note
+165 | 61A | Statement of Specified Financial Transactions under section 508(1)
+166 | 61B | Statement of Reportable Account under section 508(1)
+167 | New Form | Statement to furnish information on transaction of crypt-asset under section 509
+168 | 26AS. | Annual Information Statement | FAQs | Guidance note
+169 | New Form | Application for registration as a valuer under section 514
+170 | New Form | Report of valuation of Asset under section 514
+171 | - | Form of application for registration as authorised income-tax practitioner under section 515 | FAQs | Guidance note
+172 | 3CEJA | Report from an accountant to be furnished for the purpose of section 9(12) [Schedule I: Paragraph 1(4)] regarding fulfilment of certain conditions by an eligible investment fund | FAQs | Guidance note
+173 | 3CEK | Statement to be furnished by an eligible investment fund to the Assessing Officer under section 9(12) [Schedule I: Paragraph 1(4)] | FAQs | Guidance note
+174 | 10BBA | Application for notification under Schedule V [Table: Sl. No.7.Note 5(a)(iii)(D)] (Pension Fund)
+175 | 10BBB | Intimation by Pension Fund of investment under Schedule V [Table: Sl. No. 7] (within one month from the end of the quarter ending on 30th June, 30th September, 31st December and 31st March of the financial year)
+176 | 10BBC | Certificate of accountant in respect of compliance to the provisions of Schedule V [Table: Sl. No. 7] by the notified Pension Fund
+177 | 10BBD | Statement of eligible investment received
+178 | 10-II | Statement of exempt income under Schedule VI [Table: Sl. No. 10]
+179 | 10-IJ | Certificate to be issued by the accountant under Schedule VI [Table: Sl. No. 10]
+180 | 9 | Application for grant of approval to a fund referred to in Schedule VII [Table: Sl. No. 2] | FAQs | Guidance note
+181 | 10BC | Audit report under rule 289(12) in the case of the electoral trust | FAQs | Guidance note
+182 | 3AC | Audit Report under paragraph 2 of Schedule IX for deduction for tea development account, coffee development account and rubber development account | FAQs | Guidance note
+183 | 3AD | Audit Report under paragraph 2 of Schedule X for deduction for site restoration fund | FAQs | Guidance note
+184 | 40A/40B | Form of nomination/modifying nominations for provident/gratuity fund
+185 | 41 | Form for maintaining accounts of subscribers to a recognised provident fund | FAQs | Guidance note
+186 | 40C | Application for recognition of provident fund under Part-A of the Schedule XI to the Act | FAQs | Guidance note
+187 | 42, 43, 44 | Appeal against refusal to recognize or withdrawal of recognition from a provident fund/refusal to approve or withdrawal of approval from a superannuation fund or from a gratuity fund | FAQs | Guidance note
+188 | New Form | Application for approval of superannuation fund or gratuity fund | FAQs | Guidance note
+189 | 59 | Application for approval of issue of public companies under Paragraph 1(z)(i) of Schedule XV to the Act | FAQs | Guidance note
+190 | 59A | Application for approval of mutual funds investing in the eligible issue of public companies under Paragraph 1(z)(ii) of Schedule XV to the Act | FAQs | Guidance note</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><ul><li>publication date could not be determined</li></ul>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>40/40</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometaxindia.gov.in/faqs-and-guidance-notes-on-forms-as-per-income-tax-rules-2026" rel="noreferrer noopener" target="_blank">https://www.incometaxindia.gov.in/faqs-and-guidance-notes-on-forms-as-per-income-tax-rules-2026</a></dd><dt>Source</dt><dd>incometaxindia_forms</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-16 12:52:55.898427+00:00</dd><dt>First collected</dt><dd>2026-12-16 12:52:55.895195+00:00</dd><dt>Format</dt><dd>text/html</dd><dt>Pages</dt><dd>1</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1713.html">v1</a> (current)</td>
+        <td>16 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

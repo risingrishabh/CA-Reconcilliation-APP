@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 19/2026 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html">Laws</a><a href="updates-domain-income_tax.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html" class=on>Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-income_tax.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 19/2026</h1>
+      <p><span class="dom d-income_tax">Income Tax</span> 
+      Income-tax _________ (Amendment) Rules</p>
+      <p class="small muted">05 Mar 2026
+      
+      &middot; version 1 collected 16 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>cbdt-notification-19-2026</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/Notification-19-2026.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.99 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 19/2026) issued by the Central Board of Direct Taxes (CBDT) concerns section(s) 295, 285BA, 3(i) of the Income-tax Act. G.S.R. 158(E).— using powers under section 295 read with section 285BA of the Incometax Act, 1961 (43 of 1961), the Central Government hereby makes the following rules further to amend the Income-tax These rules may be called the Income-tax _________ (Amendment) Rules, 2026. It is effective from 01 January 2026.</p>
+        <h3>Key points</h3><ul><li>G.S.R. 158(E).— using powers under section 295 read with section 285BA of the Incometax Act, 1961 (43 of 1961), the Central Government hereby makes the following rules further to amend the Income-tax</li><li>These rules may be called the Income-tax _________ (Amendment) Rules, 2026.</li><li>(i) the account is used exclusively to deposit capital that is to be used for the purpose of the foundation or capital increase of a company, as prescribed by law;</li><li>(ii) it is exempted from income tax in India;</li><li>(i) in clause (d), for sub-clause (ii), the following sub-clause shall be substituted, namely:-- &quot;(ii) in case of other reportable account, the 1st January, 2016 or, if the account is treated as a financial account solely by virtue of the amendments to the Common Reporting Standard, on or after 1st January 2026;&quot;;</li></ul><h3>Conditions</h3><ul><li>(A) after sub-clause (v), in the Explanation,–– (I) in clause (a), the following provisos shall be inserted, namely:– &quot;Provided that for an account other than a U.S. reportable account, the provision of this clause shall apply with the effect that the phrase &quot;financial Institution in the ordinary course of a banking or similar business&quot; shall be substituted by the phrase &quot;depository institution&quot;:</li><li>(i) in sub-clause (vi), after item (D), the following shall be inserted, namely:–– &quot;(E) a foundation or capital increase of a company provided that the account satisfies the following requirements, namely: —</li><li>Provided that the provisions of item (E) shall apply for an account other than a U.S. reportable account;&quot;;</li><li>(ii) after sub-clause (vii), the following sub-clause shall be inserted, namely:–– &quot;(viii) a depository account, other than U.S. reportable account, which represents all specified electronic money products held for the benefit of a customer, if the rolling average ninety-day end-of-day aggregate account balance or value during any period of ninety consecutive days did not exceed USD 10,000 at any day during the calendar year or other appropriate reporting period;&quot;;</li><li>&#x27;Provided that for an account other than a U.S. reportable account, &quot;depository institution&quot; shall also include an entity that holds specified electronic money products or central bank digital currencies for the benefit of customers;&#x27;;</li><li>(I) in sub-clause (A), in item (iii), the following shall be inserted, namely:–– &#x27;Provided that for an account other than U.S. reportable account, the provisions of item (iii) shall apply with the effect that the phrase &quot;financial assets&quot; shall be substituted by the phrase &quot;financial assets or relevant crypto-assets&quot;.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-1605.html">The Income-tax Act, 1961</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd></dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 0.95)</span></dd><dt>Number</dt><dd>Notification No. 19/2026</dd><dt>Issuing authority</dt><dd>Central Board of Direct Taxes (CBDT)</dd><dt>Published / enacted</dt><dd>05 Mar 2026</dd><dt>Effective</dt><dd>01 Jan 2026</dd><dt>Related law</dt><dd>Income-tax Act, 2025 / Rules, 2026, Income-tax Act, 1961 / Rules, 1962</dd><dt>Sections</dt><dd><span class="chip">295</span> <span class="chip">285BA</span> <span class="chip">3(i)</span></dd><dt>Rules</dt><dd><span class="chip">114F</span> <span class="chip">114G</span> <span class="chip">114H</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/Notification-19-2026.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 16,664 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>MINISTRY OF FINANCE
+(Department of Revenue)
+(CENTRAL BOARD OF DIRECT TAXES)
+NOTIFICATION
+New Delhi, the 5th March, 2026
+G.S.R. 158(E).— In exercise of the powers conferred by section 295 read with section 285BA of the Incometax Act, 1961 (43 of 1961), the Central Government hereby makes the following rules further to amend the Income-tax
+Rules, 1962, namely:––
+1. (1) These rules may be called the Income-tax _________ (Amendment) Rules, 2026.
+(2) They shall come into force on the 1st day of January, 2026.
+2. In the Income-tax Rules, 1962 (hereinafter referred to as the said rules), in Rule 114F,––
+(a) in clause (1),––
+(A) after sub-clause (v), in the Explanation,––
+(I) in clause (a), the following provisos shall be inserted, namely:–
+&quot;Provided that for an account other than a U.S. reportable account, the provision of this clause
+shall apply with the effect that the phrase &quot;financial Institution in the ordinary course of a
+banking or similar business&quot; shall be substituted by the phrase &quot;depository institution&quot;:
+Provided further that for an account other than a U.S. reportable account, a &quot;depository
+account&quot; shall also include —
+(i) an account or notional account that represents all specified electronic money
+products held for the benefit of a customer; and
+(ii) an account that holds one or more central bank digital currencies for the benefit of a
+customer&#x27;;
+(II) after clause (a), the following clause shall be inserted, namely:–
+&#x27;(aa) &quot;central bank digital currencies&quot; means any digital fiat currency issued by
+a Central Bank;&#x27;;
+(III) in clause (h),––
+(i) in sub-clause (vi), after item (D), the following shall be inserted, namely:––
+&quot;(E) a foundation or capital increase of a company provided that the account satisfies
+the following requirements, namely: —
+(i) the account is used exclusively to deposit capital that is to be used
+for the purpose of the foundation or capital increase of a company,
+as prescribed by law;
+(ii) any amounts held in the account are blocked until the Reporting
+Financial Institution obtains an independent confirmation regarding
+the foundation or capital increase;
+(iii) the account is closed or transformed into an account in the name of
+the company after the foundation or capital increase;
+(iv) any repayments resulting from a failed foundation or capital
+increase, net of service provider and similar fees, are made solely to
+the persons who contributed the amounts; and
+(v) the account has not been established more than 12 months ago:
+
+10 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+Provided that the provisions of item (E) shall apply in respect of an account other
+than a U.S. reportable account;&quot;;
+(ii) after sub-clause (vii), the following sub-clause shall be inserted, namely:––
+&quot;(viii) a depository account, other than U.S. reportable account, which represents
+all specified electronic money products held for the benefit of a customer, if the
+rolling average ninety-day end-of-day aggregate account balance or value during
+any period of ninety consecutive days did not exceed USD 10,000 at any day during
+the calendar year or other appropriate reporting period;&quot;;
+(b) in clause (2), after the proviso, the following proviso shall be inserted, namely:–
+&quot;Provided further that for an account other than a U.S. reportable account, &quot;financial asset&quot; shall also include
+any interest (including a futures or forward contract or option) in a relevant crypto-asset;&quot;;
+(c) in clause (3), in the Explanation,––
+(i) in clause (b), the following proviso shall be inserted namely:––
+
+&#x27;Provided that for an account other than a U.S. reportable account, &quot;depository institution&quot; shall also
+include an entity that holds specified electronic money products or central bank digital currencies for
+the benefit of customers;&#x27;;
+
+(ii) in clause (c),––
+(I) in sub-clause (A), in item (iii), the following shall be inserted, namely:––
+&#x27;Provided that for an account other than U.S. reportable account, the provisions of
+item (iii) shall apply with the effect that the phrase &quot;financial assets&quot; shall be substituted by
+the phrase &quot;financial assets or relevant crypto-assets&quot;.
+Provided further that for an account other than U.S. reportable account, the item
+(iii) shall not include the provision of services effectuating exchange transactions for or on
+behalf of customers.
+
+Explanation.— For the purposes of item(iii), the term &quot;exchange transaction&#x27;&#x27; means any –
+(i) exchange between relevant crypto-assets and fiat currencies; and
+(ii) exchange between one or more forms of relevant crypto-assets;&quot;
+
+(II) in sub-clause (B), below Explanation 2, the following proviso shall be inserted, namely:––
+&quot;Provided that for an account other than a U.S. reportable account, the provisions of subclause (B) and Explanation 1 shall apply with the effect that the phrase &quot;financial assets&quot;
+shall be substituted by the phrase &quot;financial assets or relevant crypto-assets&quot;.&quot;;
+
+(d) in clause (5),––
+(i) in sub-clause (a), in item (i), for the words &quot;depository institution;&quot;, the following shall be
+substituted, namely:––
+&quot;depository institution; or
+(ii) with respect to the activity of maintaining central bank digital currencies for
+account holders which are not financial institutions, governmental entities,
+international organizations or central banks:
+
+Provided that the provisions of item(ii) shall apply in respect of an account other
+than a U.S. reportable account;&quot;;
+
+(ii) after sub-clause (h), the following sub-clause shall be inserted, namely:–
+&quot;(ha) a qualified non-profit entity in respect of an account other than a U.S. reportable
+account;&quot;;
+
+(iii) in the Explanation, after clause (M), the following clause shall be inserted namely:––
+&quot;(MA) &quot;Qualified Non-Profit Entity&quot; means an entity resident in India that has obtained
+confirmation by the Income-tax Department or other governmental authority of India that
+such entity meets all of the following conditions, namely: —
+(i) it is established and operated in India exclusively for religious, charitable, scientific,
+artistic, cultural, athletic, or educational purposes; or it is established and operated
+in India and it is a professional organisation, business league, chamber of commerce,
+labour organisation, agricultural or horticultural organisation, civic league or an
+organisation operated exclusively for the promotion of social welfare;
+(ii) it is exempted from income tax in India;
+(iii) it has no shareholders or members who have a proprietary or beneficial interest in
+its income or assets;
+(iv) the applicable laws of India or the entity&#x27;s formation documents do not permit any
+income or assets of the entity to be distributed to, or applied for the benefit of, a
+private person or a noncharitable entity other than pursuant to the conduct of the
+entity&#x27;s charitable activities, or as payment of reasonable compensation for services
+rendered, or as payment representing the fair market value of property which the
+entity has purchased; and
+(v) the applicable laws of India or the entity&#x27;s formation documents require that, upon
+the entity&#x27;s liquidation or dissolution, all of its assets be distributed to a
+Governmental entity or other entity that meets the conditions set out in (i) to (v), or
+escheat to the Government of India or any political sub-division thereof;&quot;;
+
+(e) after clause (5), the following clause shall be inserted, namely:––
+
+&quot;(5A) &quot;relevant crypto-asset&quot; means any crypto-asset––
+(a) that is not a Central Bank Digital Currency; or
+(b) that is not a specified electronic money product; or
+(c)for which the reporting crypto-asset service provider has adequately determined that it cannot be
+used for payment or investment purposes;&quot;;
+
+(f) in clause (6), in item (vi) of sub-clause (F) of the Explanation, the following shall be substituted, namely:––
+
+&quot;(vi) the excess of gains over losses from the sale or exchange of financial assets;&quot;
+(g) in clause (8), in sub-clause (b), for sub-clauses (i) and (ii), the following sub-clauses shall be substituted,
+namely:––
+
+&quot;(i) an entity, the stock of which is regularly traded on one or more established securities markets;
+(ii) any entity that is a related entity of an entity mentioned in item (i);&quot;;
+
+(h) after clause (9), the following shall be inserted, namely:––
+&quot;(9A) &quot;Specified Electronic Money Product&quot; means any product that satisfies following criteria, namely:—
+(a) it is a digital representation of a single fiat currency;
+
+12 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+(b) it is issued on receipt of funds for the purpose of making payment transactions;
+(c) it is represented by a claim on the issuer denominated in the same fiat currency;
+(d) it is accepted in payment by a natural or legal person other than the issuer; and
+(e) it is, by virtue of regulatory requirements to which the issuer is subject, redeemable
+at any time and at par value for the same fiat currency upon request of the holder of the
+product.
+Explanation – For the purposes of this clause, —
+(i) &#x27;Specified Electronic Money Product&#x27; does not include a product created for the sole
+purpose of facilitating the transfer of funds from a customer to another person pursuant
+to instructions of the customer;
+(ii) a product is not created for the sole purpose of facilitating the transfer of funds if, in
+the ordinary course of business of the transferring entity, either the funds connected with
+such product are held longer than 60 days after receipt of instructions to facilitate the
+transfer, or, if no instructions are received, the funds connected with such product are
+held longer than 60 days after receipt of the funds;
+(iii) &quot;fiat currency&#x27;&#x27; means the official currency of a country or territory, issued by such
+country or territory, or by the designated Central Bank or monetary authority of such
+country or territory, as represented by physical banknotes or coins or by money in
+different digital forms, including bank reserves and Central Bank Digital Currencies,
+including commercial bank money and electronic money products (including specified
+electronic money products);&quot;
+
+3. In the said rules, in rule 114G,--
+(a) in sub-rule (1),--
+(i) in clause (a), the following proviso shall be inserted, namely:--
+
+&quot;Provided that in the case of an account other than a U.S. reportable account, a reporting
+financial institution shall also, –
+(i) maintain and report whether the account holder has provided a valid self-certification;
+and
+(ii) report whether the account is a joint account, including the number of joint Account
+Holders.&quot;;
+
+(ii) in clause (b),--
+(A) in sub-clause (i), for the words &quot;residence;&quot; occurring at the end, the words &quot;residence;
+and&quot; shall be substituted.
+
+(B) In sub-clause (ii), the following proviso shall be inserted, namely:-
+
+&quot;Provided that in the case of an account other than a U.S. reportable account, a reporting
+financial institution shall also –
+(i) maintain and report the role by virtue of which each reportable person is a
+controlling person of the entity and whether a valid self-certification has been
+provided for each reportable person;
+(ii) report whether the account is a joint account, including the number of joint Account
+Holders.&quot;;
+
+(iii) in clause (c), the following proviso shall be inserted, namely:––
+
+&quot;Provided that in the case of an account other than a U.S. reportable account, a reporting
+financial institution shall also maintain and report the type of account and whether the account
+is a pre-existing account or a new account;&quot;;
+(iv) in item (ii) of clause (e), the following shall be substituted, namely:––
+
+&quot;(ii) the total gross proceeds from the sale or redemption of financial assets paid or
+credited to or with respect to the account during the calendar year with respect to which the
+reporting financial institution acted as a custodian, broker, nominee, or otherwise as an agent
+for the account holder;&quot;
+
+(v) after clause (f), the following clause shall be inserted, namely:--
+
+&quot;(fa) in the case of an account other than U.S. reportable account, where any equity interest
+is held in an investment entity that is a legal arrangement, the role(s) by virtue of which the
+reportable person is an equity interest holder;&quot;;
+
+(b) in sub-rule (4), after the proviso, the following proviso shall be inserted, namely:--
+
+&quot;Provided further that for an account other than a U.S. reportable account, the reporting financial
+institution shall obtain the taxpayer identification number and date of birth whenever it is required to
+update the information relating to the pre-existing account pursuant to the rules made under the
+Prevention of Money-Laundering Act, 2002(15 of 2003).&quot;;
+
+(c) after sub-rule (6), the following sub-rule and proviso shall be inserted, namely:--
+
+&quot;(6A) Notwithstanding anything contained in sub-clause (ii) of clause (e) of sub-rule (1) and unless
+the reporting financial institution elects otherwise with respect to any clearly identified group of
+accounts, the gross proceeds from the sale or redemption of a financial asset are not required to be
+reported to the extent such gross proceeds from the sale or redemption of such financial asset are
+reported by the reporting financial institution under the Crypto-Asset Reporting Framework:
+
+Provided that the provisions of this sub-rule shall apply in respect of an account other than
+U.S. reportable account.&quot;;
+
+(d) after sub-rule (11), the following sub-rule shall be inserted, namely:--
+
+&quot;(12) Notwithstanding anything in sub-clauses (b) and (fa) of sub-rule (1) of this rule, with respect
+to each reportable account other than a U.S. reportable account that is maintained by a reporting
+financial institution as of 31st December, 2025 and for reporting periods ending by the second
+calendar year following such date, information with respect to the role by virtue of which each
+reportable person is a controlling person or equity interest holder of the entity is only required to be
+reported if such information is available in the electronically searchable data maintained by the
+reporting financial institution.&quot;;
+
+14 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+4. In the said rules, in rule 114H,––
+(a) in sub-rule (2),--
+(i) in clause (d), for sub-clause (ii), the following sub-clause shall be substituted, namely:--
+&quot;(ii) in case of other reportable account, the 1st January, 2016 or, if the account is treated
+as a financial account solely by virtue of the amendments to the Common Reporting
+Standard, on or after 1st January 2026;&quot;;
+
+(ii) in clause (h), for sub-clause (II), the following sub-clause shall be substituted, namely:--
+&quot;(II) in case of other reportable account, the 31st December, 2015 or, if the account is
+treated as a financial account solely by virtue of the amendments to the Common
+Reporting Standard, as of 31st December 2025;&quot;;
+
+(b) in sub-rule (6), in clause (a), in sub-clause (ii), in item (B), the following proviso shall be inserted, namely:-
+
+&quot;Provided that in the case of an account other than a U.S. reportable account, if the reporting financial
+institution is not legally required to collect and maintain information in accordance with the rules
+made under the Prevention of Money-laundering Act, 2002 (15 of 2003), it must apply substantially
+similar procedures for the purpose of determining the controlling persons;&quot;;
+
+(c) in sub-rule (7), after clause (a), the following clause shall be substituted, namely:--
+&quot;(aa) in the case of an account other than a U.S. reportable account, in exceptional circumstances
+where a self-certification cannot be obtained by a reporting financial institution in respect of a new
+account in time to meet its due diligence and reporting obligations with respect to the reporting period
+during which the account was opened, the reporting financial institution must apply the due diligence
+procedures as applicable for the pre-existing accounts to such new accounts, until such selfcertification is obtained and validated;&quot;;
+(d) after sub-rule (8), the following sub-rule shall be inserted, namely:--
+&quot;(9) For the purposes of rule 114F, 114G and this rule, exchange of any information in
+respect of any transaction in relevant crypto-assets is only for the limited purposes of
+administration of taxes by the relevant jurisdiction.&quot;.
+
+[Notification No. 19/2026/F. No. 370149/209/2025-TPL]
+PRADEEP SHARMA, Dy. Secy.
+
+Note:- The principal rules were published vide notification S.O. 969(E), dated the 26th March, 1962 and last amended
+vide notification GSR 598(E), dated the 01st September, 2025.
+
+Uploaded by Dte. of Printing at Government of India Press, Ring Road, Mayapuri, New Delhi-110064
+and Published by the Controller of Publications, Delhi-110054.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>3/3</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.95</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/Notification-19-2026.pdf" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/Notification-19-2026.pdf</a></dd><dt>Source</dt><dd>incometax_portal_updates</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-16 12:53:58.853347+00:00</dd><dt>First collected</dt><dd>2026-12-16 12:53:59.154319+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>6</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>dropped 3 Hindi-language line(s) (bilingual document)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1750.html">v1</a> (current)</td>
+        <td>16 Dec 2026</td><td></td><td>01 Jan 2026</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

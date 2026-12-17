@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 29/2023-Central Tax - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 29/2023-Central Tax</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Seeks to notify special procedure to be followed by a registered person pursuant to the directions of the Hon’ble Supreme Court in the case of Union of India v/s Filco Trade Centre Pvt. Ltd., SLP(C) No.32709-32710/2018.</p>
+      <p class="small muted">31 Jul 2023
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-29-2023-central-tax</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/gst-ct-29-2023.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.99 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 29/2023-Central Tax) issued by the Ministry of Finance concerns section(s) 107(2), 107(6), 3, 148, 107 of the GST Acts. I, &lt; _________________________ &gt;, hereby solemnly affirm and declare that the information given hereinabove is true and correct to the best of my knowledge and belief and nothing has been concealed therefrom.</p>
+        <h3>Key points</h3><ul><li>I, &lt; _________________________ &gt;, hereby solemnly affirm and declare that the information given hereinabove is true and correct to the best of my knowledge and belief and nothing has been concealed therefrom.</li></ul><h3>Conditions</h3><ul><li>Provided that any appeal against the order filed in accordance with the provisions of section 107 of the Act with the Appellate Authority before the issuance of this notification, shall be deemed to have been filed in accordance with this notification.</li><li>The appellant shall not be required to deposit any amount as referred to in sub-section (6) of section 107 of the Act as a pre-condition for filing an appeal against the order.</li><li>If the space provided for answering any item is found to be insufficient, separate sheets may be used.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Central Tax</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 29/2023-Central Tax</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>31 Jul 2023</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">107(2)</span> <span class="chip">107(6)</span> <span class="chip">3</span> <span class="chip">148</span> <span class="chip">107</span> <span class="chip">73</span> <span class="chip">74</span></dd><dt>Rules</dt><dd><span class="chip">26</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">appeals_and_penalties</span> <span class="chip cat">assessment_and_reassessment</span> <span class="chip cat">procedure_and_administration</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/gst-ct-29-2023.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 5,671 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>[TO BE PUBLISHED IN THE GAZETTE OF INDIA, EXTRAORDINARY, PART II, SECTION 3,
+SUB-SECTION (ii)]
+
+GOVERNMENT OF INDIA
+MINISTRY OF FINANCE
+(DEPARTMENT OF REVENUE)
+CENTRAL BOARD OF INDIRECT TAXES AND CUSTOMS
+
+NOTIFICATION
+No. 29/2023 – CENTRAL TAX
+
+New Delhi, dated the 31st July, 2023
+
+S.O.(E).— In exercise of the powers conferred by section 148 of the Central Goods and Services Tax Act,
+2017 (12 of 2017) (hereinafter referred to as the said Act), the Central Government, on the recommendations of the
+Council, hereby notifies the following special procedure to be followed by a registered person or an officer referred
+to in sub-section (2) of Section 107 of the said Act who intends to file an appeal against the order passed by the
+proper officer under section 73 or 74 of the said Act in accordance with Circular No. 182/14/2022-GST, dated 10th
+of November, 2022 pursuant to the directions of the Hon&#x27;ble Supreme Court in the case of Union of India v/s
+Filco Trade Centre Pvt. Ltd., SLP(C) No.32709-32710/2018.
+2. An appeal against the order shall be made in duplicate in the Form appended to this notification at
+ANNEXURE-1 and shall be presented manually before the Appellate Authority within the time specified in subsection (1) of section 107 or sub-section (2) of section 107 of the said Act, as the case may be, and such time shall
+be computed from the date of issuance of this notification or the date of the said order, whichever is later:
+Provided that any appeal against the order filed in accordance with the provisions of section 107 of the said
+Act with the Appellate Authority before the issuance of this notification, shall be deemed to have been filed in
+accordance with this notification.
+3. The appellant shall not be required to deposit any amount as referred to in sub-section (6) of section 107 of
+the said Act as a pre-condition for filing an appeal against the said order.
+4. An appeal filed under this notification shall be accompanied by relevant documents including a selfcertified copy of the order and such appeal and relevant documents shall be signed by the person specified in subrule (2) of rule 26 of Central Goods and Services Tax Rules, 2017.
+5. Upon receipt of the appeal which fulfills all the requirements as provided in this notification, an
+acknowledgement, indicating the appeal number, shall be issued manually in FORM GST APL-02 by the
+Appellate Authority or an officer authorised by him in this behalf and the appeal shall be treated as filed only when
+the aforesaid acknowledgement is issued.
+
+6. The Appellate Authority shall, along with its order, issue a summary of the order in the Form appended to
+this notification as ANNEXURE-2.
+
+F. No. CBIC-20006/20/2023-GST]
+
+(Alok Kumar)
+Director
+
+ANNEXURE-1
+Appeal to Appellate Authority
+(Filed against an order passed in accordance with Circular No. 182/14/2022-GST, dated 10th of November, 2022
+pursuant to the directions issued by the Hon&#x27;ble Supreme Court in the Union of India v/s Filco Trade Centre
+Pvt. Ltd., SLP(C) No.32709-32710/2018)
+
+1. GSTIN–
+2. Legal name of the appellant –
+3. Trade name, if any –
+4. Address –
+5. Order No. - Order dated –
+6. Designation of the officer passing the order appealed against –
+7. Date of communication of the order appealed against –
+8. Name of the authorized representative –
+9. Details of the case under dispute –
+(i) Brief issue of the case under dispute –
+(ii) Amount of transitional credit claimed before the issuance of circular no. 182/14/2022-GST, dated 10th
+of November, 2022 (Act-wise)–
+(iii) Details of any order u/s 73/74 passed in respect of the claim referred to in sub-item (ii) above:
+(a) Order No. - Order dated-
+(b) Amount allowed as per said order (Act-wise)- Rs.
+(c) Interest and penalty levied as per said order (Act-wise)- Rs.
+(d) Whether any appeal preferred against said order- Yes/No
+(e) If appeal filed then Appeal No.- Appeal Date-
+(f) Status of said Appeal- Disposed/Pending
+(g) If appeal disposed off then amount of credit allowed as per said Appeal (Act-wise)- Rs.
+(iv) Amount of transitional credit claimed after the issuance of circular no. 182/14/2022-GST, dated 10th of
+November, 2022 (Act-wise)–
+(v) Amount of credit allowed in pursuance of claim referred to in sub-item (iii) above (Act-wise)- Rs.
+(vi) Amount under dispute (Act-wise)- Rs.
+10. Whether the appellant wishes to be heard in person – Yes / No
+11. Statement of facts:
+12. Grounds of appeal:
+13. Prayer:
+
+Verification
+
+I, &lt; _________________________ &gt;, hereby solemnly affirm and declare that the information given hereinabove
+is true and correct to the best of my knowledge and belief and nothing has been concealed therefrom.
+
+Place:
+Date:
+
+Signature
+Name of the Applicant
+
+Note:
+1. If the space provided for answering any item is found to be insufficient, separate sheets may be used.
+2. The letters &quot;N.A.&quot; may be recorded against any item that is not required for this Appeal.
+
+ANNEXURE-2
+SUMMARY OF TRANSITIONAL CREDIT AVAILABLE AFTER ISSUE OF ORDER BY THE
+APPELLATE AUTHORITY WITH REFERENCE TO AN ORDER PASSED IN ACCORDANCE WITH
+CIRCULAR NO. 182/14/2022-GST, DATED 10th of NOVEMBER, 2022
+
+A. GSTIN -
+B. Name of the Appellant/ person-
+Address of the Appellant/person -
+C. Order appealed against- Ref. (if any) Dated-
+D. Appeal No. Dated-
+E. Personal Hearing-
+F. Order in Brief-
+G. Status of Order- Confirmed/Modified/Rejected
+H. Amount of Credit/ Demand after Appeal-
+
+Particulars Central Tax State/UT Tax
+a) Amount of transitional credit found to be admissible
+pursuant to order of the Proper Officer
+
+b) Amount determined by Appellate Authority
+
+Place:
+Date:
+Signature:
+Name of the Appellate Authority:
+Designation:
+Jurisdiction:</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>7/7</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1009807" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1009807</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 10:26:30.934690+00:00</dd><dt>First collected</dt><dd>2026-12-15 10:26:28.928218+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>5</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-273.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

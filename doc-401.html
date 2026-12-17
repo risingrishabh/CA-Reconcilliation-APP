@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 14/2022-Central Tax - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 14/2022-Central Tax</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Seeks to make amendments (First Amendment, 2022) to the CGST Rules, 2017</p>
+      <p class="small muted">05 Jul 2022
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-14-2022-central-tax</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/14_2022_CT_Eng.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.99 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 14/2022-Central Tax) issued by the Ministry of Finance concerns section(s) 29(2), 54(3), 25(5), 50(1), 50(3) of the GST Acts. (E). –using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government, on the recommendations of the Council, hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely: — Short title and commencement. -(1) These rules may be called the Central Goods and Services Tax (Amendment) Rules, 2022. It is effective from 01 July 2017.</p>
+        <h3>Key points</h3><ul><li>(E). –using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government, on the recommendations of the Council, hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely: —</li><li>Short title and commencement. -(1) These rules may be called the Central Goods and Services Tax (Amendment) Rules, 2022.</li><li>Preceding financial year from 2017-18 onwards more than the aggregate turnover as notified under the sub-rule (4) of rule 48- ―I/We hereby declare that though our aggregate turnover in any preceding financial year from 2017-18 onwards is more than the aggregate turnover notified under sub-rule (4) of rule 48, we are not required to prepare an invoice in terms of the provisions of the sub-rule.‖:&#x27;;</li><li>‗For FY 2021-22, the registered person shall report Non-GST supply (5F) separately and shall have an option to either separately report his supplies as exempted and nil rated supply or report consolidated information for these two heads in the ―exempted‖ row only.&#x27;;</li><li>―For FY 2021-22, details of additions or amendments to any of the supplies already declared in the returns of the previous financial year but such amendments were furnished in Table 9A, Table 9B and Table 9C of FORM GSTR-1 of April, 2022 to September, 2022 shall be declared here.‖;</li></ul><h3>Conditions</h3><ul><li>Provided that no such transfer shall be allowed if the registered person has any unpaid liability in his electronic liability register.‖;</li><li>(a) the date, on which the return is due to be furnished under section 39 or the actual date of filing of the return, whichever is earlier, if the balance in the electronic credit ledger falls below the amount of input tax credit wrongly availed, on account of payment of tax through the return; or</li><li>Provided that if there is any mismatch between the data furnished by the exporter of goods in Shipping Bill and those furnished in statement of outward supplies in FORM GSTR-1, such application for refund of integrated tax paid on the goods exported out of India shall be deemed to have been filed on such date when such mismatch for the shipping bill is rectified by the exporter;‖;</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Central Tax</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 14/2022-Central Tax</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>05 Jul 2022</dd><dt>Effective</dt><dd>01 Jul 2017</dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">29(2)</span> <span class="chip">54(3)</span> <span class="chip">25(5)</span> <span class="chip">50(1)</span> <span class="chip">50(3)</span> <span class="chip">9(5)</span> <span class="chip">17(5)</span> <span class="chip">16(2)</span> <span class="chip">3</span> <span class="chip">164</span> <span class="chip">29</span> <span class="chip">54</span> <span class="chip">25</span> <span class="chip">39</span> <span class="chip">73</span> <span class="chip">74</span> <span class="chip">50</span> <span class="chip">9</span> <span class="chip">17</span> <span class="chip">16(4)</span> <span class="chip">16</span></dd><dt>Rules</dt><dd><span class="chip">21A</span> <span class="chip">22</span> <span class="chip">43</span> <span class="chip">46</span> <span class="chip">48</span> <span class="chip">86</span> <span class="chip">96</span> <span class="chip">87</span> <span class="chip">88A</span> <span class="chip">89</span> <span class="chip">2</span> <span class="chip">95A</span> <span class="chip">38</span> <span class="chip">42</span> <span class="chip">87(13)</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">capital_gains</span> <span class="chip cat">income_from_salary</span> <span class="chip cat">business_and_profession</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="chip">2020-21</span> <span class="chip">2021-22</span> <span class="chip">2019-20</span> <span class="chip">2022-23</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/14_2022_CT_Eng.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 25,505 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>[TO BE PUBLISHED IN THE GAZETTE OF INDIA, EXTRAORDINARY, PART II, SECTION 3,
+SUB-SECTION (i)]
+GOVERNMENT OF INDIA
+MINISTRY OF FINANCE
+(DEPARTMENT OF REVENUE)
+CENTRAL BOARD OF INDIRECT TAXES AND CUSTOMS
+
+NOTIFICATION
+No. 14/2022 – Central Tax
+
+New Delhi, the 5th July, 2022
+
+G.S.R... (E). –In exercise of the powers conferred by section 164 of the Central Goods and Services Tax
+Act, 2017 (12 of 2017), the Central Government, on the recommendations of the Council, hereby makes the
+following rules further to amend the Central Goods and Services Tax Rules, 2017, namely: —
+1. Short title and commencement. -(1) These rules may be called the Central Goods and Services Tax
+(Amendment) Rules, 2022.
+(2) Save as otherwise provided in these rules, they shall come into force on the date of their publication in
+the Official Gazette.
+
+2. In the Central Goods and Services Tax Rules, 2017 (hereinafter referred to as the said rules), in rule
+21A, in sub-rule (4), after the proviso, the following proviso shall be inserted, namely: -
+―Provided further that where the registration has been suspended under sub-rule (2A) for
+contravention of the provisions contained in clause (b) or clause (c) of sub-section (2) of section 29
+and the registration has not already been cancelled by the proper officer under rule 22, the
+suspension of registration shall be deemed to be revoked upon furnishing of all the pending
+returns.‖;
+3. In the said rules, in Explanation 1 to rule 43, after clause (c), the following clause shall be inserted,
+namely: –
+―(d) the value of supply of Duty Credit Scrips specified in the notification of the Government of
+India, Ministry of Finance, Department of Revenue No. 35/2017-Central Tax (Rate), dated the 13th
+October, 2017, published in the Gazette of India, Extraordinary, Part II, Section 3, Sub-section (i),
+vide number GSR 1284(E), dated the 13thOctober, 2017.‖;
+4. In the said rules, in rule 46, after clause (r), the following clause shall be inserted, namely: -
+‗(s) a declaration as below, that invoice is not required to be issued in the manner specified under
+sub-rule (4) of rule 48, in all cases where an invoice is issued, other than in the manner so
+specified under the said sub-rule (4) of rule 48, by the taxpayer having aggregate turnover in any
+
+preceding financial year from 2017-18 onwards more than the aggregate turnover as notified under
+the said sub-rule (4) of rule 48-
+―I/We hereby declare that though our aggregate turnover in any preceding financial year from
+2017-18 onwards is more than the aggregate turnover notified under sub-rule (4) of rule 48, we are
+not required to prepare an invoice in terms of the provisions of the said sub-rule.‖:&#x27;;
+5. In the said rules, in rule 86, after sub-rule (4A), the following sub-rule shall be inserted, namely: -
+―(4B) Where a registered person deposits the amount of erroneous refund sanctioned to him, –
+(a) under sub-section (3) of section 54 of the Act, or
+(b) under sub-rule (3) of rule 96, in contravention of sub-rule (10) of rule 96,
+along with interest and penalty, wherever applicable, through FORM GST DRC-03, by debiting
+the electronic cash ledger, on his own or on being pointed out, an amount equivalent to the amount
+of erroneous refund deposited by the registered person shall be re-credited to the electronic credit
+ledger by the proper officer by an order made in FORM GST PMT-03A.‖;
+
+6. In the said rules, in rule 87, –
+
+(a) in sub-rule (3), after clause (i), the following clauses shall be inserted, namely: -
+―(ia) Unified Payment Interface (UPI) from any bank;
+(ib) Immediate Payment Services (IMPS) from any bank;‖;
+(b) in sub-rule (5), after the words ―Real Time Gross Settlement‖, the words ―or Immediate
+Payment Service‖ shall be inserted;
+
+(c) after sub-rule (13), the following sub-rule shall be inserted, namely: -
+
+―(14) A registered person may, on the common portal, transfer any amount of tax,
+interest, penalty, fee or any other amount available in the electronic cash ledger under the
+Act to the electronic cash ledger for central tax or integrated tax of a distinct person as
+specified in sub-section (4) or, as the case may be, sub-section (5) of section 25, in
+FORM GST PMT-09:
+Provided that no such transfer shall be allowed if the said registered person has
+any unpaid liability in his electronic liability register.‖;
+
+7. In the said rules, with effect from the 1st July, 2017, after rule 88A, the following rule shall be deemed to
+have been inserted, namely: -
+
+―88B. Manner of calculating interest on delayed payment of tax.-(1) In case, where
+the supplies made during a tax period are declared by the registered person in the return
+for the said period and the said return is furnished after the due date in accordance with
+provisions of section 39, except where such return is furnished after commencement of
+any proceedings under section 73 or section 74 in respect of the said period, the interest
+on tax payable in respect of such supplies shall be calculated on the portion of tax which
+is paid by debiting the electronic cash ledger, for the period of delay in filing the said
+
+return beyond the due date, at such rate as may be notified under sub-section (1) of
+section 50.
+
+(2) In all other cases, where interest is payable in accordance with sub section (1) of
+section 50, the interest shall be calculated on the amount of tax which remains unpaid, for
+the period starting from the date on which such tax was due to be paid till the date such
+tax is paid, at such rate as may be notified under sub-section (1) of section 50.
+
+(3) In case, where interest is payable on the amount of input tax credit wrongly availed
+and utilised in accordance with sub-section (3) of section 50, the interest shall be
+calculated on the amount of input tax credit wrongly availed and utilised, for the period
+starting from the date of utilisation of such wrongly availed input tax credit till the date of
+reversal of such credit or payment of tax in respect of such amount, at such rate as may
+be notified under said sub-section (3) of section 50.
+
+Explanation. —For the purposes of this sub-rule, —
+
+(1) input tax credit wrongly availed shall be construed to have been utilised, when the balance in the
+electronic credit ledger falls below the amount of input tax credit wrongly availed, and the extent of
+such utilisation of input tax credit shall be the amount by which the balance in the electronic credit
+ledger falls below the amount of input tax credit wrongly availed.
+(2) the date of utilisation of such input tax credit shall be taken to be, —
+(a) the date, on which the return is due to be furnished under section 39 or the actual date of
+filing of the said return, whichever is earlier, if the balance in the electronic credit ledger
+falls below the amount of input tax credit wrongly availed, on account of payment of tax
+through the said return; or
+(b) the date of debit in the electronic credit ledger when the balance in the
+electronic credit ledger falls below the amount of input tax credit wrongly
+availed, in all other cases.‖;
+
+8. In the said rules, in rule 89, –
+
+(a) in sub-rule (1), after the fourth proviso, the following Explanation shall be inserted,
+
+‗Explanation. — For the purposes of this sub-rule, ―specified officer‖ means a
+―specified officer‖ or an ―authorised officer‖ as defined under rule 2 of the Special
+Economic Zone Rules, 2006.&#x27;;
+(b) in sub-rule (2), –
+
+(i) in clause (b), after the words ―on account of export of goods‖, the words
+―, other than electricity‖ shall be inserted;
+
+(ii) after clause (b), the following clause shall be inserted, namely: -
+―(ba) a statement containing the number and date of the export invoices, details
+of energy exported, tariff per unit for export of electricity as per agreement,
+along with the copy of statement of scheduled energy for exported electricity
+by Generation Plants issued by the Regional Power Committee Secretariat as a
+
+part of the Regional Energy Account (REA) under clause (nnn) of subregulation 1 of Regulation 2 of the Central Electricity Regulatory Commission
+(Indian Electricity Grid Code) Regulations, 2010 and the copy of agreement
+detailing the tariff per unit, in case where refund is on account of export of
+electricity;‖;
+
+(c) in sub-rule (4), the following Explanation shall be inserted, namely: -
+―Explanation. – For the purposes of this sub-rule, the value of goods exported out of
+India shall be taken as –
+(i) the Free on Board (FOB) value declared in the Shipping Bill or Bill of Export
+form, as the case may be, as per the Shipping Bill and Bill of Export (Forms)
+Regulations, 2017; or
+(ii) the value declared in tax invoice or bill of supply,
+whichever is less.‖;
+(d) in sub-rule (5), for the words ―tax payable on such inverted rated supply of goods and
+services‖, the brackets, words and letters ―{tax payable on such inverted rated supply
+of goods and services x (Net ITC&#x27; ITC availed on inputs and input services)}.‖ shall
+be substituted;
+
+9. In the said rules, rule 95A shall be deemed to have been omitted with effect from the 1st July, 2019;
+
+10. In the said rules, with effect from the 1st day of July, 2017, in rule 96, –
+(a) in sub-rule (1), for clause (b), the following clause shall be deemed to have been
+substituted, namely: -
+
+―(b) the applicant has furnished a valid return in FORM GSTR-3B:
+Provided that if there is any mismatch between the data furnished by the exporter of
+goods in Shipping Bill and those furnished in statement of outward supplies in
+FORM GSTR-1, such application for refund of integrated tax paid on the goods
+exported out of India shall be deemed to have been filed on such date when such
+mismatch in respect of the said shipping bill is rectified by the exporter;‖;
+(b) in sub-rule (4),
+(i) in clause (b), for the figures ―1962‖ the figures and word ―1962; or‖ shall be
+deemed to have been substituted;
+(ii) after clause (b), the following clause shall be deemed to have been inserted,
+
+―(c) the Commissioner in the Board or an officer authorised by the Board, on the
+basis of data analysis and risk parameters, is of the opinion that verification of
+credentials of the exporter, including the availment of ITC by the exporter, is
+
+considered essential before grant of refund, in order to safeguard the interest of
+revenue.‖;
+
+(c) sub-rule (5) shall be deemed to have been omitted;
+
+(d) after sub-rule (5), the following sub-rules shall be deemed to have been inserted,
+
+―(5A)Where refund is withheld in accordance with the provisions of clause (a) or
+clause (c) of sub-rule (4), such claim shall be transmitted to the proper officer of
+Central tax, State tax or Union territory tax, as the case may be, electronically
+through the common portal in a system generated FORM GST RFD-01 and the
+intimation of such transmission shall also be sent to the exporter electronically
+through the common portal, and notwithstanding anything to the contrary contained
+in any other rule, the said system generated form shall be deemed to be the
+application for refund in such cases and shall be deemed to have been filed on the
+date of such transmission.
+
+(5B) Where refund is withheld in accordance with the provisions of clause (b) of
+sub-rule (4) and the proper officer of the Customs passes an order that the goods
+have been exported in violation of the provisions of the Customs Act, 1962 (52 of
+1962), then, such claim shall be transmitted to the proper officer of Central tax,
+State tax or Union territory tax, as the case may be, electronically through the
+common portal in a system generated FORM GST RFD-01 and the intimation of
+such transmission shall also be sent to the exporter electronically through the
+common portal, and notwithstanding anything to the contrary contained in any other
+rule, the said system generated form shall be deemed to be the application for refund
+in such cases and shall be deemed to have been filed on the date of such
+transmission.
+
+(5C) The application for refund in FORM GST RFD-01 transmitted electronically
+through the common portal in terms of sub-rules (5A) and (5B) shall be dealt in
+accordance with the provisions of rule 89.‖;
+
+(e) sub-rule (6) and sub-rule (7) shall be deemed to have been omitted;
+
+11. In the said rules, in FORM GSTR-3B, -
+(a) in paragraph 3.1, in the heading, after the words ―liable to reverse charge‖, the brackets, words
+and figures ―(other than those covered in 3.1.1)‖ shall be inserted;
+
+(b) after paragraph 3.1, the following paragraph shall be inserted, namely: -
+
+&quot;3.1.1 Details of supplies notified under sub-section (5) of section 9 of the Central Goods and
+Services Tax Act, 2017 and corresponding provisions in Integrated Goods and Services
+Tax/Union Territory Goods and Services Tax/State Goods and Services Tax Acts.
+Nature of Supplies Total Taxable
+value
+Integrated
+Tax
+Central
+Tax
+State/UT
+Tax Cess
+1 2 3 4 5 6
+(i) Taxable supplies on which electronic
+commerce operator pays tax under sub-section
+(5) of section 9
+[to be furnished by the electronic commerce
+operator]
+
+(ii) Taxable supplies made by the registered
+person through electronic commerce operator, on
+which electronic commerce operator is required
+to pay tax under sub-section (5) of section 9
+
+[to be furnished by the registered person making
+supplies through electronic commerce
+operator].‖;
+
+(c) in paragraph 3.2, in the heading, after the words, figures, brackets and letter ―supplies shown in
+3.1(a)‖, the word, figures, brackets and letter ―and 3.1.1(i)‖ shall be inserted;
+(d) in the table, under paragraph 4, in column (1), -
+(i) in item (B), for the entries against sub-item (1), the following entries shall be substituted, namely:
+―As per rules 38, 42 and 43 of CGST Rules and sub-section (5) of section 17‖;
+(ii) in item (D), -
+(A) for the heading, the following heading shall be substituted, namely: -
+―Other Details‖;
+(B) for the entries against sub-item (1), the following entries shall be substituted, namely:
+―ITC reclaimed which was reversed under Table 4(B)(2) in earlier tax period‖;
+(C) for the entries against sub-item (2), the following entries shall be substituted, namely:
+―Ineligible ITC under section 16(4) and ITC restricted due to PoS provisions‖;
+
+(e) Under the heading the Instructions, after paragraph 3, following paragraphs shall be inserted,
+
+―(4) An Electronic Commerce Operator (ECO) shall not include in 3.1(a) above, the supplies on
+which the ECO is required to pay tax under sub-section (5) of section 9 of the Central Goods and
+Services Tax Act, 2017 and shall report such supplies in 3.1.1(i) above.
+
+(5) A registered person making supplies through an Electronic Commerce Operator (ECO) shall not
+include in 3.1(a) above, the supplies on which the ECO is required to pay tax under sub-section (5)
+of section 9 of the Central Goods and Services Tax Act, 2017 and shall report such supplies in
+3.1.1(ii) above.‖;
+
+12. In the said rules, in FORM GSTR-9, under the heading Instructions, -
+(a) in paragraph 4, -
+
+(A) after the word, letters and figures ―or FY 2020-21‖, the word, letters and figures ―or FY
+2021-22‖ shall be inserted;
+(B) in the Table, in second column, -
+
+(I) against serial numbers 5D, 5E and 5F, the following entries shall be inserted
+at the end, namely: –
+
+‗For FY 2021-22, the registered person shall report Non-GST supply (5F)
+separately and shall have an option to either separately report his supplies as
+exempted and nil rated supply or report consolidated information for these
+two heads in the ―exempted‖ row only.&#x27;;
+
+(II) against serial numbers 5H, 5I, 5J and 5K, for the figures and word ―2019-20
+and 2020-21‖, the figures and word ―2019-20, 2020-21 and 2021-22‖ shall
+respectively be substituted;
+
+(b) in paragraph 5, in the Table, in second column, -
+
+(A) against serial numbers 6B, 6C, 6D and 6E, for the letters and figures ―FY 2019-20 and
+2020-21‖, the letters, figures and word ―FY 2019-20, 2020-21 and 2021-22‖ shall
+respectively be substituted;
+
+(B) against serial numbers 7A, 7B, 7C, 7D, 7E, 7F, 7G and 7H, for the figures and word
+―2019-20 and 2020-21‖, the figures and word ―2019-20, 2020-21 and 2021-22‖ shall
+be substituted;
+
+(c) in paragraph 7, -
+
+(A) after the words and figures ―April 2021 to September 2021.‖, the following shall be
+
+―For FY 2021-22, Part V consists of particulars of transactions for the previous
+financial year but paid in the FORM GSTR-3B between April, 2022 to September,
+2022.‖;
+
+(B) in the Table, in second column, -
+
+(I) against serial numbers 10 &amp; 11, the following entries shall be inserted at the end,
+
+―For FY 2021-22, details of additions or amendments to any of the supplies
+already declared in the returns of the previous financial year but such
+amendments were furnished in Table 9A, Table 9B and Table 9C of FORM
+GSTR-1 of April, 2022 to September, 2022 shall be declared here.‖;
+
+(II) against serial number 12, -
+
+(1) after the words, letters, figures and brackets ―September, 2021 shall be
+declared here. Table 4(B) of FORM GSTR-3B may be used for filling up
+these details.‖, the following entries shall be inserted, namely: -
+
+―For FY 2021-22, aggregate value of reversal of ITC which was availed
+in the previous financial year but reversed in returns filed for the months
+of April 2022 to September 2022 shall be declared here. Table 4(B) of
+FORM GSTR-3B may be used for filling up these details.‖;
+(2) for the figures and word ―2019-20 and 2020-21‖, the figures and word
+―2019-20, 2020-21 and 2021-22‖ shall be substituted;
+
+(III) against serial number 13, -
+
+(1) after the words, letters and figures ―reclaimed in FY 2021-22, the details
+of such ITC reclaimed shall be furnished in the annual return for FY
+2021-22,‖, the following entries shall be inserted, namely: -
+
+―For FY 2021-22, details of ITC for goods or services received in the
+previous financial year but ITC for the same was availed in returns filed
+for the months of April 2022 to September 2022 shall be declared here.
+Table 4(A) of FORM GSTR-3B may be used for filling up these details.
+However, any ITC which was reversed in the FY 2021-22 as per second
+proviso to sub-section (2) of section 16 but was reclaimed in FY 2022-23,
+the details of such ITC reclaimed shall be furnished in the annual return
+for FY 2022-23.‖;
+(2) for the figures and word ―2019-20 and 2020-21‖, the figures and word
+―2019-20, 2020-21 and 2021-22‖ shall be substituted;
+
+(d) in paragraph 8, in the Table, in second column, -
+
+(A) against serial numbers, -
+(I) 15A, 15B, 15C and 15D,
+(II)15E, 15F and 15G,
+for the figures and word ―2019-20 and 2020-21‖ wherever they occur, the letters, figures
+and word ―2019-20, 2020-21 and 2021-22‖ shall respectively, be substituted.‖;
+
+(B) against serial numbers 16A, 16B and 16C for the figures and word ―2019-20 and 2020-21‖
+wherever they occur, the figures and word ―2019-20, 2020-21 and 2021-22‖ shall
+respectively be substituted.‖;
+
+(C) against serial numbers 17 and 18, -
+(I) after the words, letters and figures ―for taxpayers having annual turnover above ₹
+5.00 Cr.‖, the words, letters and figures ―From FY 2021-22 onwards, it shall be
+mandatory to report HSN code at six digits level for taxpayers having annual
+turnover in the preceding year above ₹ 5.00 Cr and at four digits level for all B2B
+supplies for taxpayers having annual turnover in the preceding year upto ₹ 5.00 Cr.‖
+shall be inserted;
+
+(II) the following paragraph shall be inserted at the end, namely: -
+―For FY 2021-22, the registered person shall have an option to not fill Table 18.‖;
+
+13. In the said rules, in FORM GSTR-9C, under the heading Instructions, -
+(a) in paragraph 4, in the Table, in second column, for the figures and word ―2019-20 and
+2020-21‖, wherever they occur, the figures and word ―2019-20, 2020-21 and 2021-22‖
+shall be substituted;
+(b) in paragraph 6, in the Table, in second column, against serial number 14, for the
+figures and word ―2019-20 and 2020-21‖, the figures and word ―2019-20, 2020-21 and
+2021-22‖ shall be substituted;
+
+14. In the said rules, after FORM GST PMT-03, the following form shall be inserted, namely: -
+―FORM GST PMT –03A
+[See rule 86(4B)]
+Order for re-credit of the amount to electronic credit ledger
+Reference No: Date:
+1. GSTIN –
+2. Name (Legal) –
+3. Trade name, if any
+4. Address –
+5. Ledger from which debit entry was made- Cash / credit ledger
+6. Debit entry no. and date –
+7. Payment Reference Number (DRC 03): ___________ dated ________
+8. Details of Payment: -
+Cause of Payment (Deposit of erroneous refund of unutilised ITC or Deposit
+of erroneous refund of IGST)
+
+Details of Refund Sanction order 1. Shipping
+
+Bill/ Bill of Export No. and Date ____________
+2. Amount of
+IGST paid on export of goods __________
+3. Details of
+Exemption/Concessional Rate Notification used
+for procuring inputs __________
+4. Amount of
+refund sanctioned ___________
+5. Date of
+credit of refund in Bank Account ________
+
+(or)
+1. Category of
+refund and relevant period of refund__________
+2. GST RFD01/01A ARN and Date _________
+3. GST RFD-06
+Order No. and Date ________
+4. Amount of
+refund claimed __________
+5. Amount of
+refund sanctioned __________
+
+10. No. and date of order giving rise to recredit, if any -
+11. Amount of credit -
+
+Signature
+Name
+Designation of the officer
+
+Note: ‗Central Tax&#x27; stands for Central Goods and Services Tax; ‗State Tax&#x27; stands for State Goods
+and Services Tax; ‗UT Tax&#x27; stands for Union territory Goods and Services Tax; ‗Integrated Tax&#x27;
+stands for Integrated Goods and Services Tax and ‗Cess&#x27; stands for Goods and Services Tax
+(Compensation to States)‖;
+S.No. Act (Central
+Tax/ State tax/
+UT Tax/
+Integrated Tax/
+CESS)
+Amount of credit (Rs.)
+Tax Interest Penalty Fee Other Total
+1 2 3 4 5 6 7 8
+
+15. In the said rules, in FORM GST PMT-06, -
+
+(a) Under the heading Mode of Payment (relevant part will become active when the
+particular mode is selected) for the portion starting with
+
+and ending with &quot;Note: Charges to be separately paid by the person making payment.&quot;, the following shall
+be substituted, namely: -
+Note: Bank Charges, if any, shall be paid separately to the bank by the person making payment.
+
+Remitting bank
+Beneficiary name GST
+Beneficiary Account Number (CPIN) &lt;CPIN&gt;
+Name of beneficiary bank &lt;Selected Authorized Bank&gt;
+Beneficiary Bank&#x27;s Indian Financial System Code (IFSC) &lt;IFSC of selected Authorized Bank &gt;
+Amount
+Note: Bank Charges, if any, shall be paid separately to the bank by the person making payment.
+
+(b) in the Table under the heading Paid Challan Information, for the words, letters and brackets
+&quot;Bank Reference No. (BRN)/UTR‖, words, letters and brackets ―Bank Reference No.
+(BRN)/UTR/RRN‖ shall be substituted;
+
+-Payment
+(This will include all modes
+of e-payment such as
+CC/DC and net banking.
+Taxpayer will choose one
+of this)‖
+-Payment
+(This will include all modes of epayment such as CC/DC, net
+banking and UPI. Taxpayer will
+choose one of this)
+
+Bank (Where cash or
+instrument is proposed to
+be deposited)
+
+Details of Instrument
+
+Remitting bank
+Beneficiary name GST
+Beneficiary Account Number (CPIN) &lt;CPIN&gt;
+Name of beneficiary bank Reserve Bank of India
+Beneficiary Bank&#x27;s Indian Financial System Code (IFSC) IFSC of RBI
+Amount
+
+16. In the said rules, in FORM GST PMT-07, in the Table,
+
+(a) against serial number 6, in the third column, for the following, shall
+be inserted, namely: -
+
+(b) after serial number 10 the following serial number and entries shall be inserted, namely: -
+
+―10A. Retrieval Reference
+Number (RRN) –
+IMPS.‖;
+
+17. In the said rules, in FORM GST PMT-09, -
+
+(a) for the brackets, words and figures ―[See rule 87(13)]&quot;, the brackets, words and
+figures ―[See rule 87(13) and 87(14)]&quot; shall be substituted;
+
+(b) in the Table, after serial No. 4, following serial number and entries shall be
+―4A. GSTIN of transferee on the same PAN‖;
+
+(c) Under the heading Instructions, after paragraph 5, following paragraphs shall be
+
+―(6) Amount available in cash ledger under CGST / IGST head can be transferred to
+any other taxpayer registered on the same PAN under CGST/IGST head, if required.
+(7) Amount shall not be allowed to be transferred if unpaid liability exists in the
+Electronic Liability Register of the transferor.‖;
+
+18. In the said rules, in FORM-GST-RFD-01, -
+(a) in Statement-3, in the Table, under the heading Shipping bill/Bill of export, after column
+9, the following column shall be inserted, namely: -
+―FOB
+value
+9A‖;
+
+―NEFT/RTGS
+
+―NEFT/RTGS
+
+IMPS
+
+(b) after Statement-3A, the following statement shall be inserted, namely: -
+
+&quot;Statement-3B [rule 89 (2) (ba)]
+Refund Type: Export of electricity without payment of tax (accumulated ITC)
+Sl.
+No.
+Invoice/Document Details REA Details Tariff per
+Unit in
+Rs. (As
+per
+agreemen
+t)
+Units
+exported
+(Lower
+of cl. No
+5 and 10)
+Value of
+electricity
+exported in
+Rs.
+(11 x 12)
+Type
+of
+Docu
+ment
+N
+o.
+Dat
+e
+Ene
+rgy
+exp
+orte
+d
+(Un
+its)
+Gene
+ratin
+g
+Stati
+on
+Peri
+od
+Ref
+.
+No.
+Dat
+e
+Schedu
+led
+Energy
+Export
+ed
+(Units)
+1 2 3 4 5 6 7 8 9 10 11 12 13
+‖;
+
+19. In the said rules, FORM GST RFD-10 B shall be deemed to have been omitted with effect from the
+1stday of July, 2019.
+[F. No. CBIC-20001/2/2022-GST]
+
+(Rajeev Ranjan)
+Under Secretary
+
+Note: The principal rules were published in the Gazette of India, Extraordinary, Part II, Section 3, Subsection (i), vide notification No. 3/2017-Central Tax, dated the 19thJune, 2017, published, vide number
+G.S.R. 610(E), dated the 19th June, 2017 and last amended, vide notification No.40/2021 -Central Tax,
+dated the 29th December, 2021, vide number G.S.R. 902(E), dated the 29th December, 2021.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>21/21</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1009417" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1009417</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 10:30:47.290915+00:00</dd><dt>First collected</dt><dd>2026-12-15 10:30:45.369321+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>13</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li><li>removed 3 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-401.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td>01 Jul 2017</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

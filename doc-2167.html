@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GSTN advisory 682 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>GSTN advisory 682</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Advisory on Simplified Registration Scheme under Rule 14B of the CGST Rules, 2017</p>
+      <p class="small muted">01 Nov 2026
+      
+      &middot; version 1 collected 17 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-17</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>gstn-advisories-advisory-gstn-advisory-682</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://www.gst.gov.in/newsandupdates/read/682" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.95 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This advisory (GSTN advisory 682) concerns section(s) 52, 29 of the GST Acts. Under this scheme, eligible taxpayers can obtain GST registration in a State/Union Territory where they do not have a physical place of business by utilising approved warehouse addresses of e-Commerce Operators as their Principal Place of Business (PPoB) and Additional Place(s) of Business (APoB), subject to the prescribed conditions. Accept the mandatory declaration confirming compliance with the conditions and restrictions prescribed under Rule 14B.</p>
+        <h3>Key points</h3><ul><li>Under this scheme, eligible taxpayers can obtain GST registration in a State/Union Territory where they do not have a physical place of business by utilising approved warehouse addresses of e-Commerce Operators as their Principal Place of Business (PPoB) and Additional Place(s) of Business (APoB), subject to the prescribed conditions.</li><li>Accept the mandatory declaration confirming compliance with the conditions and restrictions prescribed under Rule 14B.</li><li>Upon successful PAN validation and other prescribed system validations, the application will be forwarded to the concerned e-Commerce Operator(s) for their consent for the selected warehouse address(es).</li><li>The e-Commerce Operator is advised not to file any application for amendment after providing consent for the PPoB and/or APoB and until the registration is approved.</li><li>After the registration is granted to the supplier, the e-Commerce Operator may file an application for amendment.</li></ul><h3>Conditions</h3><ul><li>Under this scheme, eligible taxpayers can obtain GST registration in a State/Union Territory where they do not have a physical place of business by utilising approved warehouse addresses of e-Commerce Operators as their Principal Place of Business (PPoB) and Additional Place(s) of Business (APoB), subject to the prescribed conditions.</li><li>(A) Eligibility conditions:</li><li>Taxpayers intending to opt for registration under Rule 14B should ensure that they fulfil the following conditions:</li><li>An application shall be permitted only where no proceedings under Section 29 have been initiated or no application for cancellation of registration has been filed for the registration in the Home State or Union territory.</li><li>Accept the mandatory declaration confirming compliance with the conditions and restrictions prescribed under Rule 14B.</li><li>If the requisite consent for the PPoB is not received, the ARN will not be generated.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>GSTN advisory: Registration</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>advisory <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>GSTN advisory 682</dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd>01 Nov 2026</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">52</span> <span class="chip">29</span></dd><dt>Rules</dt><dd><span class="chip">14B</span> <span class="chip">14A</span> <span class="chip">9A</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span> <span class="chip cat">business_and_profession</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.gst.gov.in/newsandupdates/read/682" target="_blank">Open the original document</a> <span class="muted">&middot; 8,534 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>Advisory on Simplified Registration Scheme under Rule 14B of the CGST Rules, 2017
+GSTN News and Updates · 01 Nov 2026 · Registration
+
+Pursuant to Notification No. 05/2026-Central Tax dated 26.10.2026, GSTN has introduced a facility on the GST Portal to enable eligible suppliers selling goods through e-Commerce Operators (ECOs) that collect tax at source under Section 52 of the CGST Act, 2017, to obtain registration under the Simplified Registration Scheme in terms of Rule 14B of the CGST Rules, 2017.
+
+Under this scheme, eligible taxpayers can obtain GST registration in a State/Union Territory where they do not have a physical place of business by utilising approved warehouse addresses of e-Commerce Operators as their Principal Place of Business (PPoB) and Additional Place(s) of Business (APoB), subject to the prescribed conditions.
+
+(A) Eligibility conditions:
+
+Taxpayers intending to opt for registration under Rule 14B should ensure that they fulfil the following conditions:
+
+The application shall be submitted in a State or Union territory where the taxpayer has neither a physical presence nor an active regular registration.
+
+An application shall be applicable only in respect of jurisdictions other than those falling under the Other Territory category.
+
+A single registration under the regular taxpayer category (through FORM GST REG-01 excluding composition taxpayer, ISD, SEZ Developer, SEZ Unit and casual taxpayer) shall be permitted in a State or Union territory against a single PAN under Rule 14B.
+
+The taxpayer must have at least one regular and active GST registration under the same PAN in another State/UT (hereinafter referred to as the Home State GSTIN).
+
+The Home State GSTIN must not be registered under Rule 14A or Rule 9A or belong to State Code 97. However, a taxpayer who has obtained registration under Rule 14A may withdraw from the said scheme and subsequently apply for registration under Rule 14B.
+
+An application shall be permitted only where no proceedings under Section 29 have been initiated or no application for cancellation of registration has been filed in respect of the registration in the Home State or Union territory.
+
+The total output tax liability on supplies made to registered persons should not exceed ₹2.5 lakh per month, comprising CGST, SGST/UTGST and IGST, in terms of Rule 14B.
+
+The registration obtained under Rule 14B shall be used exclusively for making supplies through e-Commerce Operators and shall not be used for making non-e-Commerce supplies.
+
+(B) How to apply for registration under Rule 14B:
+
+Eligible taxpayers may apply for registration under Rule 14B through the GST Portal by following the steps below:
+
+Navigate to Services → Registration → New Registration.
+
+Select the taxpayer category and proceed to Part B of FORM GST REG-01.
+
+Under the &#x27;Business Details&#x27; tab, select &#x27;Yes&#x27; against &#x27;Option for Registration under Rule 14B&#x27;.
+
+Accept the mandatory declaration confirming compliance with the conditions and restrictions prescribed under Rule 14B.
+
+Enter the Home State GSTIN in the field &#x27;Enter GSTIN where you have physical presence in other state&#x27;. The GSTIN must be regular, active and registered under the same PAN as that of the applicant.
+
+Under the &#x27;Reason to Obtain Registration&#x27; field, the option &#x27;Selling through e-Commerce portal&#x27; will be selected automatically.
+
+Under the PPoB and APoB tab, the taxpayer is required to enter the &#x27;E-Commerce Operator GSTIN&#x27;. The Address Access Request will be triggered to the ECO. Upon approval of the request by the ECO, access will be granted to the applicant to view and select the places of business linked to that ECO. The GSTIN entered for the e-Commerce Operator must be regular and active and must belong to the same State in which the applicant is seeking registration. Moreover, the said GSTIN must have at least one active TCS registration under the same PAN and in the same State/UT in which registration is being sought.
+
+The status of the address access request will be displayed as follows:
+(a)Pending for Approval: &quot;Address Access Approval Pending from Primary Authorised Signatory of [GSTIN].&quot;
+(b)Upon Approval: &quot;Address Access Request Approved.&quot;
+(c)Upon Rejection: &quot;Address Access Request Rejected.&quot;
+
+Once access is approved, select the relevant approved warehouse address(es) to be declared as the PPoB and/or APoB.
+
+Under &#x27;Nature of Possession of Premises&#x27;, the option &#x27;E-Commerce Operator&#x27;s Warehouse under Rule 14B&#x27; will be selected automatically.
+
+Complete the remaining details and submit the application
+
+(C) Consent from e-Commerce Operators:
+
+Upon successful PAN validation and other prescribed system validations, the application will be forwarded to the concerned e-Commerce Operator(s) for their consent in respect of the selected warehouse address(es).
+
+The concerned e-Commerce Operator(s) are required to provide consent within 7 working days of receiving the request.
+
+The application will proceed to the next stage only after the requisite consent has been provided by the concerned e-Commerce Operator(s).
+
+While providing consent, the e-Commerce Operator is also required to furnish the details of its Authorised Representative appointed in the concerned State/UT.
+
+If the requisite consent for the PPoB is not received, the ARN will not be generated. Upon receipt of the requisite consent, the application will proceed to the next stage for Biometric-based Aadhaar Authentication and Document Verification, wherever applicable.
+
+The e-Commerce Operator is advised not to file any application for amendment after providing consent for the PPoB and/or APoB and until the registration is approved. After the registration is granted to the supplier, the e-Commerce Operator may file an application for amendment. However, before filing such an application, the e-Commerce Operator shall withdraw the consent linked to all the concerned addresses.
+
+(D) Biometric-based Aadhaar Authentication and Document Verification:
+
+Upon receipt of consent from the concerned e-Commerce Operator(s), the system will check whether the prescribed Biometric-based Aadhaar Authentication and Document Verification requirements have already been completed for the Home State GSTIN. If the requisite verification has been completed earlier, the ARN will be generated.
+
+If the prescribed verification has not been completed earlier, the Promoter/Partner (PP) and Primary Authorised Signatory (PAS) of the Home State GSTIN will be required to complete the prescribed Biometric-based Aadhaar Authentication and Document Verification process at the designated GST Seva Kendra (GSK)/facilitation centre, wherever applicable.
+
+The PAS of the Home State GSTIN is required to select the person(s) who will undergo Aadhaar Authentication for the Rule 14B application. This selection can be made by logging into the Home State GSTIN through:
+
+Services → Registration → Selection of Persons for Aadhaar Authentication under Rule 14B.
+
+The subsequent Biometric-based Aadhaar Authentication and Document Verification process will follow the existing workflow. Taxpayers can book appointments through the GSK Appointment Booking System.
+
+The ARN will be generated upon successful completion of the requisite verifications within 15 days from the date of submission of Part B of FORM GST REG-01. If the prescribed verifications are not completed within the stipulated period, the ARN will not be generated.
+
+(E) Physical Verification and Processing of the Application:
+
+Upon generation of the ARN, the application will be assigned for a Field Visit if a Field Visit has not already been successfully conducted for the Home State GSTIN.
+
+Upon successful completion of the Field Visit or expiry of 30 days from the date of ARN generation, whichever is earlier, the application will be deemed approved.
+
+Upon approval, the Registration Certificate will be generated electronically.
+
+In case of rejection, an intimation in FORM GST REG-05A will be issued electronically.
+
+Where applications under Rule 14B are under process in multiple States or Union territories and a Field Visit associated with the GSTIN of the selected Home State, in connection with any such application, results in negative remarks, all such applications pending under Rule 14B shall be auto-rejected in FORM GST REG-05A.
+
+The registration granted under Rule 14B is subject to electronic cancellation in terms of clause (a) of sub-rule (24) of Rule 14B.
+
+Thanking you,
+
+Team GSTNSource: https://www.gst.gov.in/newsandupdates/read/682</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>2/2</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.6</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="bad">fail</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.gst.gov.in/newsandupdates/read/682" rel="noreferrer noopener" target="_blank">https://www.gst.gov.in/newsandupdates/read/682</a></dd><dt>Source</dt><dd>gstn_advisories</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-17 10:37:43.019942+00:00</dd><dt>First collected</dt><dd>2026-12-17 10:37:43.022100+00:00</dd><dt>Format</dt><dd>text/html</dd><dt>Pages</dt><dd>1</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><p class="muted">None</p></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-2167.html">v1</a> (current)</td>
+        <td>17 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

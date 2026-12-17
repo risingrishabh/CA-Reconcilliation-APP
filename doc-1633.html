@@ -1,0 +1,663 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Foreign Company for AY 2026-27 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html" class=on>Laws</a><a href="updates-domain-income_tax.html">Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="laws.html">All</a><a href="laws-domain-gst.html">GST</a><a href="laws-domain-income_tax.html" class=on>Income Tax</a><a href="laws-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="laws-domain-income_tax-taxpayer-company.html">&larr; Income Tax law</a></p>
+          <div class="card"><h1>Foreign Company for AY 2026-27</h1>
+          <p><span class="dom d-income_tax">Income Tax</span> <span class="chip">Company</span>
+          <span class="chip">AY 2026-27</span></p>
+          <p class="small muted">Source: Income Tax Department e-filing portal &middot; version 1 collected
+          15 Dec 2026 &middot; <a href="https://www.incometax.gov.in/iec/foportal/help/company/return-applicable-0" target="_blank" rel="noreferrer noopener">official page</a></p>
+          <div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>income-tax-department-guide-foreign-company-for-ay-2026-27</code></span></div></div><div class="card"><h2>Return forms for this taxpayer</h2><ul><li><a href="doc-1651.html">ITR-6 for AY 2026-27</a></li><li><a href="doc-1652.html">ITR-6: validation rules for AY 2026-27</a></li><li><a href="doc-1653.html">ITR-7 for AY 2026-27</a></li><li><a href="doc-1654.html">ITR-7: validation rules for AY 2026-27</a></li></ul></div><div class="card portal"><h1>Foreign Company for AY 2026-27</h1>
+<div>
+<div><p> </p>
+<h2><span><b>Returns and Forms Applicable for Foreign Company for AY 2026-27</b></span></h2></div>
+<div><p> </p>
+<p><b><span><span><span>Disclaimer:</span></span></span></b><span><span><span> The content on this page is only to give an overview / general guidance and is not exhaustive. </span></span></span></p>
+<p><span><span><span><span>For complete details and guidelines, please refer to the Income Tax Act, 1961 Forms, Rules and Notifications.</span></span></span></span></p>
+<p> </p>
+<p><span><span><span><b><span><span><span>Foreign Company:</span></span></span></b></span></span></span></p>
+<p><span><span><span><span>As per Section 2(23A) of Income Tax Act, 1961, Foreign Company means a company which is not a Domestic Company.</span></span></span></span></p>
+<p> </p></div>
+<div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="3">
+<p><span><span><span><b><span>1. ITR-6</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="3">
+<p><span><span><span><span>Applicable for Companies other than those claiming exemption u/s 11 of Income Tax Act, 1961. </span></span></span></span><span><span><span><span>Company includes:</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Indian Company</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Body corporate incorporated by or under the laws of country outside India.</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Any institution, association, or body, whether incorporated or not and whether Indian or Non-Indian which is declared by general or special order of the Board, to be a Company, etc.</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="4">
+<p><span><span><span><b><span>2. ITR-7</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="4">
+<p><span><span><span><span><span>Applicable for Persons including Companies who are required to furnish returns u/s 139 (4A) or Section 139 (4B) or Section 139 (4C) or Section 139 (4D) of Income Tax Act, 1961</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>139(4A) – <br/>
+			Income derived from Property held under Trust wholly / in part for charitable or religious purposes</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>139(4B) –<br/>
+			Chief Executive Officer of every Political Party</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>139(4C) – <br/>
+			Various entities like Research Association, News Agency, etc. mentioned in Section 10 of Income Tax Act, 1961</span></span></span></span></p>
+<p> </p>
+</td>
+<td>
+<p><span><span><span><span>139(4D) – University, College or other Institution referred in Section 35 of Income Tax Act, 1961</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<h3><span><span><span><b><span><span><span>Forms Applicable as per Income Tax Act, 1961</span></span></span></b></span></span></span></h3>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>1.</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Form 26 AS</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>AIS (Annual Information Statement)</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Provided by:</span></b></span></span></span></p>
+<p><span><span><span><span>Income Tax Department (It is available on the e-Filing Portal:</span></span></span></span></p>
+<p><span><span><span><span>Login &gt; e-File &gt; Income Tax Return &gt; View Form 26AS)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Provided by:</span></b></span></span></span></p>
+<p><span><span><span><span>Income Tax Department (It can be accessed after logging on to the Income Tax e-Filing portal)</span></span></span></span></p>
+<p><span><span><span><span> Go to e-filing portal &gt; login &gt; AIS</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Details provided in the form: </span></b></span></span></span></p>
+<p><span><span><span><span>Tax Deducted / Collected at Source.</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form:</span></b></span></span></span></p>
+<ul>
+<li><span><span><span><span><span>Tax Deducted / Collected at Source</span></span></span></span></span></li>
+<li><span><span><span><span><span>SFT Information</span></span></span></span></span></li>
+<li><span><span><span><span><span>Payment of taxes</span></span></span></span></span></li>
+<li><span><span><span><span><span>Demand / Refund</span></span></span></span></span></li>
+</ul>
+<p><span><span><span><span>Other information (like Pending/Completed proceedings, GST Information, Information received from foreign government etc.)</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Note</span></b><span>: Information regarding (Advance Tax/SAT, Details of refund, SFT Transaction, TDS u/s 194 IA,194 IB,194M of Income Tax Act, 1961: TDS defaults) which were available in 26AS are now available in AIS</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>2. Form 16A – Certificate u/s 203 of the Income Tax Act,1961 for TDS on Income other than Salary</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Provided by</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deductor to Deductee</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Form 16A is a certificate of Tax Deducted at Source (TDS) issued quarterly that captures the amount of TDS, Nature of Payments and the TDS payments deposited with the Income Tax Department</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>3. Form 3CA-3CD</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Submitted by</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Taxpayer requires mandatory audit under any other law and who is required to get his accounts audited by an Accountant u/s 44AB. To be furnished one month before the due date for furnishing the return of income under sub-section (1) of section 139 of Income Tax Act, 1961.</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Report of Audit of Accounts and Statement of Particulars required to be furnished u/s 44AB of the Income Tax Act, 1961</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>4. Form 3CE</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Submitted by</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Nonresident taxpayer or Foreign Company doing business in India who is required to obtain a report from an accountant u/s 44DA (Income Tax Act, 1961) for receipt of specified incomes from specified persons. </span></span></span></span></p>
+<p><span><span><span><span>To be furnished one month before due date of furnishing the return of income under sub-section (1) of section 139(1) of Income Tax Act, 1961.</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Report from an Accountant relating to receipt of income by way of royalty or fees for technical services from Government of India or an Indian concern</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>5. Form 29B</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Submitted by</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Details provided in the form</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Taxpayer who is required to obtain a report from an accountant u/s 115JB of the Income Tax Act,1961. To be furnished one month before the due date for furnishing the return of income under sub-section (1) of section 139 of Income Tax Act, 1961.   </span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Report, in case of a foreign company to which section 115JB of Income Tax Act, 1961. apply, certifying that the book profit has been computed in accordance with the provisions of Section 115JB of Income Tax Act, 1961.</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+</div>
+<div>
+<div> <div>
+<div><h3><span><span><span><b><span><span><span>Tax Slabs for Foreign Company for AY 2026-27</span></span></span></b></span></span></span></h3>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><b><span>Condition</span></b></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>Income Tax Rate</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Royalty from Government or an Indian concern in pursuance of an agreement made with the Indian concern after 31st March 1961, but before 1st April 1976, or fees for rendering technical services in pursuance of an agreement made after 29th February 1964 but before 1st April 1976 and where such agreement has, in either case, been approved by the Central Government</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>50%</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p> </p>
+<p><span><span><span><span><span>Any other income</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>35%</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><span><span><span><b><span><span><span>Surcharge, Marginal Relief and Health &amp; Education cess</span></span></span></b></span></span></span></p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><b><span>What is Surcharge?</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Surcharge is an additional charge levied for people earning income above the specified limits, it is charged on the amount of income tax calculated as per applicable rates:</span></span></span></span></p>
+<ul>
+<li><span><span><span><span><span>2% - Taxable income above ₹ 1 crore - Up to ₹ 10 crore</span></span></span></span></span></li>
+<li><span><span><span><span><span>5% - Taxable above ₹10 crore</span></span></span></span></span></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>What is Marginal Relief?</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Marginal Relief is a relief from surcharge, provided in cases where the surcharge payable exceeds the additional income that makes the person liable for surcharge. The amount payable as surcharge shall not exceed the amount of income earned exceeding ₹ 1 crore and ₹ 10 crore respectively.</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>What is Health and Education cess?</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Health and Education cess @ 4% shall also be paid on the amount of income tax plus surcharge (if any).</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Note:</span></b><span>  A Foreign Company not falling under Explanation 4 of section 115JB of Income Tax Act, 1961 shall be liable to pay Minimum Alternate Tax (MAT) at 15% of book profit (plus surcharge and Health and Education cess as applicable) where the normal tax liability of the Company is less than 15% of book profit.</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<div><p> </p>
+<h4><span><span><span><b><span><span><span>Investments / Payments / Incomes on which Tax Benefit is available</span></span></span></b></span></span></span></h4>
+<p><span><span><span><b><span>Tax deductions specified under Chapter VI-A of the Income Tax Act, 1961</span></b></span></span></span></p></div>
+<div>
+<div> <div>
+<div><table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80G</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><span><span><span><span>Deduction towards donations made to prescribed funds, charitable institutions, etc.</span></span></span></span></p>
+<p><span><span><span><span>Donations are eligible for deduction under the following categories:</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td rowspan="2">
+<p><span><span><span><span>Subject to qualifying limit</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>100% </span></b><span>of donation made</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>50% of</span></b><span> donation made</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td rowspan="2">
+<p><span><span><span><span>Without any limit</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>100% </span></b><span>of donation made</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>50% </span></b><span>of donation made</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Note: </span></b><span>No deduction shall be allowed under this section in respect of donations made in cash exceeding ₹ 2000/-</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><b><span>                                                              Section 80GGA</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction towards donations made for Scientific Research or Rural Development.</span></span></span></span></p>
+<p><span><span><span><span>Donations are eligible for deduction under the following categories:</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Research Association or University, College or other Institution for:</span></span></span></span></p>
+<ul>
+<li><span><span><span><span>Scientific Research</span></span></span></span></li>
+<li><span><span><span><span>Social Science or Statistical Research</span></span></span></span></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Association or institution for:</span></span></span></span></p>
+<ul>
+<li><span><span><span><span>Rural Development</span></span></span></span></li>
+<li><span><span><span><span>Conservation of Natural Resources or for afforestation</span></span></span></span></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>PSU or Local Authority or an Association or Institution approved by the National Committee for carrying out any eligible project</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Funds notified by Central Government for</span></span></span></span></p>
+<ul>
+<li><span><span><span><span>Afforestation</span></span></span></span></li>
+<li><span><span><span><span>Rural Development</span></span></span></span></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>National Urban Poverty Eradication Fund as set up and notified by Central Government</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>Note: No</span></b><span> deduction shall be allowed under this section in respect of donations made in cash exceeding ₹ 2000/-, or if Gross Total Income includes income from Profit / Gains from Business / Profession.</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80GGC</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Sum contributed to Political Party or Electoral Trust is allowed as deduction (subject to certain conditions)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction of total amount paid through any mode other than cash </span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80IAB</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td rowspan="2">
+<p><span><span><span><span>Deduction in respect of Profits and Gains by an Undertaking or an Enterprise engaged in development of Special Economic Zone</span></span></span></span></p>
+<p><span><span><span><span>(subject to certain conditions)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span>Deduction of total amount paid through any mode other than cash </span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>No deduction to an Assessee, where the development of Special Economic Zone begins on or after 1st April 2017</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80IE</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction to certain undertakings set up in North- Eastern states (subject to certain conditions)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>100% </span></b><span>of profits for 10 AY subject to various conditions specified </span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80JJAA</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction in respect of Employment of New Workers / Employees, applicable to Assessee to whom Section 44AB of Income Tax Act, 1961 applies (subject to certain conditions)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>30% </span></b><span>of additional employee cost for three AYs, subject to certain conditions</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div> <div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td colspan="2">
+<p><span><span><span><b><span>Section 80LA</span></b></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Deduction for Income of Offshore Banking Units and International Financial Services Centre (subject to certain conditions)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>100% </span></b><span>of specified income for 5 consecutive AYs, as per specified conditions</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</div>
+<p><small>Source: <a href="https://www.incometax.gov.in/iec/foportal/help/company/return-applicable-0" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/help/company/return-applicable-0</a></small></p></div><div class="card"><h2>Details</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd>Foreign Company</dd><dt>Taxpayers</dt><dd>Company</dd><dt>Type</dt><dd>guide <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd></dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd></dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>Income-tax Act, 1961 / Rules, 1962</dd><dt>Sections</dt><dd><span class="chip">139(1)</span> <span class="chip">139(1)(1)</span> <span class="chip">2(23A)</span> <span class="chip">11</span> <span class="chip">139</span> <span class="chip">10</span> <span class="chip">35</span> <span class="chip">194</span> <span class="chip">203</span> <span class="chip">44AB</span> <span class="chip">44DA</span> <span class="chip">115JB</span> <span class="chip">80G</span> <span class="chip">80GGA</span> <span class="chip">80GGC</span> <span class="chip">80IAB</span> <span class="chip">80IE</span> <span class="chip">80JJAA</span> <span class="chip">80LA</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="chip">Income-tax Act, 1961</span> <span class="chip">Income-tax Act,1961</span></dd><dt>Categories</dt><dd><span class="chip cat">deductions</span> <span class="chip cat">return_filing</span> <span class="chip cat">charitable_trusts</span></dd><dt>Assessment years</dt><dd><span class="chip">2026-27</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="chip">Form 26</span> <span class="chip">Form 26AS</span> <span class="chip">Form 16A</span> <span class="chip">Form 3CA-3CD</span> <span class="chip">Form 3CE</span> <span class="chip">Form 29B</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Summary <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.95 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This guide concerns section(s) 139(1), 139(1)(1), 2(23A), 11, 139 of the Income-tax Act. Applicable for Companies other than those claiming exemption u/s 11 of Income Tax Act, 1961. Deduction towards donations made to prescribed funds, charitable institutions, etc.</p>
+        <h3>Key points</h3><ul><li>Applicable for Companies other than those claiming exemption u/s 11 of Income Tax Act, 1961.</li><li>Deduction towards donations made to prescribed funds, charitable institutions, etc.</li></ul><h3>Conditions</h3><ul><li>Sum contributed to Political Party or Electoral Trust is allowed as deduction (subject to certain conditions)</li><li>Deduction to certain undertakings set up in North- Eastern states (subject to certain conditions)</li><li>100% of profits for 10 AY subject to various conditions specified</li><li>Deduction for Employment of New Workers / Employees, applicable to taxpayer to whom Section 44AB of Income Tax Act, 1961 applies (subject to certain conditions)</li><li>30% of additional employee cost for three AYs, subject to certain conditions</li><li>Deduction for Income of Offshore Banking Units and International Financial Services Centre (subject to certain conditions)</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Validation</h2><h3>Issues</h3><ul><li>publication date could not be determined</li></ul>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>19/19</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.6</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="bad">fail</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometax.gov.in/iec/foportal/help/company/return-applicable-0" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/help/company/return-applicable-0</a></dd><dt>Source</dt><dd>incometax_portal_guides</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 13:11:56.241689+00:00</dd><dt>First collected</dt><dd>2026-12-15 13:11:56.239943+00:00</dd><dt>Format</dt><dd>text/html</dd><dt>Pages</dt><dd>1</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 2 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1633.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

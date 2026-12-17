@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Circular No. 26/26/2017-GST - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Circular No. 26/26/2017-GST</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Filing of returns under GST.</p>
+      <p class="small muted">29 Dec 2017
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-circular-26-26-2017-gst</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circularno-26-cgst.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-needs_review">needs review</span>
+        <span class="small muted">score 0.82 | review: pending | model: offline-rules</span></h2>
+        <p class="summary">This circular (Circular No. 26/26/2017-GST) issued by the Ministry of Finance concerns section(s) 168, 2(6) of the GST Acts. Subsequently, various representations have been received seeking clarifications on various aspects of return filing such as return filing dates, applicability and quantum of late fee, amendment of errors in submitting / filing of FORM GSTR-3B and other related queries. In order to consolidate the information in various notifications and circulars regarding return filing and to ensure uniformity in implementation across field formations, the Board, in exercise of its powers conferred under section 168 (1) of the Central Goods and Services Tax Act, 2017 hereby clarifies the following issues:</p>
+        <h3>Key points</h3><ul><li>Subsequently, various representations have been received seeking clarifications on various aspects of return filing such as return filing dates, applicability and quantum of late fee, amendment of errors in submitting / filing of FORM GSTR-3B and other related queries.</li><li>In order to consolidate the information in various notifications and circulars regarding return filing and to ensure uniformity in implementation across field formations, the Board, in exercise of its powers conferred under section 168 (1) of the Central Goods and Services Tax Act, 2017 hereby clarifies the following issues:</li><li>Further, Notification No. 71/2017-CT and Notification No. 72/2017 – CT both dated 29th December 2017 (superseding Notification No. 57/2017-CT and 58/2017-CT both dated 15th November 2017) have been issued to notify the due dates for filing of outward supply statement in FORM GSTR-1 for various months / quarters (as depicted in the calendar above) by registered persons having aggregate turnover in the previous financial year or current financial year of upto1.5 Crores rupees and above 1.5 Crores rupees respectively.</li><li>The due date for filing of FORM GSTR-4 for the quarter ending September 2017 has been extended to 24th December 2017 vide Notification No. 59/2017-CT dated 15th November 2017.</li><li>For the remaining quarters, the last date for filing of FORM GSTR-4 is within eighteen days after the end of such quarter. 1.5 It is also clarified that the registered person will self-assess his aggregate turnover in terms of Section 2(6) of the CGST Act, 2017 for the previous financial year or the current financial year (in case of new registrants).</li></ul><h3>Conditions</h3><p class="muted">None</p>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Circulars CGST</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>circular <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Circular No. 26/26/2017-GST</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>29 Dec 2017</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">168</span> <span class="chip">2(6)</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="chip">Notification No. 57/2017</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/circulars/circularno-26-cgst.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 21,471 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>Circular No. 26/26/2017-GST
+F. No. 349/164/2017/-GST
+Government of India
+Ministry of Finance
+Department of Revenue
+Central Board of Excise and Customs
+GST Policy Wing
+
+New Delhi, Dated the 29th December , 2017
+To,
+The Principal Chief Commissioners/Chief Commissioners/Principal Commissioners/
+Commissioners of Central Tax (All)
+The Principal Director Generals/ Director Generals (All)
+
+Subject: Filing of Returns under GST- regarding
+The GST Council, in its 23rd meeting held at Guwahati on 10th November 2017, has
+taken certain decisions in regard to filing of returns by taxpayers. Subsequently, various
+representations have been received seeking clarifications on various aspects of return filing
+such as return filing dates, applicability and quantum of late fee, amendment of errors in
+submitting / filing of FORM GSTR-3B and other related queries. In order to consolidate the
+information in various notifications and circulars regarding return filing and to ensure
+uniformity in implementation across field formations, the Board, in exercise of its powers
+conferred under section 168 (1) of the Central Goods and Services Tax Act, 2017 hereby
+clarifies the following issues:
+1. Return Filing Calendar:
+1.1 Dates for filing of FORM GSTR-1 and FORM GSTR-3B have been put in a
+calendar format for ease of understanding as under:
+
+1.2 It may be noted that all registered persons are required to file their FORM GSTR-3B on
+a monthly basis in terms of Notification No. 35/2017-Central Tax (referred to as &quot;CT‟
+hereinafter) dated 15th September, 2017 and 56/2017-CT dated 15th November 2017. Further,
+Notification No. 71/2017-CT and Notification No. 72/2017 – CT both dated 29th December
+2017 (superseding Notification No. 57/2017-CT and 58/2017-CT both dated 15th November
+2017) have been issued to notify the due dates for filing of outward supply statement in
+FORM GSTR-1 for various months / quarters (as depicted in the calendar above) by
+registered persons having aggregate turnover in the previous financial year or current
+financial year of upto1.5 Crores rupees and above 1.5 Crores rupees respectively. Since, the
+option of quarterly filing was not available earlier, many taxpayers have already filed their
+FORM GSTR-1 for the month of July, such taxpayers shall not file these details again and
+shall only file details for the month of August and September, 2017. For those, who have not
+filed their FORM GSTR-1 for the month of July, they shall also file their FORM GSTR-1
+10 20 10 15 20 10 20 10 20 30 10
+GSTR - 3B Dec 3B Jan 3B Feb 3B Mar 3B Apr 3B
+GSTR -1 Jul - Sep 2017 Oct - Dec 2017 Jan- Mar 2017
+GSTR - 3B Dec 3B Jan 3B Feb 3B Mar 3B Apr 3B
+GSTR -1 July to Nov 2017 Dec 2017 Jan 2018 Feb 2018 Mar 2018
+May 2018
+Up to 1. 5
+Crore
+Return Filing Dates
+Greater than
+1. 5 Crore
+January 2018 February 2018 March 2018 April 2018
+
+for the month of July separately and then file their FORM GSTR-1 on quarterly basis for the
+month of August and September, 2017.
+1.3 It has been further decided that the time period of filing of FORM GSTR-2 and FORM
+GSTR -3 for the months of July 2017 to March 2018 would be worked out by a Committee
+of officers and communicated later.
+1.4 Registered persons opting for Composition scheme are required to file their returns
+quarterly in FORM GSTR-4. The due date for filing of FORM GSTR-4 for the quarter
+ending September 2017 has been extended to 24th December 2017 vide Notification No.
+59/2017-CT dated 15th November 2017. For the remaining quarters, the last date for filing of
+FORM GSTR-4 is within eighteen days after the end of such quarter.
+1.5 It is also clarified that the registered person will self-assess his aggregate turnover in
+terms of Section 2(6) of the CGST Act, 2017 for the previous financial year or the current
+financial year (in case of new registrants). Based on this self-assessed turnover, the registered
+person with turnover up to Rs. 1.5 Crore will be required to file FORM GSTR-1 on quarterly
+basis instead of on monthly basis. It is also clarified that the registered person may opt to file
+FORM GSTR-1 on monthly basis if he so wishes even though his aggregate turnover is up
+to Rs. 1.5 Crore. Once he falls in this bracket or if he chooses to file return on monthly basis,
+the registered person will not have the option to change the return filing periodicity for the
+entire financial year. In cases, where the registered person wrongly reports his aggregate
+turnover and opts to file FORM GSTR-1 on quarterly basis, he may be liable for punitive
+action under the CGST Act, 2017.
+2. Applicability and quantum of late fee:
+
+2.1 The late fee for the months of July, August and September for late filing of FORM
+GSTR – 3B has already been waived off vide Notification No. 28/2017-CT dated 1st
+September 2017 and 50/2017-CT dated 24th October 2017.
+
+2.2 It has been decided that for subsequent months, i.e. October 2017 onwards, the amount
+of late fee payable, by a taxpayer whose tax liability for that month was „NIL‟, will be Rs.
+20/- per day (Rs. 10/- per day each under CGST &amp; SGST Acts) instead of Rs. 200/- per day
+(Rs. 100/- per day each under CGST &amp; SGST Acts). For other taxpayers, whose tax liability
+for that month was not „NIL‟, late fee payable will be Rs. 50/- per day (Rs. 25/- per day each
+under CGST &amp; SGST Acts) instead of Rs. 200/- per day (Rs. 100/- per day each under CGST
+&amp; SGST Acts). Notification No. 64/2017-CT dated 15th November 2017 has already been
+issued in this regard.
+
+3. Amendment / corrections / rectification of errors:
+
+3.1 Various representations have been received wherein registered persons have requested
+for clarification on the procedure for rectification of errors made while filing their FORM
+GSTR-3B. In this regard, Circular No. 7/7/2017-GST dated 1st September 2017 was issued
+which clarified that errors committed while filing FORM GSTR – 3B may be rectified while
+filing FORM GSTR-1 and FORM GSTR-2 of the same month. Further, in the said circular,
+it was clarified that the system will automatically reconcile the data submitted in FORM
+GSTR-3B with FORM GSTR-1 and FORM GSTR-2, and the variations if any will either
+
+be offset against output tax liability or added to the output tax liability of the subsequent
+months of the registered person.
+
+3.2 Since, the GST Council has decided that the time period of filing of FORM GSTR-2
+and FORM GSTR -3 for the month of July 2017 to March 2018 would be worked out by a
+Committee of officers, the system based reconciliation prescribed under Circular No.
+7/7/2017-GST dated 1st September 2017 can only be operationalized after the relevant
+notification is issued. The said circular is therefore kept in abeyance till such time.
+
+3.3 The common errors while submitting FORM GSTR-3B and the steps needed to be taken
+to rectify the same are provided in the table annexed herewith. The registered person needs to
+decide at which stage of filing of FORM GSTR-3B he is currently at and also the error
+committed by him. The corresponding column in the table provides the steps to be followed
+by him to rectify such error.
+
+4. It is clarified that as return in FORM GSTR-3B do not contain provisions for
+reporting of differential figures for past month(s), the said figures may be reported on net
+basis alongwith the values for current month itself in appropriate tables i.e. Table No. 3.1,
+3.2, 4 and 5, as the case may be. It may be noted that while making adjustment in the output
+tax liability or input tax credit, there can be no negative entries in the FORM GSTR-3B. The
+amount remaining for adjustment, if any, may be adjusted in the return(s) in FORM GSTR3B of subsequent month(s) and, in cases where such adjustment is not feasible, refund may
+be claimed. Where adjustments have been made in FORM GSTR-3B of multiple months,
+corresponding adjustments in FORM GSTR-1 should also preferably be made in the
+corresponding months.
+
+5. Where the taxpayer has committed an error in submitting (before offsetting and filing)
+the information in FORM GSTR-3B, a provision for editing the same has been provided.
+The facility to edit the information can be used only before offsetting the liability and editing
+will not be permitted after offsetting the liability. Hence, every care should be taken to ensure
+the accuracy of the figures before proceeding to offset the liabilities.
+
+6. It is further clarified that the information furnished by the registered person in the
+return in FORM GSTR-3B would be reconciled by the department‟s system with the
+information furnished in FORM GSTR-1 and discrepancies, if any, shall be dealt with in
+accordance with the relevant provisions of the CGST Act, 2017 and rules made thereunder.
+Detailed instructions regarding reconciliation of information furnished in FORM GSTR-3B
+with that contained in FORM GSTR-2 and FORM GSTR-3 will be issued in due course of
+time.
+
+7. It is requested that suitable trade notices may be issued to publicize the contents of
+this circular.
+
+8. Difficulty, if any, in implementation of the above instructions may please be brought
+to the notice of the Board. Hindi version would follow.
+(Upender Gupta)
+Commissioner (GST)
+
+Error– I
+was under
+Use &quot;Edit&quot; facility to add under reported
+liability.
+Use &quot;Edit&quot; facility to add such liability and
+additional cash, if required (i.e. where
+sufficient balances are not available in the
+credit or cash ledgers) may be deposited in the
+cash ledger by creating challan in FORM
+GST PMT-06.
+
+Liability may be added in the return of
+subsequent month(s) after payment of
+interest.
+Company A has four units in Haryana,
+while filing their return for the month of
+July, they inadvertently, missed on
+details of a last minute order. Since, they
+had already submitted and confirmed
+their output supply details, they were not
+sure of how to proceed. What can they
+
+The company may use the „edit return‟
+facility to add such liability in their
+submitted return and then proceed for
+filing of their return.
+Company A has four units in Haryana, while
+filing their return for the month of July, they
+inadvertently, missed on details of a last
+minute order. Since, they had already
+submitted and confirmed their output supply
+details, but were not sure of how to proceed.
+They added cash in the cash to the extent of
+their under reported liability. What can they
+
+The company may use the „edit return‟ facility
+to add such liability in their submitted return.
+Further, the company may generate a fresh
+challan under FORM GST PMT-06 to
+additional cash or utilize their credit and
+Company A has four units in Haryana,
+while filing their return for the month of
+July, they inadvertently, missed on details
+of a last minute order. The Company had
+filed their returns in order to not pay late
+fee and other penalties. What can they do?
+
+In this case, they may report this additional
+liability in the return of next month and pay
+tax with interest.
+
+furnish their return.
+If such liability was not reported in FORM GSTR-1 of the month/quarter, then such liability may be declared in the subsequent
+month&#x27;s/quarter&#x27;s FORM GSTR-1 in which payment was made.
+
+Error - II
+was over
+Use &quot;Edit&quot; facility to reduce over
+reported liability.
+Use &quot;Edit&quot; facility to reduce over reported
+liability and cash ledger may be partially
+debited to offset such liability.
+Remaining balance may either be claimed as
+refund or used to offset future liabilities.
+
+Liability may be adjusted in return of
+subsequent month(s) or refund may be
+claimed where adjustment is not feasible.
+
+Company B had reported an inter-State
+sale but realized that the same sale was
+counted twice and hence was not to be
+reported. But the return form was
+already submitted and no change could
+be done to the liabilities. What can
+company B do?
+
+In this case, Company B has the option
+to use the &quot;edit&quot; facility to reduce such
+liability and proceed to file their return.
+Company B had reported an inter-State sale
+but realized that the same sale was counted
+twice and hence was not to be reported or
+taxed. But the return form was already
+submitted and no change could be done to
+reduce the liabilities. Further, the company
+had already deposited cash in their cash
+ledger before realizing this error. What can
+company B do?
+
+In this case, Company B has the option to use
+the &quot;edit&quot; facility to reduce such liability.
+Once, this is done, they can partially debit
+their cash ledger to offset their tax liability.
+Further, remaining balance can either be
+claimed as refund or used to offset future
+liabilities.
+Company B had reported an inter-State sale
+but realized that the same sale was counted
+twice and hence was not to be reported or
+taxed. But the return form was already filed
+and no change could be done to reduce the
+liabilities. What can company B do?
+
+In this case, they may reduce this liability in
+the return of subsequent months or claim
+refund of the same.
+Where the liability was over reported in the month&#x27;s / quarter&#x27;s FORM GSTR-1 also, then such liability may be amended
+through amendments under Table 9 of FORM GSTR-1
+
+Error - III
+availed were confirmed and
+submitted and therefore no change
+can be done to the liability. No action
+Cash was added to the electronic cash ledger as per the return
+liability. No action was taken after this step.
+was wrongly
+Use &quot;Edit&quot; facility to rectify wrongly
+reported liability.
+Use &quot;Edit&quot; facility to rectify wrongly reported liability and cash
+ledger may be debited to offset new liability, where sufficient
+balances are not available in the credit ledger.
+Remaining balance, if any may be either claimed as refund or used
+to offset future liabilities.
+Unreported liability may be added in the next
+month‟s return with interest, if applicable.
+Also, adjustment may be made in return of
+subsequent month(s) or refund may be
+claimed where adjustment is not feasible.
+Company C is registered in the State
+of Haryana. While entering their
+outward supplies in FORM GSTR3B, the company realized that they
+had inadvertently, shown inter-State
+supply as intra-State supply and
+submitted the return. What can they
+
+In this case, the company will have to
+rectify wrongly reported liability
+using the edit facility. Here, the
+company will reduce their Central
+Tax / State tax supplies and liability
+and add integrated tax liability and
+proceed to file their return.
+
+Company C is registered in the State of Haryana. While entering
+their outward supplies in FORM GSTR-3B, the company realized
+that they had inadvertently, shown inter-State supply as intraState supply and submitted the return. Further, they also had
+updated their Central Tax and State tax cash ledgers. What can
+they do?
+
+In this case, the company will have to rectify wrongly reported
+liability using the edit facility. The company will reduce their
+Central Tax / State tax liability and add integrated tax liability.
+Further, they will have to pay integrated tax and update their cash
+ledger. They may seek for Central Tax / State tax cash refund in
+due course or use the same for offsetting future liabilities.
+
+Company C was registered in the State of
+Haryana. While entering their outward
+supplies in FORM GSTR-3B, the company
+realized that they had inadvertently, shown
+inter-State supply as intra-State supply and
+submitted the return. The company paid their
+wrong liability and filed their return in order
+to avoid late fee and penalty? What can they
+Since, the return has already been filed, then
+the company will have to report the interState supply in their next month‟s liability
+and adjust their wrongly paid intra-State
+liability in the subsequent months returns or
+claim refund of the same.
+
+Such taxpayers will have to file for amendments by filling Table 9 of the subsequent month&#x27;s / quarter&#x27;s FORM GSTR-1.
+
+Error - IV
+Return liabilities / Input tax credit availed
+were confirmed and submitted and therefore
+no change can be done to the liability. No
+action was taken after this step
+Cash was added to the electronic cash ledger as per
+the return liability. No action was taken after this
+step.
+
+All liabilities were offset
+by debiting the cash and
+credit ledger. No action
+Input tax
+credit was
+under
+Use &#x27;Edit&quot; facility to add un-availed input tax
+credit. Input tax Credit will be added to the
+credit ledger and may be used for offsetting
+this month or subsequent month‟s liability.
+No Action required in cash ledger
+
+Input tax credit which was not reported may be
+availed while filing return for subsequent
+Company D, while filing their FORM GSTR -
+3B for the month of July, inadvertently,
+misreported Input tax credit of Rs.
+1,00,00,000/- as Rs. 10,00,000/-. They had
+confirmed and submitted their return. What
+can they do?
+
+The company may use the &quot;edit&quot; facility to
+add more Input tax credit to their submitted
+FORM GSTR-3B. Once, this is done, such
+credit will be reflected in their Electronic
+Credit ledger and may be utilized to offset
+liabilities for this month or for subsequent
+months.
+No Action required in cash ledger
+
+Company D, while filing their FORM GSTR - 3B
+for the month of July, inadvertently, misreported
+Input tax credit of Rs. 1,00,00,000/- as Rs.
+10,00,000/-. They had filed their return and paid
+Rs. 90,00,000/- in cash. What can they do?
+Since, the return has already been filed, Company
+D may add such Input tax credit in their return for
+subsequent month(s).
+
+Common Stage of Return Filing (GSTR - 3B)
+
+Error - V Stage 1 Stage 2 Stage 3 Stage 4
+
+Input tax
+credit was
+over
+Use &quot;Edit&quot; facility to rectify the over
+reported input tax credit
+Additional cash, if required, may be deposited
+in the cash ledger by creating challan in
+FORM GST PMT-06
+
+Pay (through cash) / Reverse such over
+reported input tax credit with interest in
+return of subsequent month (s).
+
+While filing their FORM GSTR 3B for
+the months of July, 2017, Company E
+inadvertently, reported their eligible
+input tax credit, as Rs. 20,00,000/-
+instead of Rs. 10,00,000/-. What can they
+Since, the company has submitted details
+of their input tax credit but not used such
+credit for offsetting their liabilities, they
+can reduce their input tax credit by using
+the &quot;edit&quot; facility.
+inadvertently, reported their eligible input tax
+credit, as Rs. 20,00,000/- instead of Rs.
+10,00,000/-. What can they do?
+
+Since, the company has submitted details of
+their input tax credit but not used such credit
+for offsetting their liabilities, they can reduce
+their input tax credit by using the &quot;edit&quot;
+facility. Since, they have deposited Rs.
+10,00,000/- only in their input tax credit
+ledger they may deposit additional Rs.
+10,00,000/- in the cash ledger by creating
+challan in FORM GST PMT-06.
+inadvertently, reported their eligible input
+tax credit, as Rs. 20,00,000/- instead of Rs.
+10,00,000/-. Company E also utilized their
+additional input tax credit and filed their
+returns. What can they do?
+
+Since, the company had utilized ineligible
+credit to offset such liabilities, the company
+will have to pay (through cash) / Reverse
+such over reported utilized input tax credit
+with interest.
+
+Error - VI
+this step
+Cash was added to the electronic cash
+ledger as per the return liability. No action
+All liabilities were offset
+by debiting the cash and
+credit ledger. No action
+Input Tax
+Credit of
+the wrong
+tax was
+taken
+ &quot;Edit&quot; facility to be used to rectify
+such liability.
+ New Input tax credit will be added to
+the credit ledger.
+ Input tax credit reduced will be
+adjusted in the credit ledger without
+any additional liability
+Additional cash, if required, may be
+deposited in the cash ledger by creating
+challan in FORM GST PMT-06
+
+Pay(through cash) / Reverse any wrongly
+reported input tax credit in return of
+subsequent month(s).
+
+For under reported input tax credit, the same
+may be availed in return of subsequent
+
+While filing their FORM GSTR 3B for
+the months of July, 2017, Company E
+credit of Rs. 20,00,000/- as Integrated
+tax. What can they do?
+
+Use edit facility to claim correct central
+tax credit under the right head.
+credit of Rs. 20,00,000/- as Integrated tax.
+
+They can use &quot;edit&quot; facility to correct
+central tax credit under the right head. For
+offsetting any integrated tax liability,
+additional cash may be deposited in the
+cash ledger by creating challan in FORM
+GST PMT-06.
+credit of Rs. 20,00,000/- as Integrated tax
+credit. In order to avoid late fee and penalties,
+they paid Rs. 20,00,000/- Central Tax in cash
+and did not utilize their Integrated tax credit.
+Since, the company has filed the returns and
+there is an unutilized Integrated tax credit of
+Rs. 20,00,000/- which was inadmissible to
+them, they will have to pay / reverse such
+credit in the return of subsequent month(s).
+Further, Central Tax credit of Rs. 20,00,000/-
+can be availed in return of subsequent
+
+Error - VII
+availed were reported correctly and
+thereafter confirmed and submitted.
+Therefore no change is required to be
+done to the liability. No action was taken
+after this step
+after this step
+Cash
+ledger
+wrongly
+updated
+No Action Add cash under the right tax head
+and seek cash refund of the cash added under
+the wrong tax head.
+No Action While filing their FORM GSTR-3B return,
+Company F while generating payment challan
+added Rs. 5,00,000/- under the Central Tax
+head, while they wanted to deposit Rs.
+5,00,000/- under the integrated tax head.
+
+Since, they have already filed their challan,
+they will have to add Rs. 5,00,000/- in their
+integrated tax head and file their returns.
+Further, they may seek refund of Rs.
+5,00,000/- from their cash ledger.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><ul><li>publication_date 2017-12-29 not found in source text</li><li>summary states facts not found in source: 29th December 2017</li></ul>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>0.5</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>2/2</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>0.6599999999999999</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td>29th December 2017</td></tr><tr><td>publication_date_in_source</td><td><span class="bad">fail</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003040" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/circulars#circular-1003040</a></dd><dt>Source</dt><dd>cbic_gst_circulars</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 11:13:30.056778+00:00</dd><dt>First collected</dt><dd>2026-12-15 11:13:28.537224+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>11</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 30 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1576.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

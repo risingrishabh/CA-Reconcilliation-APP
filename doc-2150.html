@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GSTAT: SOP: Case Title/ Respondent / Appellant Name Update - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>GSTAT: SOP: Case Title/ Respondent / Appellant Name Update</h1>
+      <p><span class="dom d-gst">GST</span> 
+      SOP: Case Title/ Respondent / Appellant Name Update</p>
+      <p class="small muted">
+      
+      &middot; version 1 collected 17 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-17</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>gstat-notice-gstat-sop-case-title-respondent-appellant-name-update</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://gstat.gov.in/uploads/announcements/179662557460SOP-Case-Title-Respondent-Appellant-Name-Update_compressed.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.95 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notice (GSTAT: SOP: Case Title/ Respondent / Appellant Name Update). Case Title/ Respondent / Appellant Name Update This SOP explains how to add/update an appellant or respondent name on a listed case(for Taxpayer).</p>
+        <h3>Key points</h3><ul><li>Case Title/ Respondent / Appellant Name Update</li><li>This SOP explains how to add/update an appellant or respondent name on a listed case(for Taxpayer).</li><li>This change is requested by the Registrar/Court officer in CIS and then completed by the appellant in the e-Filing portal, ending with a signed Form APL-05, APL-07 and final submission.</li></ul><h3>Conditions</h3><p class="muted">None</p>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>GSTAT notices</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notice <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>GSTAT: SOP: Case Title/ Respondent / Appellant Name Update</dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd></dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>-</dd><dt>Sections</dt><dd><span class="muted">-</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span> <span class="chip cat">appeals_and_penalties</span> <span class="chip cat">tax_rates_and_regime</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://gstat.gov.in/" target="_blank">Open the original PDF</a> <span class="muted">&middot; 9,471 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>SOP: Case Title/ Respondent / Appellant Name Update
+1. Purpose
+This SOP explains how to add/update an appellant or respondent name on a listed case(for Taxpayer).
+This change is requested by the Registrar/Court officer in CIS and then completed by the appellant in the
+e-Filing portal, ending with a signed Form APL-05, APL-07 and final submission.
+2. Scope
+Covers cases of type Appeal (APL) that have already been listed. This concerns the Registrar/Court
+officer in CIS and the appellant who is ordered to add/update either respondent or appellant name or
+both.
+3. Roles
+Role Portal Responsibility
+Registrar/Court Officer CIS Searches the case, raises the name change request
+for the appellant, the respondent or both, and
+attaches the supporting order
+Appellant e-Filing Opens the pending case, edits appellant and
+respondent details, and uploads the APL-05, APL-07,
+signs it digitally and submits
+4. Prerequisites
+• The case is already listed and has a Filing No and Case No.
+• The Registrar has a CIS login with access to the Case Title Update screen.
+• The appellant has an e-Filing login (GSTIN or Temporary ID).
+• The supporting order is available.
+• For signing, the appellant has one of: an external DSC, access to the NIC DSC utility, or an
+Aadhaar-linked mobile number for e-sign.
+5. Process Overview
+1. The Registrar searches the case in CIS.
+2. The Registrar sends the name change request for the appellant, the respondent or both, with
+the order attached. The request status shows &quot;Requested&quot;.
+3. The case appears in the appellant&#x27;s Appellant/Respondent Update list in e-Filing.
+4. The appellant edits the appellant and/or respondent details.
+5. The appellant previews Form GST APL-05, GST APL-07, Downloads the PDF and uploads that
+PDF (in signed format).
+6. The appellant signs it digitally (external DSC, NIC DSC or Aadhaar e-sign).
+
+7. The appellant clicks Final Submit and receives the success message.
+8. The case will go through the scrutiny phase, like it does for a simple appeal, for review.
+What each portal shows depend on who is being changed. The two cases below are illustrated with
+screenshots in Parts A and B.
+Part A: CIS Portal – Registrar Steps
+A1. Search for the case
+1. Log in to CIS as Registrar and open the Case Title Update screen.
+2. Set Select Search BY to Case No.
+3. Set Case Type to Appeal (APL).
+4. Enter the Case No. and select the Case Year (for example 2026).
+5. Click Search.
+
+The case details appear: Filing No, Case No, Cause Title and Date of Filing. A second table lists earlier
+requests for the case (Request Id, Name for Change, Requested at, Status), or &quot;No record found&quot; if there
+are none.
+
+Figure 1. CIS: Case Title Update screen after searching by Case No, Case Type and Case Year. The request
+table below shows &quot;No record found&quot;.
+A2. Raise the name change request
+1. Click Case Title Update.
+2. In the Upload Respective Order pop-up, select the Party Type: Appellant or Respondent.
+3. Click Choose File and attach the order (PDF).
+4. Click Send request.
+5. When the browser asks &quot;Are you sure you want to send the request&quot;, click OK.
+6. A message &quot;Request Initiated for Respondent Name Change.&quot; appears. Click OK.
+
+Figure 2. CIS: Upload Respective Order pop-up with the Party Type list (Appellant, Respondent) and the
+Choose File button.
+
+Figure 3. CIS: Confirmation prompt after clicking Send request, with Respondent selected as Party Type.
+
+Figure 4. CIS: Message &quot;Request Initiated for Case Title Update&quot;
+A3. Check the request
+Search for the same case again. Each request appears as a row with a Request Id, the Name for Change,
+the date and time requested, and Status Requested. What you see depends on who was changed.
+Scenario 1: Respondent change only
+One request row appears, carrying the respondent&#x27;s name.
+
+Figure 5a. CIS: Case with one request, Name for Change (the respondent), Status Requested.
+
+Figure 5b. CIS: Case, Name for Change (the respondent), Status Requested. (After Change)
+Scenario 2: Appellant and Respondent change
+Two request rows appear, one for each party.
+
+Figure 6. CIS: Case with two requests, (appellant) and (respondent), both with Status Requested.
+
+Part B: e-Filing Portal – Appellant Steps
+B1. Log in and open the update list
+1. Log in to the e-Filing portal. The dashboard shows tiles for Draft Cases, Payment (Online),
+Payment (Offline) and E-Filed Cases.
+2. In the left menu, expand Appellant Corner and click Appellant/Respondent Update.
+
+Figure 7. e-Filing: Dashboard with the Appellant Corner menu, which contains Appellant/Respondent
+Update.
+B2. Select the case
+The screen Choose your corresponding cases for Changes Respondent lists cases with a pending
+change.
+Column Meaning
+Filing Number Filing No of the case
+Appellant / Respondent Current party names
+Defect Date Date the request was raised in CIS
+Party Type Who is to be changed: Appellant, Respondent or
+Appellant/Respondent
+Action View Doc opens the order attached by the Registrar
+Select click to edit opens the edit screen
+Use the Search box to find a case. Click View Doc to read the order, then click to edit. The Party Type
+matches what the Registrar requested in CIS:
+• Appellant/Respondent: both parties are to be changed (Scenario 2 in Part A).
+
+• Respondent: only the respondent is to be changed (Scenario 1 in Part A).
+
+Figure 8. e-Filing: Case list with Party Type &quot;Appellant/Respondent&quot; (row 1) and &quot;Respondent&quot; (row 2).
+
+Figure 9. e-Filing: After the Registrar&#x27;s request, a new row appears for Filing No 2026251201000041 with
+Party Type &quot;Respondent&quot; and Defect Date Nov 6, 2026.
+B3. Edit the appellant (here both parties scenario is shown)
+1. On the edit screen (top buttons: Edit Appellant, Edit Respondent, Preview), note the Reference
+No.
+2. Under Edit Appellant, change the Name of Appellant.
+3. GSTIN/Temporary ID/UIN, official address, e-mail and mobile number are greyed out and cannot
+be changed here.
+4. Click Update.
+
+Figure 10. e-Filing: Edit Appellant screen. Only Name of Appellant is editable; the other fields are greyed
+out.
+B4. Edit the respondent
+1. Click Edit Respondent. The form is empty and the Respondent&#x27;s List shows the current
+respondents.
+2. Enter all mandatory fields (marked *): Respondent Name, Designation, Office, Contact
+Number, E-mail Id.
+3. Click SaveOrUpdate. A message &quot;Respondent Added successfully&quot; appears and the new
+respondent is listed.
+4. To correct a row, click Edit in the list. Delete is available on rows added during this edit.
+5. Use Reset to clear the form.
+
+Figure 11. e-Filing: Edit Respondent form (empty) with the Respondent&#x27;s List below it.
+
+Figure 12. e-Filing: Respondent form filled in before clicking SaveOrUpdate.
+
+Figure 13. e-Filing: &quot;Respondent Added successfully&quot;; the new respondent appears as row 4 in the list.
+B5. Preview and print Form GST APL-05/APL-07
+1. Click Preview. The screen Preview and Confirm for Final Submission (Form GST APL-05/APL-07)
+opens.
+2. Scroll through the form and check the GSTIN, appellant name and address, the respondents
+table, the order appealed against and the remaining sections.
+3. Click Download PDF to get the PDF format for the APL-05/APL-07 and then print this file.
+4. Save the PDF on your computer. This PDF is what you upload in the next step.
+
+Figure 14. e-Filing: Top of the APL-05 preview, with the updated respondent&#x27;s table.
+
+Figure 15. e-Filing: Bottom of the preview with the Verification declaration, the signing options, Choose
+File, Download PDF and Click to Signed APL-05/APL-07 buttons.
+
+Figure 16. e-Filing: Downloaded pdf dialog is shown
+B6. Upload the printed PDF
+1. At the bottom of the preview, click Choose File.
+2. In the file window (filtered to PDF files), select the PDF you printed in B5 and click Open.
+3. A preview of the selected PDF opens so you can check it.
+
+Figure 17. e-Filing: Windows file window opened from Choose File, filtered to PDF files.
+
+Figure 18. e-Filing: Preview of the selected PDF (a test file in this example).
+B7. Sign digitally
+Select one signing method: external DSC, NIC DSC or Aadhaar based. The steps below show the Aadhaar
+method.
+1. Select Submit with Aadhaar Based Utility. With the PDF chosen, the action button changes to
+Esign.
+2. Click Esign.
+3. In the Aadhaar Authentication pop-up, enter the name as per Aadhaar and tick the consent
+checkbox.
+
+4. Click Esign and complete the Aadhaar authentication as prompted.
+With external DSC selected, the action button reads Click to Signed APL-05/APL-07 instead (Figure 15).
+
+Figure 19. e-Filing: Aadhaar Based Utility selected with the PDF chosen; the Esign button is shown.
+
+Figure 20. e-Filing: Aadhaar Authentication pop-up with the name field, consent checkbox, Esign and
+Close buttons.
+B8. Final submission
+1. After signing, the Provision Acknowledgement for Application table shows the signed
+document (Document Filed By, No. of Pages, Document Type, Document Name, View).
+2. Check the document using View. Download PDF option has to be used to get the APL-05/APL07 in the pdf format .
+3. Click Final Submit.
+4. A pop-up &quot;Appellant/Respondent Changed Successfully&quot; appears. Click Ok.
+
+Figure 21. e-Filing: Provision Acknowledgement for Application with the signed document and the Final
+Submit button.
+
+Figure 22. e-Filing: Success message &quot;Appellant/Respondent Changed Successfully&quot;.
+B9. After submission
+After the correction is submitted, the appeal will go through the scrutiny phase. It will be verified and
+review by the scrutiny team, just like simple appeal scrutiny.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><ul><li>publication date could not be determined</li></ul>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>0/0</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.6</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="bad">fail</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://gstat.gov.in/uploads/announcements/179662557460SOP-Case-Title-Respondent-Appellant-Name-Update_compressed.pdf" rel="noreferrer noopener" target="_blank">https://gstat.gov.in/uploads/announcements/179662557460SOP-Case-Title-Respondent-Appellant-Name-Update_compressed.pdf</a></dd><dt>Source</dt><dd>gstat</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-17 10:34:38.775640+00:00</dd><dt>First collected</dt><dd>2026-12-17 10:34:37.737530+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>14</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><p class="muted">None</p></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-2150.html">v1</a> (current)</td>
+        <td>17 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

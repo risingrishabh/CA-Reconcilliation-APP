@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Overview - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index.html" class=on>Overview</a><a href="guide.html">Filing guide</a><a href="laws.html">Laws</a><a href="updates.html">Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="index.html" class=on>All</a><a href="index-domain-gst.html">GST</a><a href="index-domain-income_tax.html">Income Tax</a><a href="index-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><div class="grid"><div class="card"><h2><span class="dom d-gst">GST</span></h2><div class="stats"><a class="stat" href="laws-domain-gst.html"><div>19</div><span>Laws (Acts &amp; Rules)</span></a><a class="stat" href="updates-domain-gst.html#type=notification"><div>1,302</div><span>Notifications</span></a><a class="stat" href="updates-domain-gst.html#type=circular"><div>282</div><span>Circulars</span></a><a class="stat" href="updates-domain-gst.html#new=1"><div>3</div><span>New in last 7 days</span></a></div>
+          <p class="small muted">Latest notification / circular: 16 Dec 2026</p>
+          <p class="small">Collected from CBIC's Tax Information Portal: GST Acts and Rules (consolidated text), all GST notifications (Central, Integrated, Union Territory Tax, Compensation Cess, and their Rate series) and GST circulars.</p></div><div class="card"><h2><span class="dom d-income_tax">Income Tax</span></h2><div class="stats"><a class="stat" href="laws-domain-income_tax.html"><div>14</div><span>Taxpayer guides</span></a><a class="stat" href="laws-domain-income_tax.html"><div>7</div><span>Return forms (ITR)</span></a><a class="stat" href="updates-domain-income_tax.html#type=notification"><div>41</div><span>Notifications</span></a><a class="stat" href="updates-domain-income_tax.html#type=circular"><div>4</div><span>Circulars</span></a><a class="stat" href="updates-domain-income_tax.html#new=1"><div>37</div><span>New in last 7 days</span></a></div>
+          <p class="small muted">Latest notification / circular: 14 Dec 2026</p>
+          <p class="small">Collected from the Income Tax e-filing portal: for each taxpayer type (Individual / HUF, Company, Non-Company, Tax Professionals) the returns and forms, tax slabs and regimes and deductions for the current assessment year; ITR-1 to ITR-7 with their validation rules; and the latest CBDT notifications. The Income-tax Act text comes from India Code. incometaxindia.gov.in refuses automated access, so older CBDT notifications and circulars are not collected automatically, so they are not in this snapshot.</p></div></div>
+      <div class="card"><h2>Latest notifications &amp; circulars</h2><table><thead><tr><th>Date</th><th>Number / subject</th><th>Category</th><th>Related law</th><th>Law</th></tr></thead><tbody><tr><td class="nowrap">16 Dec 2026</td>
+      <td><a href="doc-2154.html"><b>GSTAT: SOP Transfer of Appeal as Respondent</b></a> <span class="badge t-notice">GSTAT notice</span>
+       <span class="badge i-medium" title="a procedure or a form (estimated from the title)">Medium (est.)</span>
+      <div class="small">SOP Transfer of Appeal as Respondent</div></td>
+      <td class="small">GSTAT SOPs</td>
+      <td class="small"><span class=muted>-</span></td>
+      <td><span class="dom d-gst">GST</span></td></tr><tr><td class="nowrap">16 Dec 2026</td>
+      <td><a href="doc-2153.html"><b>GSTAT: SOP Display Board Functionality Litigants Stakeholders</b></a> <span class="badge t-notice">GSTAT notice</span>
+       <span class="badge i-medium" title="a procedure or a form (estimated from the title)">Medium (est.)</span>
+      <div class="small">SOP Display Board Functionality Litigants Stakeholders</div></td>
+      <td class="small">GSTAT SOPs</td>
+      <td class="small"><span class=muted>-</span></td>
+      <td><span class="dom d-gst">GST</span></td></tr><tr><td class="nowrap">16 Dec 2026</td>
+      <td><a href="doc-2152.html"><b>GSTAT: SOP Display Board Functionality Court Officers</b></a> <span class="badge t-notice">GSTAT notice</span>
+       <span class="badge i-low" title="administrative (appointments, jurisdiction) (estimated from the title)">Low (est.)</span>
+      <div class="small">SOP Display Board Functionality Court Officers</div></td>
+      <td class="small">GSTAT SOPs</td>
+      <td class="small"><span class=muted>-</span></td>
+      <td><span class="dom d-gst">GST</span></td></tr><tr><td class="nowrap">14 Dec 2026</td>
+      <td><a href="doc-1673.html"><b>Notification No. 167/2026</b></a>
+       <span class="new">NEW</span> <span class="badge i-medium" title="a procedure or a form">Medium</span>
+      <div class="small">Income-tax (Twelfth Amendment) Rules</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026</td>
+      <td><span class="dom d-income_tax">Income Tax</span></td></tr><tr><td class="nowrap">09 Dec 2026</td>
+      <td><a href="doc-1607.html"><b>Notification No. 166/2026</b></a>
+       <span class="badge i-low" title="administrative (appointments, jurisdiction)">Low</span>
+      <div class="small">CBDT has issued a corrigendum to Notification No. 161/2026, dated 27th November, 2026, substituting Sl. No. 9 in Part B of Form No. 180A with “Total interest paid/credited during the year in India:”, vide Notification No. 166/2026 dated 9th December, 2026. Click here</div></td>
+      <td class="small">notification</td>
+      <td class="small"><span class=muted>-</span></td>
+      <td><span class="dom d-income_tax">Income Tax</span></td></tr><tr><td class="nowrap">04 Dec 2026</td>
+      <td><a href="doc-1610.html"><b>Notification No. 161/2026</b></a>
+       <span class="badge i-medium" title="a procedure or a form">Medium</span>
+      <div class="small">Income-tax (Eleventh Amendment) Rules</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026</td>
+      <td><span class="dom d-income_tax">Income Tax</span></td></tr><tr><td class="nowrap">04 Dec 2026</td>
+      <td><a href="doc-1609.html"><b>Notification No. 162/2026</b></a>
+       <span class="badge i-medium" title="a procedure or a form">Medium</span>
+      <div class="small">Income-tax (Removal of Difficulties) Second Order</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026, Income-tax Act, 1961 / Rules, 1962</td>
+      <td><span class="dom d-income_tax">Income Tax</span></td></tr><tr><td class="nowrap">04 Dec 2026</td>
+      <td><a href="doc-1608.html"><b>Notification No. 163/2026</b></a>
+       <span class="badge i-low" title="administrative (appointments, jurisdiction)">Low</span>
+      <div class="small">Specifies joint secretary (budget)</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026</td>
+      <td><span class="dom d-income_tax">Income Tax</span></td></tr><tr><td class="nowrap">01 Dec 2026</td>
+      <td><a href="doc-2157.html"><b>GSTN advisory 692</b></a> <span class="badge t-advisory">GSTN advisory</span>
+       <span class="badge i-medium" title="a procedure or a form (estimated from the title)">Medium (est.)</span>
+      <div class="small">Gross and Net GST revenue collections for the month of November, 2026</div></td>
+      <td class="small">GSTN advisory: Others</td>
+      <td class="small"><span class=muted>-</span></td>
+      <td><span class="dom d-gst">GST</span></td></tr><tr><td class="nowrap">01 Dec 2026</td>
+      <td><a href="doc-2156.html"><b>GSTN advisory 693</b></a> <span class="badge t-advisory">GSTN advisory</span>
+       <span class="badge i-medium" title="a procedure or a form (estimated from the title)">Medium (est.)</span>
+      <div class="small">Advisory on Application for Cancellation of Registration, 2026</div></td>
+      <td class="small">GSTN advisory: Registration</td>
+      <td class="small">CGST Act / Rules</td>
+      <td><span class="dom d-gst">GST</span></td></tr><tr><td class="nowrap">01 Dec 2026</td>
+      <td><a href="doc-2155.html"><b>GSTN advisory 694</b></a> <span class="badge t-advisory">GSTN advisory</span>
+       <span class="badge i-medium" title="a procedure or a form (estimated from the title)">Medium (est.)</span>
+      <div class="small">Advisory on amendment of Principal Place of Business for Taxpayers registered under Rule 14A, 2026</div></td>
+      <td class="small">GSTN advisory: Registration</td>
+      <td class="small">CGST Act / Rules</td>
+      <td><span class="dom d-gst">GST</span></td></tr><tr><td class="nowrap">27 Nov 2026</td>
+      <td><a href="doc-1611.html"><b>Notification No. 155/2026</b></a>
+       <span class="badge i-low" title="administrative (appointments, jurisdiction)">Low</span>
+      <div class="small">Income-tax (Ninth Amendment) Rules</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026</td>
+      <td><span class="dom d-income_tax">Income Tax</span></td></tr><tr><td class="nowrap">26 Nov 2026</td>
+      <td><a href="doc-2159.html"><b>GSTN advisory 690</b></a> <span class="badge t-advisory">GSTN advisory</span>
+       <span class="badge i-medium" title="a procedure or a form (estimated from the title)">Medium (est.)</span>
+      <div class="small">Advisory – Scheduled Maintenance of e-Invoice Services.</div></td>
+      <td class="small">GSTN advisory: E-Invoice</td>
+      <td class="small"><span class=muted>-</span></td>
+      <td><span class="dom d-gst">GST</span></td></tr><tr><td class="nowrap">26 Nov 2026</td>
+      <td><a href="doc-2158.html"><b>GSTN advisory 691</b></a> <span class="badge t-advisory">GSTN advisory</span>
+       <span class="badge i-medium" title="a procedure or a form (estimated from the title)">Medium (est.)</span>
+      <div class="small">Enhancements in Refund Application (FORM GST RFD-01)</div></td>
+      <td class="small">GSTN advisory: Refund</td>
+      <td class="small">CGST Act / Rules, IGST Act / Rules</td>
+      <td><span class="dom d-gst">GST</span></td></tr><tr><td class="nowrap">25 Nov 2026</td>
+      <td><a href="doc-1612.html"><b>Notification No. 153/2026</b></a>
+       <span class="badge i-high" title="changes tax, a rate or a due date">High</span>
+      <div class="small">Makes the following order</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026, Income-tax Act, 1961 / Rules, 1962</td>
+      <td><span class="dom d-income_tax">Income Tax</span></td></tr></tbody></table>
+      <p><a href="updates.html">All notifications &amp; circulars &rarr;</a></p></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

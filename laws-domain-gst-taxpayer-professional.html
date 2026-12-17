@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Laws - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html" class=on>Laws</a><a href="updates-domain-gst.html">Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="laws-taxpayer-professional.html">All</a><a href="laws-domain-gst-taxpayer-professional.html" class=on>GST</a><a href="laws-domain-income_tax-taxpayer-professional.html">Income Tax</a><a href="laws-domain-tds-taxpayer-professional.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><div class="card"><h2><span class="dom d-gst">GST</span> Laws</h2><table><thead><tr><th>Law</th><th>Type</th><th>Status</th><th>Enacted / issued</th>
+        <th>Text updated up to</th><th>Version</th><th>Related notifications &amp; circulars</th></tr></thead>
+        <tbody><tr><td><a href="doc-6.html"><b>Central Goods and Services Tax Act, 2017</b></a>
+        
+        <div class="small muted">Acts</div></td>
+        <td>Act</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">12 Apr 2017</td><td class="nowrap">28 Sep 2022</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=cgst%2Ccgst_rate">1,079</a>
+         <span class="new">3 new</span></td></tr><tr><td><a href="doc-4.html"><b>Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</b></a>
+        
+        <div class="small muted">Acts</div></td>
+        <td>Act</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">23 Aug 2017</td><td class="nowrap">23 Aug 2017</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=cgst%2Ccgst_rate">1,079</a>
+         <span class="new">3 new</span></td></tr><tr><td><a href="doc-10.html"><b>Constitution (One Hundred And First Amendment) Act, 2016</b></a>
+        
+        <div class="small muted">Acts</div></td>
+        <td>Act</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">08 Sep 2016</td><td class="nowrap">08 Sep 2016</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html">0</a>
+        </td></tr><tr><td><a href="doc-7.html"><b>Goods And Services Tax (Compensation To States) Act, 2017</b></a>
+        
+        <div class="small muted">Acts</div></td>
+        <td>Act</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">12 Apr 2017</td><td class="nowrap">27 Mar 2020</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=cess">31</a>
+        </td></tr><tr><td><a href="doc-8.html"><b>Integrated Goods And Services Tax Act, 2017</b></a>
+        
+        <div class="small muted">Acts</div></td>
+        <td>Act</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">12 Apr 2017</td><td class="nowrap">27 Mar 2020</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=igst">292</a>
+        </td></tr><tr><td><a href="doc-5.html"><b>Integrated Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</b></a>
+        
+        <div class="small muted">Acts</div></td>
+        <td>Act</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">23 Aug 2017</td><td class="nowrap">23 Aug 2017</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=igst">292</a>
+        </td></tr><tr><td><a href="doc-9.html"><b>Union Territory Goods And Services Tax Act, 2017</b></a>
+        
+        <div class="small muted">Acts</div></td>
+        <td>Act</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">12 Apr 2017</td><td class="nowrap">27 Mar 2020</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=utgst">269</a>
+        </td></tr><tr><td><a href="doc-2148.html"><b>Anti-Profiteering Procedure Rules 2025</b></a>
+        
+        <div class="small muted">GSTAT rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">28 Nov 2017</td><td class="nowrap"></td>
+        <td class="nowrap">v1 <span class="small muted">17 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html">0</a>
+        </td></tr><tr><td><a href="doc-20.html"><b>Central Goods and Services Tax Rules, 2017</b></a>
+        
+        <div class="small muted">CGST Rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">19 Jun 2017</td><td class="nowrap">26 Dec 2022</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=cgst%2Ccgst_rate">1,079</a>
+         <span class="new">3 new</span></td></tr><tr><td><a href="doc-13.html"><b>Goods and Services Tax Compensation Cess Rules, 2017</b></a>
+        
+        <div class="small muted">Rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">01 Jul 2017</td><td class="nowrap">01 Jul 2017</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=cess">31</a>
+        </td></tr><tr><td><a href="doc-11.html"><b>Goods and Services Tax (Period of Levy and Collection of Cess) Rules, 2022</b></a>
+        
+        <div class="small muted">Rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">24 Jun 2022</td><td class="nowrap">24 Jun 2022</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html">0</a>
+        </td></tr><tr><td><a href="doc-12.html"><b>Goods and services Tax Settlement of funds Rules, 2026</b></a>
+        
+        <div class="small muted">Rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">27 Jul 2017</td><td class="nowrap">04 Jun 2018</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html">0</a>
+        </td></tr><tr><td><a href="doc-2147.html"><b>GSTAT Procedure Rules 2025</b></a>
+        
+        <div class="small muted">GSTAT rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">24 Apr 2025</td><td class="nowrap"></td>
+        <td class="nowrap">v1 <span class="small muted">17 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html">0</a>
+        </td></tr><tr><td><a href="doc-19.html"><b>Integrated Goods and Services Tax Rules, 2017</b></a>
+        
+        <div class="small muted">Rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">28 Jun 2017</td><td class="nowrap">31 Dec 2018</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=igst">292</a>
+        </td></tr><tr><td><a href="doc-14.html"><b>Union Territory Goods and Services Tax (Andaman and Nicobar Islands) Rules, 2017</b></a>
+        
+        <div class="small muted">Rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">30 Jun 2017</td><td class="nowrap">30 Jun 2017</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=utgst">269</a>
+        </td></tr><tr><td><a href="doc-15.html"><b>Union Territory Goods and Services Tax (Chandigarh) Rules, 2017</b></a>
+        
+        <div class="small muted">Rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">30 Jun 2017</td><td class="nowrap">30 Jun 2017</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=utgst">269</a>
+        </td></tr><tr><td><a href="doc-16.html"><b>Union Territory Goods and Services Tax (Dadra and Nagar Haveli) Rules, 2017</b></a>
+        
+        <div class="small muted">Rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">30 Jun 2017</td><td class="nowrap">30 Jun 2017</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=utgst">269</a>
+        </td></tr><tr><td><a href="doc-17.html"><b>Union Territory Goods and Services Tax (Daman and Diu) Rules, 2017</b></a>
+        
+        <div class="small muted">Rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">30 Jun 2017</td><td class="nowrap">30 Jun 2017</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=utgst">269</a>
+        </td></tr><tr><td><a href="doc-18.html"><b>Union Territory Goods and Services Tax (Lakshadweep) Rules, 2017</b></a>
+        
+        <div class="small muted">Rules</div></td>
+        <td>Rules</td>
+        <td><span class="badge b-in_force">in force</span></td>
+        <td class="nowrap">30 Jun 2017</td><td class="nowrap">30 Jun 2017</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-gst.html#law=utgst">269</a>
+        </td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 82/2020-Central Tax - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 82/2020-Central Tax</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Seeks to make the Thirteenth amendment (2020) to the CGST Rules, 2017.</p>
+      <p class="small muted">10 Nov 2020
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-82-2020-central-tax</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-82-central-tax-english-2020.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 1.00 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 82/2020-Central Tax) issued by the Ministry of Finance concerns section(s) 39(3), 39(1), 39(7), 16(4), 3 of the GST Acts. G.S.R……(E). - using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government, on recommendations of the Council, hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely: - Short title and commencement. - (1) These rules may be called the Central Goods and Services Tax (Thirteenth Amendment) Rules, 2020. It is effective from 01 January 2021.</p>
+        <h3>Key points</h3><ul><li>G.S.R……(E). - using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government, on recommendations of the Council, hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely: -</li><li>Short title and commencement. - (1) These rules may be called the Central Goods and Services Tax (Thirteenth Amendment) Rules, 2020.</li><li>Provided that the Commissioner may, on the recommendations of the Council, by notification, extend the due date for depositing the amount in FORM GST PMT-06, for such class of taxable persons as may be specified therein:</li><li>It will be mandatory to specify the number of digits of HSN code for goods or services that a class of registered persons shall be required to mention as may be specified in the notification issued from time to time under proviso to rule 46 of the rules.</li><li>B2B - Debit notes B2B - Invoices (Amendment) II Inward Supplies from ISD 4(A)(4)</li></ul><h3>Conditions</h3><ul><li>Every registered person required to furnish return, under sub-rule (1) shall, subject to the provisions of section 49, discharge his liability towards tax, interest, penalty, fees or any other amount payable under the Act or the provisions of this Chapter by debiting the electronic cash ledger or electronic credit ledger and include the details in the return in FORM GSTR-3B.</li><li>Provided that the Commissioner may, on the recommendations of the Council, by notification, extend the due date for depositing the amount in FORM GST PMT-06, for such class of taxable persons as may be specified therein:</li><li>Manner of opting for furnishing quarterly return.- (1) Every registered person intending to furnish return on a quarterly basis under proviso to sub-section (1) of section 39, shall in accordance with the conditions and restrictions notified in this regard, indicate his preference for furnishing of return on a quarterly basis, electronically, on the common portal, from the 1st day of the second month of the preceding quarter till the last day of the first month of the quarter for which the option is being exercised:</li><li>Provided that where such option has been exercised once, the registered person shall continue to furnish the return on a quarterly basis for future tax periods, unless the</li><li>(a) becomes ineligible for furnishing the return on a quarterly basis as per the conditions and restrictions notified in this regard; or</li><li>It will be mandatory to specify the number of digits of HSN code for goods or services that a class of registered persons shall be required to mention as may be specified in the notification issued from time to time under proviso to rule 46 of the rules.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Central Tax</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 82/2020-Central Tax</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>10 Nov 2020</dd><dt>Effective</dt><dd>01 Jan 2021</dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">39(3)</span> <span class="chip">39(1)</span> <span class="chip">39(7)</span> <span class="chip">16(4)</span> <span class="chip">3</span> <span class="chip">164</span> <span class="chip">14</span> <span class="chip">37</span> <span class="chip">39</span> <span class="chip">52</span> <span class="chip">10</span> <span class="chip">51</span> <span class="chip">49</span> <span class="chip">16</span></dd><dt>Rules</dt><dd><span class="chip">59</span> <span class="chip">26</span> <span class="chip">60</span> <span class="chip">63</span> <span class="chip">65</span> <span class="chip">61</span> <span class="chip">62</span> <span class="chip">46</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">business_and_profession</span> <span class="chip cat">capital_gains</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="chip">Notification No. 72/2020</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-82-central-tax-english-2020.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 27,423 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>[To be published in the Gazette of India, Extraordinary, Part II, Section 3, Sub-section
+(i)]
+Government of India
+Ministry of Finance
+(Department of Revenue)
+Central Board of Indirect Taxes and Customs
+
+Notification No. 82 /2020 – Central Tax
+
+New Delhi, the 10th November, 2020
+G.S.R……(E). - In exercise of the powers conferred by section 164 of the Central Goods and
+Services Tax Act, 2017 (12 of 2017), the Central Government, on recommendations of the
+Council, hereby makes the following rules further to amend the Central Goods and Services
+Tax Rules, 2017, namely: -
+1. Short title and commencement. - (1) These rules may be called the Central Goods and
+Services Tax (Thirteenth Amendment) Rules, 2020.
+(2) Save as otherwise provided in these rules, they shall come into force on the date of their
+publication in the Official Gazette.
+2. In the Central Goods and Services Tax Rules, 2017 (hereafter in this notification referred to
+as the said rules), for rule 59, the following rule shall be substituted with effect from the 1st day
+of January, 2021 namely: -
+
+&quot;59. Form and manner of furnishing details of outward supplies.- (1) Every registered
+person, other than a person referred to in section 14 of the Integrated Goods and Services Tax
+Act, 2017 (13 of 2017), required to furnish the details of outward supplies of goods or services
+or both under section 37, shall furnish such details in FORM GSTR-1 for the month or the
+quarter, as the case may be, electronically through the common portal, either directly or
+through a Facilitation Centre as may be notified by the Commissioner.
+
+(2) The registered persons required to furnish return for every quarter under proviso to subsection (1) of section 39 may furnish the details of such outward supplies of goods or services
+or both to a registered person, as he may consider necessary, for the first and second months
+of a quarter, up to a cumulative value of fifty lakh rupees in each of the months,- using
+invoice furnishing facility (hereafter in this notification referred to as the &quot;IFF&quot;)
+electronically on the common portal, duly authenticated in the manner prescribed under rule
+26, from the 1st day of the month succeeding such month till the 13th day of the said month.
+
+(3) The details of outward supplies furnished using the IFF, for the first and second months of
+a quarter, shall not be furnished in FORM GSTR-1 for the said quarter.
+
+(4)The details of outward supplies of goods or services or both furnished in FORM GSTR-1
+shall include the–
+(a) invoice wise details of all -
+(i) inter-State and intra-State supplies made to the registered persons; and
+(ii) inter-State supplies with invoice value more than two and a half lakh
+rupees made to the unregistered persons;
+
+(b) consolidated details of all -
+(i) intra-State supplies made to unregistered persons for each rate of tax; and
+
+(ii) State wise inter-State supplies with invoice value upto two and a half lakh
+rupees made to unregistered persons for each rate of tax;
+
+(c) debit and credit notes, if any, issued during the month for invoices issued
+previously.
+(5) The details of outward supplies of goods or services or both furnished using the IFF
+shall include the –
+(a) invoice wise details of inter-State and intra-State supplies made to the registered
+persons;
+(b) debit and credit notes, if any, issued during the month for such invoices issued
+previously.&quot;.
+
+3. In the said rules, for rule 60, the following rule shall be substituted with effect from the 1st
+day of January, 2021, namely: -
+
+&quot;60. Form and manner of ascertaining details of inward supplies.- (1)The details of
+outward supplies furnished by the supplier in FORM GSTR-1 or using the IFF shall be made
+available electronically to the concerned registered persons (recipients) in Part A of FORM
+GSTR-2A, in FORM GSTR-4A and in FORM GSTR-6A through the common portal, as the
+case may be.
+(2)The details of invoices furnished by an non-resident taxable person in his return in FORM
+GSTR-5 under rule 63 shall be made available to the recipient of credit in Part A of FORM
+(3)The details of invoices furnished by an Input Service Distributor in his return in FORM
+GSTR-6 under rule 65 shall be made available to the recipient of credit in Part B of FORM
+(4)The details of tax deducted at source furnished by the deductor under sub-section (3) of
+section 39 in FORM GSTR-7 shall be made available to the deductee in Part C of FORM
+GSTR-2A electronically through the common portal
+(5)The details of tax collected at source furnished by an e-commerce operator under section 52
+in FORM GSTR-8 shall be made available to the concerned person in Part C of FORM
+(6) The details of the integrated tax paid on the import of goods or goods brought in domestic
+Tariff Area from Special Economic Zone unit or a Special Economic Zone developer on a bill
+of entry shall be made available in Part D of FORM GSTR-2A electronically through the
+common portal.
+
+(7) An auto-drafted statement containing the details of input tax credit shall be made available
+to the registered person in FORM GSTR-2B, for every month, electronically through the
+common portal, and shall consist of -
+(i) the details of outward supplies furnished by his supplier, other than a supplier
+required to furnish return for every quarter under proviso to sub-section (1) of section
+39, in FORM GSTR-1, between the day immediately after the due date of furnishing
+of FORM GSTR-1 for the previous month to the due date of furnishing of FORM
+GSTR-1 for the month;
+(ii) the details of invoices furnished by a non-resident taxable person in FORM GSTR5 and details of invoices furnished by an Input Service Distributor in his return in
+FORM GSTR-6 and details of outward supplies furnished by his supplier, required to
+
+furnish return for every quarter under proviso to sub-section (1) of section 39, in
+FORM GSTR-1 or using the IFF, as the case may be,-
+(a)for the first month of the quarter, between the day immediately after the due
+date of furnishing of FORM GSTR-1 for the preceding quarter to the due date
+of furnishing details using the IFF for the first month of the quarter;
+(b) for the second month of the quarter, between the day immediately after the
+due date of furnishing details using the IFF for the first month of the quarter to
+the due date of furnishing details using the IFF for the second month of the
+quarter;
+(c) for the third month of the quarter, between the day immediately after the due
+date of furnishing of details using the IFF for the second month of the quarter to
+the due date of furnishing of FORM GSTR-1 for the quarter;
+(iii) the details of the integrated tax paid on the import of goods or goods brought in the
+domestic Tariff Area from Special Economic Zone unit or a Special Economic Zone
+developer on a bill of entry in the month.
+
+(8) The Statement in FORM GSTR-2B for every month shall be made available to the
+registered person,-
+
+(i) for the first and second month of a quarter, a day after the due date of furnishing of details
+of outward supplies for the said month, in the IFF by a registered person required to furnish
+return for every quarter under proviso to sub-section (1) of section 39, or in FORM GSTR-1
+by a registered person, other than those required to furnish return for every quarter under
+proviso to sub-section (1) of section 39, whichever is later;
+(ii) in the third month of the quarter, a day after the due date of furnishing of details of outward
+supplies for the said month, in FORM GSTR-1 by a registered person required to furnish
+return for every quarter under proviso to sub-section (1) of section 39.&quot;
+
+4. In the said rules, in rule 61, after sub-rule (5), the following sub-rule shall be inserted,
+namely: -
+
+&quot;(6) Every registered person other than a person referred to in section 14 of the Integrated
+Goods and Services Tax Act, 2017 (13 of 2017) or an Input Service Distributor or a nonresident taxable person or a person paying tax under section 10 or section 51 or, as the case
+may be, under section 52 shall furnish a return in FORM GSTR-3B, electronically through the
+common portal either directly or through a Facilitation Centre notified by the Commissioner,
+on or before the twentieth day of the month succeeding such tax period:
+
+Provided that for taxpayers having an aggregate turnover of up to five crore rupees in the
+previous financial year, whose principal place of business is in the States of Chhattisgarh,
+Madhya Pradesh, Gujarat, Maharashtra, Karnataka, Goa, Kerala, Tamil Nadu, Telangana,
+Andhra Pradesh, the Union territories of Daman and Diu and Dadra and Nagar Haveli,
+Puducherry, Andaman and Nicobar Islands or Lakshadweep, the return in FORM GSTR-3B
+of the said rules for the months of October, 2020 to March, 2021 shall be furnished
+electronically through the common portal, on or before the twenty-second day of the month
+succeeding such month:
+Provided further that for taxpayers having an aggregate turnover of up to five crore rupees in
+the previous financial year, whose principal place of business is in the States of Himachal
+Pradesh, Punjab, Uttarakhand, Haryana, Rajasthan, Uttar Pradesh, Bihar, Sikkim, Arunachal
+Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, Assam, West Bengal, Jharkhand
+or Odisha, the Union territories of Jammu and Kashmir, Ladakh, Chandigarh or Delhi, the
+return in FORM GSTR-3B of the said rules for the months of October, 2020 to March, 2021
+
+shall be furnished electronically through the common portal, on or before the twenty-fourth day
+of the month succeeding such month.&quot;
+
+5. In the said rules, for rule 61, the following rule shall be substituted with effect from the 1st
+day of January, 2021, namely: -
+
+&quot;61. Form and manner of furnishing of return.-(1) Every registered person other than a
+person referred to in section 14 of the Integrated Goods and Services Tax Act, 2017 (13 of
+2017) or an Input Service Distributor or a non-resident taxable person or a person paying tax
+under section 10 or section 51 or, as the case may be, under section 52 shall furnish a return in
+FORM GSTR-3B, electronically through the common portal either directly or through a
+Facilitation Centre notified by the Commissioner, as specified under –
+
+(i) sub-section (1) of section 39, for each month, or part thereof, on or before the twentieth day
+of the month succeeding such month:
+
+(ii) proviso to sub-section (1) of section 39,for each quarter, or part thereof, for the class of
+registered persons mentioned in column (2) of the Table given below, on or before the date
+mentioned in the corresponding entry in column (3) of the said Table, namely:–
+Table
+S. No. Class of registered persons Due Date
+(1) (2) (3)
+1. Registered persons whose principal place of business is in the
+States of Chhattisgarh, Madhya Pradesh, Gujarat, Maharashtra,
+Karnataka, Goa, Kerala, Tamil Nadu, Telangana, Andhra
+Pradesh, the Union territories of Daman and Diu and Dadra and
+Nagar Haveli, Puducherry, Andaman and Nicobar Islands or
+Lakshadweep.
+twenty-second day
+of the month
+succeeding such
+quarter.
+2. Registered persons whose principal place of business is in the
+States of Himachal Pradesh, Punjab, Uttarakhand, Haryana,
+Rajasthan, Uttar Pradesh, Bihar, Sikkim, Arunachal Pradesh,
+Nagaland, Manipur, Mizoram, Tripura, Meghalaya, Assam,
+West Bengal, Jharkhand or Odisha, the Union territories of
+Jammu and Kashmir, Ladakh, Chandigarh or Delhi.
+twenty-fourth day of
+the month
+succeeding such
+quarter.
+
+(2)Every registered person required to furnish return, under sub-rule (1) shall, subject to the
+provisions of section 49, discharge his liability towards tax, interest, penalty, fees or any other
+amount payable under the Act or the provisions of this Chapter by debiting the electronic cash
+ledger or electronic credit ledger and include the details in the return in FORM GSTR-3B.
+(3)Every registered person required to furnish return, every quarter, under clause (ii) of subrule (1) shall pay the tax due under proviso to sub-section (7) of section 39, for each of the first
+two months of the quarter, by depositing the said amount in FORM GST PMT-06, by the
+twenty fifth day of the month succeeding such month:
+
+Provided that the Commissioner may, on the recommendations of the Council, by
+notification, extend the due date for depositing the said amount in FORM GST PMT-06, for
+such class of taxable persons as may be specified therein:
+
+Provided further that any extension of time limit notified by the Commissioner of State
+tax or Union territory tax shall be deemed to be notified by the Commissioner:
+
+Provided also that while making a deposit in FORM GST PMT-06, such a registered
+person may –
+(a) for the first month of the quarter, take into account the balance in the
+electronic cash ledger.
+(b) for the second month of the quarter, take into account the balance in the
+electronic cash ledger excluding the tax due for the first month.
+
+(4) The amount deposited by the registered persons under sub-rule (3) above, shall be debited
+while filing the return for the said quarter in FORM GSTR-3B, and any claim of refund of
+such amount lying in balance in the electronic cash ledger, if any, out of the amount so
+deposited shall be permitted only after the return in FORM GSTR-3B for the said quarter has
+been filed.&quot;.
+
+6. In the said rules, after rule 61, the following rule shall be inserted, namely: -
+
+&quot;61A. Manner of opting for furnishing quarterly return.- (1) Every registered person
+intending to furnish return on a quarterly basis under proviso to sub-section (1) of section 39,
+shall in accordance with the conditions and restrictions notified in this regard, indicate his
+preference for furnishing of return on a quarterly basis, electronically, on the common portal,
+from the 1st day of the second month of the preceding quarter till the last day of the first month
+of the quarter for which the option is being exercised:
+
+Provided that where such option has been exercised once, the said registered person
+shall continue to furnish the return on a quarterly basis for future tax periods, unless the said
+registered person,–
+(a) becomes ineligible for furnishing the return on a quarterly basis as per the
+conditions and restrictions notified in this regard; or
+(b) opts for furnishing of return on a monthly basis, electronically, on the common
+portal:
+
+Provided further that a registered person shall not be eligible to opt for furnishing
+quarterly return in case the last return due on the date of exercising such option has not been
+furnished.
+
+(2) A registered person, whose aggregate turnover exceeds 5 crore rupees during the current
+financial year, shall opt for furnishing of return on a monthly basis, electronically, on the
+common portal, from the first month of the quarter, succeeding the quarter during which his
+aggregate turnover exceeds 5 crore rupees.
+
+7. In the said rules, in rule 62,
+
+(i) in sub-rule (1), the words, figures, letters and brackets &quot;or paying tax by availing the
+benefit of notification of the Government of India, Ministry of Finance, Department of
+Revenue No. 02/2019– Central Tax (Rate), dated the 7th March, 2019, published in the
+Gazette of India, Extraordinary, Part II, Section 3, Sub-section (i) vide number
+G.S.R.189 (E), dated the 7th March, 2019&quot; shall be omitted;
+(ii) in sub-rule (4), the words, figures, letters and brackets &quot;or by availing the benefit of
+notification of the Government of India, Ministry of Finance, Department of Revenue
+No. 02/2019– Central Tax (Rate), dated the 7th March, 2019, published in the Gazette
+
+of India, Extraordinary, Part II, Section 3, Sub-section (i) vide number G.S.R.189 (E),
+dated the 7th March, 2019&quot; shall be omitted;
+
+(iii) in the explanation to sub-rule (4), the words, figures, letters and brackets &quot;or opting for paying tax by availing the benefit of notification of the
+Government of India, Ministry of Finance, Department of Revenue No. 02/2019– Central Tax (Rate), dated the 7th March, 2019, published in
+the Gazette of India, Extraordinary, Part II, Section 3, Sub-section (i) vide number G.S.R.189 (E), dated the 7th March, 2019.&quot; shall be omitted;
+
+(iv) sub-rule (6) shall be omitted.
+
+7. In FORM GSTR-1, in the Instructions, after serial number 17, the following instruction shall be inserted, namely:-
+
+&quot;18. It will be mandatory to specify the number of digits of HSN code for goods or services that a class of registered persons shall be required to
+mention as may be specified in the notification issued from time to time under proviso to rule 46 of the said rules.
+
+8. After FORM-2A, the following FORM shall be inserted, namely: –
+
+&quot;FORM-2B
+[See rule 60(7)]
+Auto-drafted ITC Statement
+(From FORM GSTR-1, GSTR-5, GSTR-6 and Import data received from ICEGATE)
+
+Year YYYY-YY
+Month
+
+1. GSTIN
+2(a). Legal name of the registered person
+2(b). Trade name, if any
+2(c). Date of generation DD/MM/YYYY HH:MM
+
+3. ITC Available Summary
+(Amount in ₹ in all sections)
+S.no. Heading GSTR- 3B table Integrated Tax (₹) Central Tax (₹) State/UT tax (₹) Cess (₹) Advisory
+Credit which may be availed under FORM GSTR-3B
+Part A ITC Available - Credit may be claimed in relevant headings in GSTR-3B
+
+I All other ITC - Supplies from registered persons other than reverse charge 4(A)(5)
+
+Table 4(A)(5) of FORM GSTR-3B.
+
+B2B - Debit notes B2B - Invoices (Amendment)
+II Inward Supplies from ISD 4(A)(4)
+
+Table 4(A)(4) of FORM GSTR-3B.
+ISD - Invoices
+ISD - Invoices (Amendment)
+III Inward Supplies liable for reverse charge 3.1(d) 4(A)(3)
+
+These supplies shall be declared in Table
+3.1(d) of FORM GSTR-3B for payment of tax.
+Credit may be availed under Table 4(A)(3) of
+FORM GSTR-3B on payment of tax.
+
+B2B - Debit notes B2B - Invoices (Amendment)
+IV Import of Goods 4(A)(1)
+
+Table 4(A)(1) of FORM GSTR-3B.
+Details IMPG - Import of goods from overseas
+
+IMPG (Amendment)
+IMGSEZ - Import of goods from SEZ
+IMGSEZ (Amendment)
+
+Part B ITC Reversal - Credit shall be reversed in relevant headings in GSTR-3B
+I Others 4(B)(2)
+
+If this is positive, Credit shall be reversed
+If this is negative, then credit may be
+reclaimed subject to reversal of the same on an
+earlier instance.
+B2B - Credit notes
+
+B2B - Credit notes (Amendment)
+(Amendment)
+ISD - Credit notes
+ISD - Credit notes (Amendment)
+
+4. ITC Not Available Summary
+(Amount in ₹ in all sections)
+S.no. Heading GSTR-3B Table Integrated Tax (₹) Central Tax (₹) State/UT tax (₹) Cess (₹) Advisory
+Credit which may not be availed under FORM GSTR-3B
+Part A ITC Not Available
+I All other ITC - Supplies from registered persons other than reverse charge NA Such credit shall not be taken in FORM GSTR-3B
+
+B2B - Debit notes
+B2B - Invoices (Amendment)
+II Inward Supplies from ISD NA
+
+Such credit shall not be taken in FORM
+GSTR-3B
+ISD - Invoices ISD Amendment - Invoices
+
+III Inward Supplies liable for reverse charge 3.1(d)
+
+These supplies shall be declared in Table
+3.1(d) of FORM GSTR-3B for payment of
+tax. However, credit will not be available on
+the same.
+B2B - Debit notes
+B2B - Invoices (Amendment)
+Part B ITC Reversal
+I Others 4(B)(2)
+
+Credit shall be reversed under Table 4(B)(2)
+of FORM GSTR-3B.
+B2B - Credit notes
+
+B2B - Credit notes (Amendment)
+(Amendment)
+ISD - Credit notes
+ISD - Credit notes (Amendment)
+Instructions:
+1. Terms Used :-
+a. ITC – Input tax credit
+b. B2B – Business to Business
+c. ISD – Input service distributor
+d. IMPG – Import of goods
+e. IMPGSEZ – Import of goods from SEZ
+
+2. Important Advisory:
+a) FORM GSTR-2B is a statement which has been generated on the basis of the information furnished by your suppliers in their respective
+FORMS GSTR-1,5 and 6. It is a static statement and will be made available once a month. The documents filed by the supplier in any
+FORMS GSTR-1,5 and 6 would reflect in the next open FORM GSTR-2B of the recipient irrespective of supplier&#x27;s date of filing.
+Taxpayers are advised to refer FORM GSTR-2B for availing credit in FORM GSTR-3B. However, in case for additional details, they
+may refer to their respective FORM GSTR-2A (which is updated on near real time basis) for more details.
+b) Input tax credit shall be indicated to be non-available in the following scenarios: -
+i. Invoice or debit note for supply of goods or services or both where the recipient is not entitled to input tax credit as per the
+provisions of sub-section (4) of Section 16 of CGST Act, 2017.
+ii. Invoice or debit note where the Supplier (GSTIN) and place of supply are in the same State while recipient is in another State.
+However, there may be other scenarios for which input tax credit may not be available to the taxpayers and the same has not been generated by
+the system. Taxpayers, should self-assess and reverse such credit in their FORM GSTR-3B.
+
+3. It may be noted that FORM GSTR-2B will consist of all the FORM GSTR-1s, 5s and 6s being filed by your suppliers, generally between the
+due dates of filing of two consequent GSTR-1 or furnishing of IFFs, based on the filing option (monthly or quarterly) as chosen by the
+corresponding supplier. The dates for which the relevant data has been extracted is specified in the CGST Rules and is also available under the
+&quot;View Advisory&quot; tab on the online portal. For example, FORM GSTR-2B for the month of February will consist of all the documents filed by
+suppliers who choose to file their FORM GSTR-1 monthly from 00:00 hours on 12th February to 23:59 hours on 11th March.
+4. It also contains information on imports of goods from the ICEGATE system including data on imports from Special Economic Zones Units /
+Developers.
+5. It may be noted that reverse charge credit on import of services is not part of this statement and will be continued to be entered by taxpayers in
+Table 4(A)(2) of FORM GSTR-3B.
+6. Table 3 captures the summary of ITC available as on the date of generation of FORM GSTR-2B. It is divided into following two parts:
+A. Part A captures the summary of credit that may be availed in relevant tables of FORM GSTR-3B.
+B. Part B captures the summary of credit that shall be reversed in relevant table of FORM GSTR-3B.
+7. Table 4 captures the summary of ITC not available as on the date of generation of FORM GSTR-2B. Credit available in this table shall not be
+availed as credit in FORM GSTR-3B. However, the liability to pay tax on reverse charge basis and the liability to reverse credit on receipt of
+credit notes continues for such supplies.
+
+8. Taxpayers are advised to ensure that the data generated in FORM GSTR-2B is reconciled with their own records and books of accounts. Tax
+payers shall ensure that
+a. No credit shall be taken twice for any document under any circumstances.
+b. Credit shall be reversed wherever necessary.
+c. Tax on reverse charge basis shall be paid.
+9. Details of invoices, credit notes, debit notes, ISD invoices, ISD credit and debit notes, bill of entries etc. will also be made available online and
+through download facility.
+10. There may be scenarios where a percentage of the applicable rate of tax rate may be notified by the Government. A separate column will be
+provided for invoices / documents where such rate is applicable.
+11. Table wise instructions:
+Table No. and
+Heading
+Instructions
+All other ITC -
+Supplies from
+registered persons
+other than reverse
+i. This section consists of the details of supplies (other than those on which tax is to be paid on reverse charge
+basis), which have been declared and filed by your suppliers in their FORM GSTR-1 and 5.
+ii. This table displays only the supplies on which input tax credit is available.
+iii. Negative credit, if any may arise due to amendment in B2B– Invoices and B2B – Debit notes. Such credit
+shall be reversed in Table 4(B)(2) of FORM GSTR-3B.
+Section II
+from ISD
+i. This section consists of the details of supplies, which have been declared and filed by an input service
+distributor in their FORM GSTR-6.
+ii. This table displays only the supplies on which ITC is available.
+iii. Negative credit, if any, may arise due to amendment in ISD Amendments – Invoices. Such credit shall be
+reversed in table 4(B)(2) of FORM GSTR-3B.
+Section III
+liable for reverse
+i. This section consists of the details of supplies on which tax is to be paid on reverse charge basis, which have
+been declared and filed by your suppliers in their FORM GSTR-1.
+ii. This table provides only the supplies on which ITC is available.
+iii. These supplies shall be declared in Table 3.1(d) of FORM GSTR-3B for payment of tax. Credit may be
+availed under Table 4(A)(3) of FORM GSTR-3B on payment of tax.
+Section IV
+i. This section provides the details of IGST paid by you on import of goods from overseas and SEZ units /
+developers on bill of entry and amendment thereof. These details are updated on near real time basis from
+
+Import of Goods the ICEGATE system.
+ii. This table shall consist of data on the imports made by you (GSTIN) in the month for which FORM
+GSTR-2B is being generated for.
+iii. The ICEGATE reference date is the date from which the recipient is eligible to take input tax credit.
+iv. The table also provides if the Bill of entry was amended.
+v. Information is provided in the tables based on data received from ICEGATE. Information on certain
+imports such as courier imports may not be available.
+Table 3 Part B
+Others
+i. This section consists of the details of credit notes received and amendment thereof which have been
+declared and filed by your suppliers in their FORM GSTR-1 and 5
+
+ii. Such credit shall be reversed under Table 4(B)(2) of FORM GSTR-3B. If this value is negative, then credit
+may be reclaimed subject to reversal of the same on an earlier instance.
+All other ITC -
+Supplies from
+registered persons
+other than reverse
+i. This section consists of the details of supplies (other than those on which tax is to be paid on reverse
+charge basis), which have been declared and filed by your suppliers in their FORM GSTR-1 and 5.
+iii. This is for information only and such credit shall not be taken in FORM GSTR-3B.
+Section II
+from ISD
+i. This section consists of the details supplies, which have been declared and filed by an input service
+distributor in their FORM GSTR-6.
+iii. This is for information only and such credit shall not be taken in FORM GSTR-3B.
+Section III
+liable for reverse
+i. This section consists of the details of supplies liable for reverse charge, which have been declared and filed
+by your suppliers in their FORM GSTR-1.
+iii. These supplies shall be declared in Table 3.1(d) of FORM GSTR-3B for payment of tax. However, credit
+will not be available on such supplies.
+Table 4 Part B
+Others
+i. This section consists details the credit notes received and amendment thereof which have been declared and
+filed by your suppliers in their FORM GSTR-1 and 5
+ii. This table provides only the credit notes on which ITC is not available.
+
+iii. Such credit shall be reversed under Table 4(B)(2) of FORM GSTR-3B.
+
+[F. No. CBEC-20/06/09/2019-GST]
+
+(Pramod Kumar)
+Director, Government of India
+
+Note: The principal rules were published in the Gazette of India, Extraordinary, Part II, section 3, sub-section (i), vide notification No. 3/2017-Central
+Tax, dated the 19th June, 2017, published vide number G.S.R. 610 (E), dated the 19th June, 2017 and was last amended vide notification No. 72/2020Central Tax, dated the 30th September, 2020, published in the Gazette of India, Extraordinary, Part II, section 3, sub-section (i), vide number G.S.R.
+603(E), dated the 30th September, 2020.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>14/14</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1000548" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1000548</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 10:35:37.576176+00:00</dd><dt>First collected</dt><dd>2026-12-15 10:35:35.885510+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>14</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 14 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-545.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td>01 Jan 2021</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

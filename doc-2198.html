@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GSTN advisory 645 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>GSTN advisory 645</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Advisory on Filing Opt-In Declaration for Specified Premises, 2025</p>
+      <p class="small muted">04 Jan 2026
+      
+      &middot; version 1 collected 17 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-17</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>gstn-advisories-advisory-gstn-advisory-645</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://www.gst.gov.in/newsandupdates/read/645" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.95 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This advisory (GSTN advisory 645). However, cancelled taxpayers are barred from filing such declarations. • The option exercised will continue for subsequent financial years unless an opt-out declaration (Annexure IX) is filed within the prescribed time.</p>
+        <h3>Key points</h3><ul><li>However, cancelled taxpayers are barred from filing such declarations. • The option exercised will continue for subsequent financial years unless an opt-out declaration (Annexure IX) is filed within the prescribed time.</li></ul><h3>Conditions</h3><ul><li>• Can be filed within 15 days from the date of generation of ARN of the registration application. • Filing is allowed irrespective of whether GSTIN has been allotted, provided the application is not rejected. • After the lapse of 15 days, the opt-in declaration can be filed only when the window for Annexure VII is available, i.e., 1st January to 31st March. • Taxpayers will not be able to file Annexure VIII if the registration application is rejected, irrespective of the fact that the 15 days have lapsed or not.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>GSTN advisory</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>advisory <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>GSTN advisory 645</dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd>04 Jan 2026</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>CGST rates</dd><dt>Sections</dt><dd><span class="muted">-</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">other</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="chip">2026-27</span> <span class="chip">2025-26</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.gst.gov.in/newsandupdates/read/645" target="_blank">Open the original document</a> <span class="muted">&middot; 4,451 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>Advisory on Filing Opt-In Declaration for Specified Premises, 2025
+GSTN News and Updates · 04 Jan 2026
+
+Dear Taxpayers,
+
+The relevant declarations issued vide Notification No. 05/2025 – Central Tax (Rate), dated 16th January 2025, are now made available electronically on the GST Portal. These declarations may be opted for and filed by persons who are applying for registration or are already registered and supplying hotel accommodation services by declaring the premises as &quot;specified premises&quot;.
+
+Kindly take note of the following key points:
+
+1. Who may opt and file the declaration
+
+• Regular taxpayers (active and suspended) supplying hotel accommodation service who want to declare their premises to be a &quot;specified premises&quot;
+• Applicants for new GST registration who want to declare their premises to be a &quot;Specified Premises&quot;
+The facility is not applicable to composition taxpayers, TDS/TCS taxpayers, SEZ units/developers, casual taxpayers, or cancelled registrations.
+
+2. Types of Declarations
+
+The following declarations are made available on the portal:
+
+1. Annexure VII: Opt-In Declaration for Registered Person
+– For existing registered taxpayers opting to declare premises as specified premises for a succeeding financial year.
+2. Annexure VIII: Opt-In Declaration for Person Applying for Registration
+– For persons applying for new registration, to declare premises as specified premises from the effective date of registration.
+(Annexure IX – Opt-Out Declaration will be made available separately in due course of time.)
+
+3. Timeline for Filing Declarations
+
+(A) Existing Registered Taxpayers – Annexure VII
+
+• Can be filed for the subsequent financial year during the specified window: 1st January to 31st March of the preceding financial year.
+• For FY 2026-27, Annexure VII can be filed from 01.01.2026 to 31.03.2026.
+(B) New Registration Applicants – Annexure VIII
+
+• Can be filed within 15 days from the date of generation of ARN of the registration application.
+• Filing is allowed irrespective of whether GSTIN has been allotted, provided the application is not rejected.
+• After the lapse of 15 days, the opt-in declaration can be filed only when the window for Annexure VII is available, i.e., 1st January to 31st March.
+• Taxpayers will not be able to file Annexure VIII if the registration application is rejected, irrespective of the fact that the 15 days have lapsed or not.
+4. How to File the Declaration on GST Portal
+
+1. Log in to the GST Portal
+2. Navigate to: Services -&gt; Registration -&gt; Declaration for Specified Premises
+3. Select the appropriate option:
+o Opt-In Declaration for Specified Premises, or
+o Download Annexure Filed
+4. Select eligible premises, fill in the declaration, and submit using EVC.
+On successful submission, an ARN will be generated.
+
+5. Important Points to Note
+
+• A maximum of 10 premises can be selected in one declaration. Additional declarations may be filed for remaining premises, if any. However, separate PDFs with reference numbers will be generated for each premise.
+• If any premises are left for opt-in, the taxpayer may again file Annexure VII for that premise for the same financial year during the eligible window period.
+• Suspended taxpayers are allowed to file the declaration. However, cancelled taxpayers are barred from filing such declarations.
+• The option exercised will continue for subsequent financial years unless an opt-out declaration (Annexure IX) is filed within the prescribed time.
+6. Downloading of Filed Declarations
+
+• Filed Annexures (VII / VIII) can be downloaded from:
+Services -&gt; Registration -&gt;Declaration for Specified Premises -&gt; Download
+• Separate reference numbers are generated for each declared premise.
+7. Email and SMS Intimation
+
+• Confirmation via email and SMS will be sent to all authorised signatories upon successful filing of the declaration.
+Note:
+
+1. For the first year, i.e., FY 2025–26, these declarations were filed manually with the jurisdictional authority. However, since an online filing facility has now been made available, it is requested that such taxpayers shall file Annexure VII for the specified premises again electronically for FY 2026–27 from 1st January 2026 to 31st March 2026.
+2. Declaring specified premises for the first time:
+Such taxpayers are required to file Annexure VII for FY 2026-27 from 1st January 2026 to 31st March 2026.
+
+Thanks,
+
+Team GSTNSource: https://www.gst.gov.in/newsandupdates/read/645</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>0/0</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.6</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="bad">fail</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.gst.gov.in/newsandupdates/read/645" rel="noreferrer noopener" target="_blank">https://www.gst.gov.in/newsandupdates/read/645</a></dd><dt>Source</dt><dd>gstn_advisories</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-17 10:37:45.458340+00:00</dd><dt>First collected</dt><dd>2026-12-17 10:37:45.462212+00:00</dd><dt>Format</dt><dd>text/html</dd><dt>Pages</dt><dd>1</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><p class="muted">None</p></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-2198.html">v1</a> (current)</td>
+        <td>17 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

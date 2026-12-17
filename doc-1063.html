@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 12/2017-Integrated Tax - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 12/2017-Integrated Tax</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Apportionment of IGST with respect to advertisement services under section 12 (14) of the IGST Act, 2017.</p>
+      <p class="small muted">15 Nov 2017
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-12-2017-integrated-tax</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-12-igst-english.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 1.00 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 12/2017-Integrated Tax) issued by the Ministry of Finance concerns section(s) 3, 12, 22 of the GST Acts. Using powers under sub section ( 14) of section 12 read with section 22 of the Integrated Goods and Services Tax Act , 2017 (13 of 2017), the Central Government hereby makes the following rules to amend the Integrated Goods and Services Tax Rules, 2017, namely:- Short title and commencement.-(1) These rules may be called the Integrated Goods and Services Tax Amendment Rules, 2017. It is effective from 01 July 2017.</p>
+        <h3>Key points</h3><ul><li>Using powers under sub section ( 14) of section 12 read with section 22 of the Integrated Goods and Services Tax Act , 2017 (13 of 2017), the Central Government hereby makes the following rules to amend the Integrated Goods and Services Tax Rules, 2017, namely:-</li><li>Short title and commencement.-(1) These rules may be called the Integrated Goods and Services Tax Amendment Rules, 2017.</li></ul><h3>Conditions</h3><ul><li>Thus if the total amount payable to OR by ABC is twenty lakh rupees, the State wise breakup is five lakh rupees( Dethi), nine lakh rupees( Uttar Pradesh) one lakh rupees ( Uttarakhand), four lakh rupees ( Bihar) and one lakh rupees ( Jharkhand).</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-8.html">Integrated Goods And Services Tax Act, 2017</a></li><li><a href="doc-5.html">Integrated Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-19.html">Integrated Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Integrated Tax</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 12/2017-Integrated Tax</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>15 Nov 2017</dd><dt>Effective</dt><dd>01 Jul 2017</dd><dt>Related law</dt><dd>IGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">3</span> <span class="chip">12</span> <span class="chip">22</span></dd><dt>Rules</dt><dd><span class="chip">2</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">charitable_trusts</span> <span class="chip cat">income_from_house_property</span> <span class="chip cat">procedure_and_administration</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="chip">2016-17</span> <span class="chip">2017-18</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-12-igst-english.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 21,042 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>[TO BE PUBLISHED IN THE GAZETTE OF IN DIA, EXTRAORDINARY, PART II, SECTION 3, SUB-SECTION (i)]
+Government of India
+Ministry of Finance
+(Department of Revenue)
+[Central Board of Excise and Customs]
+Notification No. 12/2017 — Integrated Tax
+New Delhi, the 15th November, 2017
+24 Kartika,1939 Saka
+G.S.R. _(E). - In exercise of the powers conferred by sub section ( 14) of section 12 read with section 22 of the Integrated Goods and Services Tax Act , 2017 (13 of 2017), the Central Government hereby makes the following rules to amend the Integrated Goods and Services Tax Rules, 2017, namely:-
+1. Short title and commencement.-(1) These rules may be called the Integrated Goods and Services Tax Amendment Rules, 2017.
+(2) They shall be deemed to have come into force on the 1st day of July, 2017.
+2. In the said rules, after rule 2, the following rule shall be inserted, namely:-
+wai The proportion of value attributable to different States or Union territories, in the case of supply of advertisement services to the Central Government, a State Government, a statutory body or a local authority, under sub section (14) of section 12 of the Integrated Goods and Services Tax Act, 2017, in the absence of any contract between the supplier of service and recipient of services, shall be determined in the following manner namely:-
+(a) In the case of newspapers and publications, the amount payable for publishing an advertisement in all the editions of a newspaper or publication, which are published in a State or Union territory, as the case may be, is the value of advertisement service attributable to the dissemination in such State or Union territory.
+Illustration: ABC is a government agency which deals with the all the advertisement and publicity of the Government. It has various wings dealing with various types of publicity. In furtherance thereof, it issues release orders to various agencies and entities. These agencies and entities thereafter provide the service and then issue invoices to ABC indicating the amount to be paid by them. ABC issues a release order to a newspaper for an advertisement on &#x27;Beti bachao beti padhao&#x27;, to be published in the newspaper DEF (whose head office is in Delhi)for the editions of Delhi, Pune, Mumbai, Lucknow and Jaipur. The release order will have details of the newspaper like the periodicity, language , size of the advertisement and the amount to be paid to such a newspaper. The place of supply of this service shall be in the Union territory of Delhi, and
+
+the States of Maharashtra, Uttar Pradesh and Rajasthan. The amounts payable to the
+Pune and Mumbai editions would constitute the proportion of value for the state of
+Maharashtra which is attributable to the dissemination in Maharashtra. Likewise the
+amount payable to the Delhi, Lucknow and Jaipur editions would constitute the
+proportion of value attributable to the dissemination in the Union territory of Delhi and
+States of Uttar Pradesh and Rajasthan respectively. DEF should issue separate State wise
+and Union territory wise invoices based on the editions.
+(b) in the case of printed material like pamphlets, leaflets, diaries, calendars,
+T shirts etc, the amount payable for the distribution of a specific number of such material
+in a particular State or Union territory is the value of advertisement service attributable
+to the dissemination in such State or Union territory, as the case may be.
+Illustration: As a part of the campaign &#x27;Swachh Bharat&#x27;, ABC has engaged a
+company GH for printing of one lakh pamphlets( at a total cost of one lakh rupees) to be
+distributed in the states of Haryana, Uttar Pradesh and Rajasthan. In such a case, ABC
+should ascertain the breakup of the pamphlets to be distributed in each of the three States
+i.e. Haryana, Uttar Pradesh and Rajasthan, from the Ministry or department concerned at
+the time of giving the print order . Let us assume that this breakup is twenty thousand, fifty
+thousand and thirty thousand respectively. This breakup should be indicated in the print
+order. The place of supply of this service is in Haryana , Uttar Pradesh and Rajasthan.
+The ratio of this breakup i.e 2:5:3 will form the basis of value attributable to the
+dissemination in each of the three States. Separate invoices will have to be issued State
+wise by GH to ABC indicating the value pertaining to that State i.e twenty thousand
+rupees- Haryana, fifty thousand rupees- Uttar Pradesh and thirty thousand rupees-
+Rajasthan.
+(c) (i) in the case of hoardings other than those on trains , the amount payable
+for the hoardings located in each State or Union territory, as the case may be, is the value
+of advertisement service attributable to the dissemination in each such State or Union
+territory, as the case may be.
+Illustration: ABC as part of the campaign &#x27;Saakshar Bharat&#x27; has engaged a firm
+LJ for putting up hoardings near the Airports in the four metros i.e. Delhi, Mumbai, Chennai
+and Kolkata . The release order issued by ABC to IJ will have the city wise, location wise
+breakup of the amount payable for such hoardings. The place of supply of this service is in
+the Union territory of Delhi and the States of Maharashtra, Tamil Nadu and West Bengal.
+In such a case, the amount actually paid to IJ for the hoardings in each of the four metros
+will constitute the value attributable to the dissemination in the Union territory of Delhi
+and the States of Maharashtra, Tamil Nadu and West Bengal respectively. Separate
+invoices will have to be issued State wise and Union territory wise by lJ to ABC indicating
+the value pertaining to that State or Union territory .
+
+(ii) in the case of advertisements placed on trains, the breakup, calculated on the basis of the ratio of the length of the railway track in each State for that train, of the amount payable for such advertisements is the value of advertisement service attributable to the dissemination in such State or Union territory, as the case may be.
+
+will be in the ratio of the length of the track in each of these States and Union territory. If this ratio works out to say 0.5:0.5: 2:2 +3:3+] , and the amount to be paid to KL is one lakh
+wise breakup works out to Delhi (five thousand rupees), Haryana( five thousand rupees), Uttar Pradesh (twenty thousand rupees), Madhya Pradesh (twenty thousand rupees), Maharashtra (thirty thousand rupees), Karnataka (thirty thousand rupees) and Goa (ten thousand rupees). Separate invoices will have to be issued State wise and Union territory wise by KL to ABC indicating the value pertaining to that State or Union territory.
+(d) (i) in the case of advertisements on the back of utility bills of oil and gas companies etc, the amount payable for the advertisements on bills pertaining to consumers having billing addresses in such States or Union territory as the case may be, is the value of advertisement service attributable to dissemination in such State or Union territory. (ii) in the case of advertisements on railway tickets, the breakup, calculated on the basis of the ratio of the number of Railway Stations in each State or Union territory, when applied to the amount payable for such advertisements, shall constitute the value of advertisement service attributable to the dissemination in such State or Union territory, as the case may be.
+Mlustration: ABC has issued a release order to MN Jor display of advertisements relating to the &quot;Ujjwala&quot; scheme on the railway tickets that are sold from all the Stations in the States of Madhya Pradesh and Chattisgarh. The place of supply of this service is in Madhya Pradesh and Chattisgarh. The value of advertisement service attributable to these two States will be in the ratio of the number of railway stations in each State as ascertained from the Railways or from the website www indianrail.gov.in. . Let us assume that this ratio is 713: 251 and the total bill is rupees nine thousand six hundred and forty. The breakup of the amount between Madhya Pradesh and Chattisgarh in this ratio of 713:251 works out to seven thousand one hundred and thirty rupees and two thousand five hundred and ten rupees respectively. Separate invoices will have to be issued State wise by MN to ABC indicating the value pertaining to that State .
+
+e) in the case of advertisements over radio stations the amount payable to such
+radio station, which by virtue of its name is part of a State or Union territory, as the case
+may be, is the value of advertisement service attributable to dissemination in such State or
+Union terrritory, as the case may be.
+Illustration: For an advertisement on &#x27;Pradhan Mantri Ujjwala Yojana&#x27;, to be
+broadcast on a FM radio station OP, for the radio stations of OP Kolkata, OP
+Bhubaneswar, OP Patna, OP Ranchi and OP Delhi, the release order issued by ABC will
+show the breakup of the amount which is to be paid to each of these radio stations. The
+place of supply of this service is in West Bengal, Odisha, Bihar Jharkhand and Delhi.
+The place of supply of OP Delhi is in Delhi even though the studio may be physically
+located in another state. Separate invoices will have to be issued State wise and Union
+territory wise by MN to ABC based on the value pertaining to each State or Union
+territory.
+(f) in the case of advertisement on television channels, the amount attributable to
+the value of advertisement service disseminated in a State shall be calculated on the basis
+of the viewership of such channel in such State, which in turn, shall be calculated in the
+following manner, namely: -
+(i) the channel viewership figures for that channel for a State or Union territory
+shall be taken from the figures published in this regard by the Broadcast Audience Research
+Council;
+(ii) the figures published for the last week of a given quarter shall be used for
+calculating viewership for the succeeding quarter and at the beginning, the figures for the
+quarter 1°&#x27; July, 2017 to 30 September, 2017 shall be used for the succeeding quarter
+1*&#x27; October, 2017 to 31 December, 2017:
+(iii) where such channel viewership figures relate to a region comprising of more
+than one State or Union territory, the viewership figures for a State or Union territory of
+that region, shall be calculated by applying the ratio of the populations of that State or
+Union territory, as determined in the latest Census, to such viewership figures:
+(iv) the ratio of the viewership figures for each State or Union territory as so
+calculated, when applied to the amount payable for that service, shall represent the portion
+of the value attributable to the dissemination in that State or Union territory.
+Illustration: ABC issues a release order with QR channel for telecasting an
+advertisement relating to the Pradhan &quot;Mantri Kaushal Vikas Yojana&quot; in the month of
+November, 2017. In the first phase, this will be telecast in the Union territory of Delhi,
+States of Uttar Pradesh, Uttarakhand, Bihar and Jharkhand. The place of supply of this
+service is in Delhi, Uttar Pradesh, Uttarakhand, Bihar and Jharkhand. In order to
+calculate the value of supply attributable to Delhi , Uttar Pradesh, Uttarakhand, Bihar and
+Jharkhand, OR has to proceed as under—
+I. OR will ascertain the viewership figures for their channel in the last week of
+September 2017 from the Broadcast Audience Research Council. Let us assume it is one
+lakh for Delhi and two lakhs for the region comprising of Uttar Pradesh and Uttarakhand
+and one lakh for the region comprising of Bihar and Jharkhand;
+
+II. since the Broadcast Audience Research Council clubs Uttar Pradesh and Uttarakhand into one region and Bihar and Jharkhand into another region, OR will ascertain the population figures for Uttar Pradesh , Uttarakhand , Bihar and Jharkhand Jrom the latest census;
+Ill. by applying the ratio of the populations of Uttar Pradesh and Uttarkhand, as So ascertained, to the Broadcast Audience Research Council viewership figures Jor their channel for this region, the viewership figures for Uttar Pradesh and Uttarakhand and consequently the ratio of these viewership figures can be calculated. Let us assume that the ratio of the populations of Uttar Pradesh and Uttarakhand works out to 9: 1. When this ratio is applied to the viewership figures of two lakhs for this region, the viewership figures for Uttar Pradesh and Uttarakhand work out to one lakh eighty thousand and twenty thousand respectively;
+IV. in a similar manner the breakup of the viewership figures for Bihar and Jharkhand can be calculated. Let us assume that the ratio of populations is 4:1 and when this is applied to the viewership figure of one lakh for this region, the viewership figure for Bihar and Jharkhand works out to eighty thousand and twenty thousand respectively; V. the viewership figure for each State works out to Delhi (one lakh ), Uttar Pradesh ( one lakh eighty thousand ), Uttarakhand ( twenty thousand ), Bihar ( eighty thousand ) and Jharkhand ( twenty thousand ). The ratio is thus 10:18:2:8:2 or 5:9:1-4:] ( simplification).
+VI .this ratio has to be applied when indicating the breakup of the amount pertaining to each State. Thus if the total amount payable to OR by ABC is twenty lakh rupees, the State wise breakup is five lakh rupees( Dethi), nine lakh rupees( Uttar Pradesh) one lakh rupees ( Uttarakhand), four lakh rupees ( Bihar) and one lakh rupees ( Jharkhand). Separate invoices will have to be issued State wise and Union territory wise by OR to ABC indicating the value pertaining to that State or Union territory.
+(g) inthe case of advertisements at cinema halls the amount payable to a cinema hall or screens in a multiplex, in a State or Union territory, as the case may be, is the value of advertisement service attributable to dissemination in such State or Union territory, as the case may be.
+Illustration: ABC commissions ST for an advertisement on &#x27;Pradhan Mantri Awas Yojana&#x27; to be displayed in the cinema halls in Chennai and Hyderabad. The place of supply of this service is in the states of Tamil Nadu and T. elengana. The amount actually paid to the cinema hall or screens in a multiplex, in Tamil Nadu and T, elangana as the case may be, is the value of advertisement service in Tamil Nadu and Telangana respectively. Separate invoices will have to be issued State wise and Union territory wise by ST to ABC indicating the value pertaining to that State.
+(h) in the case of advertisements over internet, the amount attributable to the value of advertisement service disseminated in a State or Union territory shall be calculated on the basis of the internet subscribers in such State or Union territory, which in turn, shall be calculated in the following manner, namely:-
+(1) the internet subscriber figures for a State shall be taken from the figures published in this regard by the Telecom Regulatory Authority of India ;
+
+(ii) the figures published for the last quarter of a given financial year shall be
+used for calculating the number of internet subscribers for the succeeding financial year
+and at the beginning, the figures for the last quarter of financial year 2016-2017 shall be
+used for the succeeding financial year 2017-2018;
+(iii) where such internet subscriber figures relate to a region comprising of more
+than one State or Union territory, the subscriber figures for a State or Union territory of
+that region, shall be calculated by applying the ratio of the populations of that State or
+Union territory , as determined in the latest census, to such subscriber figures;
+(iv) the ratio of the subscriber figures for each State or Union territory as so
+calculated, when applied to the amount payable for this service, shall represent the portion
+of the value attributable to the dissemination in that State or Union territory.
+Illustration: ABC issues a release order to WX for a campaign over internet
+regarding linking Aadhaar with one&#x27;s bank account and mobile number. WX runs this
+campaign over certain websites. In order to ascertain the statewise breakup of the value of
+this service which is to be reflected in the invoice issued by WX to ABC, WX has to first
+refer to the Telecom Regulatory Authority of India figures for quarter ending March, 2017,
+as indicated on their website www.trai.gov.in. These figures show the service area wise
+internet subscribers . There are twenty two service areas. Some relate to individual States
+some to two or more States and some to part of one State and another complete State. Some
+of these areas are metropolitan areas. In order to calculate the State wise breakup, first the
+State wise breakup of the number of internet subscribers is arrived at. (In case figures of
+internet subscribers of one or more States are clubbed, the subscribers in each State is to
+be arrived at by applying the ratio of the respective populations of these States as per the
+latest census.). Once the actual number of subscribers for each State has been determined,
+the second step for WX involves calculating the State wise ratio of internet subscribers.
+Let us assume that this works out to 8: 1 : 2... and so on. for Andhra Pradesh, Arunachal
+Pradesh, Assam..... and so on. The third step for WX will be to apply these ratios to the
+total amount payable to WX so as to arrive at the value attributable to each State. Separate
+invoices will have to be issued State wise and Union territory wise by WX to ABC
+indicating the value pertaining to that State or Union territory.
+
+(i) in the case of advertisements through short messaging service the amount
+attributable to the value of advertisement service disseminated in a State or Union territory
+shall be calculated on the basis of the telecommunication( herein after referred to as
+telecom) subscribers in such State or Union territory , which in turn, shall be calculated
+in the following manner, namely:-
+(a) the number of telecom subscribers in a telecom circle shall be ascertained from
+the figures published by the Telecom Regulatory Authority of India on its website www.
+trai.gov.in ;
+(b) the figures published for a given quarter, shall be used for calculating
+subscribers for the succeeding quarter and at the beginning , the figures for the quarter 1*
+July, 2017 to 30&quot; September, 2017 shall be used for the succeeding quarter 1** October,
+2017 to 31°&#x27; December, 2017;
+(c ) where such figures relate to a telecom circle comprising of more than one State,
+or Union territory, the subscriber figures for that State or Union territory shall be calculated
+
+by applying the ratio of the populations of that State or Union territory, as determined in the latest census, to such subscriber figures.
+Illustration-1: In the case of the telecom circle of Assam, the amount attributed to the telecom circle of Assam is the value of advertisement service in Assam. Mlustration-2: The telecom circle of North East covers the States of Arunachal Pradesh, Meghalaya, Mizoram, Nagaland Manipur and Tripura. The ratio of populations
+figures of telecom subscribers. Separate invoices will have to be issued State wise by the service provider to ABC indicating the value pertaining to that State. Illustration-3: ABC commissions UV to send short messaging service to voters
+The place of supply of this service is in Maharashtra and Goa. The telecom circle of Maharashtra consists of the area of the State of Maharashtra ( excluding the areas covered by Mumbai which Jorms another circle) and the State of Goa. When calculating the number of subscribers pertaining to Maharashtra and Goa, UV has to - I obtain the subscriber figures for Maharashtra circle and Mumbai circle and add them to obtain a combined Jigure of subscribers;
+II obtain the figures of the population of Maharashtra and Goa Srom the latest census and derive the ratio of these two populations;
+Ill this ratio will then have to be applied to the combined Jigure of subscribers so as to arrive at the separate figures of subscribers pertaining to Maharashtra and Goa; IV the ratio of these subscribers when applied to the amount payable Jor the short messaging service in Maharashtra circle and Mumbai circle, will give breakup of the amount pertaining to Maharashtra and Goa, Separate invoices will have to be issued State wise by UV to ABC indicating the value pertaining to that State . Illustration-4: The telecom circle of Andhra Pradesh consists of the areas of the States of Andhra Pradesh , T, elangana and Yanam, an area of the Union territory of Puducherry. The subscribers attributable to Telangana and Yanam will have to be excluded when calculating the subscribers pertaining to Andhra Pradesh, (d) the ratio of the subscriber figures for each State or Union territory as so calculated, when applied to the amount payable for that service, shall represent the portion of the value attributable to the dissemination in that State or Union territory.
+[F. No. 137/20/2017- Service Tax
+(Dr. Sreepagvathy\S.L.)
+Under Secretary to the Government of India
+Note: The principal rules were published in the Gazette of India Extraordinary vide number G.S.R- 699(E) dated 28&quot; June, 2017.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>3/3</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1001050" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1001050</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 10:53:46.699476+00:00</dd><dt>First collected</dt><dd>2026-12-15 10:53:43.932927+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>7</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><p class="muted">None</p></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1063.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td>01 Jul 2017</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

@@ -1,0 +1,733 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 1/2018 (Goods and Services Tax Compensation) - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 1/2018 (Goods and Services Tax Compensation)</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Notification No. 1/2018 dated 14.11.2018 which notifies the list of Acts of Central Government and State Governments under which specified taxes are being subsumed into the Goods and Services Tax.</p>
+      <p class="small muted">14 Nov 2018
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-1-2018-goods-and-services-tax-compensation</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-1-compensation2018.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-needs_review">needs review</span>
+        <span class="small muted">score 0.91 | review: pending | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 1/2018 (Goods and Services Tax Compensation)) issued by the Ministry of Finance concerns section(s) 5(4), 5(1), 129(1), 144(2), 144(1) of the GST Acts. G.S.R. 1116(E).—using powers under sub-section (4) of section 5 of the Goods and Services Tax (Compensation to States) Act, 2017 (15 of 2017), the Central Government hereby notifies the following Acts of the Central Government and State Governments under which the specified taxes are being subsumed into the goods and services tax: (i) The Assam Amusement and Betting Tax Act, 1936 (as extended to</p>
+        <h3>Key points</h3><ul><li>G.S.R. 1116(E).—using powers under sub-section (4) of section 5 of the Goods and Services Tax (Compensation to States) Act, 2017 (15 of 2017), the Central Government hereby notifies the following Acts of the Central Government and State Governments under which the specified taxes are being subsumed into the goods and services tax:</li><li>(i) The Assam Amusement and Betting Tax Act, 1936 (as extended to</li><li>(i) The Meghalaya Amusement and Betting Tax Act 1973 (Assam Act No. 6 of 1939 as adapted and amended by</li></ul><h3>Conditions</h3><p class="muted">None</p>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-7.html">Goods And Services Tax (Compensation To States) Act, 2017</a></li><li><a href="doc-13.html">Goods and Services Tax Compensation Cess Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Compensation Cess</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 1/2018 (Goods and Services Tax Compensation)</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>14 Nov 2018</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>GST Compensation Cess</dd><dt>Sections</dt><dd><span class="chip">5(4)</span> <span class="chip">5(1)</span> <span class="chip">129(1)</span> <span class="chip">144(2)</span> <span class="chip">144(1)</span> <span class="chip">113(1)</span> <span class="chip">153(1)</span> <span class="chip">60(1)</span> <span class="chip">153(3)</span> <span class="chip">104(i)</span> <span class="chip">101(1)</span> <span class="chip">88(1)</span> <span class="chip">66(1)</span> <span class="chip">75(1)</span> <span class="chip">24(1)</span> <span class="chip">131(1)</span> <span class="chip">118(1)</span> <span class="chip">90(1)</span> <span class="chip">102(1)</span> <span class="chip">98(f)</span> <span class="chip">192(1)</span> <span class="chip">5(6)</span> <span class="chip">3</span> <span class="chip">5</span> <span class="chip">14</span> <span class="chip">197</span> <span class="chip">114</span> <span class="chip">63</span> <span class="chip">129</span> <span class="chip">144</span> <span class="chip">113</span> <span class="chip">142</span> <span class="chip">153</span> <span class="chip">154</span> <span class="chip">60</span> <span class="chip">104</span> <span class="chip">101</span> <span class="chip">88</span> <span class="chip">121</span> <span class="chip">66</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="chip">Finance Act, 2011</span> <span class="chip">Finance Act, 2014</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span> <span class="chip cat">assessment_and_reassessment</span> <span class="chip cat">tds_tcs</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-1-compensation2018.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 22,025 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>6681GI/2018 (1)
+
+jftLVªh laö Mhö ,yö&amp;33004@99 REGD. NO. D. L.-33004/99
+
+vlk/kj.k
+EXTRAORDINARY
+Hkkx II—[k.M 3 —mi&amp;[k.M (i)
+PART II—Section 3—Sub-section (i)
+/glyph293ा/glyph876धकार से /glyph293का/glyph871शत
+PUBLISHED BY AUTHORITY
+la- 817 ] ubZ fnYyh] c`gLifrokj] uoEcj 15] 2018@dk£rd 24] 1940
+No. 817] NEW DELHI, THURSDAY, NOVEMBER 15, 2018/KARTIKA 24, 1940
+1. आं/g7077 /g7079देश 1. आं/g7077 /g7079देश 1. आं/g7077 /g7079देश 1. आं/g7077 /g7079देश
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+2 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+(i) आं/g7077 /g7079देश /g7021 थानीय /g6979े/g7074 म/g7286 मोटर
+(ii) आं/g7077 /g7079देश /g7021 थानीय /g6979े/g7074 म/g7286 माल
+(1)(1)(1)(1) (2)(2)(2)(2) (3) (3) (3) (3)
+(1)(1)(1)(1) (2)(2)(2)(2) (3) (3) (3) (3)
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 3
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+4 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+6666 /g7408द/g7016 ली/g7408द/g7016 ली/g7408द/g7016 ली/g7408द/g7016 ली
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+(1)(1)(1)(1) (2)(2)(2)(2) (3(3(3(3))))
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 5
+(1) (1) (1) (1) (2)(2)(2)(2) (3) (3) (3) (3)
+(i) गुजरात /g7021 थानीय /g6979े/g7074 म/g7286 िविन/g7416द/g6981/g7020 ट
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+6 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 7
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+(i) के रल /g7021 थानीय /g6979े/g7074 म/g7286 व/g7021 तु/g7312 के
+
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+8 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+
+11116666 महारा/g7020 /g7069महारा/g7020 /g7069महारा/g7020 /g7069महारा/g7020 /g7069
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+(ii) महारा/g7020 /g7069 ग/g7008 ना /g7059य कर
+(iii) महारा/g7020 /g7069 स/g7349ेबाजी कर
+(i) महा रा/g7020 /g7069 /g7021 थानीय /g6979े/g7074 म/g7286 माल
+(iv) महारा/g7020 /g7069 /g7021 थानीय /g6979े/g7074 म/g7286 मोटर
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 9
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+ख/g7003ड ( i)]
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+10 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 11
+242]
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+12 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+113]
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+(i) /g7021थानीय /g6979े/g7074/g7298 म/g7286 माल क/g7409 /g7079िवि/g7397 पर राज/g7021थान
+(ii) /g7021थानीय /g6979े/g7074/g7298 म/g7286 मोटर वाहन/g7298 क/g7409 /g7079िवि/g7397 पर
+25252525 िस/g7408/g7333मिस/g7408/g7333मिस/g7408/g7333मिस/g7408/g7333म
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 13
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+(i) /g7021थानीय /g6979े/g7074/g7298 म/g7286 मोटर वाहन/g7298 क/g7409 /g7079िवि/g7397 पर
+(ii) /g7021थानीय /g6979े/g7074/g7298 म/g7286 माल क/g7409 /g7079िवि/g7397 पर तिमलनाडु
+
+14 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+(i) /g7021थानीय /g6979े/g7074/g7298 म/g7286 मोटर वाहन/g7298 क/g7409 /g7079िवि/g7397 पर
+(ii) /g7021थानीय /g6979े/g7074/g7298 म/g7286 माल क/g7409 /g7079िवि/g7397 पर तेलंगाना
+14)
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 15
+206]
+197]
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+
+16 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+(i) /g7021थानीय /g6979े/g7074/g7298 म/g7286 माल क/g7409 /g7079िव/g7397 पर उ/g7275राख/g7003ड
+(1)(1)(1)(1) (2)(2)(2)(2) (3)(3)(3)(3)
+/g7407ट/g7009पण: /g7407ट/g7009पण: /g7407ट/g7009पण: /g7407ट/g7009पण:
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 17
+
+MINISTRY OF FINANCE
+(Department of Revenue)
+NOTIFICATION
+New Delhi, the 14th November , 2018
+No. 1/2018 (Goods and Services Tax Compensation)
+G.S.R. 1116(E).—In exercise of the powers conferred by sub-section (4) of section 5 of the Goods and Services
+Tax (Compensation to States) Act, 2017 (15 of 2017), the Central Government hereby notifies the following Acts of the
+Central Government and State Governments under which the specified taxes are being subsumed into the goods and
+services tax:
+Acts of Central Government:-
+(1) The Central Sales Tax Act, 1956
+(2) The Medicinal and Toilet Preparations (Excise Duties) Act, 1955 (16 of 1955)
+Acts of State Governments:-
+TABLE
+1. Andhra Pradesh
+S.No. Type of Tax Name of Act
+(1) (2) (3)
+The Andhra Pradesh Value Added Tax
+Act 2005
+(i) The Andhra Pradesh Entertainments
+Tax Act, 1939
+(ii) The Andhra Pradesh Horse Racing and
+Betting Tax Regulation 1358 F
+(iii) The Andhra Pradesh Tax on Luxuries
+Act, 1987
+(i) The Andhra Pradesh Tax on Entry of
+(ii) The Andhra Pradesh Tax on Entry of
+under sub-section (1) of section 5 of the Goods and Services Tax
+The Andhra Pradesh Rural
+Development Act 1996
+(i) The Andhra Pradesh Municipal
+Corporations Act, 1994, [section 14] in
+so far as it refers to clause (f) of subsection (1) of section 197 of the
+Hyderabad Municipal Corporations
+Act, 1955
+(ii) The Andhra Pradesh Municipalities
+Act, 1965, [section 114]
+(iii) The Andhra Pradesh Panchayat Raj
+Act, 1994, [section 63]
+2. Arunachal Pradesh
+(1) (2) (3)
+6 Value Added Tax or any other tax levied by the concerned State under the erstwhile entry 54 of List-II (State List) of the The Arunachal Pradesh Goods Tax Act, 2005
+
+18 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+The Arunachal Pradesh Entry Tax Act
+The Arunachal Pradesh Municipal
+Act, 2007, [clause (f) of sub-section
+(1) of section 129]
+3. Assam
+(1) (2) (3)
+Schedule to the Constitution, net of exclusions under subsection (1) of section 5 of the Goods and Services Tax
+The Assam Value Added Tax Act,
+2003 as amended
+(i) The Assam Amusements and Betting
+Tax Act, 1939
+(ii) The Assam Tax on Luxuries (Hotels
+and Lodging Houses and Hospitals)
+Act, 1989
+(i) The Assam Entry Tax Act, 2008
+(ii) The Gauhati Municipal Corporation
+Act, 1971, [clause (i) of sub-section
+(2) of section 144]
+under sub-section (1) of section 5 of the Goods and Services Tax
+The Assam Health Infrastructure and
+Services Development Fund Act, 2009
+
+The Gauhati Municipal Corporation
+Act, 1971, [clause (d) of sub-section
+(1) of section 144]
+4. Bihar
+(1) (2) (3)
+The Bihar Value Added Tax Act, 2005
+(i) The Bihar Entertainment Tax Act,
+(ii) The Bihar Taxation on Luxuries in
+Hotels Act, 1988
+
+The Bihar Tax on Entry of Goods into
+Local Areas for Consumption, Use or
+Sale therein Act, 1993
+The Bihar Advertisement Tax Act,
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 19
+5. Chhattisgarh
+(1) (2) (3)
+The Chhattisgarh Value Added Tax
+Act, 2005
+(i) The Chhattisgarh Entertainments Duty
+and Advertisements Tax Act, 1936
+(ii) The Chhattisgarh Luxury Tax Act,
+The Chhattisgarh Entry Tax Act, 1976
+6. Delhi
+(1) (2) (3)
+The Delhi Value Added Tax Act, 2004
+(i) The Delhi Entertainment and Betting
+Tax Act, 1996
+(ii) The Delhi Tax on Luxuries Act, 1996
+(i) The Delhi Municipal Corporation Act,
+1957, [clause (d) of sub-section (1) of
+section 113, section 142, clause © of
+sub-section (1) of section 153, subsection (1) of section 154 and the Fifth
+Schedule]
+(ii) The New Delhi Municipal Council
+Act, 1994, [clause (d) of sub-section
+(1) of section 60]
+7. Goa
+(1) (2) (3)
+The Goa Value Added Tax Act, 2005
+(i) The Goa Entertainment Tax Act, 1964
+(ii) The Goa Tax on Luxuries Act, 1988
+(i) The Goa Tax on Entry of Goods Act,
+(ii) The Goa Panchayat Raj Act, 1994,
+[clause (n) of sub-section (3) of section
+153]
+
+20 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+(iii) The Goa Municipalities Act, 1968,
+[clause (i) of section 104]
+(i) The Goa Panchayat Raj Act, 1994,
+[clause (c) of sub-section (3) of section
+153]
+(ii) The Goa Municipalities Act, 1968,
+[clause (d) of sub-section (1) of section
+101]
+8. Gujarat
+(1) (2) (3)
+The Gujarat Value Added Tax Act,
+(i) The Gujarat Entertainments Tax Act,
+(ii) The Gujarat Tax on Luxuries (Hotels
+and Lodging Houses) Act, 1977
+The Gujarat Tax on Entry of Specified
+9. Haryana
+(1) (2) (3)
+Schedule to the Constitution, net of exclusions under subsection (1) of section 5 of the Goods and Services Tax
+The Haryana Value Added Tax Act,
+(i) The Punjab Entertainment Duty Act,
+(ii) The Haryana Tax on Luxuries Act,
+The Haryana Tax on Entry of Goods
+into Local Area Act, 2008
+34*
+The Haryana Municipal Corporation
+Act, 1994, [clause (i) of sub-section
+(1) of section 88 and section 121]
+10. Himachal Pradesh
+(1) (2) (3)
+The Himachal Pradesh Value Added
+Tax Act 2005
+(i) The Himachal Pradesh Entertainments
+Tax (Cinematograph Shows) Act, 1968
+(ii) The Himachal Pradesh Entertainments
+Duty Act, 1968
+(iii) The Himachal Pradesh Tax on
+Luxuries (in Hotels and Lodging
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 21
+Houses) Act, 1979
+The Himachal Pradesh Tax on Entry of
+Goods into Local Area Act, 2010
+11. Jammu and Kashmir
+(1) (2) (3)
+38 Value Added Tax and Sales Tax on Services
+(i) The Jammu and Kashmir Value Added
+Tax Act, 2005
+(ii) The Jammu and Kashmir General
+Sales Tax Act, 1962
+39 Entertainment Tax
+(i) The Jammu and Kashmir
+Entertainment Tax (Cinematographic
+Shows) Act, 1962
+(ii) The Jammu and Kashmir
+Entertainments Duty Act, 2016
+40 Entry Tax The Jammu and Kashmir Entry of Goods Act, 2000
+41 Surcharge on Sales Tax The Jammu and Kashmir General Sales Tax Act, 1962
+42 Advertisement Tax
+The Jammu and Kashmir Municipal
+Act, 2000, [clause (ix) of sub-section
+(1) of section 66]
+12. Jharkhand
+(1) (2) (3)
+The Jharkhand Value Added Tax Act,
+(i) The Jharkhand Entertainment Tax Act,
+(ii) The Jharkhand Taxation on Luxuries
+in Hotel Act, 2011
+The Jharkhand Entry Tax Act on
+consumption or use of goods Act, 2011
+The Jharkhand Advertisement Tax
+Act, 2012
+13. Karnataka
+(1) (2) (3)
+(i) The Karnataka Value Added Tax
+Act, 2003
+(ii) The Provisions relating to levy and
+collection of Purchase Tax on
+Sugarcane under the Karnataka Sales
+Tax Act, 1957
+(i) The Karnataka Entertainments Tax
+Act, 1958
+(ii) The Mysore Betting Tax Act, 1932
+(iii) The Karnataka Tax on Luxuries Act,
+(iv) The Karnataka Tax on Lotteries Act,
+
+22 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+(i) The Karnataka Tax on Entry of Goods
+Act, 1979
+(ii) The Karnataka Special Entry Tax Act,
+14. Kerala
+(1) (2) (3)
+The Kerala Value Added Tax Act,
+(i) The Kerala Tax on Paper Lotteries Act
+(ii) The Kerala Tax on Luxuries Act 1976
+The Kerala Tax on Entry of Goods into
+Local Areas Act, 1994
+
+(i) The Kerala Municipality Act 1994,
+[section 271]
+(ii) The Kerala Panchayathi Raj Act 1994,
+[section 209]
+under exclusions under sub-section (1) of section 5 of the
+Goods and Services Tax (Compensation to States) Act, 2017
+(i) Essential Necessities Cess introduced
+by section 10 of Kerala Finance Act,
+(ii) Mangalyanidhi Cess introduced by
+section 11 of Kerala Finance Act, 2011
+(iii) The Kerala surcharge on Taxes Act
+1957, [section 3(1A) and 3(1AA)]
+15. Madhya Pradesh
+(1) (2) (3)
+The Madhya Pradesh Value Added
+Tax Act, 2002
+
+The Madhya Pradesh Vilasita,
+Manoranjan, Amod Evam Vigyapan
+Kar Adhiniyam, 2011
+The Madhya Pradesh Sthaniya Kshetra
+Me Mal Ke Pravesh Par Kar
+Adhiniyam, 1976
+under exclusions under sub-section (1) of section 5 of the
+Goods and Services Tax (Compensation to States) Act, 2017
+The Madhya Pradesh Karadhan
+Adhiniyam, 1982 [Part III &quot;Forest
+Development Cess&quot; containing section
+6 and 7]
+16. Maharashtra
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 23
+(1) (2) (3)
+(i) The Maharashtra Value Added Tax
+Act, 2002
+(ii) The Maharashtra Purchase Tax on
+Sugarcane Act, 1962
+(iii) The Maharashtra Forest Development
+(Tax on sale of Forest Produce by
+Government or Forest Development
+Corporation) Act, 1983
+(i) The Maharashtra Entertainment Duty
+Tax Act, 1923
+(ii) The Maharashtra Tax on Lottery Act,
+(iii) The Maharashtra Betting Tax Act,
+(iv) The Maharashtra Tax on Luxuries Act,
+(i) The Maharashtra Tax on Entry of
+Goods into Local Area Act, 2002
+(ii) The Mumbai Municipal Corporation
+Act, 1888, [sub-section 4 of section
+139]
+(iii) The Maharashtra Municipal
+Corporation Act, 1949, [clauses (a),
+(aa) and (aaa) of sub-section 2 of
+section 127]
+(iv) The Maharashtra Tax on Entry of
+(i) The Maharashtra Advertisements Tax
+Act, 1967
+(ii) The Mumbai Municipal Corporation
+Act, 1888, [sub-section 3 of section
+139]
+(iii) The Maharashtra Municipal
+Corporation Act, 1949, [clauses (d) of
+sub-section 2 of section 127]
+17. Manipur
+(1) (2) (3)
+The Manipur Value Added Tax Act,
+(i) The Assam Amusement and Betting
+Tax Act, 1936 (as extended to
+Manipur)
+(ii) The Manipur Tax on Luxury (Hotel
+and Lodging Houses) Act, 2000
+The Manipur Municipalities Act, 1994,
+[clause (c) of sub-section (1) of section
+75]
+66 Taxes on advertisement or any other tax levied by the concerned State under the erstwhile entry 55 of List-II (State The Manipur Municipalities Act, 1994, [clause (i) of sub-section (1) of section
+
+24 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+List) of the Seventh Schedule to the Constitution 75]
+18. Meghalaya
+(1) (2) (3)
+(i) The Meghalaya Value Added Tax,
+(ii) Meghalaya (Sales of Petroleum and
+Petroleum products including motor
+spirit) Taxation Act, 1973 (Assam Act
+IX of 1956 as adapted by Meghalaya)
+(except in respect of goods kept
+outside the ambit of GST)
+(i) The Meghalaya Amusement and
+Betting Tax Act 1973 (Assam Act No.
+6 of 1939 as adapted and amended by
+Meghalaya)
+(ii) The Meghalaya Tax on Luxuries
+(Hotels and Lodging Houses) Act,
+(i) The Meghalaya Cement Cess Act,
+(ii) The Meghalaya Clinker Cess Act,
+19. Mizoram
+(1) (2) (3)
+(i) The Mizoram Value Added Tax Act,
+(ii) The Mizoram (Sales of Petroleum and
+Petroleum Products, including Motor
+Spirit and Lubricants) Taxation Act,
+The Mizoram Entertainment Tax Act,
+The Mizoram Entry Tax Act, 2015
+20. Nagaland
+(1) (2) (3)
+(i) The Nagaland Value Added Tax Act,
+(ii) The Nagaland Sales of Petroleum and
+its products including Motor Spirit and
+Lubricants etc., Taxation Act, 1967
+(except in respect of goods kept
+outside the ambit of GST)
+The Nagaland Amusements Tax Act,
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 25
+The Nagaland Entry Tax Act, 2013
+21. Odisha
+(1) (2) (3)
+(i) The Odisha Value Added Tax Act
+(ii) The Odisha Forest Development (Tax
+on Sale of forest produce by
+Government or Odisha Forest
+Development Corporation) Act, 2003
+(i) The Odisha Entertainment Tax Act
+(ii) The Odisha Luxury Tax Act, 1995
+The Odisha Entry Tax Act, 1999
+(i) The Odisha Municipal Corporation
+Act, 2003, [section 242]
+(ii) The Odisha Municipal Act, 1950,
+[clause (e) of sub-section (1) of section
+131]
+22. Puducherry
+(1) (2) (3)
+The Puducherry Value Added Tax Act,
+The Puducherry Municipalities Act,
+1973, [sub-clause (iii) in clause (a) of
+sub-section (1) of section 118]
+The Puducherry Sugarcane
+Development and Levy of Cess Act,
+23. Punjab
+(1) (2) (3)
+The Punjab Value Added Tax Act,
+(i) The Punjab Entertainment Duty Act,
+(ii) The Punjab Tax on Lotteries Act, 2005
+(iii) The Punjab Entertainments Tax
+(Cinematograph Shows) Act, 1954
+(iv) The Punjab Tax on Luxuries Act, 2009
+85 Entry tax, octroi, local body tax or any other tax levied by the concerned State under the erstwhile entry 52 of List-II (State (i) The Punjab Tax on Entry of Goods into Local Area Tax Act, 2000
+
+26 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+List) of the Seventh Schedule to the Constitution (ii) The Punjab Municipal Corporation
+Act, 1976, [clause (b) in sub-section
+(1) of section 90 and section 113 ]
+The Punjab Municipal Corporation
+Act, 1976, [clause (d) in sub-section
+(1) of section 90]
+The Punjab Infrastructure
+(Development &amp; Regulation), Act,
+24. Rajasthan
+(1) (2) (3)
+The Rajasthan Value Added Tax Act,
+2003 (except in respect of goods
+included in the Entry 54 of State List
+of the Seventh Schedule to the
+Constitution)
+(i) The Rajasthan Entertainments and
+Advertisements Tax Act, 1957
+(ii) The Rajasthan Tax on Luxuries (in
+Hotels and Lodging Houses) Act, 1990
+(iii) The Rajasthan Tax on Luxuries
+(Tobacco and its Products) Act, 1994
+(i) The Rajasthan Tax on Entry of Goods
+into Local Areas Act, 1999
+(ii) The Rajasthan Tax on Entry of Motor
+Vehicles into Local Areas Act, 1988
+(iii) The Rajasthan Panchayati Raj Act,
+1994, [clause (b) of sub-section (1) of
+the section 65]
+The Rajasthan Municipalities Act,
+2009, [clause (e) of sub-section (1) of
+section 102]
+The Rajasthan Finance Act, 2014,
+[chapter XI (Infrastructure
+Development Cess)] (Section 54 to 61,
+both inclusive)
+25. Sikkim
+(1) (2) (3)
+(i) The Sikkim Value Added Tax Act,
+(ii) Sikkim Sales Tax Act, 1983
+(i) The Sikkim Ecology Fund and
+Environment Cess Act , 2005
+(ii) Sikkim Transport Infrastructure
+Development Fund (STIDF) Act, 2004
+26. Tamil Nadu
+(1) (2) (3)
+95 Value Added Tax or any other tax levied by the concerned State The Tamil Nadu Value Added Tax
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 27
+under the erstwhile entry 54 of List -II (State List) of the
+Act, 2006
+(i) The Tamil Nadu Entertainments Tax
+Act, 1939
+(ii) The Tamil Nadu Betting Tax Act,
+(iii) The Tamil Nadu Tax on Luxuries Act,
+(i) The Tamil Nadu Tax on Entry of
+(ii) The Tamil Nadu Tax on Entry of
+(iii) The Chennai City Municipal
+Corporation Act, 1919 clause (f) of
+section 98
+(i) The Chennai City Municipal
+Corporation Act, 1919, [ section 129A]
+(ii) The Tamil Nadu District
+Municipalities Act, 1920, [clause (dd)
+in section 78]
+(iii) The Madurai City Municipal
+Corporation Act, 1971, [section 157
+and clause (e) in section 115]
+(iv) The Coimbatore City Municipal
+Corporation Act, 1981, [clause (e) in
+section 117]
+(v) The Tamil Nadu Panchayats Act,
+1994, [section 172-A]
+(vi) The Tamil Nadu Advertisement Tax
+Act, 1983
+Tamil Nadu Sugar Cane Cess
+(Validation) Act, 1963
+27. Telangana
+(1) (2) (3)
+The Telangana Value Added Tax Act,
+(i) The Telangana Entertainments Tax
+Act,1939
+(ii) The Telangana Horse Racing and
+Betting Tax Regulations,1358f
+(iii) The Telangana Tax on Luxuries
+Act,1987
+(i) The Telangana Tax on Entry of Motor
+Vehicles into Local Areas Act,1996
+(ii) The Telangana Tax on Entry of Goods
+into Local Areas Act, 2001
+103 Taxes on advertisement or any other tax levied by the concerned State under the erstwhile entry 55 of List-II (State (i) The Telangana Municipal Corporations Act, 1994, [section 14]
+
+28 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+List) of the Seventh Schedule to the Constitution (ii) The Hyderabad Municipal
+Corporations Act,1955, [clause (f) of
+sub section (1) of section197]
+(iii) The Telangana Municipalities Act,
+1965, [section 114]
+(iv) The Telangana Panchayat Raj Act,
+1994, [section 63]
+The Telangana Rural Development
+Act,1996
+28. Tripura
+(1) (2) (3)
+The Tripura Value Added Tax Act,
+(i) The Tripura Entertainment Tax Act,
+(ii) The Tripura Tax on Luxuries in Hotels
+and Lodging Houses Act, 1990
+(i) The Tripura Municipal Act, 1994,
+[clause (j) in sub-section (1) of section
+192]
+(ii) The Tripura Municipal Act, 1994,
+[section 206]
+(i) The Tripura Municipal Act, 1994,
+[clause (b) in sub-section (1) of section
+192]
+(ii) The Tripura Municipal Act, 1994,
+[section 197]
+29. Uttar Pradesh
+(1) (2) (3)
+(i) The Uttar Pradesh Value Added Tax
+Act, 2008
+(ii) The Uttar Pradesh Sugarcane
+(Purchase Tax) Act, 1961
+(iii) The Uttar Pradesh Taxation and Land
+Revenue Laws Act, 1975 chapter II
+(iv) The United Provinces Sales of Motor
+Spirit, Diesel Oil and Alcohol
+Taxation Act, 1939
+(i) The Uttar Pradesh Entertainment and
+Betting Tax Act, 1979
+(ii) The Uttar Pradesh Tax on Luxuries
+Act, 1995
+The Uttar Pradesh Tax on Entry of
+Goods into Local Areas Act, 2007
+(i) The Uttar Pradesh Advertisements Tax
+Act, 1981
+(ii) The Uttar Pradesh Municipal
+Corporation Act, 1959, [clause (h) of
+
+¹Hkkx IIµ[k.M 3(i)º Hkkjr dk jkti=k % vlk/kj.k 29
+sub -section (2) of section 172 and
+section 192 and 193]
+(iii) The Uttar Pradesh Municipalities Act,
+1916, [clause (vii) of sub section (2) of
+section 128]
+30. Uttarakhand
+(1) (2) (3)
+The Uttarakhand Value Added Tax
+Act, 2005
+(i) The Uttarakhand Entertainment and
+Betting Tax Act, 1979
+(ii) The Uttarakhand (Uttar Pradesh
+Taxation and Land Revenue Laws Act,
+1975, [chapter II (section 2 to 13)] The
+Adaptation and Modifications Order,
+The Uttarakhand Tax on Entry of
+Goods into Local Areas Act, 2008
+The Uttarakhand Cess Act, 2015
+(i) The Uttarakhand (The Uttar Pradesh
+Municipal Corporation Act, 1959,
+[section 192 and sub-section 2(h) of
+Section 172] The Adaptation and
+Modification Order, 2002
+(ii) The Uttarakhand Advertisements Tax
+Act, 1981
+31. West Bengal
+(1) (2) (3)
+(i) The West Bengal Value Added Tax
+Act, 2003
+(ii) The West Bengal Sales Tax Act, 1994
+(i) The Bengal Amusements Tax Act,
+(ii) The West Bengal Entertainment-cumAmusement Tax Act, 1982
+(iii) The West Bengal Entertainments and
+Luxuries (Hotels and Restaurants) Tax
+Act, 1972
+The West Bengal Tax on Entry of
+Goods into Local Areas Act, 2012
+Note:
+With respect to Advertisement Tax collected by local bodies in States, for which the Accountant General of
+the concerned State has no data, the Finance Department, of the respective State Government shall be treated
+as the certifying authority for the amount of the revenue collected for the purposes of estimation of base year
+
+30 THE GAZETTE OF INDIA : EXTRAORDINARY [P ART II—SEC . 3(i)]
+revenue under sub-section (6) of section 5 of the Goods and Services Tax (Compensation to States) Act,
+2017.
+With respect to the contribution from VAT to Punjab Municipal Fund (PMF) and Punjab Municipal
+Infrastructure Development Fund (PMIDF) excluded by the AG as the same was not credited to the
+Consolidated Fund, the Finance Department, Government of Punjab shall be treated as the certifying
+authority.
+[F. No. S-31011/03/2014- SO(ST)- Part 4]
+MAHENDRA NATH, Under Secy.
+
+Uploaded by Dte. of Printing at Government of India Press, Ring Road, Mayapuri, New Delhi-110064
+and Published by the Controller of Publications, Delhi-110054.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><ul><li>publication_date 2018-11-14 not found in source text</li></ul>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>0.5</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>40/40</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="bad">fail</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1001015" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1001015</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 10:47:46.442797+00:00</dd><dt>First collected</dt><dd>2026-12-15 10:47:44.151206+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>30</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 64 repeated header/footer line(s)</li><li>dropped 630 Hindi-language line(s) (bilingual document)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-886.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

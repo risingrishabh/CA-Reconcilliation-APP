@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GSTN advisory 678 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 17 Dec 2026 16:17 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>GSTN advisory 678</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Introduction of e-Invoicing Facility for Recipient Generated Self Invoices under Reverse Charge Mechanism for Domestic Supplies from Unregistered Persons (RCMDOM) and Import of Services (RCMIMP)</p>
+      <p class="small muted">16 Oct 2026
+      
+      &middot; version 1 collected 17 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-17</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>gstn-advisories-advisory-gstn-advisory-678</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://www.gst.gov.in/newsandupdates/read/678" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.95 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This advisory (GSTN advisory 678). The GST Council, in its 57th meeting has recommended extending e-invoicing to domestic supplies received from an unregistered person where the tax is payable under reverse charge mechanism, as well as to the import of services, for taxpayers having aggregate annual turnover of Rs. 5 crore and above. The proposed enhancement would extend the facility to eligible and active registered recipients for reporting self-invoices issued for specified RCM transactions.</p>
+        <h3>Key points</h3><ul><li>The GST Council, in its 57th meeting has recommended extending e-invoicing to domestic supplies received from an unregistered person where the tax is payable under reverse charge mechanism, as well as to the import of services, for taxpayers having aggregate annual turnover of Rs. 5 crore and above.</li><li>The proposed enhancement would extend the facility to eligible and active registered recipients for reporting self-invoices issued for specified RCM transactions.</li><li>Upon successful submission and validation of the prescribed invoice particulars, an Invoice Reference Number (IRN) would be generated in accordance with the applicable e-Invoice specifications.</li></ul><h3>Conditions</h3><ul><li>The new functionality is intended for registered taxpayers having an Aggregate Annual Turnover (AATO) of ₹5 crore and above (i.e. the current eligibility threshold for e-Invoicing), subject to the relevant statutory provisions and notifications to be issued by the government in this regard.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>GSTN advisory: E-Invoice</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>advisory <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>GSTN advisory 678</dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd>16 Oct 2026</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>-</dd><dt>Sections</dt><dd><span class="muted">-</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">tax_rates_and_regime</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.gst.gov.in/newsandupdates/read/678" target="_blank">Open the original document</a> <span class="muted">&middot; 5,199 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>Introduction of e-Invoicing Facility for Recipient Generated Self Invoices under Reverse Charge Mechanism for Domestic Supplies from Unregistered Persons (RCMDOM) and Import of Services (RCMIMP)
+GSTN News and Updates · 16 Oct 2026 · E-Invoice
+Dear Taxpayers,
+
+The GST Council, in its 57th meeting has recommended extending e-invoicing to domestic supplies received from an unregistered person where the tax is payable under reverse charge mechanism, as well as to the import of services, for taxpayers having aggregate annual turnover of Rs. 5 crore and above. Accordingly, the e-Invoicing system is being enhanced to facilitate the reporting of recipient generated self-invoices under the Reverse Charge Mechanism (RCM). Accordingly, two new supply types, namely RCMDOM (Reverse Charge Mechanism on Domestic) and RCMIMP (Reverse Charge Mechanism on Import of Services), are being introduced to enable reporting of self-invoices for specified domestic supplies received from unregistered persons under RCM and import of services from suppliers located outside India.
+
+The new functionality would enable eligible registered taxpayers to generate Invoice Reference Numbers (IRNs) for such self-invoices in accordance with the applicable provisions of GST law.
+
+1. Introduction of New Supply Types
+
+The following two supply types are being incorporated into the existing e-Invoice framework:
+
+Supply Type
+Description
+
+RCMDOM
+
+Recipient generated self-invoices for specified domestic supplies
+received from unregistered persons, where the registered recipient
+is liable to pay tax under RCM.
+
+RCMIMP
+
+Recipient generated self-invoices for import of services from
+suppliers located outside India, where the registered recipient
+is liable to pay tax under RCM.
+
+2. Applicability
+
+The new functionality is intended for registered taxpayers having an Aggregate Annual Turnover (AATO) of ₹5 crore and above (i.e. the current eligibility threshold for e-Invoicing), subject to the relevant statutory provisions and notifications to be issued by the government in this regard. The scope, applicability and effective date of the requirement would be governed by the applicable notifications and provisions of GST law.
+
+3. Reporting of Recipient Generated Self-Invoices
+
+Under the existing B2B e-Invoice framework, invoices are ordinarily reported by registered suppliers. The proposed enhancement would extend the facility to eligible and active registered recipients for reporting self-invoices issued in respect of specified RCM transactions. For such transactions, taxpayers would be required to select the appropriate supply type code, RCMDOM or RCMIMP, while reporting the self-invoice through an authorised IRP. Upon successful submission and validation of the prescribed invoice particulars, an Invoice Reference Number (IRN) would be generated in accordance with the applicable e-Invoice specifications.
+
+4. Implementation and Availability in Sandbox
+
+The necessary system enhancements for incorporating the two new supply types, RCMDOM and RCMIMP, have been implemented in the sandbox environments of all six authorised Invoice Registration Portals (IRPs). Taxpayers, GST Suvidha Providers (GSPs), Application Service Providers (ASPs), ERPs and other integration partners may access the sandbox environments through the respective IRP portals listed below to undertake testing and prepare their systems for integration.
+
+IRP
+Portal URL
+
+NIC IRP-1
+https://einvoice1.gst.gov
+
+NIC IRP-2
+https://einvoice2.gst.gov.in
+
+Cygnet IRP-3
+https://einvoice3.gst.gov.in
+
+Clear IRP-4
+https://einvoice4.gst.gov.in
+
+EY IRP-5
+https://einvoice5.gst.gov.in
+
+IRIS IRP-6
+https://einvoice6.gst.gov.in
+
+NIC e-Invoice API Developer Portal :https://einv-apisandbox.nic.in/
+
+The implementation, applicable business validations and validation codes for these two supply types would be uniform across all six IRPs, in accordance with the technical specifications and release note issued by NIC IRP-1.The functionality is presently available for sandbox testing and integration. The date of production rollout and commencement of the associated reporting requirements would be communicated in due time.
+
+5. Further Guidelines, Webinar and Preparatory Activities
+
+NIC IRP-1 would issue a detailed release note covering the technical specifications, business validations, validation codes and other operational requirements relating to RCMDOM and RCMIMP. Taxpayers and integration partners are advised to refer to the release note for detailed implementation requirements.
+
+GSTN along with IRPs would also organise a webinar to explain the new functionality and address relevant implementation aspects. The details of the webinar would be communicated separately.
+
+Taxpayers, GSPs, ASPs, ERPs and other stakeholders are requested to sensitise their wider ecosystem partners about these changes and undertake the necessary system development, integration and testing activities to ensure readiness for implementation. Taxpayers are advised to regularly visit the official e-Invoice portal https://einvoice.gst.gov.in for further updates and announcements.
+
+Thanking You,
+
+Team GSTNSource: https://www.gst.gov.in/newsandupdates/read/678</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>0/0</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.6</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="bad">fail</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.gst.gov.in/newsandupdates/read/678" rel="noreferrer noopener" target="_blank">https://www.gst.gov.in/newsandupdates/read/678</a></dd><dt>Source</dt><dd>gstn_advisories</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-17 10:37:43.592699+00:00</dd><dt>First collected</dt><dd>2026-12-17 10:37:43.600609+00:00</dd><dt>Format</dt><dd>text/html</dd><dt>Pages</dt><dd>1</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><p class="muted">None</p></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-2170.html">v1</a> (current)</td>
+        <td>17 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>
