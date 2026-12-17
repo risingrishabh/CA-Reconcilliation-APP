@@ -1479,7 +1479,7 @@ def page_gst(repo, params: dict) -> Response:
     toc = ('<div class="card"><h1>GST tools</h1><p><a href="#rates">Rate finder</a> &middot; <a href="#returns">Returns</a> &middot; '
            '<a href="#thresholds">Thresholds</a> &middot; <a href="#council">GST Council</a> &middot; <a href="#gstat">GSTAT</a> &middot; '
            f'<a href="/updates{_q({"domain": "gst", "type": "advisory"})}">GSTN advisories</a></p>'
-           '<p class="small muted">State GST notifications are not included yet: they need the list of States you file in.</p></div>')
+           '<p class="small muted">State GST notifications are not included: this library covers central GST sources (CBIC, GSTN, GST Council, GSTAT).</p></div>')
     flag = "<script>window.STATIC_SITE=true</script>" if STATIC["on"] else ""
     return _html("GST tools", toc + rate_card + returns_card + thr_card + council_card + gstat_card, "gst", params,
                  extra_script=f"{flag}<script>{RATES_JS}</script>")

@@ -130,7 +130,7 @@ High = changes tax, a rate or a due date; Medium = a procedure or a form; Low = 
   the CGST Act, Rules or notification that state it, checked against the stored text on every build; facts not yet
   tied to an official source show "unverified".
 - **GSTAT**: procedure rules, SOPs and notices from gstat.gov.in (source `gstat`).
-- State GST notifications are not included: they need the list of States you file in.
+- State GST notifications are out of scope: the library covers central GST sources only.
 
 ### Published copy (GitHub Pages)
 
