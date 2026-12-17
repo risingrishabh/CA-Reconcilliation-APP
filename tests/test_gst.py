@@ -145,3 +145,12 @@ def test_advisories_in_feed_and_gst_page(settings, repo, tmp_path):
     status, _, html, _ = _get(repo, settings, "/gst")
     assert status == 200 and "Rate finder (goods)" in html and "GSTR-9C" in html and "56th GST Council meeting" in html
     assert "unverified" in html                       # no Act / Rules in this test library: facts cannot be checked
+
+
+def test_rate_entries_survive_lowercase_chapter_and_inner_explanations():
+    text = ("Schedule I – 2.5% (1) (2) (3) 1. 8907 Floating structures 2. Any chapter Parts of goods of heading 8901 "
+            "3. 90 Coronary stents 4. 9018 Medical instruments Explanation.- For the purposes of this notification, x.")
+    assert [e["sno"] for e in gstrates.parse_schedules(text)["I"]["entries"]] == ["1", "2", "3", "4"]
+    nil = ("(1) (2) (3) 1. 1209 Seeds for sowing. Explanation: This entry does not cover seeds for other use "
+           "2. 1210 Hop cones Explanation.- (i) definitions")
+    assert [e["sno"] for e in gstrates.parse_entries(gstrates._exempt_table(nil))] == ["1", "2"]

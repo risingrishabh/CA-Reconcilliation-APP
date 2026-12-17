@@ -20,8 +20,8 @@ from typing import Any
 
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8}
 _SCHED = re.compile(r"Schedule\s+([IVX]+)\s*[–-]\s*([\d.]+)\s*%", re.I)
-_ENTRY = re.compile(r"(?:(?<=\s)|(?<=;)|^)(\d{1,4}[A-Z]?)\.\s+(?=(?:\d{2,4}(?:\s?\d{2}){0,3}\b|Chapter|Any\s+Chapter|Heading)\b)")
-_CODE = re.compile(r"^\s*((?:(?:Chapter\s+\d{1,2}|Any\s+Chapter|\d{4}(?:\s?\d{2}){0,2}|\d{2})(?:\s*\([^)]*\))?"
+_ENTRY = re.compile(r"(?:(?<=\s)|(?<=;)|^)(\d{1,4}[A-Z]?)\.\s+(?=(?:\d{2,4}(?:\s?\d{2}){0,3}\b|Chapter|(?i:any\s+chapter)|Heading)\b)")
+_CODE = re.compile(r"^\s*((?:(?:Chapter\s+\d{1,2}|Any\s+(?:other\s+)?Chapter|\d{4}(?:\s?\d{2}){0,2}|\d{2})(?:\s*\([^)]*\))?"
                    r"\s*(?:,|or|and|to)?\s*)+)", re.I)
 PRINCIPAL = "9/2025"
 EXEMPT = "10/2025"
@@ -41,7 +41,7 @@ def parse_entries(text: str) -> list[dict]:
     keep, last = [], None
     for m in marks:
         n, suf = _num(m.group(1))
-        if last is None or n == last + 1 or (suf and n == last) or (not keep and n <= 3):
+        if last is None or 0 < n - last <= 3 or (suf and n == last) or (not keep and n <= 3):
             keep.append(m)
             last = n
     out = []
@@ -249,7 +249,9 @@ def _exempt_table(text: str) -> str:
     t = " ".join(text.split())
     m = re.search(r"\(1\)\s*\(2\)\s*\(3\)", t)
     t = t[m.end():] if m else t
-    return t.split("Explanation", 1)[0]
+    # the closing Explanation (definitions) follows the table; explanations inside entries are kept
+    m = list(re.finditer(r"Explanation\s*[.:]?\s*[-–—]*\s*(?:\(\w\)|For the purposes of this notification)", t))
+    return t[: m[-1].start()] if m else t
 
 
 def _exempt_actions(text: str) -> list[dict]:
