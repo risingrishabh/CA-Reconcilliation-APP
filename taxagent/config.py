@@ -40,7 +40,7 @@ class Settings:
     max_llm_calls_per_run: int = field(default_factory=lambda: _int("MAX_LLM_CALLS_PER_RUN", 500))
 
     sources: list[str] = field(default_factory=lambda: [s.strip() for s in os.getenv(
-        "SOURCES", "cbic_gst_laws,cbic_gst_notifications,cbic_gst_circulars,incometax_portal_guides,incometax_portal_itr,indiacode_income_tax_acts,incometax_portal_updates,incometaxindia_forms,incometaxindia_faqs,incometaxindia_pages,manual_inbox").split(",") if s.strip()])
+        "SOURCES", "cbic_gst_laws,cbic_gst_notifications,cbic_gst_circulars,incometax_portal_guides,incometax_portal_itr,indiacode_income_tax_acts,incometax_portal_updates,incometaxindia_forms,incometaxindia_faqs,incometaxindia_pages,gstn_advisories,gst_council_meetings,gst_council_press,gstat,manual_inbox").split(",") if s.strip()])
     user_agent: str = field(default_factory=lambda: os.getenv(
         "HTTP_USER_AGENT", "TaxResearchAgent/0.1 (+research POC)"))
     http_delay: float = field(default_factory=lambda: _float("HTTP_DELAY_SECONDS", 2.0))

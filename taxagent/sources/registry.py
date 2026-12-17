@@ -10,6 +10,7 @@ from ..fetch import Fetcher
 from ..models import DocType, LawDomain
 from .base import ListingSource, ManualInboxSource, Source
 from .cbic import CbicGstSource
+from .gstportal import GstatSource, GstCouncilSource, GstnNewsSource
 from .indiacode import IndiaCodeActsSource
 from .itindia import IncomeTaxIndiaSource
 from .itportal import IncomeTaxPortalSource
@@ -22,6 +23,11 @@ SPECIAL_SOURCES: dict[str, dict] = {
     "cbic_gst_laws": dict(cls=CbicGstSource, kind="laws"),
     "cbic_gst_notifications": dict(cls=CbicGstSource, kind="notifications"),
     "cbic_gst_circulars": dict(cls=CbicGstSource, kind="circulars"),
+    # GST beyond CBIC: GSTN advisories (gst.gov.in), GST Council meetings and press releases, GSTAT
+    "gstn_advisories": dict(cls=GstnNewsSource),
+    "gst_council_meetings": dict(cls=GstCouncilSource, kind="meetings"),
+    "gst_council_press": dict(cls=GstCouncilSource, kind="press"),
+    "gstat": dict(cls=GstatSource),
     # Income Tax e-filing portal: per taxpayer type, the returns / forms, slabs and deductions for the current
     # assessment year, and ITR-1..7 with their validation rules
     "incometax_portal_guides": dict(cls=IncomeTaxPortalSource, kind="guides"),
@@ -94,6 +100,8 @@ def build_sources(settings: Settings, names: list[str] | None = None,
         if name in SPECIAL_SOURCES:
             cfg = dict(SPECIAL_SOURCES[name])
             cls = cfg.pop("cls")
+            if cls is GstnNewsSource:
+                cfg.setdefault("cache_dir", settings.download_dir)
             out.append(cls(name=name, fetcher=fetcher, **cfg))
             continue
         cfg = SOURCE_REGISTRY.get(name)

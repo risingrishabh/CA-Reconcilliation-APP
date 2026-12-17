@@ -28,7 +28,7 @@ _HREF = re.compile(r'(href|action)="([^"]*)"')
 
 def _name(path: str, params: dict) -> str:
     keep = {k: v for k, v in sorted(params.items()) if k in KEEP_PARAMS and v}
-    base = {"/": "index", "/laws": "laws", "/guide": "guide", "/updates": "updates", "/health": "health", "/forms": "forms", "/tds": "tds"}[path]
+    base = {"/": "index", "/laws": "laws", "/guide": "guide", "/updates": "updates", "/health": "health", "/forms": "forms", "/tds": "tds", "/gst": "gst"}[path]
     return base + "".join(f"-{k}-{v}" for k, v in keep.items()) + ".html"
 
 
@@ -61,7 +61,7 @@ class Exporter:
             self.enqueue(path, params)
             rest = {k: v for k, v in params.items() if k not in KEEP_PARAMS and k != "page"}
             return _name(path, params) + (("#" + urlencode(rest)) if rest else "")
-        if path in ("/health", "/forms", "/tds"):
+        if path in ("/health", "/forms", "/tds", "/gst"):
             self.enqueue(path, {})
             return _name(path, {})
         if path in ("/", "/laws", "/guide"):
@@ -106,7 +106,7 @@ class Exporter:
             shutil.rmtree(self.out)
         self.out.mkdir(parents=True)
         for path, params in [("/", {}), ("/guide", {}), ("/laws", {}), ("/updates", {}), ("/health", {}), ("/forms", {}),
-                             ("/tds", {}), *[("/", {"domain": d}) for d in web.FILTERS]]:
+                             ("/tds", {}), ("/gst", {}), *[("/", {"domain": d}) for d in web.FILTERS]]:
             self.enqueue(path, params)
         # GST and Income Tax only: documents of neither (e.g. the synthetic samples from setup) are not published
         for r in self.repo.query("SELECT document_id FROM v_current_documents WHERE law_domain = ANY(%s) "

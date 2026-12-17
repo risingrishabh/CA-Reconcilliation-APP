@@ -17,7 +17,7 @@ class LawDomain(str, Enum):
 
 LAW_DOMAIN_LABELS = {"gst": "GST", "income_tax": "Income Tax", "other": "Other"}
 LAW_DOC_TYPES = ("act", "rule", "ordinance")         # shown in the "Laws" section
-UPDATE_DOC_TYPES = ("notification", "circular", "order", "press_release")
+UPDATE_DOC_TYPES = ("notification", "circular", "order", "press_release", "advisory", "notice")
 GUIDE_DOC_TYPES = ("guide", "return_form")         # Income Tax: filing guides by taxpayer type, ITR forms
 
 # Taxpayer groups, as the Income Tax e-filing portal groups them.
@@ -36,6 +36,9 @@ class DocType(str, Enum):
     FAQ = "faq"
     GUIDE = "guide"                 # taxpayer guide: returns, forms, slabs, deductions
     RETURN_FORM = "return_form"     # ITR form for an assessment year
+    ADVISORY = "advisory"           # GSTN advisory (gst.gov.in News and Updates): portal changes
+    MEETING = "meeting"             # GST Council meeting
+    NOTICE = "notice"               # GSTAT notices, SOPs and announcements
     OTHER = "other"
 
 

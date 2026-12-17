@@ -112,6 +112,26 @@ High = changes tax, a rate or a due date; Medium = a procedure or a form; Low = 
 - The filing guide has a worked example for a domestic company: normal regime plus MAT against section 115BAA,
   computed from the rates on the official portal page. It hides itself if any of those rates changes there.
 
+### GST tools (`/gst`)
+
+- **GSTN advisories**: every item of gst.gov.in News and Updates since 1 April 2025 (source `gstn_advisories`), in the
+  Notifications feed with their own label ("GSTN advisory"; filter Type = GSTN advisories).
+- **GST Council**: all meetings from gstcouncil.gov.in (number, date, venue, agenda and minutes links) and, for
+  meetings since 1 April 2025, each headline recommendation of the Council's press release linked to the CBIC
+  notification or circular that put it into force, or "Not yet notified". The links are automatic matches (the
+  document was issued after the meeting on the Council's recommendation and contains the recommendation's key words
+  close together) and are labelled for a CA to confirm.
+- **Rate finder (goods)**: search by HSN or description. Rates come from the schedules of 9/2025-Central Tax (Rate)
+  with its amending notifications applied in order, and the Nil list of 10/2025-CT(R); each result shows the
+  notification, schedule and serial number, the date in force, any amendment, and the rate before 22 September 2025
+  (1/2017-CT(R) as first issued). An amendment the parser cannot read is listed as "not applied". Services not yet.
+- **Returns guide and thresholds**: GSTR-1, IFF, GSTR-1A, GSTR-3B, GSTR-9, GSTR-9C, CMP-08, GSTR-4/5/6/7/8 and ITC-04,
+  and the registration, composition, QRMP, e-invoice, e-way bill and GSTR-9/9C limits. Each fact quotes the words of
+  the CGST Act, Rules or notification that state it, checked against the stored text on every build; facts not yet
+  tied to an official source show "unverified".
+- **GSTAT**: procedure rules, SOPs and notices from gstat.gov.in (source `gstat`).
+- State GST notifications are not included: they need the list of States you file in.
+
 ### Published copy (GitHub Pages)
 
 The library is also published as a static website: https://risingrishabh.github.io/CA-Reconcilliation-APP/

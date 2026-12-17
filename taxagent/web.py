@@ -193,6 +193,8 @@ a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{wh
 .chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
 .cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
 .new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
 .i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
 .pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
 .b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
@@ -260,13 +262,13 @@ def _page(title: str, body: str, active: str = "", params: dict | None = None, q
     keep = {"domain": dom} if dom else {}
     items = [("home", "/", "Overview"), ("guide", "/guide", "Filing guide"), ("laws", "/laws", "Laws"),
              ("updates", "/updates", "Notifications &amp; Circulars"), ("forms", "/forms", "Forms &amp; sections"),
-             ("tds", "/tds", "TDS &amp; TCS"),
+             ("tds", "/tds", "TDS &amp; TCS"), ("gst", "/gst", "GST tools"),
              ("health", "/health", "Source health"),
              ("review", "/review", "Review"), ("runs", "/runs", "Runs")]
     nav = "".join(f'<a href="{h}{_q(keep)}"{" class=on" if active == k else ""}>{t}</a>'
-                  for k, h, t in (items[:7] if STATIC["on"] else items))
+                  for k, h, t in (items[:8] if STATIC["on"] else items))
     path = {"home": "/", "guide": "/laws", "laws": "/laws", "updates": "/updates", "review": "/review", "runs": "/runs",
-            "health": "/health", "forms": "/forms", "tds": "/updates"}.get(active, "/")
+            "health": "/health", "forms": "/forms", "tds": "/updates", "gst": "/updates"}.get(active, "/")
     seg = "".join(f'<a href="{path}{_q(params, domain=d, page=None)}"{" class=on" if dom == d else ""}>{t}</a>'
                   for d, t in [(None, "All"), ("gst", "GST"), ("income_tax", "Income Tax"), ("tds", "TDS / TCS")])
     hidden_dom = f'<input type="hidden" name="domain" value="{_e(dom)}">' if dom else ""
@@ -371,11 +373,16 @@ def page_home(repo, params: dict) -> Response:
     return _html("Overview", body, "home", params)
 
 
+def _type_badge(t: str | None) -> str:
+    """Own label for update types other than notifications and circulars (e.g. GSTN advisories)."""
+    return f' <span class="badge t-{t}">{TYPE_LABELS[t]}</span>' if t in ("advisory", "notice", "press_release") else ""
+
+
 def _updates_table(rows: list[dict], since: datetime, show_domain: bool = True) -> str:
     if not rows:
         return '<p class="muted">Nothing here yet.</p>'
     trs = "".join(f"""<tr><td class="nowrap">{_date(r['publication_date'])}</td>
-      <td><a href="/doc/{r['document_id']}"><b>{_e(r['document_number'] or (r['doc_type'] or '').title())}</b></a>
+      <td><a href="/doc/{r['document_id']}"><b>{_e(r['document_number'] or (r['doc_type'] or '').title())}</b></a>{_type_badge(r['doc_type'])}
       {' <span class="new">NEW</span>' if _is_new(r, since) else ''} {_impact_badge(r['document_id'])}
       <div class="small">{_e(r['title'])}</div></td>
       <td class="small">{_e(r['doc_category'] or r['doc_type'])}</td>
@@ -663,7 +670,7 @@ def page_updates(repo, params: dict) -> Response:
     body = f"""<div class="card"><h1>Notifications &amp; Circulars {_domain_badge(dom) if dom else ''}</h1>
       <p class="muted small">{total:,} found, newest first. <span class="new">NEW</span> = published by the source since your earlier syncs, collected in the last {NEW_DAYS} days. {_IMPACT_KEY}</p>
       <form class="filters">{hidden}
-        Type <select name="type">{opts(['notification', 'circular'], typ, {'notification': 'Notifications', 'circular': 'Circulars'})}</select>
+        Type <select name="type">{opts(['notification', 'circular', 'advisory', 'press_release', 'notice'], typ, {'notification': 'Notifications', 'circular': 'Circulars', 'advisory': 'GSTN advisories', 'press_release': 'Press releases', 'notice': 'GSTAT notices'})}</select>
         Related law <select name="law">{opts(law_opts, ','.join(laws), LAW_KEY_LABELS)}</select>
         Category <select name="category">{opts(cats, cat)}</select>
         Year <select name="year">{opts(years, year)}</select>
@@ -684,7 +691,7 @@ UPDATES_JS = """
   const rows=JSON.parse(document.getElementById('data').textContent), f=document.getElementById('f'),
         out=document.getElementById('out'), info=document.getElementById('info'), pager=document.getElementById('pager');
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let page=1;
+  let page=1; const TL={advisory:'GSTN advisory',notice:'GSTAT notice',press_release:'Press release'};
   function fill(name,vals){const sel=f.elements[name];vals.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)})}
   fill('category',[...new Set(rows.map(r=>r.cat).filter(Boolean))].sort().map(c=>[c,c]));
   fill('year',[...new Set(rows.map(r=>r.date.slice(0,4)).filter(Boolean))].sort().reverse().map(y=>[y,y]));
@@ -700,7 +707,7 @@ UPDATES_JS = """
     info.textContent=hit.length.toLocaleString('en-IN')+' found, newest first.';
     out.innerHTML=hit.length?'<table><thead><tr><th>Date</th><th>Number / subject</th><th>Category</th><th>Related law</th></tr></thead><tbody>'+
       hit.slice((page-1)*50,page*50).map(r=>'<tr><td class="nowrap">'+esc(r.dated)+'</td><td><a href="doc-'+r.id+'.html"><b>'+esc(r.num||r.type)+
-      '</b></a>'+(r.new?' <span class="new">NEW</span>':'')+(r.imp?' <span class="badge i-'+r.imp+'">'+r.imp.charAt(0).toUpperCase()+r.imp.slice(1)+(r.est?' (est.)':'')+'</span>':'')+'<div class="small">'+esc(r.title)+'</div></td><td class="small">'+esc(r.cat)+
+      '</b></a>'+(TL[r.type]?' <span class="badge t-'+r.type+'">'+TL[r.type]+'</span>':'')+(r.new?' <span class="new">NEW</span>':'')+(r.imp?' <span class="badge i-'+r.imp+'">'+r.imp.charAt(0).toUpperCase()+r.imp.slice(1)+(r.est?' (est.)':'')+'</span>':'')+'<div class="small">'+esc(r.title)+'</div></td><td class="small">'+esc(r.cat)+
       '</td><td class="small">'+esc(r.lawl.join(', ')||'-')+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Nothing found.</p>';
     pager.innerHTML=pages>1?(page>1?'<a href="#" data-p="-1">&larr; Newer</a> ':'')+'<span class="muted small">Page '+page+' of '+pages+'</span>'+
       (page<pages?' <a href="#" data-p="1">Older &rarr;</a>':''):'';
@@ -736,7 +743,8 @@ def page_updates_static(repo, params: dict) -> bytes:
       earlier syncs, collected in the last {NEW_DAYS} days before this snapshot. {_IMPACT_KEY}</p>
       <form class="filters" id="f">
         Type <select name="type"><option value="">All</option><option value="notification">Notifications</option>
-        <option value="circular">Circulars</option></select>
+        <option value="circular">Circulars</option><option value="advisory">GSTN advisories</option>
+        <option value="press_release">Press releases</option><option value="notice">GSTAT notices</option></select>
         Related law <select name="law"><option value="">All</option></select>
         Category <select name="category"><option value="">All</option></select>
         Year <select name="year"><option value="">All</option></select>
@@ -1321,6 +1329,161 @@ def _last_run_summary(repo) -> str:
             f'{st.get("changed", 0):,} changed &middot; <a href="/runs">details</a>')
 
 
+
+# ---------------------------------------------------------------- GST tools (P3)
+_GST_CACHE: dict = {}
+
+TYPE_LABELS = {"notification": "Notification", "circular": "Circular", "order": "Order", "press_release": "Press release",
+               "advisory": "GSTN advisory", "notice": "GSTAT notice"}
+
+
+def _gst_key(repo) -> tuple:
+    r = repo.query("SELECT count(*) n, max(version_id) v FROM v_current_documents WHERE law_domain='gst'")[0]
+    return (r["n"], r["v"])
+
+
+def _gst_data(repo) -> dict:
+    key = _gst_key(repo)
+    if _GST_CACHE.get("key") != key:
+        from . import gstcouncil, gstguide, gstrates
+        _GST_CACHE.update(key=key, rates=gstrates.build(repo), guide=gstguide.build(repo),
+                          council=gstcouncil.all_linked(repo),
+                          changes={r["form"]: gstguide.latest_changes(repo, r["form"]) for r in gstguide.RETURNS})
+    return _GST_CACHE
+
+
+def _fact(f: dict) -> str:
+    if f["state"] == "verified":
+        d = f["doc"]
+        name = d["document_number"] or d["title"]
+        where = f" ({_e(f['where'])})" if f.get("where") else ""
+        return (f'{_e(f["value"])} <span class="src small">Source: <a href="/doc/{d["document_id"]}">{_e(name)}</a>{where}: '
+                f'&ldquo;{_e(f["quote"])}&rdquo;</span>')
+    return f'{_e(f["value"])} <span class="badge unverified" title="{_e(f.get("why", ""))}">unverified</span>'
+
+
+RATES_JS = """
+(function(){
+  const ix=JSON.parse(document.getElementById('ratedata').textContent), f=document.getElementById('rf'), out=document.getElementById('rout');
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const link=(id,t)=>id?'<a href="'+(window.STATIC_SITE?'doc-'+id+'.html':'/doc/'+id)+'">'+esc(t)+'</a>':esc(t);
+  const match=(keys,q)=>keys.some(k=>k&&(q.startsWith(k)||k.startsWith(q)));
+  function search(){
+    const q=f.q.value.trim(), d=q.replace(/\\s/g,'');
+    if(q.length<2){out.innerHTML='<p class="muted small">Type at least 2 digits of an HSN code or a word of the description.</p>';return}
+    let hit,old;
+    if(/^\\d+$/.test(d)){hit=ix.entries.filter(e=>match(e.keys,d));old=ix.old.filter(e=>match(e.keys,d));
+      const best=e=>Math.max(0,...e.keys.filter(k=>k&&d.startsWith(k)).map(k=>k.length));hit.sort((a,b)=>best(b)-best(a))}
+    else{const w=q.toLowerCase().match(/[a-z]{3,}/g)||[];const ok=e=>w.length&&w.every(x=>e.description.toLowerCase().includes(x));hit=ix.entries.filter(ok);old=ix.old.filter(ok)}
+    const rows=hit.slice(0,40).map(e=>{
+      const h=(e.history||[]).map(x=>esc(x.change)+' by '+link(x.document_id,x.notification)+(x.in_force?' (in force '+esc(x.in_force)+')':'')+(x.before?': was &ldquo;'+esc(x.before)+'&rdquo;':'')).join('<br>');
+      return '<tr><td class="nowrap"><b>'+esc(e.codes||'-')+'</b></td><td class="small">'+esc(e.description)+'</td><td class="nowrap"><b>'+e.gst+'%</b><div class="small muted">CGST '+e.cgst+'% + SGST '+e.cgst+'%<br>or IGST '+e.gst+'%</div></td>'+
+        '<td class="small">'+link(e.source.document_id,e.source.notification)+', '+esc(e.schedule)+', S. No. '+esc(e.sno)+(e.source.in_force?'<br>In force from '+esc(e.source.in_force):'')+(h?'<br>'+h:'')+'</td></tr>'}).join('');
+    const oldr=old.slice(0,10).map(e=>'<li>'+esc(e.codes)+': '+esc(e.description.slice(0,140))+' &mdash; <b>'+e.gst+'%</b></li>').join('');
+    out.innerHTML=(hit.length?'<table><thead><tr><th>HSN</th><th>Description</th><th>Rate</th><th>Source</th></tr></thead><tbody>'+rows+'</tbody></table>'+(hit.length>40?'<p class="muted small">'+(hit.length-40)+' more: narrow the search.</p>':''):'<p>No entry in the rate schedules matches. Goods not listed in any schedule or the exemption list: check the residual entries, or the notification itself.</p>')+
+      (oldr?'<h3>Earlier rate (before 22 September 2025)</h3><p class="small muted">From '+link(ix.old_src.document_id,ix.old_src.notification)+' as first issued on '+esc(ix.old_src.issued)+'. Amendments made to it between 2017 and 2025 are not applied here.</p><ul class="small">'+oldr+'</ul>':'');
+  }
+  f.oninput=search; f.onsubmit=e=>{e.preventDefault();search()}; search();
+})();
+"""
+
+
+def page_gst(repo, params: dict) -> Response:
+    data = _gst_data(repo)
+    rates, guide, council = data["rates"], data["guide"], data["council"]
+    tab = params.get("tab") or "rates"
+    # ---- rate finder
+    ix = {"entries": [{k: e[k] for k in ("schedule", "sno", "codes", "keys", "description", "cgst", "gst", "source", "history")}
+                      for e in rates["entries"]],
+          "old": [{k: e[k] for k in ("codes", "keys", "description", "gst")} for e in (rates.get("old") or {}).get("entries", [])],
+          "old_src": {k: (rates.get("old") or {}).get(k) for k in ("notification", "document_id", "issued")}}
+    blob = json.dumps(ix, ensure_ascii=False, default=str).replace("</", "<\\/")
+    amend = "".join(
+        f"<li>{'<a href=\"/doc/%d\">%s</a>' % (a['document_id'], _e(a['notification']))}, issued {_e(a['issued'])}"
+        f"{', in force ' + _e(a['in_force']) if a.get('in_force') else ''}: "
+        + (f"{a['applied']} change(s) applied" if a['applied'] and not a['problems'] else
+           '<span class="badge unverified">not applied</span> ' + _e('; '.join(a['problems'])) + '. Open the notification.')
+        + "</li>" for a in rates["amendments"])
+    p = rates.get("principal") or {}
+    rate_card = f"""<div class="card" id="rates"><h2>Rate finder (goods)</h2>
+      <p class="small muted">Search by HSN code (any length) or by words of the description. Rates are read from the schedules of
+      <a href="/doc/{p.get('document_id', '')}">{_e(p.get('notification', ''))}</a> (in force from {_e(p.get('in_force', ''))}) and the
+      Nil-rate list of 10/2025-Central Tax (Rate), with these amendments applied:</p><ul class="small">{amend or '<li>none</li>'}</ul>
+      <p class="small muted">The schedule gives the central tax rate; the same rate applies as State/UT tax, and their sum as integrated tax.
+      Services (SAC) are not covered yet: their rates are in 11/2017-Central Tax (Rate) as amended. Before relying on a rate, open the
+      notification and check the entry, including its conditions.</p>
+      <form id="rf" class="filters"><input name="q" placeholder="e.g. 0402, 8703 or paneer" value="{_e(params.get('q', ''))}" autofocus></form>
+      <div id="rout"></div><script type="application/json" id="ratedata">{blob}</script></div>"""
+    # ---- returns guide
+    def fl(fs):
+        return "<br>".join(_fact(f) for f in fs)
+
+    def changes(form):
+        rows = data["changes"].get(form) or []
+        return "<br>".join(f'<a href="/doc/{r["document_id"]}">{_e(r["document_number"] or r["title"])}</a> '
+                           f'<span class="muted">{_date(r["publication_date"])}, {_e(TYPE_LABELS.get(r["doc_type"], r["doc_type"]))}</span>'
+                           for r in rows) or '<span class="muted">-</span>'
+
+    rets = "".join(f"""<tr><td class="nowrap"><b>{_e(r['form'])}</b><div class="small muted">{_e(r['what'])}</div></td>
+        <td class="small">{_fact(r['who'])}</td><td class="small">{_fact(r['frequency'])}</td>
+        <td class="small">{fl(r['due'])}</td><td class="small">{fl(r['late_fee'])}</td><td class="small">{changes(r['form'])}</td></tr>"""
+                   for r in guide["returns"])
+    returns_card = f"""<div class="card" id="returns"><h2>GST returns</h2>
+      <p class="small muted">Each fact quotes the words of the CGST Act, CGST Rules or notification that state it; the quote is checked
+      against the stored official text whenever this page is built. <span class="badge unverified">unverified</span> = not yet checked
+      against an official source. Amounts are under the CGST Act; the State/UT GST Acts have their own. Due dates can be extended by
+      notification: see the latest changes column.</p>
+      <table><thead><tr><th>Return</th><th>Who files</th><th>Frequency</th><th>Due date</th><th>Late fee</th><th>Latest changes</th></tr></thead>
+      <tbody>{rets}</tbody></table></div>"""
+    thr = "".join(f"<tr><td><b>{_e(t['topic'])}</b></td><td class='small'>{_fact(t['fact'])}</td></tr>" for t in guide["thresholds"])
+    thr_card = f"""<div class="card" id="thresholds"><h2>Thresholds</h2><table><thead><tr><th>Topic</th><th>Limit and source</th></tr></thead>
+      <tbody>{thr}</tbody></table></div>"""
+    # ---- council
+    def rec_rows(m):
+        if not m["recommendations"]:
+            return ""
+        lis = []
+        for r in m["recommendations"]:
+            if r["links"]:
+                ln = "; ".join(f'<a href="/doc/{l["document_id"]}">{_e(l["document_number"])}</a> <span class="muted">({_date(l["publication_date"])})</span>'
+                               for l in r["links"])
+                st = f'Put into force by {ln} <span class="badge unverified" title="matched on: {_e(", ".join(r["links"][0]["matched"]))}">automatic match, CA to confirm</span>'
+            else:
+                st = '<span class="badge i-low">Not yet notified</span> <span class="muted small">no notification or circular in the library matches</span>'
+            lis.append(f"<li>{_e(r['text'])}<div class='small'>{st}</div></li>")
+        return f"<ol class='small'>{''.join(lis)}</ol>"
+
+    def meet(m):
+        links = " &middot; ".join(x for x in [
+            f'<a href="{_e(m["agenda"])}">Agenda</a>' if m.get("agenda") else "",
+            f'<a href="{_e(m["minutes"])}">Minutes</a>' if m.get("minutes") else "",
+            *[f'<a href="/doc/{p["document_id"]}">{_e(p["kind"])}</a>' for p in m["press"]]] if x)
+        cites = ", ".join(f'<a href="/doc/{c["document_id"]}">{_e(c["document_number"])}</a>' for c in m["cites"])
+        src = "" if not m.get("from_press_release") else ' <span class="muted small">(not yet in the Council\'s meetings table; from its press release)</span>'
+        return (f"<tr><td class='nowrap'><b>{_e(m['name'])}</b>{src}</td><td class='nowrap'>{_date(m['date'])}</td><td class='small'>{_e(m['venue'])}</td>"
+                f"<td class='small'>{links or '-'}{'<div>Cited by: ' + cites + '</div>' if cites else ''}{rec_rows(m)}</td></tr>")
+
+    council_card = f"""<div class="card" id="council"><h2>GST Council meetings</h2>
+      <p class="small muted">From <a href="https://gstcouncil.gov.in/en/gst-council-meeting">gstcouncil.gov.in</a>. For meetings since 1 April 2025
+      the recommendations are the headlines of the Council's press release; each is linked to the CBIC notification or circular, issued
+      after the meeting on the Council's recommendation, whose text contains the recommendation's key words close together. These links
+      are automatic and need a CA's check. Agenda and minutes are large PDFs on the Council's site.</p>
+      <table><thead><tr><th>Meeting</th><th>Date</th><th>Venue</th><th>Documents and recommendations</th></tr></thead>
+      <tbody>{''.join(meet(m) for m in council)}</tbody></table></div>"""
+    gstat = repo.query("""SELECT document_id, doc_type, document_number, title, publication_date, doc_category
+                          FROM v_current_documents WHERE doc_category LIKE 'GSTAT%%' ORDER BY doc_type DESC, publication_date DESC NULLS LAST""")
+    gstat_card = f"""<div class="card" id="gstat"><h2>GSTAT (GST Appellate Tribunal)</h2>
+      <p class="small muted">Procedure rules, SOPs and notices published by the Tribunal on <a href="https://gstat.gov.in/">gstat.gov.in</a>.</p>
+      <table><tbody>{''.join(f"<tr><td class='nowrap'>{_date(g['publication_date'])}</td><td><a href='/doc/{g['document_id']}'>{_e(g['title'])}</a></td><td class='small'>{_e(g['doc_category'])}</td></tr>" for g in gstat) or '<tr><td class=muted>None yet.</td></tr>'}</tbody></table></div>"""
+    toc = ('<div class="card"><h1>GST tools</h1><p><a href="#rates">Rate finder</a> &middot; <a href="#returns">Returns</a> &middot; '
+           '<a href="#thresholds">Thresholds</a> &middot; <a href="#council">GST Council</a> &middot; <a href="#gstat">GSTAT</a> &middot; '
+           f'<a href="/updates{_q({"domain": "gst", "type": "advisory"})}">GSTN advisories</a></p>'
+           '<p class="small muted">State GST notifications are not included yet: they need the list of States you file in.</p></div>')
+    flag = "<script>window.STATIC_SITE=true</script>" if STATIC["on"] else ""
+    return _html("GST tools", toc + rate_card + returns_card + thr_card + council_card + gstat_card, "gst", params,
+                 extra_script=f"{flag}<script>{RATES_JS}</script>")
+
+
 # ------------------------------------------------------------------ routing
 def handle(path_qs: str, repo, embed: Callable[[str], list[float]]) -> Response:
     """Route one GET request. Pure function of (path, repo), so it is easy to test."""
@@ -1350,6 +1513,8 @@ def handle(path_qs: str, repo, embed: Callable[[str], list[float]]) -> Response:
         return page_forms(repo, params)
     if path == "/tds":
         return page_tds(repo, params)
+    if path == "/gst":
+        return page_gst(repo, params)
     if path == "/section_map.json":
         from .formsmap import load
         return 200, "application/json", json.dumps(load(repo)["section_map"], ensure_ascii=False, indent=1).encode("utf-8"), {}
