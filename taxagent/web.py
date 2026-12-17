@@ -38,6 +38,14 @@ log = logging.getLogger(__name__)
 
 Response = tuple[int, str, bytes, dict[str, str]]
 DOMAINS = ("gst", "income_tax")
+# Law filters: the two bodies of law, and TDS / TCS (Income Tax records on a TDS or TCS provision or form)
+FILTERS = (*DOMAINS, "tds")
+_TDS: dict = {"ids": []}
+
+
+def _tds_load(repo) -> None:
+    from . import tds
+    _TDS["ids"] = tds.tds_ids(repo)
 PAGE_SIZE = 50
 # Set by the static-site export (python -m taxagent export-site): no server, so no sync, search or review.
 STATIC: dict[str, Any] = {"on": False, "generated": ""}
@@ -90,7 +98,7 @@ def _bullets(items) -> str:
 
 
 def _domain_badge(d: str | None) -> str:
-    return f'<span class="dom d-{_e(d or "other")}">{_e(LAW_DOMAIN_LABELS.get(d or "other", d))}</span>'
+    return f'<span class="dom d-{_e(d or "other")}">{_e({**LAW_DOMAIN_LABELS, "tds": "TDS / TCS"}.get(d or "other", d))}</span>'
 
 
 def _q(params: dict, **over) -> str:
@@ -106,7 +114,7 @@ def _q(params: dict, **over) -> str:
 
 def _domain(params: dict) -> str | None:
     d = params.get("domain")
-    return d if d in DOMAINS else None
+    return d if d in FILTERS else None
 
 
 def _taxpayer(params: dict) -> str | None:
@@ -165,7 +173,7 @@ th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04
 a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
 .chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
 .cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
-.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
 .b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
 .b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
 dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
@@ -231,14 +239,15 @@ def _page(title: str, body: str, active: str = "", params: dict | None = None, q
     keep = {"domain": dom} if dom else {}
     items = [("home", "/", "Overview"), ("guide", "/guide", "Filing guide"), ("laws", "/laws", "Laws"),
              ("updates", "/updates", "Notifications &amp; Circulars"), ("forms", "/forms", "Forms &amp; sections"),
+             ("tds", "/tds", "TDS &amp; TCS"),
              ("health", "/health", "Source health"),
              ("review", "/review", "Review"), ("runs", "/runs", "Runs")]
     nav = "".join(f'<a href="{h}{_q(keep)}"{" class=on" if active == k else ""}>{t}</a>'
-                  for k, h, t in (items[:6] if STATIC["on"] else items))
+                  for k, h, t in (items[:7] if STATIC["on"] else items))
     path = {"home": "/", "guide": "/laws", "laws": "/laws", "updates": "/updates", "review": "/review", "runs": "/runs",
-            "health": "/health", "forms": "/forms"}.get(active, "/")
+            "health": "/health", "forms": "/forms", "tds": "/updates"}.get(active, "/")
     seg = "".join(f'<a href="{path}{_q(params, domain=d, page=None)}"{" class=on" if dom == d else ""}>{t}</a>'
-                  for d, t in [(None, "All"), ("gst", "GST"), ("income_tax", "Income Tax")])
+                  for d, t in [(None, "All"), ("gst", "GST"), ("income_tax", "Income Tax"), ("tds", "TDS / TCS")])
     hidden_dom = f'<input type="hidden" name="domain" value="{_e(dom)}">' if dom else ""
     if STATIC["on"]:
         return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -275,6 +284,8 @@ def _is_new(row: dict, since: datetime | None = None) -> bool:
 
 
 def _dom_sql(dom: str | None, col: str = "law_domain") -> tuple[str, tuple]:
+    if dom == "tds":
+        return f" AND {col}='income_tax' AND document_id = ANY(%s)", (_TDS["ids"],)
     return (f" AND {col}=%s", (dom,)) if dom else ("", ())
 
 
@@ -283,6 +294,10 @@ COVERAGE = {
     "gst": "Collected from CBIC's Tax Information Portal: GST Acts and Rules (consolidated text), all GST "
            "notifications (Central, Integrated, Union Territory Tax, Compensation Cess, and their Rate series) "
            "and GST circulars.",
+    "tds": "CBDT notifications and circulars that name a TDS or TCS provision or form (sections 192 to 206C of the "
+           "Income-tax Act, 1961; sections 392 to 399 of the Income-tax Act, 2025), and on the TDS &amp; TCS page the "
+           "statements, certificates and declarations of the Income-tax Rules, 2026 with their due dates, and CBDT's "
+           "pages for deductors and collectors under the 1961 Act.",
     "income_tax": "Collected from the Income Tax e-filing portal: for each taxpayer type (Individual / HUF, Company, "
                   "Non-Company, Tax Professionals) the returns and forms, tax slabs and regimes and deductions for the "
                   "current assessment year; ITR-1 to ITR-7 with their validation rules; and the latest CBDT "
@@ -297,7 +312,8 @@ def page_home(repo, params: dict) -> Response:
     since = _new_since(repo)
     cards = []
     for d in ([dom] if dom else DOMAINS):
-        c = repo.query("""SELECT
+        dq, dqp = _dom_sql(d)
+        c = repo.query(f"""SELECT
               count(*) FILTER (WHERE doc_type = ANY(%s)) AS laws,
               count(*) FILTER (WHERE doc_type='notification') AS notifications,
               count(*) FILTER (WHERE doc_type='circular') AS circulars,
@@ -305,12 +321,13 @@ def page_home(repo, params: dict) -> Response:
               count(*) FILTER (WHERE doc_type='guide') AS guides,
               count(*) FILTER (WHERE doc_type='return_form' AND title NOT ILIKE '%%validation rules%%') AS itrs,
               max(publication_date) FILTER (WHERE doc_type = ANY(%s)) AS latest
-            FROM v_current_documents WHERE law_domain=%s""",
-                       (list(LAW_DOC_TYPES), list(UPDATE_DOC_TYPES), list(UPDATE_DOC_TYPES), d))[0]
+            FROM v_current_documents WHERE true{dq}""",
+                       (list(LAW_DOC_TYPES), list(UPDATE_DOC_TYPES), list(UPDATE_DOC_TYPES), *dqp))[0]
         k = {"domain": d}
         stats = "".join(f'<a class="stat" href="{h}"><div>{v:,}</div><span>{t}</span></a>' for t, v, h in [
             *([("Taxpayer guides", c["guides"], "/laws" + _q(k)), ("Return forms (ITR)", c["itrs"], "/laws" + _q(k))]
-              if d == "income_tax" else [("Laws (Acts &amp; Rules)", c["laws"], "/laws" + _q(k))]),
+              if d == "income_tax" else [("TDS / TCS forms and due dates", _tds_forms_count(repo), "/tds")] if d == "tds"
+              else [("Laws (Acts &amp; Rules)", c["laws"], "/laws" + _q(k))]),
             ("Notifications", c["notifications"], "/updates" + _q(k, type="notification")),
             ("Circulars", c["circulars"], "/updates" + _q(k, type="circular")),
             (f"New in last {NEW_DAYS} days", c["new_updates"], "/updates" + _q(k, new="1"))])
@@ -463,6 +480,7 @@ def _income_tax_law(repo, params: dict) -> str:
 
 def page_laws(repo, params: dict) -> Response:
     dom = _domain(params)
+    dom = "income_tax" if dom == "tds" else dom
     since = _new_since(repo)
     out = []
     for d in ([dom] if dom else DOMAINS):
@@ -556,7 +574,9 @@ def page_updates(repo, params: dict) -> Response:
     laws = [k for k in (params.get("law") or "").split(",") if k in LAW_KEY_LABELS]
     new_only = params.get("new") == "1"
     where, args = ["doc_type = ANY(%s)"], [list(UPDATE_DOC_TYPES)]
-    for cond, val in [("law_domain=%s", dom), ("doc_type=%s", typ), ("doc_category=%s", cat)]:
+    if dom == "tds":
+        where.append("law_domain='income_tax' AND document_id = ANY(%s)"); args.append(_TDS["ids"])
+    for cond, val in [("law_domain=%s", dom if dom != "tds" else None), ("doc_type=%s", typ), ("doc_category=%s", cat)]:
         if val:
             where.append(cond); args.append(val)
     if year and year.isdigit():
@@ -588,7 +608,7 @@ def page_updates(repo, params: dict) -> Response:
             for v in vals)
 
     law_opts = [k for k, _ in LAW_KEY_LABELS.items()
-                if not dom or (k.startswith("it") == (dom == "income_tax"))]
+                if not dom or (k.startswith("it") == (dom in ("income_tax", "tds")))]
     pages = (total + PAGE_SIZE - 1) // PAGE_SIZE
     pager = (f"""<div class="pager">{f'<a href="/updates{_q(params, page=page - 1)}">&larr; Newer</a>' if page > 1 else ''}
         <span class="muted small">Page {page} of {pages}</span>
@@ -644,6 +664,7 @@ UPDATES_JS = """
 
 def page_updates_static(repo, params: dict) -> bytes:
     """Notifications & Circulars for the static site: all rows embedded as JSON, filtered in the browser."""
+    _tds_load(repo)
     dom = _domain(params)
     ds, dp = _dom_sql(dom)
     if not dom:                                      # GST and Income Tax only
@@ -846,7 +867,8 @@ def page_search(repo, embed: Callable[[str], list[float]], params: dict) -> Resp
                      params=params)
     hits = repo.search(embed(q), k=40 if dom else 15)
     ids = {h["url"]: _doc_row(repo, h["url"]) for h in hits}
-    hits = [h for h in hits if ids.get(h["url"]) and (not dom or ids[h["url"]]["law_domain"] == dom)][:15]
+    hits = [h for h in hits if ids.get(h["url"]) and (not dom or ids[h["url"]]["law_domain"] == dom or
+            (dom == "tds" and ids[h["url"]]["document_id"] in _TDS["ids"]))][:15]
     items = "".join(f"""<tr><td><b>{_score(h['similarity'])}</b></td><td><a href="/doc/{ids[h['url']]['document_id']}">
         {_e(h['document_number'] or h['title'])}</a> {_domain_badge(ids[h['url']]['law_domain'])}
         <span class="muted small">[{_e(h['doc_type'])}] {_e(h['kind'])}</span>
@@ -952,7 +974,7 @@ FORMS_JS = """
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const doc=id=>D.docbase.replace('ID',id);
   const norm=s=>String(s||'').toLowerCase().replace(/form\s*(no\.?)?\s*/g,'').replace(/section\s*|sec\.?\s*|rule\s*/g,'').replace(/\s+/g,'');
-  function hitSec(field,t){return String(field||'').split(/\s*,\s*/).some(x=>{x=norm(x);return x===t||x.startsWith(t+'(')})}
+  function hitSec(field,t){return String(field||'').split(/\s*(?:,|;|&|\band\b|\/|\[|\])\s*/).some(x=>{x=norm(x);return x===t||x.startsWith(t+'(')})}
   function render(){
     const raw=q.value.trim(), t=norm(raw), words=raw.toLowerCase().split(/\s+/).filter(Boolean);
     const isNum=/^\d/.test(t);
@@ -1009,6 +1031,68 @@ def page_forms(repo, params: dict) -> Response:
       {'<div class="card"><h2>CBDT FAQs on the Income-tax Act, 2025</h2><ul>' + faqs + '</ul></div>' if faqs else ''}
       <script type="application/json" id="fdata">{blob}</script>"""
     return _html("Forms & sections", body, "forms", {"domain": "income_tax"}, extra_script=f"<script>{FORMS_JS}</script>")
+
+
+def _tds_forms_count(repo) -> int:
+    from . import tds
+    return sum(len(g["forms"]) for g in tds.load(repo)["groups"])
+
+
+def page_tds(repo, params: dict) -> Response:
+    from . import tds
+    data = tds.load(repo)
+    since = _new_since(repo)
+    doc = lambda i: f"/doc/{i}"                                    # noqa: E731
+
+    def form_rows(forms):
+        return "".join(f"""<tr><td class="nowrap"><b>Form No. {_e(f['form_2026'])}</b><div class="small muted">was {_e(f['form_1962'])}</div></td>
+          <td class="small">{_e(f['description'])}</td>
+          <td class="small nowrap">{_e(f['section_1961'] or '-')}<div>&darr; {_e(f['section_2025'] or '-')}</div></td>
+          <td class="small">{_e(f['due']) if f['due'] else '<span class="muted">Not stated in the FAQ.</span>'}</td>
+          <td class="small nowrap">{f'<a href="{doc(f["faq_doc"])}">FAQs</a>' if f['faq_doc'] else ''}
+          {f' <a href="{doc(f["note_doc"])}">Guidance</a>' if f['note_doc'] else ''}
+          <div class="muted">checked {_e(f['last_checked'] or '-')}</div></td></tr>""" for f in forms)
+
+    head = ("<tr><th>2026 Rules form</th><th>What it is</th><th>Section<br>1961 &darr; 2025 Act</th>"
+            "<th>Due date (as the CBDT FAQ states it)</th><th>Source</th></tr>")
+    groups = "".join(f"""<div class="card"><h2>{_e(g['label'])}</h2>
+      <table><thead>{head}</thead><tbody>{form_rows(g['forms'])}</tbody></table></div>""" for g in data["groups"] if g["forms"])
+    pages = ""
+    for p in data["pages"]:
+        secs = "".join(f"""<details{' open' if t['key'] in ('deposit', 'statements') else ''}><summary><b>{_e(t['label'])}</b></summary>
+          {''.join(f'<h4>{_e(x["title"])}</h4><div class="small">{_safe_html(("<div>" + x["html"] + "</div>").encode("utf-8"))}</div>' for x in t['panels'])}
+          </details>""" for t in p["topics"])
+        pages += f"""<div class="card"><h2>{_e(p['title'])}</h2>
+          <p class="small muted">Shown as written on <a href="{_e(p['url'])}" target="_blank" rel="noreferrer noopener">{_e(p['url'])}</a>
+          (copy in the library: <a href="{doc(p['document_id'])}">record</a>, last checked {_e(p['last_checked'] or '-')}).
+          These sections give the position under the Income-tax Act, 1961.</p>{secs}</div>"""
+    if not data["pages"]:
+        pages = ('<div class="card"><p class="muted">CBDT\'s deductor and collector pages are not in the library yet. '
+                 'Press Sync now.</p></div>')
+    srows = "".join(f"""<tr><td class="nowrap"><b>{_e(r['section_1961'] or '-')}</b></td><td class="nowrap"><b>{_e(r['section_2025'] or '-')}</b></td>
+        <td class="small">{_e(r['subject'])}<div class="muted">{_e(', '.join(r['forms']))}</div></td>
+        <td class="small"><a href="{doc(r['source_document_id'])}">CBDT FAQ</a></td></tr>""" for r in data["section_map"])
+    ds, dp = _dom_sql("tds")
+    upd = repo.query(f"""SELECT * FROM v_current_documents WHERE doc_type = ANY(%s){ds}
+                         ORDER BY publication_date DESC NULLS LAST, document_id DESC""", (list(UPDATE_DOC_TYPES), *dp))
+    body = f"""<div class="card"><h1>{_domain_badge('tds')} TDS &amp; TCS</h1>
+      <p>From official CBDT documents only, each linked. Under the Income-tax Act, 2025 (tax year 2026-27 onwards) TDS sits in
+      section 393 and TCS in section 394, with statements in section 397 and certificates in section 395; the 1961 Act
+      (FY 2025-26 and earlier) uses sections 192 to 206C.</p>
+      <div class="note"><b>No TDS rate table yet.</b> CBDT publishes its TDS rate chart on
+      <a href="{_e(data['rate_chart_page'])}" target="_blank" rel="noreferrer noopener">incometaxindia.gov.in &rsaquo; Tax Rates</a>
+      in a document viewer that refuses automated access, and the text of the Income-tax Act, 2025 (the section 393 table)
+      is not published where it can be collected. Rather than show rates that cannot be checked against the official
+      source, the library shows none. TCS rates under the 1961 Act are below, as CBDT's Tax Collector page gives them.</div>
+      <p class="small"><a href="/updates?domain=tds">TDS / TCS notifications and circulars ({len(upd)})</a> &middot;
+      <a href="/forms">All forms and the section map</a></p></div>
+      {groups}{pages}
+      <div class="card"><h2>TDS / TCS sections: 1961 Act &rarr; 2025 Act ({len(data['section_map'])})</h2>
+      <p class="small muted">As each CBDT form FAQ states them. Where a FAQ lists several sections together they are shown together,
+      as written.</p>
+      <table><thead><tr><th>1961 Act</th><th>2025 Act</th><th>Subject (form)</th><th>Stated in</th></tr></thead><tbody>{srows}</tbody></table></div>
+      <div class="card"><h2>TDS / TCS notifications and circulars</h2>{_updates_table(upd, since, show_domain=False)}</div>"""
+    return _html("TDS & TCS", body, "tds", {"domain": "tds"})
 
 
 def _ist(d) -> str:
@@ -1072,7 +1156,7 @@ SOURCE_LABELS = {"cbic_gst_laws": "GST Acts & Rules (CBIC)", "cbic_gst_notificat
                  "incometax_portal_guides": "Taxpayer guides (Income Tax portal)",
                  "incometax_portal_itr": "ITR forms and validation rules (Income Tax portal)",
                  "incometaxindia_forms": "Forms under the 2026 Rules, FAQs and guidance notes (CBDT)",
-                 "incometaxindia_faqs": "Income-tax Act, 2025 FAQs (CBDT)", "manual_inbox": "Manual inbox"}
+                 "incometaxindia_faqs": "Income-tax Act, 2025 FAQs (CBDT)", "incometaxindia_pages": "TDS / TCS pages (CBDT)", "manual_inbox": "Manual inbox"}
 
 
 class SyncManager:
@@ -1159,6 +1243,7 @@ def handle(path_qs: str, repo, embed: Callable[[str], list[float]]) -> Response:
     parts = urlsplit(path_qs)
     params = {k: v[0] for k, v in parse_qs(parts.query).items()}
     path = parts.path.rstrip("/") or "/"
+    _tds_load(repo)
     if path == "/":
         return page_home(repo, params)
     if path == "/laws":
@@ -1179,6 +1264,8 @@ def handle(path_qs: str, repo, embed: Callable[[str], list[float]]) -> Response:
         return page_health(repo, params)
     if path == "/forms":
         return page_forms(repo, params)
+    if path == "/tds":
+        return page_tds(repo, params)
     if path == "/section_map.json":
         from .formsmap import load
         return 200, "application/json", json.dumps(load(repo)["section_map"], ensure_ascii=False, indent=1).encode("utf-8"), {}

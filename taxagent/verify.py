@@ -32,7 +32,7 @@ DISCLAIMER = ("Reference only. Summaries and extracted fields are produced autom
 
 ISSUER = {"cbic_gst_notifications": "CBIC", "cbic_gst_circulars": "CBIC", "cbic_gst_laws": "CBIC",
           "incometax_portal_updates": "CBDT", "incometax_portal_guides": "Income Tax Department",
-          "incometax_portal_itr": "Income Tax Department", "incometaxindia_forms": "CBDT", "incometaxindia_faqs": "CBDT", "indiacode_income_tax_acts": "Legislative Department"}
+          "incometax_portal_itr": "Income Tax Department", "incometaxindia_forms": "CBDT", "incometaxindia_faqs": "CBDT", "incometaxindia_pages": "CBDT", "indiacode_income_tax_acts": "Legislative Department"}
 LAW = {"gst": "gst", "income_tax": "income-tax"}
 TYPE = {"return_form": "form"}
 APPLIES = {"individual_huf": ["individual", "huf"], "company": ["company"],
@@ -83,6 +83,8 @@ def records(repo, domains: tuple[str, ...] = ("gst", "income_tax"), document_id:
                            ORDER BY s.checked_at DESC LIMIT 1) lc ON true
         WHERE c.law_domain = ANY(%s) AND (%s::bigint IS NULL OR c.document_id = %s)
         ORDER BY c.publication_date DESC NULLS LAST, c.document_id DESC""", (list(domains), document_id, document_id))
+    from .tds import LAW_KEY, tds_ids
+    tds = set(tds_ids(repo))
     out, ids = [], set()
     for x in rows:
         num = re.sub(r"^(notification|circular|instruction|order|corrigendum)\s*(no\.?)?\s*", "",
@@ -91,7 +93,10 @@ def records(repo, domains: tuple[str, ...] = ("gst", "income_tax"), document_id:
         if not rid or rid in ids or len(rid) > 90:
             rid = f"{_slug(ISSUER.get(x['source'], x['source']))}-{x['doc_type']}-{x['document_id']}"
         ids.add(rid)
-        out.append(_record(x, rid))
+        rec = _record(x, rid)
+        if x["document_id"] in tds or x["source"] == "incometaxindia_pages":
+            rec["law"] = LAW_KEY                      # CBDT records on TDS / TCS
+        out.append(rec)
     return out
 
 

@@ -8,6 +8,8 @@ so they are not collected (the refusal is respected). What is served as plain HT
   each replaces, and for every form its FAQ and its guidance note (PDFs). Each FAQ opens with the corresponding
   sections of the 1961 and 2025 Acts and the corresponding Rules of 1962 and 2026: the library's section map is
   read from there (see ``forms_map``).
+* ``pages``: CBDT's pages for tax deductors and collectors (due dates, consequences of default, TCS rates under
+  the Income-tax Act, 1961), kept whole; the TDS / TCS page shows their sections as written.
 * ``faqs``: the FAQs and guidance notes linked from the Income-tax Act, 2025 page (transition provisions,
   interplay of the two Acts, and others).
 
@@ -35,6 +37,31 @@ SITE = "https://www.incometaxindia.gov.in"
 FORMS_PAGE = f"{SITE}/faqs-and-guidance-notes-on-forms-as-per-income-tax-rules-2026"
 ACT_2025_PAGE = f"{SITE}/income-tax-act-202511"
 FORMS_TABLE_TITLE = "Forms under the Income-tax Rules, 2026 and the Income-tax Rules, 1962 forms they replace"
+
+
+# CBDT's own pages for deductors and collectors (Income-tax Act, 1961): plain HTML, one section per heading
+GUIDE_PAGES = {
+    "tax-deductor": "Tax Deductor (TDS): CBDT page under the Income-tax Act, 1961",
+    "tax-collector": "Tax Collector (TCS): CBDT page under the Income-tax Act, 1961",
+}
+
+
+def parse_panels(html: bytes | str) -> list[dict]:
+    """The headed sections of an incometaxindia.gov.in page: [{title, html, text}] in page order.
+
+    Each heading is an ``li.group-item`` followed by its ``div.main-content`` panel."""
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    for li in soup.select("li.group-item"):
+        panel = li.find_next_sibling()
+        if panel is None or "main-content" not in (panel.get("class") or []):
+            continue
+        for a in panel.find_all("a", href=True):
+            a["href"] = clean_link(a["href"]) if not a["href"].lower().startswith("javascript") else ""
+        title = " ".join(li.get_text(" ", strip=True).split())
+        out.append({"title": title, "html": panel.decode_contents(),
+                    "text": " ".join(panel.get_text(" ", strip=True).split())})
+    return out
 
 
 def clean_link(href: str, base: str = SITE) -> str:
@@ -72,12 +99,12 @@ def parse_forms_table(html: bytes | str) -> list[dict]:
 
 class IncomeTaxIndiaSource(Source):
     def __init__(self, name: str, fetcher: Fetcher, kind: str = "forms", max_docs: int | None = None):
-        if kind not in {"forms", "faqs"}:
+        if kind not in {"forms", "faqs", "pages"}:
             raise ValueError(f"unknown incometaxindia kind {kind!r}")
         self.name, self.fetcher, self.kind, self.max_docs = name, fetcher, kind, max_docs
 
     def discover(self) -> Iterable[DocumentRef]:
-        refs = list(self._forms() if self.kind == "forms" else self._faqs())
+        refs = list({"forms": self._forms, "faqs": self._faqs, "pages": self._pages}[self.kind]())
         return refs[: self.max_docs] if self.max_docs else refs
 
     def _common(self, **kw) -> dict:
@@ -136,6 +163,19 @@ class IncomeTaxIndiaSource(Source):
                                              category="Income-tax Act, 2025: FAQs and guidance", fingerprint=url,
                                              extra={"pdf_url": url, "detail_page": url}))
 
+    def _pages(self) -> Iterable[DocumentRef]:
+        for path, title in GUIDE_PAGES.items():
+            url = f"{SITE}/{path}"
+            html = self.fetcher.get(url).content
+            panels = parse_panels(html)
+            if not panels:
+                raise FetchError(f"{url}: no sections found on the page")
+            yield DocumentRef(**self._common(
+                url=url, title=title, hint_doc_type=DocType.FAQ, category="TDS / TCS (CBDT pages)",
+                external_id=f"CBDT page: {title.split(' (')[0]}",
+                fingerprint=_digest("".join(p["title"] + p["text"] for p in panels)),
+                extra={"content": html, "detail_page": url}))
+
     def download(self, ref: DocumentRef) -> RawDocument:
         if ref.extra.get("content"):
             return RawDocument(ref=ref, content=ref.extra["content"], mime_type="text/html")
@@ -147,27 +187,35 @@ class IncomeTaxIndiaSource(Source):
 
 
 # ---------------------------------------------------------------- section map
-_LABELS = [
-    ("form_1962", r"Name of (?:the )?form as per I\.?\s?T\.? Rules,? 1962"),
-    ("form_2026", r"Name of (?:the )?form as per I\.?\s?T\.? Rules,? 2026"),
-    ("section_1961", r"Corresponding sections? of I\.?\s?T\.? Act,? 1961"),
-    ("section_2025", r"Corresponding sections? of I\.?\s?T\.? Act,? 2025"),
-    ("rule_1962", r"Corresponding Rules? of I\.?\s?T\.? Rules,? 1962"),
-    ("rule_2026", r"Corresponding Rules? of I\.?\s?T\.? Rules,? 2026"),
+_ACT = r"(?:I\.?\s?T\.?|Income[- ]?tax)"
+# (kind, label pattern, old year, new year): the header always gives the old item first, then the new one
+_HEADS = [
+    ("form", rf"Name of (?:the )?form as per {_ACT} Rules,?\s*(1962|2026)?", "1962", "2026"),
+    ("section", rf"Corresponding sections? of {_ACT} Act,?\s*(1961|2025)?", "1961", "2025"),
+    ("rule", rf"Corresponding Rules? of {_ACT} Rules,?\s*(1962|2026)?", "1962", "2026"),
 ]
 
 
 def parse_faq_header(text: str) -> dict[str, str]:
-    """The correspondence block at the top of a CBDT form FAQ, value by value, as written."""
+    """The correspondence block at the top of a CBDT form FAQ, value by value, as written.
+
+    Labels read "I.T. Act, 1961" or "Income Tax Act, 1961"; in some PDFs the year of the new Act or Rules is lost
+    from the text layer ("Corresponding section of Income Tax Act, 393(1)"). A label without its year is the old
+    one if it comes first and the new one if it follows the old one, as the header is always laid out.
+    """
     t = " ".join((text or "")[:3000].split())
     hits = []
-    for key, rx in _LABELS:
-        m = re.search(rx, t, re.I)
-        if m:
-            hits.append((m.start(), m.end(), key))
+    for kind, rx, old, new in _HEADS:
+        found = list(re.finditer(rx, t, re.I))[:2]
+        for i, m in enumerate(found):
+            year = m.group(1) or (old if i == 0 and len(found) == 2 else new if i == 1 else None)
+            if year:
+                hits.append((m.start(), m.end(), f"{kind}_{year}"))
     hits.sort()
     out = {}
     for i, (s, e, key) in enumerate(hits):
+        if key in out:
+            continue
         end = hits[i + 1][0] if i + 1 < len(hits) else len(t)
         val = t[e:end].strip(" :-–")
         # the last value runs into the first question ("1. What is Form 99?"); a blank field is followed by it

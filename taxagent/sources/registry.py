@@ -30,6 +30,7 @@ SPECIAL_SOURCES: dict[str, dict] = {
     # the corresponding sections of the 1961 and 2025 Acts), and the FAQs on the Income-tax Act, 2025
     "incometaxindia_forms": dict(cls=IncomeTaxIndiaSource, kind="forms"),
     "incometaxindia_faqs": dict(cls=IncomeTaxIndiaSource, kind="faqs"),
+    "incometaxindia_pages": dict(cls=IncomeTaxIndiaSource, kind="pages"),
     # Income Tax: Acts from India Code (picks up a newly added Act automatically)
     "indiacode_income_tax_acts": dict(
         cls=IndiaCodeActsSource, title_prefixes=["The Income-tax Act", "The Income-Tax Act", "The Income Tax Act, 2025"],

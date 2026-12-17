@@ -53,7 +53,11 @@ def load(repo) -> dict[str, Any]:
         old, new = split_sections(item["section_1961"]), split_sections(item["section_2025"])
         if not old and not new:
             continue
-        pairs = list(zip(old, new)) if len(old) == len(new) else [(", ".join(old), ", ".join(new))]
+        # One old and one new section: a pair. Several: the FAQ lists them without saying which goes with which
+        # (Form 141 lists 194-IA, 194-IB, 194M, 194S and Sl. Nos. 2(i), 3(i), 6(ii), 8(vi) in different orders),
+        # so they stay together as written.
+        pairs = [(old[0], new[0])] if len(old) == 1 and len(new) == 1 else [
+            (item["section_1961"] if old else "", item["section_2025"] if new else "")]
         for a, b in pairs:
             row = smap.setdefault((a, b), {
                 "section_1961": a or None, "section_2025": b or None, "subject": r["description"], "forms": [],
