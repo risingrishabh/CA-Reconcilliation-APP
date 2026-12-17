@@ -1366,7 +1366,8 @@ RATES_JS = """
 (function(){
   const ix=JSON.parse(document.getElementById('ratedata').textContent), f=document.getElementById('rf'), out=document.getElementById('rout');
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const link=(id,t)=>id?'<a href="'+(window.STATIC_SITE?'doc-'+id+'.html':'/doc/'+id)+'">'+esc(t)+'</a>':esc(t);
+  // the link is built in two parts so the static exporter does not take it for a page link
+  const link=(id,t)=>id?'<a hr'+'ef="'+(window.STATIC_SITE?'doc-'+id+'.html':'/doc/'+id)+'">'+esc(t)+'</a>':esc(t);
   const match=(keys,q)=>keys.some(k=>k&&(q.startsWith(k)||k.startsWith(q)));
   function search(){
     const q=f.q.value.trim(), d=q.replace(/\\s/g,'');

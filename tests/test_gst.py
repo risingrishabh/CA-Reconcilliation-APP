@@ -154,3 +154,16 @@ def test_rate_entries_survive_lowercase_chapter_and_inner_explanations():
     nil = ("(1) (2) (3) 1. 1209 Seeds for sowing. Explanation: This entry does not cover seeds for other use "
            "2. 1210 Hop cones Explanation.- (i) definitions")
     assert [e["sno"] for e in gstrates.parse_entries(gstrates._exempt_table(nil))] == ["1", "2"]
+
+
+def test_static_gst_page_keeps_rate_finder_links(settings, repo, tmp_path):
+    from taxagent.export import Exporter
+    from taxagent.web import STATIC
+    ex = Exporter(repo, tmp_path)
+    STATIC["on"] = True
+    try:
+        _, body = ex.render("/gst", {})
+    finally:
+        STATIC["on"] = False
+    html = ex.rewrite(body.decode())
+    assert "'<a hr'+'ef=\"'+(window.STATIC_SITE?'doc-'+id+'.html'" in html     # the script's link is left as written
