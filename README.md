@@ -132,6 +132,21 @@ High = changes tax, a rate or a due date; Medium = a procedure or a form; Low = 
 - **GSTAT**: procedure rules, SOPs and notices from gstat.gov.in (source `gstat`).
 - State GST notifications are out of scope: the library covers central GST sources only.
 
+### Companies Act and ROC filings (`/company`)
+
+- **Companies Act filter**: the fourth law filter (All / GST / Income Tax / TDS / Companies Act).
+- **MCA notifications** since 1 April 2025 come from the Gazette of India (egazette.gov.in, "Search by Ministry",
+  Ministry of Corporate Affairs), source `egazette_mca`. Each record keeps the Gazette ID as its number, the
+  Gazette's subject, Part and Section, issue and publish dates and the date of applicability. Rules and amendments
+  (G.S.R.) are listed apart from orders (S.O.).
+- **ROC filings table**: AOC-4 (CFS, XBRL), MGT-7/7A, ADT-1, DIR-3 KYC, DPT-3, MSME-1, PAS-6, BEN-2, CSR-2, INC-20A, LLP
+  Form 8 and Form 11. For each: who files, due date, fee and additional fee, each naming its section or rule and quoting
+  its words. A value is **verified** only when the quote is found in an official text in the library; otherwise it is
+  **unverified** and shows the provision to check.
+- **Gaps**: mca.gov.in refuses automated access (HTTP 403) and the Gazette search covers recent years only, so the
+  Companies Act, 2013, the LLP Act, 2008, the 2014 Rules and MCA general circulars (V3 forms, extensions) are not
+  collected automatically. Download them from mca.gov.in into `data/inbox` and press Sync now.
+
 ### Published copy (GitHub Pages)
 
 The library is also published as a static website: https://risingrishabh.github.io/CA-Reconcilliation-APP/

@@ -37,8 +37,8 @@ from .models import GUIDE_DOC_TYPES, LAW_DOC_TYPES, LAW_DOMAIN_LABELS, TAXPAYER_
 log = logging.getLogger(__name__)
 
 Response = tuple[int, str, bytes, dict[str, str]]
-DOMAINS = ("gst", "income_tax")
-# Law filters: the two bodies of law, and TDS / TCS (Income Tax records on a TDS or TCS provision or form)
+DOMAINS = ("gst", "income_tax", "company_law")
+# Law filters: the bodies of law, and TDS / TCS (Income Tax records on a TDS or TCS provision or form)
 FILTERS = (*DOMAINS, "tds")
 _TDS: dict = {"ids": []}
 
@@ -192,7 +192,7 @@ th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04
 a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
 .chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
 .cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
-.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.d-tds{background:#e6f4ea;color:#1e6b3a}
 .t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
 .unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
 .i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
@@ -262,15 +262,16 @@ def _page(title: str, body: str, active: str = "", params: dict | None = None, q
     keep = {"domain": dom} if dom else {}
     items = [("home", "/", "Overview"), ("guide", "/guide", "Filing guide"), ("laws", "/laws", "Laws"),
              ("updates", "/updates", "Notifications &amp; Circulars"), ("forms", "/forms", "Forms &amp; sections"),
-             ("tds", "/tds", "TDS &amp; TCS"), ("gst", "/gst", "GST tools"),
+             ("tds", "/tds", "TDS &amp; TCS"), ("gst", "/gst", "GST tools"), ("company", "/company", "ROC filings"),
              ("health", "/health", "Source health"),
              ("review", "/review", "Review"), ("runs", "/runs", "Runs")]
     nav = "".join(f'<a href="{h}{_q(keep)}"{" class=on" if active == k else ""}>{t}</a>'
-                  for k, h, t in (items[:8] if STATIC["on"] else items))
+                  for k, h, t in (items[:9] if STATIC["on"] else items))
     path = {"home": "/", "guide": "/laws", "laws": "/laws", "updates": "/updates", "review": "/review", "runs": "/runs",
-            "health": "/health", "forms": "/forms", "tds": "/updates", "gst": "/updates"}.get(active, "/")
+            "health": "/health", "forms": "/forms", "tds": "/updates", "gst": "/updates", "company": "/updates"}.get(active, "/")
     seg = "".join(f'<a href="{path}{_q(params, domain=d, page=None)}"{" class=on" if dom == d else ""}>{t}</a>'
-                  for d, t in [(None, "All"), ("gst", "GST"), ("income_tax", "Income Tax"), ("tds", "TDS / TCS")])
+                  for d, t in [(None, "All"), ("gst", "GST"), ("income_tax", "Income Tax"), ("tds", "TDS / TCS"),
+                                   ("company_law", "Companies Act")])
     hidden_dom = f'<input type="hidden" name="domain" value="{_e(dom)}">' if dom else ""
     if STATIC["on"]:
         return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -313,7 +314,18 @@ def _dom_sql(dom: str | None, col: str = "law_domain") -> tuple[str, tuple]:
 
 
 # -------------------------------------------------------------------- pages
+COMPANY_LAW_GAP = ('<div class="note"><b>Not in the library yet:</b> the Companies Act, 2013, the Limited Liability '
+                   'Partnership Act, 2008 and their Rules as first published. mca.gov.in refuses automated access (HTTP 403) '
+                   'and the Gazette of India search covers recent years only. Download the PDFs from mca.gov.in (Acts &amp; '
+                   'Rules) into <code>data/inbox</code> and press Sync now; the ROC filings page then checks its due dates '
+                   'against them.</div>')
+
 COVERAGE = {
+    "company_law": "Ministry of Corporate Affairs notifications from the Gazette of India since 1 April 2025 (rules made "
+                   "and amended under the Companies Act, 2013 and the LLP Act, 2008, and orders), each with the Gazette's "
+                   "own subject, Part and Section and date of applicability. MCA general circulars (such as filing-date "
+                   "extensions) are published on mca.gov.in only, which refuses automated access: put their PDFs in "
+                   "<code>data/inbox</code>.",
     "gst": "Collected from CBIC's Tax Information Portal: GST Acts and Rules (consolidated text), all GST "
            "notifications (Central, Integrated, Union Territory Tax, Compensation Cess, and their Rate series) "
            "and GST circulars.",
@@ -516,6 +528,12 @@ def page_laws(repo, params: dict) -> Response:
         if d == "gst":
             out.append(f'<div class="card"><h2>{_domain_badge(d)} Laws</h2>{table}</div>')
             continue
+        if d == "company_law":
+            out.append(f"""<div class="card"><h2>{_domain_badge(d)} Laws</h2>{COMPANY_LAW_GAP}{table}
+              <p class="small">MCA notifications (rules made and amended) are under
+              <a href="/updates{_q({'domain': d})}">Notifications &amp; Circulars</a>; yearly filings are on
+              <a href="/company">ROC filings</a>.</p></div>""")
+            continue
         titles = " ".join((r["title"] or "") for r in laws)
         gaps = [t for t, rx in [("Income-tax Act, 2025", r"Income[- ]tax Act,?\s*2025"),
                                 ("Income-tax Rules, 2026", r"Income[- ]tax Rules,?\s*2026")]
@@ -661,7 +679,7 @@ def page_updates(repo, params: dict) -> Response:
             for v in vals)
 
     law_opts = [k for k, _ in LAW_KEY_LABELS.items()
-                if not dom or (k.startswith("it") == (dom in ("income_tax", "tds")))]
+                if dom != "company_law" and (not dom or (k.startswith("it") == (dom in ("income_tax", "tds"))))]
     pages = (total + PAGE_SIZE - 1) // PAGE_SIZE
     pager = (f"""<div class="pager">{f'<a href="/updates{_q(params, page=page - 1)}">&larr; Newer</a>' if page > 1 else ''}
         <span class="muted small">Page {page} of {pages}</span>
@@ -1389,6 +1407,61 @@ RATES_JS = """
 """
 
 
+def _cfact(f: dict) -> str:
+    """A ROC fact: its source when verified; otherwise the provision to check."""
+    if f["state"] == "verified":
+        return _fact(f)
+    where = f'<span class="src small">Check: {_e(f["where"])}</span>' if f.get("where") else ""
+    return f'{_e(f["value"])} <span class="badge unverified" title="{_e(f.get("why", ""))}">unverified</span>{where}'
+
+
+def page_company(repo, params: dict) -> Response:
+    """Companies Act: ROC filings table, MCA notifications since 1 April 2025, V3 forms and extension circulars."""
+    from . import companylaw as cl
+    forms = cl.build(repo)
+    nver = sum(f["state"] == "verified" for r in forms for f in [r["who"], r["fee"], r["additional"], *r["due"]])
+    ntot = sum(1 for r in forms for f in [r["who"], r["fee"], r["additional"], *r["due"]])
+    rows = "".join(f"""<tr><td class="nowrap"><b>{_e(r['form'])}</b><div class="small muted">{_e(r['what'])}</div>
+        {f'<div class="small muted">{_e(r["variants"])}</div>' if r['variants'] else ''}</td>
+        <td class="small">{_cfact(r['who'])}</td><td class="small">{'<br>'.join(_cfact(f) for f in r['due'])}</td>
+        <td class="small">{_cfact(r['fee'])}</td><td class="small">{_cfact(r['additional'])}</td></tr>""" for r in forms)
+    roc = f"""<div class="card" id="roc"><h1>{_domain_badge('company_law')} ROC filings</h1>
+      <p class="small muted">The yearly filings of a company and an LLP with the Registrar of Companies. Each value names the
+      provision that states it and quotes its words; the quote is checked against the official text stored in the library
+      whenever this page is built. <span class="badge unverified">unverified</span> = the official text is not in the library
+      yet (or the words were not found): check the provision shown. {nver} of {ntot} values are verified today.</p>
+      {COMPANY_LAW_GAP if nver < ntot else ''}
+      <table><thead><tr><th>Form</th><th>Who files</th><th>Due date</th><th>Fee</th><th>Additional fee / penalty</th></tr></thead>
+      <tbody>{rows}</tbody></table></div>"""
+    ext = cl.v3_and_extensions(repo)
+    ext_rows = "".join(f'<tr><td class="nowrap">{_date(r["publication_date"])}</td><td><a href="/doc/{r["document_id"]}">'
+                       f'{_e(r["document_number"] or r["title"])}</a><div class="small muted">{_e(r["title"])}</div></td></tr>'
+                       for r in ext)
+    v3 = f"""<div class="card" id="v3"><h2>V3 forms and extension circulars</h2>
+      <p class="small">The V3 (new MCA21) e-forms were notified by Gazette notifications that substitute the forms in the
+      Rules: they are listed below (for example the new MGT-7/7A, ADT-1 to ADT-4, AOC-4 XBRL and DIR-3 KYC Web). MCA
+      also extends filing dates or waives additional fees by general circular; general circulars are published on
+      mca.gov.in only, which refuses automated access, so they appear here once their PDFs are put in
+      <code>data/inbox</code>.</p>
+      {f'<table><thead><tr><th>Date</th><th>Document</th></tr></thead><tbody>{ext_rows}</tbody></table>' if ext_rows else
+       '<p class="small muted">None in the library yet.</p>'}</div>"""
+    notes = cl.notifications(repo)
+    rules = [r for r in notes if (r.get("category") or "").endswith("(Rules / G.S.R.)")]
+    others = [r for r in notes if r not in rules]
+
+    def tbl(rs):
+        return "".join(f'<tr><td class="nowrap">{_date(r["publication_date"])}</td><td><a href="/doc/{r["document_id"]}">'
+                       f'{_e(r["title"])}</a></td><td class="small muted">{_e(r["document_number"] or "")}</td></tr>' for r in rs)
+    lst = f"""<div class="card" id="notifications"><h2>MCA notifications since 1 April 2025</h2>
+      <p class="small">From the Gazette of India (egazette.gov.in), Ministry of Corporate Affairs: {len(notes)} notifications.
+      Rules and their amendments (G.S.R., Part II Section 3(i)) first; orders such as appointments (S.O.) below.</p>
+      <h3>Rules and amendments ({len(rules)})</h3>
+      <table><thead><tr><th>Date</th><th>Subject</th><th>Gazette ID</th></tr></thead><tbody>{tbl(rules)}</tbody></table>
+      <details><summary>Orders and other notifications ({len(others)})</summary>
+      <table><thead><tr><th>Date</th><th>Subject</th><th>Gazette ID</th></tr></thead><tbody>{tbl(others)}</tbody></table></details></div>"""
+    return _html("ROC filings", roc + v3 + lst, "company", {"domain": "company_law"})
+
+
 def page_gst(repo, params: dict) -> Response:
     data = _gst_data(repo)
     rates, guide, council = data["rates"], data["guide"], data["council"]
@@ -1516,6 +1589,8 @@ def handle(path_qs: str, repo, embed: Callable[[str], list[float]]) -> Response:
         return page_tds(repo, params)
     if path == "/gst":
         return page_gst(repo, params)
+    if path == "/company":
+        return page_company(repo, params)
     if path == "/section_map.json":
         from .formsmap import load
         return 200, "application/json", json.dumps(load(repo)["section_map"], ensure_ascii=False, indent=1).encode("utf-8"), {}

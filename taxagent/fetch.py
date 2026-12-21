@@ -120,6 +120,29 @@ class Fetcher:
             raise BlockedError(f"{url}: rejected by the site's web application firewall")
         return FetchResult(r.url, r.status_code, r.content, r.headers.get("Content-Type", ""))
 
+    @retry(reraise=True, stop=stop_after_attempt(3),
+           wait=wait_exponential(multiplier=2, min=2, max=30),
+           retry=retry_if_exception_type(TransientError))
+    def post(self, url: str, data: dict) -> FetchResult:
+        """Submit a site's own public search form (e.g. an ASP.NET page that answers only to a form post), with the
+        same throttling, robots.txt and refusal rules as ``get``."""
+        if not self.allowed_by_robots(url):
+            raise BlockedError(f"{url}: disallowed by robots.txt")
+        self._throttle(url)
+        try:
+            r = self.session.post(url, data=data, timeout=self.s.http_timeout, allow_redirects=True)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            raise TransientError(f"{url}: {e}") from e
+        if r.status_code in (401, 403):
+            raise BlockedError(f"{url}: HTTP {r.status_code}")
+        if r.status_code == 429 or r.status_code >= 500:
+            raise TransientError(f"{url}: HTTP {r.status_code}")
+        if r.status_code >= 400:
+            raise FetchError(f"{url}: HTTP {r.status_code}")
+        if _is_waf_rejection(r.content):
+            raise BlockedError(f"{url}: rejected by the site's web application firewall")
+        return FetchResult(r.url, r.status_code, r.content, r.headers.get("Content-Type", ""))
+
     def _playwright_get(self, url: str) -> FetchResult:
         try:
             from playwright.sync_api import sync_playwright

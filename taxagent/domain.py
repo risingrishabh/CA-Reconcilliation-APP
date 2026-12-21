@@ -1,4 +1,4 @@
-"""Which body of law a document belongs to (GST or Income Tax), and which law a notification relates to.
+"""Which body of law a document belongs to (GST, Income Tax or Companies Act), and which law a notification relates to.
 
 Sources that know the domain (the CBIC GST portal, the Income Tax portal) set it on the DocumentRef.
 For anything else, such as files from the manual inbox, it is detected from the text.
@@ -15,9 +15,16 @@ _IT = re.compile(r"income[\s-]tax|central\s+board\s+of\s+direct\s+taxes|\bCBDT\b
                  r"direct\s+tax|tax\s+deducted\s+at\s+source|\bTDS\b", re.I)
 
 
+_CO = re.compile(r"companies\s+act,?\s+2013|registrar\s+of\s+companies|ministry\s+of\s+corporate\s+affairs|"
+                 r"limited\s+liability\s+partnership|\bLLP\b|companies\s*\([a-z ,]+\)\s*(amendment\s+)?rules", re.I)
+
+
 def detect_domain(text: str, title: str = "") -> LawDomain:
     sample = f"{title}\n{text[:20000]}"
     g, i = len(_GST.findall(sample)), len(_IT.findall(sample))
+    c = len(_CO.findall(sample))
+    if c >= 3 and c >= 2 * max(g, i):
+        return LawDomain.COMPANY
     if g == 0 and i == 0:
         return LawDomain.OTHER
     if g >= 2 * i or (g and not i):

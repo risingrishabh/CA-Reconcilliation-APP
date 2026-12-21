@@ -12,10 +12,11 @@ from pydantic import BaseModel, Field
 class LawDomain(str, Enum):
     GST = "gst"
     INCOME_TAX = "income_tax"
+    COMPANY = "company_law"
     OTHER = "other"
 
 
-LAW_DOMAIN_LABELS = {"gst": "GST", "income_tax": "Income Tax", "other": "Other"}
+LAW_DOMAIN_LABELS = {"gst": "GST", "income_tax": "Income Tax", "company_law": "Companies Act", "other": "Other"}
 LAW_DOC_TYPES = ("act", "rule", "ordinance")         # shown in the "Laws" section
 UPDATE_DOC_TYPES = ("notification", "circular", "order", "press_release", "advisory", "notice")
 GUIDE_DOC_TYPES = ("guide", "return_form")         # Income Tax: filing guides by taxpayer type, ITR forms

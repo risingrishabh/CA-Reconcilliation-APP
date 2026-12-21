@@ -10,6 +10,7 @@ from ..fetch import Fetcher
 from ..models import DocType, LawDomain
 from .base import ListingSource, ManualInboxSource, Source
 from .cbic import CbicGstSource
+from .egazette import EGazetteMinistrySource
 from .gstportal import GstatSource, GstCouncilSource, GstnNewsSource
 from .indiacode import IndiaCodeActsSource
 from .itindia import IncomeTaxIndiaSource
@@ -28,6 +29,9 @@ SPECIAL_SOURCES: dict[str, dict] = {
     "gst_council_meetings": dict(cls=GstCouncilSource, kind="meetings"),
     "gst_council_press": dict(cls=GstCouncilSource, kind="press"),
     "gstat": dict(cls=GstatSource),
+    # Companies Act / LLP Act: Ministry of Corporate Affairs notifications from the Gazette of India (mca.gov.in
+    # refuses automated access, HTTP 403)
+    "egazette_mca": dict(cls=EGazetteMinistrySource, ministry="19", ministry_name="Ministry of Corporate Affairs"),
     # Income Tax e-filing portal: per taxpayer type, the returns / forms, slabs and deductions for the current
     # assessment year, and ITR-1..7 with their validation rules
     "incometax_portal_guides": dict(cls=IncomeTaxPortalSource, kind="guides"),
