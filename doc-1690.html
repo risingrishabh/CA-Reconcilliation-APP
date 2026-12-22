@@ -1,0 +1,910 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 114/2026 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html">Laws</a><a href="updates-domain-income_tax.html" class=on>Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html" class=on>Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a><a href="updates-domain-company_law.html">Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-income_tax.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 114/2026</h1>
+      <p><span class="dom d-income_tax">Income Tax</span> 
+      Makes the following rules</p>
+      <p class="small muted">14 Aug 2026
+      
+      &middot; version 1 collected 16 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>cbdt-notification-114-2026</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-08/Notification%20114.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.98 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 114/2026) issued by the Central Board of Direct Taxes (CBDT) concerns section(s) 131(1), 134(3), 135(1), 3, 3(i) of the Income-tax Act. G.S.R. 732(E).— using powers under section 143 of the Finance Act, 2026 (4 of 2026), the Central Government hereby makes the following rules, namely:― Provided that where the Central Bank of the country or jurisdiction in which the asset is located does not specify the rate of conversion from its local currency to United States Dollar then such rate shall be the one as specified by any other bank regulated under the laws of that country or jurisdiction. It is effective from 16 August 2026.</p>
+        <h3>Key points</h3><ul><li>G.S.R. 732(E).— using powers under section 143 of the Finance Act, 2026 (4 of 2026), the Central Government hereby makes the following rules, namely:―</li><li>Provided that where the Central Bank of the country or jurisdiction in which the asset is located does not specify the rate of conversion from its local currency to United States Dollar then such rate shall be the one as specified by any other bank regulated under the laws of that country or jurisdiction.</li><li>Part- C [Order under section 135(1)] using powers under section 135(1) of the Finance Act, 2026 and based on the information submitted by the declarant in Form 1, the declarant is hereby directed to make the payment of sum payable, if any, as mentioned in row 6 within two months from the end of the month of receipt of this certificate. a.</li><li>In accordance with the provisions of section 135(4) of the Finance Act, 2026, and in pursuance of the order received from designated authority in Form-2 vide Order No._____ dated _____ for _____________ (Name of the declarant), having PAN _____________, this intimation is hereby made.</li><li>And whereas the prescribed income tax authority by order No. ………………. dated .................... determined the amount of ............................... rupees payable by the declarant in accordance with the provisions of the Act, setting forth therein the particulars of the amount payable after such determination towards full and final settlement of such amount payable;</li></ul><h3>Conditions</h3><ul><li>Provided that the indexed cost of acquisition shall be deemed to be the fair market value where the</li><li>Provided that the indexed cost of acquisition shall be deemed to be the fair market value where the</li><li>(iii) reserves and surplus, by whatever name called, even if the resulting figure is negative, other than those set apart towards depreciation;</li><li>Provided that the indexed cost of acquisition shall be deemed to be the fair market value where the valuation as per item (II) is not carried out;</li><li>Provided that the indexed cost of acquisition shall be deemed to be the fair market value where the valuation as per item (II) is not carried out;</li><li>Provided that the indexed cost of acquisition shall be deemed to be the fair market value where the</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-1605.html">The Income-tax Act, 1961</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd></dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 0.95)</span></dd><dt>Number</dt><dd>Notification No. 114/2026</dd><dt>Issuing authority</dt><dd>Central Board of Direct Taxes (CBDT)</dd><dt>Published / enacted</dt><dd>14 Aug 2026</dd><dt>Effective</dt><dd>16 Aug 2026</dd><dt>Related law</dt><dd>Income-tax Act, 2025 / Rules, 2026, Income-tax Act, 1961 / Rules, 1962</dd><dt>Sections</dt><dd><span class="chip">131(1)</span> <span class="chip">134(3)</span> <span class="chip">135(1)</span> <span class="chip">3</span> <span class="chip">3(i)</span> <span class="chip">143</span> <span class="chip">48</span> <span class="chip">131</span> <span class="chip">132</span> <span class="chip">133</span> <span class="chip">134</span> <span class="chip">135</span> <span class="chip">139</span> <span class="chip">140</span> <span class="chip">135(4)</span> <span class="chip">135(5)</span> <span class="chip">130</span></dd><dt>Rules</dt><dd><span class="chip">5</span> <span class="chip">6</span> <span class="chip">7</span> <span class="chip">8</span> <span class="chip">3</span></dd><dt>Acts</dt><dd><span class="chip">Finance Act, 2026</span> <span class="chip">Income-tax Act, 1961</span> <span class="chip">Income-tax Act, 2025</span> <span class="chip">FINANCE ACT, 2026</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="chip">2019-20</span> <span class="chip">2020-21</span> <span class="chip">2018-19</span> <span class="chip">2017-18</span> <span class="chip">2016-17</span> <span class="chip">2022-23</span> <span class="chip">2021-22</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="chip">Form 1</span> <span class="chip">Form 2</span> <span class="chip">Form 3</span> <span class="chip">Form 4</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-08/Notification%20114.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 38,411 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>6286 GI/2026 (1)
+रजिस्ट्री सं. डी.एल.- 33004/99 REGD. No. D. L.-33004/99
+
+xxxGIDHxxx
+xxxGIDExxx
+EXTRAORDINARY
+PART II—Section 3—Sub-section (i)
+PUBLISHED BY AUTHORITY
+
+No. 668] NEW DELHI, FRIDAY, AUGUST 14, 2026/SHRAVAN 23, 1948
+CG-DL-E-15082026-275490
+
+2 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+4 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+01.04.2010 $ 1,000 - $ 1,000
+01.06.2011 $ 500 - $ 500
+01.08.2011 - $ 700 -
+01.04.2012 $ 500 - -
+01.08.2013 $ 500 - $ 300
+
+6 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+8 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+10 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+(₹)
+
+12 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+(iii) पीएएन
+
+3.
+4.
+
+(iii) 4(i) और 4(ii) का संयुि उजचत
+
+14 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+5.
+(@ मि 4(iii) का 60%)]
+
+6.
+
+vii.जिला,
+viii.राज्य
+
+16 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+18 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+2.
+
+20 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+4.
+
+vii. जिला,
+viii. राज्य
+2.
+
+22 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+(iv)
+3.
+
+(i) दि.-
+(ii) दि.-
+(iii) दि.-
+(iv) दि.-
+
+vii. जिला,
+viii. राज्य
+
+24 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+MINISTRY OF FINANCE
+(Department of Revenue)
+(CENTRAL BOARD OF DIRECT TAXES)
+NOTIFICATION
+New Delhi, the 14th August, 2026
+INCOME-TAX
+G.S.R. 732(E).— In exercise of the powers conferred by section 143 of the Finance Act, 2026 (4 of 2026), the
+Central Government hereby makes the following rules, namely:―
+1. Short title and commencement.– (1) These rules may be called the Foreign Assets of Small Taxpayers- Disclosure
+Scheme Rules, 2026.
+(2) They shall come into force on the 16th day of August, 2026.
+2. Definitions.– (1) In these rules, unless the context otherwise requires,–
+(a) &quot;Act&quot; means the Finance Act, 2026 (4 of 2026);
+(b) &quot;Indexed cost of acquisition&quot; shall have the same meaning as assigned to it in section 48 of the Income-tax
+Act, 1961 (43 of 1961);
+(c) &quot;Form&quot; means a Form appended to these rules;
+(d) &quot;section&quot; means a section of the Finance Act, 2026 (4 of 2026) in Chapter IV; and
+(e) &quot;valuation date&quot; means the 31st day of March, 2026.
+
+26 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+(2) Words and expressions used in these rules and not defined but defined in the Act or the Income-tax Act, 1961 (43
+of 1961) or the Income-tax Act, 2025 (30 of 2025) or the Black Money (Undisclosed Foreign Income and Assets) and
+Imposition of Tax Act, 2015 (22 of 2015) shall have the meanings respectively assigned to them in those Acts.
+(3) For the purposes of the Act and these rules, &quot;income-tax authority&quot; shall mean the Principal Director General of
+Income-tax (Systems) or the Director General of Income-tax (Systems), as the case may be.
+(4) For the purposes of the Act and these rules, &quot;last date&quot; shall mean the 31st day of December, 2026.
+3. Fair market value.– (1) For the purposes of clause (l) of sub-section (1) of section 131 of the Act, the fair market
+value of the assets shall be determined in the following manner, namely:—
+(a) value of bullion, jewellery or precious stone shall be the higher of,—
+(ii) the price that the bullion, jewellery or precious stone shall ordinarily fetch if sold in the open market on
+the valuation date for which the assessee may obtain a report from a valuer recognised by the Government of
+a country or specified territory outside India or any of its agencies for the purpose of valuation of bullion,
+jewellery or precious stone under any regulation or law:
+Provided that the indexed cost of acquisition shall be deemed to be the fair market value where the
+(b) valuation of archaeological collections, drawings, paintings, sculptures or any work of art (hereinafter referred to as
+artistic work) shall be the higher of,—
+(ii) the price that the artistic work shall ordinarily fetch if sold in the open market on the valuation date for
+which the assessee may obtain a report from a valuer recognised by the Government of a country or specified
+territory outside India or any of its agencies for the purpose of valuation of artistic work under any regulation
+or law:
+Provided that the indexed cost of acquisition shall be deemed to be the fair market value where the
+(c) valuation of shares and securities,—
+(i) the fair market value of quoted shares and securities shall be the higher of,—
+(II) the price as determined in the following manner, namely:—
+(A) the average of the lowest and highest price of such shares and securities quoted on any
+established securities market on the valuation date; or
+(B) where on the valuation date there is no trading in such shares and securities on any
+established securities market, average of the lowest and highest price of such shares and
+securities on any established securities market on a date immediately preceding the valuation
+date when such shares and securities were traded on such securities market;
+
+(ii) the fair market value of unquoted equity shares shall be the higher of,—
+(II) the value, on the valuation date, of such equity shares as determined in the following manner,
+namely:—
+the fair market value of unquoted equity shares = [
+where,
+A = book value of all the assets (other than bullion, jewellery, precious stone, artistic work, shares,
+securities and immovable property) as reduced by,-
+(i) any amount of income-tax paid, if any, less the amount of income-tax refund claimed, if any, and
+(ii) any amount shown as asset including the unamortised amount of deferred expenditure which does
+not represent the value of any asset;
+B = fair market value of bullion, jewellery, precious stone, artistic work, shares, securities and
+immovable property as determined in the manner provided in this rule;
+L = book value of liabilities, but not including the following amounts, namely:—
+(i) the paid-up capital in respect of equity shares;
+(ii) the amount set apart for payment of dividends on preference shares and equity shares;
+(iii) reserves and surplus, by whatever name called, even if the resulting figure is negative, other than
+those set apart towards depreciation;
+(iv) any amount representing provision for taxation, other than amount of income-tax paid, if any,
+less the amount of income-tax claimed as refund, if any, to the extent of the excess over the tax payable
+with reference to the book profits in accordance with the law applicable thereto;
+(v) any amount representing provisions made for meeting liabilities, other than ascertained liabilities;
+(vi) any amount representing contingent liabilities other than arrears of dividends payable in respect
+of cumulative preference shares;
+PE = total amount of paid-up equity share capital as shown in the balance-sheet;
+PV = the paid-up value of such equity shares:
+Provided that the indexed cost of acquisition shall be deemed to be the fair market value where the
+valuation as per item (II) is not carried out;
+(iii) the fair market value of an unquoted share and security other than equity share in a company shall be the
+higher of,—
+(II) the price that the share or security shall ordinarily fetch if sold in the open market on the valuation
+date for which the assessee may obtain a report from a valuer recognised by the Government of a
+
+28 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+country or specified territory outside India or any of its agencies for the purpose of valuation of share
+and security under any regulation or law:
+Provided that the indexed cost of acquisition shall be deemed to be the fair market value where the
+valuation as per item (II) is not carried out;
+(d) the fair market value of an immovable property shall be the higher of,—
+(ii) the price that the property shall ordinarily fetch if sold in the open market on the valuation date for which
+the assessee may obtain a valuation report from a valuer recognised by the Government of a country or specified
+territory outside India in which the property is located or any of its agencies for the purpose of valuation of
+immovable property under any regulation or law:
+Provided that the indexed cost of acquisition shall be deemed to be the fair market value where the
+(e) value of an account with a bank shall be, -
+(i) the sum of all the deposits made in the account with the bank from the date of opening of the account till
+the valuation date; or
+(ii) where a declaration of such account has been made under Chapter VI of the Black Money (Undisclosed
+Foreign Income and Assets) and Imposition of Tax Act, 2015 (22 of 2015) and the value of the account as
+computed under sub-clause (i) has been charged to tax and penalty under that Chapter, the sum of all the
+deposits made in the account with the bank since the date of such declaration:
+Provided that where any deposit is made from the proceeds of any withdrawal from the account, such deposit shall not
+be taken into consideration while computing the value of the account.
+An assessee had opened a foreign bank account (BA) in 2010. The following deposits and withdrawals were made in
+BA since then. Assuming that the withdrawals made were later re-deposited into the BA, the value of the asset shall be
+calculated as follows.
+Date Deposits Withdrawals Calculation of
+value of asset
+01.04.2010 $ 1,000 - $ 1,000
+01.06.2011 $ 500 - $ 500
+01.08.2011 - $ 700 -
+01.04.2012 $ 500 - -
+01.08.2013 $ 500 - $ 300
+
+TOTAL $ 4,900
+
+The value of this asset, that is, $ 4,900 will be converted into Rupees as on 31st March, 2026 for the purpose of valuation
+under these rules.
+If the above assessee in Illustration 1 had declared the deposits made in the above account under Chapter VI of the Black
+Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Act, 2015 (22 of 2015), the value of the asset
+shall be the sum of the deposits made since such date. In that case, the value of the asset shall be calculated as follows,
+assuming that the withdrawals made were later re-deposited into the BA.
+Date Deposits Withdrawals Calculation of
+value of asset
+TOTAL $ 3,100
+
+The value of this asset that is $ 3,100 will be converted into Rupees as on 31st March, 2026 for the purpose of valuation
+under these rules.
+(f) value of an interest of a person in a partnership firm or in an association of persons or a limited liability partnership
+of which he is a member shall be the sum total of the amount allocated to a partner or member determined in the
+following manner:–
+(i) the net asset of the firm, association of persons or limited liability partnership on the valuation date shall
+first be determined;
+(ii) the portion of the net asset of the firm, association of persons or limited liability partnership as is equal to
+the amount of its capital shall be allocated among its partners or members in the proportion in which capital
+has been contributed by them;
+(iii) the residue of the net asset shall be allocated among the partners or members in accordance with the
+agreement of partnership or association for distribution of assets in the event of dissolution of the firm or
+association, or, in the absence of such an agreement, in the proportion in which the partners or members are
+entitled to share profits;
+
+30 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+Explanation.—For the purposes of this clause, the net asset of the firm, association of persons or
+limited liability partnership shall be (A + B - L), which shall be determined in the manner provided in subclause (ii) of clause (c);
+(g) valuation of any other asset shall be the higher of,—
+(i) its cost of acquisition or the amount invested; and
+(ii) the price that the asset would fetch if sold in the open market on the valuation date in an arm&#x27;s-length
+transaction:
+Provided that the indexed cost of acquisition shall be deemed to be the fair market value where the
+valuation as per sub-clause (ii) is not carried out.
+(2) Notwithstanding anything contained in sub-rule (1), where an asset (other than a bank account) was transferred
+before the valuation date, the fair market value of such asset shall be higher of its cost of acquisition and the sale price:
+Provided that where such asset was transferred without consideration or inadequate consideration before the valuation
+date, the fair market value of the asset shall be higher of its cost of acquisition and the fair market value on the date of
+transfer.
+(3) Where a new asset has been acquired or made out of consideration received on account of transfer of an old asset or
+withdrawal from a bank account, then the fair market value of the old asset or the bank account, as the case may be,
+determined in accordance with sub-rule (1) or sub-rule (2) shall be reduced by the amount of the consideration invested
+in the new asset.
+A house property (H1) located outside India was bought in 2014 for twenty lakh rupees. It was sold in 2017 for twentyfive lakh rupees which were deposited in a foreign bank account (BA). In 2018 another house property (H2) was bought
+for thirty lakh rupees. The investment in H2 was made through withdrawal from BA. H2 has not been transferred before
+the valuation date and its value on the valuation date is fifty lakh rupees. Assuming that the value of BA as computed
+under clause (e) of sub-rule (1) is seventy lakh rupees, the fair market value (FMV) of the assets shall be as below:
+FMV of H1: (Higher of ₹ 20 lakh and 25 lakh) - ₹ 25 lakh (invested in BA) = Nil
+FMV of BA: ₹ 70 lakh - ₹ 30 lakh (invested in H2) = ₹ 40 lakh
+FMV of H2: (Higher of ₹ 30 lakh and 50 lakh) = ₹ 50 lakh
+Undisclosed foreign income (FI) of seventy lakh rupees was earned in 2022. An immovable property (FA) located
+outside India was bought for sixty lakh rupees in 2023. The investment in FA was made through the utilisation of FI.
+FA has not been transferred before the valuation date and its value on the valuation date is eighty lakh rupees. Given
+that the value of FI as computed is seventy lakh rupees, the fair market value (FMV) / value of the asset and income
+shall be as below:
+Value of FI: ₹ 70 lakh - ₹ 60 lakh (invested in FA) = ₹ 10 Lakh
+FMV of FA: (Higher of ₹ 60 lakh and 80 lakh) = ₹ 80 lakh.
+
+(4) The fair market value of an asset determined in a currency which is one of the permitted currencies designated by
+the Reserve Bank of India under the Foreign Exchange Management (Deposit) Regulations, 2016, shall be converted
+into Indian currency as per the reference rate of the Reserve Bank of India on the valuation date.
+(5) Where the fair market value of an asset is determined in a currency other than one of the permitted currencies
+designated by the Reserve Bank of India, then, such value shall be converted into United States Dollar on the valuation
+date as per the rate specified by the Central Bank of the country or jurisdiction in which the asset is located and such
+value in United States Dollar shall be converted into Indian currency as per the reference rate of the Reserve Bank of
+India on the valuation date:
+Provided that where the Central Bank of the country or jurisdiction in which the asset is located does not specify
+the rate of conversion from its local currency to United States Dollar then such rate shall be the one as specified by any
+other bank regulated under the laws of that country or jurisdiction.
+Explanation 1.—For the purposes of this rule,—
+(a) &quot;established securities market&quot; means an exchange that is officially recognised and supervised by a Governmental
+entity in which the market is located and that has a meaningful annual value of shares traded on the exchange;
+(b) &quot;meaningful annual value of shares traded on the exchange&quot; with respect to an exchange means it has an annual
+value of shares traded on the exchange (or a predecessor exchange) exceeding one billion United States Dollar
+during each of the three calendar years immediately preceding the valuation date;
+(c) &quot;meaningful volume of trading on an on-going basis&quot; with respect to each class of shares means,—
+(i) trades in each such class are effected, other than in de minimis quantities, on one or more established securities
+markets on at least sixty business days during the prior calendar year; and
+(ii) the aggregate number of shares in each such class that are traded on such market or markets during the prior
+year are at least ten per cent. of the average number of shares outstanding in that class during the prior calendar
+year;
+(d) &quot;quoted share or security&quot; means the share or security which has a meaningful volume of trading on an on going
+basis on an established securities market and is regularly quoted by dealers where they actively do offer to, and
+in fact do, purchase the share from, and sell the share to, customers who are not related to the dealer in the
+ordinary course of a business;
+(e) &quot;unquoted share and security&quot;, in relation to a share or security, means a share or security which is not a quoted
+share or security.
+4. Amount payable by declarant.– Where a declarant files a declaration to the income-tax authority under section 132
+of the Act, in respect of assets or income as specified in column (2) of the Table in section 133 of the Act, the amount
+payable by the declarant shall be as specified in column (3), subject to the conditions in column (4) thereof.
+• An undisclosed foreign bank account (BA) exists as on 31st March, 2026. The value of BA on that date is ₹60
+lakh. The assessee has also earned undisclosed foreign income (FI) of ₹20 lakh during earlier previous years.
+
+32 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+• The aggregate value of the undisclosed asset on valuation date and undisclosed foreign income is BA+FI (₹60
+lakh + ₹20 lakh = ₹80 lakh), which does not exceed ₹1 crore. Hence, the case is covered under serial number
+1 of Table in section 133 of the Act.
+• Computation of tax payable:
+(i) Tax on undisclosed asset = 30% of ₹60 lakh = ₹18 lakh
+(ii) Tax on undisclosed foreign income = 30% of ₹20 lakh = ₹6 lakh
+Aggregate tax = ₹18 lakh + ₹6 lakh = ₹24 lakh
+• Computation of penalty payable:
+100% of aggregate tax = ₹24 lakh
+• Total amount payable under section 133 of the Act is; ₹24 lakh (tax) + ₹24 lakh (penalty) = ₹48 lakh.
+• A plot of land located outside India (FA) was acquired in 2015 from income earned abroad when the assessee
+was a non-resident. After becoming resident in India, the assessee failed to disclose FA in the relevant Schedule
+of the return of income.
+• The value of FA on the valuation date is ₹3 crore (which does not exceed ₹5 crore). Hence, the case is covered
+under serial number 2 of Table in section 133 of the Act.
+• Amount payable = fee of ₹1 lakh.
+Illustration 3:
+• Certain units of Mutual Fund (MF) abroad were purchased in 2020 from income offered to tax in India when
+the assessee was a resident. Subsequently, the assessee failed to disclose MF in the relevant Schedule of the
+return of income. The value of MF on the valuation date is ₹2.5 crore.
+• The assessee also acquired certain quoted shares and securities (QS) on the New York stock exchange in 2022.
+The value of QS on the valuation date is ₹4 crore.
+• The total value of both these assets acquired in year 2020 and 2022, that is, MF + QS is ₹ 6.5 crore which
+exceeds ₹5 crore. Hence, the case is not covered under the Table in section 133 of the Act and the assessee is
+not eligible to declare under this scheme.
+5. Declaration of asset or income located outside India.– (1) A declaration in respect of any asset or income referred
+to in section 133 of the Act shall be made electronically in Form 1 to the income-tax authority such that the aggregate
+value of undisclosed income and undisclosed assets declared under section 133 (Table: Sl. No 1) shall not exceed ₹ 1
+crore and the aggregate value of undisclosed assets declared under section 133 (Table: Sl. No 2) shall not exceed ₹ 5
+crore.
+(2) For the purposes of sub-section (3) of section 134 of the Act, where the fair market value of any asset (other than a
+bank account) declared in Form 1 is at variance with the value determined by the Assessing Officer or any other incometax authority during the course of any assessment or inquiry proceedings, such declaration shall be deemed not to be
+
+invalid or void on the ground of misrepresentation, suppression of facts, or furnishing of false material particulars, only
+on account of such variance, if such variance does not exceed twenty per cent. of the fair market value so declared.
+S.
+Nature of
+Undisclosed
+Item(s)
+Year-wise Details (Illustrative) Aggregate
+Value (₹)
+Applicable
+Threshold
+Eligibility
+to Declare
+1 Asset +
+Foreign bank account (Asset) acquired in FY 202122: ₹55 lakh (value on 31.03.2026);
+Foreign income earned in FY 2019-20: ₹25 lakh
+₹80 lakh ₹1 crore Eligible to
+2 Asset +
+Foreign property (Asset) acquired in FY 2020-21:
+₹90 lakh (value on 31.03.2026);
+Foreign income earned in FY 2018-19: ₹30 lakh
+₹1.20 crore ₹1 crore Not eligible
+3 Income +
+Foreign income earned in FY 2017-18: ₹40 lakh;
+Foreign income earned in FY 2020-21: ₹50 lakh
+₹90 lakh ₹1 crore Eligible to
+4 Income +
+Foreign income earned in FY 2016-17: ₹70 lakh;
+Foreign income earned in FY 2019-20: ₹80 lakh
+₹1.50 crore ₹1 crore Not eligible
+
+S.
+Nature of
+Undisclosed
+Item(s)
+Year-wise Details (Illustrative) Aggregate
+Value (₹)
+Applicable
+Threshold
+Eligibility to
+Declare
+1 Asset +
+Foreign mutual fund acquired in FY 2020-21: ₹2
+crore (value on 31.03.2026);
+Foreign shares acquired in FY 2022-23: ₹2.5
+crore (value on 31.03.2026)
+₹4.5 crore ₹5 crore Eligible to
+2 Asset +
+Foreign immovable property acquired in FY
+2018-19: ₹3 crore (value on 31.03.2026);
+Foreign securities acquired in FY 2021-22: ₹3.5
+crore (value on 31.03.2026)
+₹6.5 crore ₹5 crore Not eligible
+
+6. Order by income-tax authority.– The income-tax authority shall pass an order referred to in sub-section (1) of
+section 135 electronically in Form 2, in respect of payment of amount payable by the declarant, along with penalty or
+fee.
+
+34 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+7. Intimation of payment.– The declarant shall make the payment of the amount determined in the order passed by the
+income-tax authority under sub-section (1) of section 135 electronically, and the intimation of such payment made,
+including interest, if any, shall be furnished along with proof of payment to the income-tax authority electronically in
+Form 3.
+Illustration:
+An undisclosed foreign bank account (FA) exists as on 31st March, 2026. The value of FA on that date is ₹80 lakh.
+Therefore, the total amount payable under section 133 (Table: Sl. No 1) of the Act is ₹48 lakh.
+Assume the order of the income-tax authority under sub-section (1) of section 135 is passed on 22nd September, 2026.
+
+End of the month of order = 30th September, 2026.
+(i) Payment within two months:
+Last date without interest = 30th November, 2026.
+Therefore, if the assessee pays on 25th November, 2026 the amount payable is ₹48 lakh.
+(ii) Payment after two months but within additional period:
+(A) Payment on 17th December, 2026-
+Delay = 1 month (or part thereof) beyond 30th November, 2026.
+Interest = 1% of ₹48 lakh = ₹48,000.
+Total amount payable = ₹48,48,000.
+(B) Payment on 23rd January, 2026-
+Delay counted = 2 months (or part thereof) beyond 30th November, 2026.
+Interest = 2% of ₹48 lakh = ₹96,000.
+Total amount payable = ₹48,96,000.
+(C) Payment on 5th February, 2026-
+Maximum additional period allowed is four months from 30th September, 2026, that is, up to 31st January,
+2027. Since payment is beyond the permitted period, benefit of the Scheme is not available.
+8. Order certifying payment.– The income-tax authority shall pass an order, certifying the validity of the declaration
+in Form 1 and payment by the declarant for the purposes of section 139 of the Act, within one month from the end of
+the month of the submission of intimation of payment electronically in Form 4.
+9. Laying down of procedure, formats and standards.– (1) The Principal Director General of Income-tax (Systems)
+or the Director General of Income-tax (Systems), as the case may be, shall lay down the data structure, standards and
+procedure of furnishing and verification of the declaration and undertaking, –
+(i) under digital signature, if the return of income is required to be furnished under digital signature; or
+(ii) through electronic verification code in a case not covered under clause (i),
+
+for declaration in Form 1 under rule 5, order in Form 2 under rule 6, intimation of payment in Form 3 under rule 7 and
+order certifying validity of declaration and payment in Form 4 under rule 8, including modification in format, if required,
+to make it compatible for furnishing electronically.
+(2) The Principal Director General of Income-tax (Systems) or the Director General of Income- tax (Systems) shall also
+be responsible for formulating and implementing appropriate security, archival and retrieval policies in relation to the
+said Forms.
+Form 1
+[See rule 5]
+DECLARATION UNDER RULE 5 OF
+THE FOREIGN ASSETS OF SMALL TAXPAYERS- DISCLOSURE SCHEME RULES, 2026
+
+(iv) Passport Number (refer Note 3)
+(v) Passport Details (refer Note 3) UPLOAD
+Part- B (Details of asset or income)
+2. A. (i) Type of asset or income as per column (2) of
+Table in section 133
+1. undisclosed asset located outside India
+2. undisclosed foreign income
+3. asset located outside India acquired from income
+accruing or arising outside India, by an assessee,
+during the period in which such assessee was a nonresident, but such assets were not declared by him
+in the relevant schedule in the return of income on
+becoming a resident
+4. asset located outside India acquired from income
+which has been offered to tax under the Income-tax
+Act, 1961 by the assessee, but such assets were not
+declared by him in the relevant schedule in the
+return of income
+(ii) Relevant previous year of acquisition of
+asset or earning of income yyyy-yy
+(iii) Residential status during year of acquisition
+of asset or earning of income
+1. Resident
+2. Non-resident
+3. Resident but Not Ordinarily Resident (RNOR)
+(iv) Any relevant documents showing proof of
+acquisition of asset or earning of income,
+as applicable.
+UPLOAD
+(v) Nature of assets or income declared
+(Please select any one)
+
+36 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+A2. Immovable property
+A5. Shares and securities
+(vi) Description of assets or income declared
+
+(Fill relevant part of the Annexure)
+B. Repeat, if required.
+3. Consolidated Statement of asset or income (as per annexure) UPLOAD
+Part- C (Categorized Summary of Foreign Assets and Income for Valuation)
+4.
+(i) Aggregate fair market value of undisclosed
+asset located outside India [as per section
+133, Table: Sl. No. 1(a)]
+
+(ii) Aggregate fair market value of undisclosed
+foreign income [as per section 133, Table:
+Sl. No. 1(b)]
+
+(iii) Combined fair market value of 4(i) and
+4(ii) (not exceeding ₹1 crore)
+
+(iv) Aggregate fair market value of asset located
+outside India as per section 133, [Table: Sl.
+No. 2(a)]
+
+(v) Aggregate fair market value of asset located
+outside as per Section 133, [Table: Sl. No.
+2(b)]
+
+(vi) Combined fair market value of 4(iv) and
+4(v) (not exceeding ₹5 crore)
+
+Part-D (Amount payable)
+5.
+Aggregate amount payable on asset or income
+given in Row No. 4(i) and 4(ii)
+(@ 60% of item 4(iii))]
+
+6. Total fee payable on asset given in Row No. 4(iv) and 4(v) [enter Nil or ₹ 1 lakh]
+7. Aggregate amount payable [5+6]
+VERIFICATION
+
+I________(name of the declarant), having Permanent Account Number_______, solemnly declare that to the best
+of my knowledge and belief, the information given in this declaration is correct and complete. I understand that any
+misrepresentation or suppression of facts will render this declaration as void.
+I also certify that the provisions of section 140 of the Finance Act, 2026 are not attracted in respect of this declaration.
+
+Place:
+Signature:
+Name:
+
+1. In case of individual, the first, middle and last name shall be provided in full without any abbreviations. In any
+3. The details of passport shall be filled if the declarant claims to be a non-resident in any of the years for which
+declaration is made.
+4. Amounts to be filled in ₹ unless otherwise provided.
+5. Where valuation is not carried out, the indexed cost of acquisition will be deemed to be the fair market value.
+
+Annexure to Form 1
+Statement of assets or income located outside India
+(a) Name of Bank
+(b) Address of Bank
+(c) Country of location
+(d) Account holder name(s)
+(e) Account Number
+(f) Account opening date
+(g) Sum of all credits in the account
+
+38 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+(h) Fair market Value as per Rule 3
+[Provide separate computation if different from (g)]
+
+A2. Immovable property (attach valuation report, if applicable)
+(a) Nature of property (land/building/flat etc.)
+(b) Address of the property
+(c) Country of location
+(d) Name(s) under which held
+(e) Date of acquisition
+(f) Total acquisition cost
+(g) Indexed cost of acquisition
+(h) Value as estimated by the valuer on valuation date, if applicable
+(i) Fair market value as per Rule 3
+A3. Jewellery (attach valuation report, if applicable)
+(a) Gold
+(I) Purity Weight Value
+(II) Purity Weight Value
+Repeat, if required.
+(b) Diamond (1 carat or more)
+(b1) Country of purchase
+(I) Carat Cut Colour Clarity
+(II) Carat Cut Colour Clarity
+Repeat, if required.
+(c) Diamond (less than 1 carat) and other Value
+(d) Other precious metals Value
+(e) Country of purchase
+(f) Date of acquisition
+(g) Total acquisition cost
+(h) Indexed cost of acquisition
+(i) Value of jewellery as estimated by the valuer, if applicable
+
+(j) Fair market value of jewellery as per Rule 3
+A4. Artistic work (attach valuation report, if applicable)
+(a) Nature of artistic work
+(b) Country of location
+(c) Name(s) under which held
+(d) Date of acquisition
+(e) Cost of acquisition
+(f) Indexed cost of acquisition
+(g) Value of artistic work as estimated by the valuer, if applicable
+(h) Fair market value as per Rule 3
+A5. Shares and securities
+(a) Quoted shares and securities [Rule 3(1)(c)(i)]
+(i) Description of security/share
+(B) Number of securities/shares
+(C) Type of security/share
+(ii) Established securities market where quoted
+(iii) Country where securities market located
+(iv) Name(s) under which held
+(v) Cost of acquisition
+(vi) Date(s) of acquisition
+(vii) Value as determined under Rule 3(1)(c)(I)
+(ix) Fair Market value as per Rule 3
+(b) Unquoted equity share [Rule 3(1)(c)(ii)] (attach valuation report, if applicable)
+(i) Description of share
+(B) Number of shares
+(C) Type of share
+
+40 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+(ii) Country of location
+(iii) Name(s) under which held
+(iv) Date(s) of acquisition
+(v) Cost of acquisition
+(vi) Indexed cost of acquisition
+(vii) Value as determined under Rule 3(1)(c)(II), if applicable
+(ix) Fair market value as per Rule 3
+(c) Unquoted shares and securities other than equity shares in a company [Rule 3(1)(c)(iii)] (attach valuation
+report, if applicable)
+
+Description of security/share
+(B) Number of securities/shares
+(C) Type of security/share
+(ii) Country of location
+(iii) Name(s) under which held
+(iv) Date(s) of acquisition
+(v) Cost(s) of acquisition
+(vi) Indexed cost of acquisition
+(vii) Value as determined under Rule 3(1)(c)(I), if applicable
+(ix) Fair Market value as per Rule 3
+A6. Any other asset (attach valuation report, if applicable)
+(a) Description of asset
+(b) Country of location
+(c) Name(s) under which held
+(d) Date(s) of acquisition
+(e) Cost(s) of acquisition
+(f) Indexed cost of acquisition
+
+(g) Value as determined under Rule 3(1), if applicable
+(h) Date of valuation
+(i) Fair market value as per Rule 3
+(a) Type of income
+(b) Country of location where income was earned
+(c) Amount of income earned
+
+Form 2
+[See rule 6]
+ORDER UNDER RULE 6 OF
+THE FOREIGN ASSETS OF SMALL TAXPAYERS- DISCLOSURE SCHEME RULES, 2026
+Part- B (Amount Payable)
+2.
+Details of the asset or
+income declared under
+section 133 (Table: Sl.No 1)
+Nature of asset/income
+Relevant previous
+year of acquisition
+of asset or earning
+of income
+Fair
+Market
+value
+Description
+Location
+
+Asset/Income
+
+A2. Immovable
+property
+
+42 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+A5.1 Quoted shares and
+Securities
+A5.2 Unquoted equity
+share
+A5.3. Unquoted shares
+and securities other
+than equity shares in a
+company
+
+(Repeat as required)
+
+(iii) Aggregate fair
+market value
+
+(refer
+Note 3)
+
+Aggregate amount
+payable
+
+4.
+
+Details of the asset declared
+under section 133 (Table:
+Sl.No 2)
+Nature of asset (select
+one)
+Relevant previous
+year of acquisition
+of asset
+Fair
+Market
+value
+Description Location
+A2. Immovable
+property
+A5.1 Quoted shares and
+Securities
+A5.2 Unquoted equity
+share
+A5.3. Unquoted shares
+and securities other
+than equity shares in a
+company
+
+(ii) (Repeat as required)
+(iii) Aggregate fair
+market value
+(refer
+Note 3)
+
+5. Total fee payable (refer Note 3)
+6. Aggregate amount
+payable [3 + 5]
+Part- C [Order under section 135(1)]
+In exercise of the powers conferred by section 135(1) of the Finance Act, 2026 and based on the information submitted
+by the declarant in Form 1, the declarant is hereby directed to make the payment of sum payable, if any, as mentioned
+in row 6 within two months from the end of the month of receipt of this certificate.
+a. In case of payment made after the period mentioned in (a) above, the amount shall be paid along with interest at the
+rate of 1% per month (or part thereof) within a further period not exceeding two months from the end of the period
+mentioned in (a) above.
+b. In case of non-payment of amount payable within the time mentioned in (b) above, the declaration under Form-1 shall
+be treated as void and shall be deemed never to have been made.
+
+Order No.:
+1. In case of individual, the first, middle and last name shall be provided in full without any abbreviations. In any
+
+44 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+Form 3
+[See rule 7]
+INTIMATION OF PAYMENT UNDER RULE 7 OF THE
+FOREIGN ASSETS OF SMALL TAXPAYERS- DISCLOSURE SCHEME RULES, 2026
+
+Part- B (Timeline of payment)
+2.
+(i) Date of receipt of order in Form - 2 dd-mm-yyyy
+Aggregate amount payable as per row 6 in
+Form-2
+Initial due date
+(two months from the end of the month of receipt of
+Form-2)
+dd-mm-yyyy
+(iv)
+Amount paid on or before the date mentioned in
+(iii) (Part payment made, if any)
+Outstanding Amount (Amount remaining unpaid
+after Initial Due Date) [2(ii) minus 2(iv)]
+Row 3 is to be filled only if there is an Outstanding Amount in 2(v)
+3.
+Sl
+Number of months (or part thereof) by which
+payment is delayed beyond initial due date
+Outstanding amount
+paid
+Additional interest payable @ 1%
+per month on the outstanding
+amount.
+(i) (refer Note 3) (refer Note 3)
+(ii) (refer Note 3) (refer Note 3)
+Repeat, if required
+Aggregate interest payable
+
+Part- C (Intimation of payment)
+
+4. Sl
+BSR Code of Bank Date of
+Deposit
+Sl No. of Challan Amount Paid
+(i) dd-mmyyyy
+(ii) dd-mmyyyy
+(iii) dd-mmyyyy
+(iv) dd-mmyyyy
+Repeat, if required
+Aggregate amount paid (refer Note 3)
+Declaration
+
+In accordance with the provisions of section 135(4) of the Finance Act, 2026, and in pursuance of the order received
+from designated authority in Form-2 vide Order No._____ dated _____ in respect of _____________ (Name of the
+declarant), having PAN _____________, this intimation is hereby made.
+I solemnly declare that to the best of my knowledge and belief, the information given in this declaration is correct and
+complete.
+Place:
+Signature:
+Name:
+
+1. In case of individual, the first, middle and last name shall be provided in full without any abbreviations. In any
+
+46 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+4. Additional interest at the rate of one per cent for every month or part thereof shall be payable for the period
+exceeding the initial two months, subject to a maximum of two additional months, in accordance with section 135
+(3) of the Act.
+5. Payments under the scheme can be made in parts.
+
+Form 4
+[See rule 8]
+ORDER CERTIFYING VALIDITY OF DECLARATION AND PAYMENT OF AMOUNT UNDER
+RULE 8 OF THE
+FOREIGN ASSETS OF SMALL TAXPAYERS- DISCLOSURE SCHEME RULES, 2026
+
+[REFER CHAPTER-IV OF THE FINANCE ACT, 2026(4 of 2026)]
+2 Details of payment
+(i) Amount determined to be payable (refer Note 3)
+(ii) Order No (Form 2)
+(iii) Date of Order (Form 2)
+(iv) Interest payable, if any (from Form 3) (refer Note 3)
+
+Amount paid by the declarant [(i)
++(iv)]
+Part- B [Order under section 135(5)]
+
+Whereas......................... (Name of the declarant) (hereinafter referred to as declarant) having PAN ………had made
+a declaration dated ................with Acknowledgement number……… under section 132 of the Finance Act, 2026
+(the Act);
+
+And whereas the prescribed income tax authority by order No. ………………. dated .................... determined the
+amount of ............................... rupees payable by the declarant in accordance with the provisions of the Act, setting
+forth therein the particulars of the amount payable after such determination towards full and final settlement of such
+amount payable;
+
+Now, therefore, in exercise of the powers conferred by section 135(5) of the Act, it is hereby certified that-
+
+(a) a sum of ₹ ………… has been paid by the declarant towards full and final settlement of amount payable
+determined in the aforementioned order and interest chargeable on delayed payment.
+
+(b) the declaration made by the said declarant in Form 1 is held to be valid for the purposes of section 139 of the
+Act; and
+
+(c) immunity is granted, subject to the provisions contained in the sections 130 to 144 of the Act, from levy of any
+further tax or penalty and prosecution for any offence under the Black money (Undisclosed Foreign income and
+assets) and Imposition of tax Act, 2015.
+1. In case of individual, the first, middle and last name shall be provided in full without any abbreviations. In any
+
+48 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+vii. District, State
+4. Form 1, Form 2 and Form 3 shall be annexed while issuing Form 4 in a single document.
+
+[Notification No. 114/2026/F.No. 370142/18/2026-TPL]
+SAMUEL PITTA, Director (Tax Policy and Legislation)
+
+Uploaded by Dte. of Printing at Government of India Press, Ring Road, Mayapuri, New Delhi-110064
+and Published by the Controller of Publications, Delhi-110054.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>17/17</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.95</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-08/Notification%20114.pdf" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-08/Notification%20114.pdf</a></dd><dt>Source</dt><dd>incometax_portal_updates</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-16 12:52:07.763009+00:00</dd><dt>First collected</dt><dd>2026-12-16 12:52:08.902724+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>48</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li><li>removed 71 repeated header/footer line(s)</li><li>dropped 695 Hindi-language line(s) (bilingual document)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1690.html">v1</a> (current)</td>
+        <td>16 Dec 2026</td><td></td><td>16 Aug 2026</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

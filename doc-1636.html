@@ -1,0 +1,778 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Local Authority for AY 2026-2027 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html" class=on>Laws</a><a href="updates-domain-income_tax.html">Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="laws.html">All</a><a href="laws-domain-gst.html">GST</a><a href="laws-domain-income_tax.html" class=on>Income Tax</a><a href="laws-domain-tds.html">TDS / TCS</a><a href="laws-domain-company_law.html">Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="laws-domain-income_tax-taxpayer-non_company.html">&larr; Income Tax law</a></p>
+          <div class="card"><h1>Local Authority for AY 2026-2027</h1>
+          <p><span class="dom d-income_tax">Income Tax</span> <span class="chip">Non-Company</span>
+          <span class="chip">AY 2026-27</span></p>
+          <p class="small muted">Source: Income Tax Department e-filing portal &middot; version 1 collected
+          15 Dec 2026 &middot; <a href="https://www.incometax.gov.in/iec/foportal/help/non-company/return-applicable" target="_blank" rel="noreferrer noopener">official page</a></p>
+          <div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>income-tax-department-guide-local-authority-for-ay-2026-2027</code></span></div></div><div class="card"><h2>Return forms for this taxpayer</h2><ul><li><a href="doc-1649.html">ITR-5 for AY 2026-27</a></li><li><a href="doc-1650.html">ITR-5: validation rules for AY 2026-27</a></li><li><a href="doc-1653.html">ITR-7 for AY 2026-27</a></li><li><a href="doc-1654.html">ITR-7: validation rules for AY 2026-27</a></li></ul></div><div class="card portal"><h1>Local Authority for AY 2026-2027</h1>
+<div>
+<div><p> </p>
+<h1><b>Returns and Forms Applicable for Local Authority for AY 2026-27</b></h1>
+<p> </p>
+<p><b>Disclaimer:</b> The content on this page is only to give an overview /  general guidance and is not exhaustive. </p>
+<p>For complete details and guidelines, please refer to the Income Tax Act,1961 Forms, Rules and Notifications.</p>
+<p>As per Section 2(31) Person for the purpose of Income Tax Act,1961 includes inter alia a Local Authority.</p>
+<p>For the purpose of  section 10(20) which provides for exemption of income of Local Authority subject to certain conditions, the expression Local Authority means—<br/>
+(i) Panchayat as referred to in clause (d) of Article 243 of the Constitution; or<br/>
+(ii) Municipality as referred to in clause (e) of Article 243P of the Constitution; or<br/>
+(iii) Municipal Committee and District Board, legally entitled to, or entrusted by the Government with, the control or management of a municipal or local fund; or (iv) Cantonment Board as defined in Section 3 of the Cantonments Act, 1924 (2 of 1924);</p>
+<p> </p></div>
+<div>
+<div> <div>
+<div>1. ITR-5</div>
+<div><p> </p>
+<table>
+<thead>
+</thead>
+<tbody>
+<tr>
+<td>
+<p> This form can be used by a person being a:</p>
+<ol>
+<li>Firm</li>
+<li>Limited Liability Partnership (LLP)</li>
+<li>Association of Persons (AOP)</li>
+<li>Body of Individuals (BOI)</li>
+<li>Artificial Juridical Person (AJP) referred to in clause (vii) of Section 2(31) <span><span><span><span><span>o</span></span></span></span></span>f Income Tax Act,1961</li>
+<li>Local Authority referred to in clause (vi) of Section 2(31) of Income Tax Act,1961</li>
+<li>Representative Assessee referred to in Section 160(1)(iii) or (iv) <span><span><span><span><span>o</span></span></span></span></span>f Income Tax Act,1961</li>
+<li>Cooperative Society</li>
+<li>Society registered under Societies Registration Act, 1860 or under any other law of any State, </li>
+<li>Trust other than Trusts eligible to file Form ITR-7 </li>
+<li>Estate of Deceased Person</li>
+<li>Estate of an Insolvent</li>
+<li>Business Trust referred to in Section 139(4E) of Income Tax Act,1961</li>
+<li>Investment Fund referred to in Section 139(4F) of Income Tax Act,1961</li>
+</ol>
+<table>
+<tbody>
+<tr>
+<td>
+<p> </p>
+</td>
+<td>
+<p><b>Note:</b>  However, a person who is required to file the Return of Income u/s 139(4A) or 139(4B) or 139(4D) of Income Tax Act,1961 shall not use this form.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div>2. ITR-7</div>
+<div><p> </p>
+<table>
+<thead>
+</thead>
+<tbody>
+<tr>
+<td>
+<p>Applicable for Persons including Companies who are required to furnish returns u/s 139 (4A) or Section 139 (4B) or Section 139 (4C) or Section 139 (4D) of Income Tax Act,1961</p>
+<table>
+<tbody>
+<tr>
+<td>
+<p>139(4A) – <br/>
+						Income derived from Property held under Trust wholly / in part for charitable or religious purposes</p>
+</td>
+<td>
+<p>139(4B) –<br/>
+						Chief Executive Officer of every Political Party</p>
+</td>
+<td>
+<p>139(4C) – <br/>
+						Various entities like Research Association, News Agency, etc. mentioned in Section 10 of Income Tax Act,1961</p>
+</td>
+<td>
+<p>139(4D) – University, College or other Institution referred in Section 35 of Income Tax Act,1961</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td>
+<p> </p>
+</td>
+<td>
+<p><b>Note:</b> The category of persons whose income is unconditionally exempt under various clauses of Section 10,(Income Tax Act,1961) and who are not mandatorily required to furnish their return of income under the provisions of Section 139 of Income Tax Act,1961, may use this form for filing return (for instance - Local Authority)</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+</div>
+<div><p> </p>
+<p><b>Forms Applicable <span><span><span>as per Income Tax Act,1961</span></span></span></b></p>
+<p> </p></div>
+<div>
+<div><div>
+<div>
+<div>
+      1. Form 26 AS
+    </div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<thead>
+</thead>
+<tbody>
+<tr>
+<td>
+<table>
+<tbody>
+<tr>
+<td>
+<p><b>Form 26 AS</b></p>
+</td>
+<td>
+<p><b> AIS  (Annual information Statement)</b></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><b>Provided by:</b></p>
+<p>Income Tax Department (It is available on e-Filing Portal:</p>
+<p>Login &gt; e-File &gt; Income Tax Return &gt; View Form 26AS)</p>
+<p>Details provided in the form:</p>
+<p>Tax Deducted / Collected at Source.</p>
+</td>
+<td>
+<p><b>Provided by:</b></p>
+<p>Income Tax Department (It can be accessed after logging on to Income Tax e-Filing portal)</p>
+<p> Go to e-filing portal &gt; login &gt; AIS</p>
+<p>Details provided in the form:</p>
+<ul>
+<li>Tax Deducted / Collected at Source</li>
+<li>SFT Information</li>
+<li>Payment of taxes</li>
+<li>Demand / Refund</li>
+</ul>
+<p>Other information (like Pending/Completed proceedings, GST Information, Information received from foreign government etc)</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><b>Note:</b><strong> Information regarding (Advance Tax/SAT, Details of refund, SFT Transaction, TDS u/s 194 IA,194 IB,194M,  of Income Tax Act,1961: </strong><strong> TDS defaults) which were available in 26AS are now  available in AIS.</strong></p>
+<p> </p>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+      2. Form 3CA-3CD
+    </div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<thead>
+</thead>
+<tbody>
+<tr>
+<td>
+<table>
+<tbody>
+<tr>
+<td>
+<p><b>Submitted by:</b></p>
+</td>
+<td>
+<p><b>Details provided in the form</b></p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Taxpayer who is required to get their accounts audited by an Accountant u/s 44AB (Income Tax Act,1961) . To be furnished  one month before the due date for furnishing the return of income under sub-section (1) of section 139 of Income Tax Act,1961.</p>
+</td>
+<td>
+<p>Report of Audit of Accounts and Statement of Particulars required to be furnished u/s 44AB of the Income Tax Act, 1961</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+      3. Form 3CB-3CD
+    </div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<thead>
+</thead>
+<tbody>
+<tr>
+<td>
+<table>
+<tbody>
+<tr>
+<td>
+<p><b>Submitted by</b></p>
+</td>
+<td>
+<p><b>Details provided in the form</b></p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Taxpayer who is required to get his accounts audited by an Accountant u/s 44AB <span><span><span><span> (</span></span></span></span>Income Tax Act,1961). To be furnished one month before the due date for furnishing the return of income under sub-section (1) of section 139 of Income Tax Act,1961.</p>
+</td>
+<td>
+<p>Report of Audit of Accounts and Statement of Particulars required to be furnished u/s 44AB of the Income Tax Act, 1961</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+</div>
+</div></div>
+<div><div>
+<div>
+<div>
+      4. Form 16A – Certificate u/s 203 of the Income Tax Act, 1961 for TDS on Income other than Salary
+    </div>
+<div>
+</div>
+</div>
+<div>
+<p> </p>
+<table>
+<thead>
+</thead>
+<tbody>
+<tr>
+<td>
+<table>
+<tbody>
+<tr>
+<td>
+<p><b>Provided by</b></p>
+</td>
+<td>
+<p><b>Details provided in the form</b></p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Deductor to Deductee</p>
+</td>
+<td>
+<p>Form 16A is a Tax Deducted at Source (TDS) Certificate issued quarterly that captures the amount of TDS, Nature of Payments and the TDS payments deposited with the Income Tax Department.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p>
+</div>
+</div></div>
+</div>
+<div><p> </p>
+<h4><b>Tax Slabs for Local Authority for AY 2026-27</b></h4>
+<p>For the AY 2026-27, a Local Authority is taxable at 30%.</p>
+<p> </p>
+<p> </p>
+<h4><b>Surcharge, Marginal Relief and Health and Education cess</b></h4>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td>
+<p> <strong>​</strong></p>
+</td>
+<td>
+<table>
+<tbody>
+<tr>
+<td>
+<p><strong>What is Surcharge?</strong></p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Surcharge is levied on the amount of income tax at following rates if total income exceeds specified limits:</p>
+<ul>
+<li>12% if taxable income exceeds ₹ 1 crore  </li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong><span>What is Marginal Relief?</span></strong></p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Marginal relief is available from the surcharge in the following manner:</p>
+<ul>
+<li>In case Net Income exceeds ₹ 1 crore – the amount payable as income tax and surcharge shall not exceed the total amount payable as income-tax on total income of ₹ 1 crore by more than the amount of income that exceeds ₹ 1 crore</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>What is Health and Education cess?</strong></p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Health and Education cess – @ 4% shall also be paid on the amount of income tax plus surcharge (if any).</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<h4><b>Exemption / Income not included in total income u/s 10(20) of Income Tax Act,1961: </b></h4>
+<p>The income of a Local Authority which is chargeable under the head Income from House Property, Capital Gains or Income from Other Sources or from a trade or business carried on by it which accrues or arises from the supply of a commodity or service (not being water or electricity) within its own jurisdictional area or from the supply of water or electricity within or outside its own jurisdictional area.</p>
+<p> </p></div>
+<div><p> </p>
+<h4><b>Investments / Payments / Incomes on which  Tax Benefit is available</b></h4>
+<p> </p>
+<p><b>Tax deductions specified under Chapter VI-A of the Income Tax Act,1961</b></p>
+<p> </p></div>
+<div>
+<div> <div>
+<div>Section 80G</div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><span><span>Deduction towards donations made to certain funds, charitable institutions, etc.</span></span></span></span></span></p>
+<p><span><span><span><span><span>Donation are eligible for deduction under the below categories:</span></span></span></span></span></p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><span><span>Subject to qualifying limit</span></span></span></span></span></p>
+</td>
+<td>
+<table>
+<tbody>
+<tr>
+<td>
+<p> </p>
+</td>
+<td>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><b><span><span>100% </span></span></b><span><span>of donation made</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span><span>50% </span></span></b><span><span>of donation made</span></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span><span>Without any limit</span></span></span></span></span></p>
+</td>
+<td>
+<table>
+<tbody>
+<tr>
+<td>
+<p> </p>
+</td>
+<td>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><b><span><span>100% </span></span></b><span><span>of donation made</span></span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span><span>50% </span></span></b><span><span>of donation made</span></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<p><span><span><span> </span></span></span></p>
+<p><span><span><span><b><span><span>Note:</span></span></b><span><span> No deduction shall be allowed under this section in respect of donation made in cash exceeding ₹ 2000/-.</span></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div>Section 80GGA</div>
+<div><p> </p>
+<table>
+<thead>
+</thead>
+<tbody>
+<tr>
+<td>
+<p>Deduction towards donations made for Scientific Research or Rural Development.</p>
+<p>Donation are eligible for deduction under the below categories:</p>
+<table>
+<tbody>
+<tr>
+<td>
+<p>Research Association or University, College or other Institution for</p>
+<ul>
+<li>Scientific Research</li>
+<li>Social Science or Statistical Research</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p>Association or Institution for </p>
+<ul>
+<li>Rural Development</li>
+<li>Conservation of Natural Resources or for afforestation</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p>PSU or Local Authority or an association or institution approved by the National Committee for carrying out any eligible project </p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Funds notified by Central Government for:</p>
+<ul>
+<li>Afforestation</li>
+<li>Rural Development</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+<p>National Urban Poverty Eradication Fund as setup and notified by Central Government</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><b>Note:</b> No deduction shall be allowed under this section in respect of donation made in cash exceeding ₹ 2000/- or if gross total income includes income from Profit / Gains of Business / Profession.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div>Section 80JJA</div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><span><span>Deduction in respect of Profits and Gains from Business of Collecting and Processing of Biodegradable Waste (subject to certain conditions)</span></span></span></span></span></p>
+</td>
+<td>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span> <span><span>​</span></span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><span><span>100% of profits for 5 AYs where the Gross Total Income of an Assessee includes any Profits and Gains derived from the Business of Collecting and Processing or treating of Biodegradable Waste</span></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div>Section 80JJAA</div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><span><span>Deduction in respect of Employment of New Workers / Employees, applicable to Assessee to whom Section 44AB </span></span></span></span></span><span><span><span>I</span></span></span>ncome Tax Act,1961 applies (subject to certain conditions)</p>
+</td>
+<td>
+<table>
+<tbody>
+<tr>
+<td>
+<p> </p>
+</td>
+<td>
+<p><span><span><span><span><span>30% of additional employee cost for 3 AYs, subject to certain conditions</span></span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div>Section 80IA</div>
+<div><p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td rowspan="2">
+<p><span><span><span><span>Undertaking engaged in Industrial Parks (any undertaking), and any Power Undertaking shall be entitled to claim deduction (subject to certain conditions)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>100% </span></b><span>of profit for 10 consecutive AYs falling within a period of 15 AY </span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>(No deduction shall be allowed if development, operation, etc. started after specified dates for specified business)</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div>Section 80IAB</div>
+<div><p> </p>
+<table>
+<tbody>
+<tr>
+<td rowspan="2">
+<p><span><span><span><span>Deduction in respect of Profits and Gains by an Undertaking or an Enterprise engaged in Development of Special Economic Zone (subject to certain conditions)</span></span></span></span></p>
+<p> </p>
+</td>
+<td>
+<p><span><span><span><b><span>100% </span></b><span>of profit for 10 consecutive AY out of 15 AY beginning from the year in which a Special Economic Zone has been notified by the Central Government</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>No deduction to an assessee, where the development of Special Economic Zone begins on or after 1st April 2017</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div>Section 80IB</div>
+<div><p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><span>Deduction towards Profits and Gains from specified industrial undertakings other than infrastructure development undertakings- 100% of profit for 10 years from the AY in which it is approved by prescribed authority (if approved after 31st March 2000 but before 1st April 2007).</span></span></span></span></p>
+<p><span><span><span><span>The deduction under this section is available to an assessee whose Gross Total Income includes any Profits and Gains derived from the business of:</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Industrial Undertaking including an SSI in J&amp;K</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Commercial Production and Refining of Mineral Oil</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Processing, Preservation and Packaging of Fruits or Vegetables, Meat and Meat Products or Poultry or Marine or Dairy Products</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>Integrated Business of Handling, Storage and Transportation of Food Grains</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><span>(subject to certain conditions)</span></span></span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><span><span><span><b><span>100% / 25%</span></b><span> of profit for 5 / 10/7 years as per conditions specified for different types of undertakings</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+<div> <div>
+<div>Section 80IC</div>
+<div><p> </p>
+<p> </p>
+<table>
+<tbody>
+<tr>
+<td>
+<p><span><span><span><span>Deduction in respect of certain Undertakings in Himachal Pradesh, Sikkim, Uttaranchal and North-Eastern states (subject to certain conditions)</span></span></span></span></p>
+</td>
+<td>
+<p><span><span><span><b><span>100%</span></b><span> of profits for first 5 AY and 25% (30% for a Company) for next 5 AY to manufacture or produce specified article or thing</span></span></span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p> </p></div>
+</div>
+</div>
+</div>
+</div>
+<p><small>Source: <a href="https://www.incometax.gov.in/iec/foportal/help/non-company/return-applicable" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/help/non-company/return-applicable</a></small></p></div><div class="card"><h2>Details</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd>Local Authority</dd><dt>Taxpayers</dt><dd>Non-Company</dd><dt>Type</dt><dd>guide <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd></dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd></dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>-</dd><dt>Sections</dt><dd><span class="chip">2(31)(vii)</span> <span class="chip">2(31)(vi)</span> <span class="chip">139(1)</span> <span class="chip">2(31)</span> <span class="chip">10(20)</span> <span class="chip">3</span> <span class="chip">160(1)(iii)</span> <span class="chip">139(4E)</span> <span class="chip">139(4F)</span> <span class="chip">139(4A)</span> <span class="chip">139(4B)</span> <span class="chip">139(4D)</span> <span class="chip">139</span> <span class="chip">10</span> <span class="chip">35</span> <span class="chip">194</span> <span class="chip">44AB</span> <span class="chip">203</span> <span class="chip">80G</span> <span class="chip">80GGA</span> <span class="chip">80JJA</span> <span class="chip">80JJAA</span> <span class="chip">80IA</span> <span class="chip">80IAB</span> <span class="chip">80IB</span> <span class="chip">80IC</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="chip">Income-tax Act,1961</span> <span class="chip">Income-tax Act, 1961</span></dd><dt>Categories</dt><dd><span class="chip cat">return_filing</span> <span class="chip cat">deductions</span> <span class="chip cat">tds_tcs</span></dd><dt>Assessment years</dt><dd><span class="chip">2026-27</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="chip">Form 26</span> <span class="chip">Form 26AS</span> <span class="chip">Form 3CA-3CD</span> <span class="chip">Form 3CB-3CD</span> <span class="chip">Form 16A</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Summary <span class="badge b-needs_review">needs review</span>
+        <span class="small muted">score 0.78 | review: pending | model: offline-rules</span></h2>
+        <p class="summary">This guide concerns section(s) 2(31)(vii), 2(31)(vi), 139(1), 2(31), 10(20) of the Income-tax Act. For the purpose of section 10(20) which provides for exemption of income of Local Authority subject to certain conditions, the expression Local Authority means— The category of persons whose income is unconditionally exempt under various clauses of Section 10,(Income Tax Act,1961) and who are not mandatorily required to furnish their return of income under the provisions of Section 139 of Income Tax Act,1961, may use this form for filing return (for instance - Local Authority)</p>
+        <h3>Key points</h3><ul><li>For the purpose of section 10(20) which provides for exemption of income of Local Authority subject to certain conditions, the expression Local Authority means—</li><li>The category of persons whose income is unconditionally exempt under various clauses of Section 10,(Income Tax Act,1961) and who are not mandatorily required to furnish their return of income under the provisions of Section 139 of Income Tax Act,1961, may use this form for filing return (for instance - Local Authority)</li><li>Exemption / Income not included in total income u/s 10(20) of Income Tax Act,1961:</li><li>Deduction towards Profits and Gains from specified industrial undertakings other than infrastructure development undertakings- 100% of profit for 10 years from the AY in which it is approved by prescribed authority (if approved after 31st March 2000 but before 1st April 2007).</li></ul><h3>Conditions</h3><ul><li>For the purpose of section 10(20) which provides for exemption of income of Local Authority subject to certain conditions, the expression Local Authority means—</li><li>Deduction for Profits and Gains from Business of Collecting and Processing of Biodegradable Waste (subject to certain conditions)</li><li>Deduction for Employment of New Workers / Employees, applicable to taxpayer to whom Section 44AB Income Tax Act,1961 applies (subject to certain conditions)</li><li>30% of additional employee cost for 3 AYs, subject to certain conditions</li><li>Undertaking engaged in Industrial Parks (any undertaking), and any Power Undertaking shall be entitled to claim deduction (subject to certain conditions)</li><li>Deduction for Profits and Gains by an Undertaking or an Enterprise engaged in Development of Special Economic Zone (subject to certain conditions)</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Validation</h2><h3>Issues</h3><ul><li>publication date could not be determined</li><li>summary states facts not found in source: 1st April 2007, 1st April 2007</li></ul>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>26/26</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>0.31999999999999995</td></tr><tr><td>classification_score</td><td>0.6</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="bad">fail</span></td></tr><tr><td>summary_facts_unsupported</td><td>1st April 2007, 1st April 2007</td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometax.gov.in/iec/foportal/help/non-company/return-applicable" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/help/non-company/return-applicable</a></dd><dt>Source</dt><dd>incometax_portal_guides</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 13:11:58.178126+00:00</dd><dt>First collected</dt><dd>2026-12-15 13:11:58.180169+00:00</dd><dt>Format</dt><dd>text/html</dd><dt>Pages</dt><dd>1</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 1 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1636.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

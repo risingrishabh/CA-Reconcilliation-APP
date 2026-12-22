@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CBDT page: Tax Deductor - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html">Laws</a><a href="updates-domain-income_tax.html" class=on>Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html" class=on>Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a><a href="updates-domain-company_law.html">Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-income_tax.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>CBDT page: Tax Deductor</h1>
+      <p><span class="dom d-income_tax">Income Tax</span> 
+      Tax Deductor (TDS): CBDT page under the Income-tax Act, 1961</p>
+      <p class="small muted">
+      
+      &middot; version 1 collected 17 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-17</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>cbdt-faq-cbdt-page-tax-deductor</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://www.incometaxindia.gov.in/tax-deductor" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.95 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This faq (CBDT page: Tax Deductor) issued by the Central Board of Direct Taxes (CBDT) concerns section(s) 192(1A), 194, 194M, 194S, 192 of the Income-tax Act. Other documents as may be prescribed In such a case, it has to furnish Form No. 24G to NSDL with in prescribed time-limit. It is effective from 01 October 2024.</p>
+        <h3>Key points</h3><ul><li>Other documents as may be prescribed</li><li>In such a case, it has to furnish Form No. 24G to NSDL with in prescribed time-limit.</li><li>If a person fails to pay to the credit of the Central Government the tax deducted at source by him he shall be punishable with rigorous imprisonment for a term which shall not be less than three months but which may extend to seven years and with fine.</li><li>However, the prosecution shall not apply if payment in respect to TDS has been made to the credit of the Central Government at any time on or before the time prescribed for filing the TDS statement in respect to such payment.</li><li>This provision shall apply and the tax shall be deductible at the higher rates prescribed under this provision if the following conditions are satisfied:</li></ul><h3>Conditions</h3><ul><li>Similarly, as per section 40(a)(ia), any sum payable to a resident, which is subject to deduction of tax at source, would attract 30% disallowance if it is paid without deduction of tax at source or if tax is deducted but is not deposited with the Central Government till the due date of filing of return.</li><li>Further where any person located in a notified jurisdictional area is entitled to receive any sum or income or amount on which tax is subject to TDS, the tax shall be deducted in accordance with at the highest of the following rates:</li><li>This provision shall apply and the tax shall be deductible at the higher rates prescribed under this provision if the following conditions are satisfied:</li><li>Any payment below that th reshold limit shall not be subject to TDS.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-1605.html">The Income-tax Act, 1961</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd>TDS / TCS (CBDT pages)</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>faq <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>CBDT page: Tax Deductor</dd><dt>Issuing authority</dt><dd>Central Board of Direct Taxes (CBDT)</dd><dt>Published / enacted</dt><dd></dd><dt>Effective</dt><dd>01 Oct 2024</dd><dt>Related law</dt><dd>Income-tax Act, 1961 / Rules, 1962</dd><dt>Sections</dt><dd><span class="chip">192(1A)</span> <span class="chip">194</span> <span class="chip">194M</span> <span class="chip">194S</span> <span class="chip">192</span> <span class="chip">44AB</span> <span class="chip">40(a)(i)</span> <span class="chip">40(a)(ia)</span> <span class="chip">201</span> <span class="chip">271C</span> <span class="chip">221</span> <span class="chip">193</span> <span class="chip">206AA</span> <span class="chip">206AB</span> <span class="chip">139(1)</span> <span class="chip">192A</span> <span class="chip">194B</span> <span class="chip">194BA</span> <span class="chip">194BB</span> <span class="chip">194LBC</span> <span class="chip">194N</span> <span class="chip">194T</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="chip">Income-tax Act 2025</span> <span class="chip">Income-tax Act, 1961</span> <span class="chip">Income-tax Act, 2025</span> <span class="chip">Finance Act, 2021</span></dd><dt>Categories</dt><dd><span class="chip cat">tds_tcs</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="chip">Form 49B</span> <span class="chip">Form 26QB</span> <span class="chip">Form 26QC</span> <span class="chip">Form 26QD</span> <span class="chip">Form 26QE</span> <span class="chip">Form 24G</span> <span class="chip">Form 24Q</span> <span class="chip">Form 27Q</span> <span class="chip">Form 26Q</span> <span class="chip">Form 27A</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.incometaxindia.gov.in/tax-deductor" target="_blank">Open the original document</a> <span class="muted">&middot; 17,026 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>Please wait...
+
+Close
+
+Search
+
+Advanced Search
+
+Menu
+
+Home
+
+About Us
+
+Tax Laws &amp; Rules
+
+Tax Information &amp; Services
+
+Tax e-Services
+
+Media Gallery
+
+About Us
+
+History of Direct Taxation
+
+Who We Are
+
+Departmental Directory [AHB 2026]
+
+Designations and Payscales
+
+Right to Information
+
+Organizations and Functions
+
+Regional Offices (CCA/DG Sub-Sites)
+
+Organizations and Functions
+
+CBDT
+
+Organization Chart
+
+Taxpayers&#x27; Charter Reports
+
+Tax Laws &amp; Rules
+
+Constitution of India
+
+Acts
+
+Rules
+
+Circulars and Notifications
+
+Orders &amp; Instructions
+
+Forms/Downloads
+
+Budget &amp; Bills​​
+
+Acts
+
+Income-tax Act 2025
+
+Income-tax Act, 1961
+
+Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Act, 2015
+
+Prohibition of Benami Property Transactions Act, 1988
+
+All Acts
+
+Rules
+
+Income-tax Rules, 2026
+
+Income-tax Rules, 1962
+
+Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Rules, 2015
+
+All Rules
+
+Circulars and Notifications
+
+Circulars
+
+Notifications
+
+Orders &amp; Instructions
+
+CBDT Orders
+
+Forms/Downloads
+
+Income Tax Returns
+
+Income Tax Forms (2026)
+
+Income Tax Forms
+
+View All
+
+Budget &amp; Bills​​
+
+Finance Acts
+
+Finance Bills
+
+View All
+
+Media Gallery
+
+Advertisement
+
+Video
+
+Audio
+
+Event
+
+e-Books
+
+Comic books
+
+Booklets
+
+Brochures/ Pamphlets
+
+Infographical Video
+
+Live Video Streaming
+
+Department Officials
+
+IRS Officers Online
+
+Official Email Systems
+
+Employees Corner
+
+Take Online Oath
+
+Close
+
+Search
+
+Advanced Search
+
+Tax Deductor
+
+Quick Access
+
+International Taxation
+
+Income-tax Act, 2025
+
+Tax Tools
+
+Reckoner
+
+Tax Calendar
+
+Double Taxation Avoidance Agreements
+
+Treaty Comparison
+
+Transfer Pricing
+
+Tax Deductor
+
+Introduction
+
+Introduction
+
+For quick and efficient collection of taxes, the Income-tax Act has incorporated a system of deduction of tax at the point of generation of income. This system is called &quot;Tax Deducted at Source&quot; commonly known as TDS. Under this system, tax is deducted at the point of origination of income. Tax is deducted by the payer and the same is directly remitted to the Government by the payer on behalf of the payee.
+
+The provisions of tax deducted at source presently apply to several payments like salary, interest, commission, brokerage, professional fees, royalty, etc.
+
+TAN
+
+Meaning of TAN
+
+Meaning of TAN
+
+Tax Deduction Account Number is a 10-digit alphanumeric number issued by the Income-tax Department (herein after referred to as &#x27;TAN&#x27;). TAN is required to be obtained by all persons who are responsible to deduct tax at source (&#x27;TDS&#x27;) except in case of a person who is responsible to deduct tax at source under Section 194-IA/Section 194-IB/Section 194M/ Section 194S (by specified persons).
+
+Given below is an illustrative TAN:
+
+DELM12345L
+
+First 3 alphabets of TAN represent the jurisdiction code, 4th alphabet is the initial of the name of the TAN holder. The next 5 digits of the TAN are system generated numbers between 00001 to 99999 and last character, i.e., the tenth character is an alphabetic check digit.
+
+Persons liable to apply for TAN
+
+Persons liable to apply for TAN
+
+Every person who is liable to deduct tax at source is required to obtain TAN. However, a person who is required to deduct tax under Section 194-IA/Section 194-IB/Section 194M/ Section 194S (by specified persons) can use PAN in place of TAN as he is not required to obtain TAN.
+
+Relevance of TAN
+
+Relevance of TAN
+
+It is mandatory to quote TAN in following documents:
+
+TDS statements i.e. return
+
+Challans for payment of TDS
+
+TDS certificates
+
+Other documents as may be prescribed
+
+Penalty
+
+Penalty
+
+If a person fails to apply for TAN or failed to quote or quotes incorrect TAN in the above specified documents, a penalty of Rs. 10,000 shall be levied.
+
+Procedure to obtain TAN
+
+Procedure to obtain TAN
+
+An application for allotment of TAN shall be made in duplicate in Form No. 49B at any TIN Facilitation Centers (TIN-FC). Addresses of TIN-FCs are available at NSDL-TIN website. Alternatively, one can apply for TAN online at the NSDL-TIN website.
+
+Charges for obtaining a TAN
+
+Charges for obtaining a TAN
+
+A fee of Rs. 65 (Rs. 55 application charge + 18% GST) should be paid as processing fee while submitting application for TAN.
+
+Payment of TDS
+
+Due date for deposit of TDS to the credit of Central Government
+
+Due date for deposit of TDS to the credit of Central Government:
+
+Tax deducted at source shall be deposited to the credit of Central Government in accordance with the following provisions:
+
+1) In case deductor is an office of the Government
+
+a) Where tax is paid without production of an income-tax challan
+
+On the same day when tax is deducted
+
+b) Where tax is paid accompanied by an income-tax challan.
+
+On or before 7 days from the end of the month in which the deduction is made or income-tax is due under Section 192(1A)
+
+2) In case of any other deductor
+
+a) Where the amount is credited or paid in the month of March
+
+On or before 30th day of April
+
+b) In any other case
+
+On or before 7 days from the end of the month in which the deduction is made or income-tax is due under sub-section (1A) of Section 192
+
+Any sum deducted under section 194-IA shall be paid to the credit of the Central Government within a period of 30 days from the end of the month in which the deduction is made and shall be accompanied by a challan-cum-statement in Form No. 26QB.
+
+Similarly, any sum deducted under section 194-IB shall be paid to the credit of the Central Government within a period of 30 days from the end of the month in which the deduction is made and shall be accompanied by a challan-cum-statement in Form No. 26QC.
+
+Further, any sum deducted under section 194M shall be paid to the credit of the Central Government within a period of 30 days from the end of the month in which the deduction is made and shall be accompanied by a challan-cum-statement in Form No. 26QD.
+
+Further, any sum deducted under section 194S (by specified persons) shall be paid to the credit of the Central Government within a period of 30 days from the end of the month in which the deduction is made and shall be accompanied by a challan-cum-statement in Form No. 26QE.
+
+Mode of payment of TDS
+
+Mode of payment of TDS:
+
+Taxes deducted at source shall be deposited to the credit of the Central Government in following modes:
+
+E-Payment: E-Payment is mandatory for :
+
+All the corporate assesses.
+
+All assesses (other than company) to whom provisions of section 44AB of the Income Tax Act, 1961 are applicable.
+
+Physical Mode: By furnishing the Challan No. 281 in the authorized bank branch
+
+Note:
+
+When tax is deducted/collected by government office, it can remit the amount to the Central Government without production of an Income-tax challan and by making only book adjustment. In such a case, it has to furnish Form No. 24G to NSDL with in prescribed time-limit.
+
+Consequences if default is made in payment of TDS
+
+Consequences if default is made in payment of TDS
+
+A deductor would face the following consequences if he fails to deduct TDS or after deducting the same fails to deposit it to the credit of Central Government&#x27;s account:
+
+Disallowance of expenditure: As per section 40(a)(i) of the Income-tax Act, any sum (other than salary) payable outside India or to a non-resident, which is chargeable to tax in India in the hands of the recipient, shall not be allowed to be deducted if it is paid without deduction of tax at source or if tax is deducted but is not deposited with the Central Government till the due date of filing of return.
+However, if tax is deducted or deposited in the subsequent year, as the case may be, the expenditure shall be allowed as deduction in that year.
+
+Similarly, as per section 40(a)(ia), any sum payable to a resident, which is subject to deduction of tax at source, would attract 30% disallowance if it is paid without deduction of tax at source or if tax is deducted but is not deposited with the Central Government till the due date of filing of return.
+
+However, where in respect of any such sum, tax is deducted or deposited in subsequent year, as the case may be, the expenditure so disallowed shall be allowed as deduction in that year.
+
+Levy of interest: As per section 201 of the Income-tax Act, if a deductor fails to deduct tax at source or after the deducting the same fails to deposit it to the account of Central Government then he shall be deemed to be an assessee-in-default and liable to pay simple interest as follows:
+
+at one per cent for every month or part of a month on the amount of such tax from the date on which such tax was deductible to the date on which such tax is deducted; and
+
+at one and one-half per cent for every month or part of a month on the amount of such tax from the date on which such tax was deducted to the date on which such tax is actually paid.
+
+Levy of Penalty: Penalty of an amount equal to tax not deducted could be imposed under section 271C. Penalty shall be charged under section 221 if deductor fails to deduct and pay tax to the credit of Central Government. The penalty shall be levied to the extent the Assessing Officer directs, however, the total amount of penalty shall not exceed the amount of tax in arrears.
+
+Prosecution: If a person fails to pay to the credit of the Central Government the tax deducted at source by him he shall be punishable with rigorous imprisonment for a term which shall not be less than three months but which may extend to seven years and with fine. However, the prosecution shall not apply if payment in respect to TDS has been made to the credit of the Central Government at any time on or before the time prescribed for filing the TDS statement in respect to such payment. (applicable w.e.f 01-10-2024).
+
+Return Filing
+
+Person liable to furnish TDS statement
+
+Person liable to furnish TDS statement
+
+Every person responsible for deduction of tax shall furnish quarterly statements in respect thereof.
+
+Form for filing TDS statements
+
+Form for filing TDS statements
+
+Quarterly TDS statements shall be furnished in following forms:-
+
+Form 24Q - Statement of deduction of tax from salary under section 192.
+
+Form 27Q - Statement of deduction of tax under section 193 to 196D in respect of the deductee who is a non-resident (not being a company) or a foreign company or resident but not ordinarily resident.
+
+Form 26Q - Statement of deduction of tax under section 193 to 196D in any other case.
+
+However in case tax is deducted under section 194-IA, the deductor shall furnish a challan-cum-statement in Form 26QB within a period of 30 days from the end of the month in which the deduction is made. In this case, no statement shall be filed separately.
+
+Similarly, in case tax is deducted under section 194-IB, the deductor shall furnish a challan-cum-statement in Form 26QC within a period of 30 days from the end of the month in which the deduction is made. In this case, no statement shall be filed separately.
+
+Further, in case tax is deducted under section 194M, the deductor shall furnish a challan-cum-statement in Form 26QD within a period of 30 days from the end of the month in which the deduction is made. In this case, no statement shall be filed separately.
+
+Furthermore, in case tax is deducted under section 194S (by specified persons), the deductor shall furnish a challan-cum-statement in Form 26QE within a period of 30 days from the end of the month in which the deduction is made. In this case, no statement shall be filed separately.
+
+Quarter ending of the financial year
+
+Quarter ending of the financial year
+
+Due date for filing of TDS return (Both for Government and other Deductor)
+
+30th June
+31st July of the financial year
+
+30th September
+31st October of the financial year
+
+31st December
+31st January of the financial year
+
+31st March
+31st May of the financial year immediately following the financial year in which deduction is made
+
+Note: The correction statement of TDS shall be filed within 6 years from the end of the financial year in which TDS statement is required to be furnished. (Applicable with effect from 01-04-2025)
+
+Furnishing of TDS statement electronically
+
+Furnishing of TDS statement electronically
+
+The quarterly TDS statement shall be furnished electronically in any of the following mode:
+
+Furnishing the statement electronically under digital signature; or
+
+Furnishing the statement electronically along with the verification of the statement in Form 27A or verified through an electronic process.
+
+Tax Deduction
+
+TDS Rate
+
+TDS Rate
+
+A deductor is required to deduct tax at source in accordance with the rates as specified in the relevant provision of the Income-tax Act (&#x27;Act&#x27;) read with First Schedule to Finance Act. However, if PAN of the recipient is not intimated to the deductor, in view of Section 206AA, tax shall be deducted at source at higher of the following rates:
+
+a) at the rate specified in the relevant provision of this Act; or
+
+b) at the rate or rates in force; or
+
+c) at the rate of 20%.
+
+Further where any person located in a notified jurisdictional area is entitled to receive any sum or income or amount on which tax is subject to TDS, the tax shall be deducted in accordance with at the highest of the following rates:
+
+a) at the rate or rates in force;
+
+b) at the rate specified in the relevant provisions of this Act;
+
+c) at the rate of 30%
+
+Deduction of Tax at Higher Rate for non-filers of Return**
+
+The Finance Act, 2021 has inserted a new section 206AB for deduction of tax at higher rate if deductee failed to furnish return for specified period. This provision shall apply and the tax shall be deductible at the higher rates prescribed under this provision if the following conditions are satisfied:
+
+a) Deductee has not filed the return of income for the assessment years relevant to the previous years immediately prior to the previous years in which tax is required to be deducted;
+
+b) The due date to file such return of income, as prescribed under Section 139(1), has expired; and
+
+c) The aggregate amount of tax deducted and collected at source is Rs. 50,000 or more in said previous year.
+
+The tax shall be deducted at the higher of the following rates:
+
+a) Twice the rate specified in the relevant provision of the Act;
+
+b) Twice the rate or rates in force; or
+
+c) 5%.
+
+** The provisions of section 206AB are omitted w.e.f. 01-04-2025
+
+Note 1: The provisions of section 206AB doesn&#x27;t apply to:
+
+a) A non-resident who does not have a PE in India.
+
+b) A person who is not required to furnish the return of income for the assessment year relevant to the said previous year and is notified by the Central Government.
+
+Note 2: If both the provisions of section 206AA and section 206AB are applicable, that is, deductee has neither furnished his PAN to the deductor nor has he furnished his return of income for the specified periods, the tax shall be deducted at the rates provided in section 206AA or section 206AB, whichever is higher.
+
+Note 3: Tax is required to be deducted at higher rates under section 206AB in respect of every sum or income or amount from which tax is deductible under any provision of Chapter XVII-B except the sum or income or amount on which tax is deductible under any of the following provisions:
+
+(a) Section 192: TDS on Salary;
+
+(b) Section 192A: TDS on withdrawal from EPF;
+
+(c) Section 194B: TDS on winning from lotteries, crossword puzzles, etc.
+
+(d) Section 194BA: Income by way of winnings from any online game
+
+(e) Section 194-IA: TDS on winning from racehorses;
+
+(f) Section 194-IB: TDS from payment of rent by certain Individuals or HUF;
+
+(g) Section 194BB: TDS on winning from racehorses;
+
+(h) Section 194LBC: TDS on income in respect of investment in Securitization Trust;
+
+(i) Section 194M: TDS from payment to contractor, commission agent, broker or professional by certain Individuals or HUF;
+
+(j) Section 194N: TDS on cash withdrawal.
+
+(k) Section 194S: Payment on transfer of Virtual Digital Asset (if payer is a specified person)
+
+(l) Section 194T: Payments to partners of Firms.
+
+see more
+
+Threshold limits
+
+Threshold limits
+
+In respect of various payments, the relevant sections of the Act prescribe threshold limits for deduction of tax at source. Any payment below that th reshold limit shall not be subject to TDS.
+
+see more
+
+Appeals
+
+Appeals
+
+Income tax liability is determined by the Assessing Officer first. A tax payer aggrieved by various actions of Assessing Officer can appeal before Commissioner of Income Tax (Appeals). Further appeal can be preferred before the Income Tax Appellate Tribunal. On substantial question of law, further appeal can be filed before the High Court and even to the Supreme Court. Various appellate procedures at different levels of appellate authority are defined hereunder:
+
+Appeal to Joint Commissioner/Commissioner of Income-tax (Appeals)
+
+Appeal to Income-tax Appellate Tribunal
+
+Appeal to High Court
+
+Appeal to Supreme Court
+
+Tax Calendar
+
+Income Tax Forms
+
+Charts &amp; Tables
+
+Tutorials
+
+FAQs
+
+Tax e-Services
+
+1/1/25, 12:00 AM
+
+4/30/26, 12:00 AM
+
+Last Updated
+:</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><ul><li>publication date could not be determined</li></ul>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>22/22</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.6</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="bad">fail</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometaxindia.gov.in/tax-deductor" rel="noreferrer noopener" target="_blank">https://www.incometaxindia.gov.in/tax-deductor</a></dd><dt>Source</dt><dd>incometaxindia_pages</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-17 08:54:25.848147+00:00</dd><dt>First collected</dt><dd>2026-12-17 08:54:25.822488+00:00</dd><dt>Format</dt><dd>text/html</dd><dt>Pages</dt><dd>1</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 3 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-2094.html">v1</a> (current)</td>
+        <td>17 Dec 2026</td><td></td><td>01 Oct 2024</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

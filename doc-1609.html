@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 162/2026 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html">Laws</a><a href="updates-domain-income_tax.html" class=on>Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html" class=on>Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a><a href="updates-domain-company_law.html">Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-income_tax.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 162/2026</h1>
+      <p><span class="dom d-income_tax">Income Tax</span> 
+      Income-tax (Removal of Difficulties) Second Order</p>
+      <p class="small muted">04 Dec 2026
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbdt-notification-162-2026</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact</span> <span class="small muted">a procedure or a form</span></p>
+      <p class="summary">Notification 162/2026, the Income-tax (Removal of Difficulties) Second Order, 2026, deals with assessments still running under the Income-tax Act, 1961. For AY 2026-27 or any earlier year where relief under section 90 of the 1961 Act is claimed on a certificate of residence, residence is verified as laid down in rule 75 of the Income-tax Rules, 2026; para 3 of the Order covers cases where those documents are not already on record.</p>
+      <h3>CA action</h3><p>Non-resident clients with pending assessments for AY 2026-27 or earlier claiming treaty relief: keep the documents in revised rule 75 (Forms 41 / 41A) ready for the Assessing Officer.</p>
+      <h3>Who is affected</h3><p><span class="tag">Non-residents</span></p>
+      <p class="lbl">AI summary, not yet checked by a CA &middot; effective 04 Dec 2026 &middot; written from the <a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-162-2026.pdf" target="_blank" rel="noreferrer noopener">official source</a>; check it before relying on it.</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.99 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 162/2026) issued by the Central Board of Direct Taxes (CBDT) concerns section(s) 159(8), 2(85), 90(5), 2(35), 3(ii) of the Income-tax Act. Now, therefore, using powers under section 535(1) and (2) of the Income-tax Act, 2025 (30 of 2025), the Central Government hereby makes the following Order to remove the difficulty, namely:—</p>
+        <h3>Key points</h3><ul><li>Now, therefore, using powers under section 535(1) and (2) of the Income-tax Act, 2025 (30 of 2025), the Central Government hereby makes the following Order to remove the difficulty, namely:—</li></ul><h3>Conditions</h3><ul><li>And whereas, section 536(1) of the Income-tax Act, 2025 (30 of 2025) repealed the Income-tax Act, 1961 (43 of 1961) subject to savings as inter alia provided in sub-sections (2) to (4) of the section, whereby the</li><li>Provisions of the Income-tax Act, 1961 (43 of 1961), continue to be applicable for the assessment year 2026-27 and earlier assessment years subject to the conditions as specified therein;</li><li>And whereas, section 535(2) of the Income-tax Act, 2025 (30 of 2025) provides that an order under subsection (1) of that section may provide for the adaptations or modifications subject to which the Income-tax Act, 1961 (43 of 1961) shall apply in relation to the assessments for the tax year ending on the 31st day of March, 2026, or any earlier tax year;</li><li>In a pending assessment referred to in paragraph 2, where the documents and information referred to in rule 75 of the rules are not already on record, the Assessing Officer shall, subject to the time available for the completion of the assessment, allow the taxpayer a reasonable period to furnish the same.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-1605.html">The Income-tax Act, 1961</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd></dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 0.95)</span></dd><dt>Number</dt><dd>Notification No. 162/2026</dd><dt>Issuing authority</dt><dd>Central Board of Direct Taxes (CBDT)</dd><dt>Published / enacted</dt><dd>04 Dec 2026</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>Income-tax Act, 2025 / Rules, 2026, Income-tax Act, 1961 / Rules, 1962</dd><dt>Sections</dt><dd><span class="chip">159(8)</span> <span class="chip">2(85)</span> <span class="chip">90(5)</span> <span class="chip">2(35)</span> <span class="chip">3(ii)</span> <span class="chip">536(1)</span> <span class="chip">159(1)</span> <span class="chip">90</span> <span class="chip">535(2)</span> <span class="chip">535(1)</span> <span class="chip">159</span> <span class="chip">2</span></dd><dt>Rules</dt><dd><span class="chip">75</span></dd><dt>Acts</dt><dd><span class="chip">Income-tax Act, 2025</span> <span class="chip">Income-tax Act, 1961</span></dd><dt>Categories</dt><dd><span class="chip cat">international_taxation_and_transfer_pricing</span> <span class="chip cat">procedure_and_administration</span> <span class="chip cat">assessment_and_reassessment</span></dd><dt>Assessment years</dt><dd><span class="chip">2026-27</span></dd><dt>Financial years</dt><dd><span class="chip">2025-26</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="chip">Form 41A</span> <span class="chip">Form 10F</span> <span class="chip">Form 41</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-162-2026.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 4,395 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>2 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(ii)]
+
+MINISTRY OF FINANCE
+(Department of Revenue)
+(CENTRAL BOARD OF DIRECT TAXES)
+ORDER
+New Delhi, the 4th December, 2026.
+S.O. 6584(E).— — Whereas the Income-tax Act, 2025 (30 of 2025) came into force on the 1st day of
+April, 2026;
+And whereas, section 536(1) of the Income-tax Act, 2025 (30 of 2025) repealed the Income-tax Act, 1961
+(43 of 1961) subject to savings as inter alia provided in sub-sections (2) to (4) of the said section, whereby the
+
+provisions of the Income-tax Act, 1961 (43 of 1961), continue to be applicable in respect of the assessment year
+2026-27 and earlier assessment years subject to the conditions as specified therein;
+And whereas, vide notification number G.S.R. 1032(E), dated the 04th December, 2026, rule 75 of the
+Income-tax Rules, 2026 was substituted to provide for the manner of verification of residence to claim double
+taxation relief under section 159(1) and (2) of the Income-tax Act, 2025 (30 of 2025);
+And whereas, a number of assessments under the Income-tax Act, 1961 (43 of 1961) in which a benefit
+under section 90 of that Act is claimed on the basis of a certificate of residence are pending at various stages, and a
+difficulty has arisen regarding the manner of verification of the certificate of residence, as the provisions of rule 75 of
+the Income-tax Rules, 2026 do not apply to the assessments continuing under the repealed Act;
+And whereas, it is necessary to remove the said difficulty so that the manner of verification applies
+uniformly to the assessments pending under the Income-tax Act, 1961 (43 of 1961);
+And whereas, section 535(2) of the Income-tax Act, 2025 (30 of 2025) provides that an order under subsection (1) of that section may provide for the adaptations or modifications subject to which the Income-tax Act,
+1961 (43 of 1961) shall apply in relation to the assessments for the tax year ending on the 31st day of March, 2026,
+or any earlier tax year;
+And whereas, the expression &quot;tax year&quot; in the Income-tax Act, 2025 (30 of 2025) corresponds to the
+&quot;previous year&quot; referred to in the Income-tax Act, 1961 (43 of 1961), and the tax year ending on the 31st day of
+March, 2026 corresponds to the previous year 2025-26, that is, the assessment year 2026-27 under the Income-tax
+Act, 1961 (43 of 1961);
+Now, therefore, in exercise of the powers conferred by section 535(1) and (2) of the Income-tax Act, 2025
+(30 of 2025), the Central Government hereby makes the following Order to remove the said difficulty, namely:—
+1. (1) This Order may be called the Income-tax (Removal of Difficulties) Second Order, 2026.
+(2) It shall come into force on the date of its publication in the Official Gazette.
+2. In relation to any assessment under the Income-tax Act, 1961 (43 of 1961) for the assessment year 2026-27
+or any earlier assessment year, in which a benefit under section 90 of that Act is claimed on the basis of a certificate
+of residence, the verification of the residence of the non-resident for that purpose shall mutatis mutandis be carried
+out in accordance with the provisions of rule 75 of the Income-tax Rules, 2026 (hereinafter referred to as the
+said rules).
+3. In a pending assessment referred to in paragraph 2, where the documents and information referred to in rule
+75 of the said rules are not already on record, the Assessing Officer shall, subject to the time available for the
+completion of the assessment, allow the assessee a reasonable period to furnish the same.
+4. In the application of rule 75 of the said rules under this Order, —
+(i) a reference to section 159, to sub-section (8) of section 159 and to clause (85) of section 2 shall be
+construed, respectively, as a reference to section 90, to sub-section (5) of section 90 and to clause (35) of
+section 2 of the Income-tax Act, 1961 (43 of 1961);
+(ii) a reference to Form No. 41A of the said rules shall be construed as a reference to Form No. 10F of the
+Income-tax Rules, 1962; and
+(iii) a reference to Form No. 41 of the said rules shall be construed as a reference to the information therein to
+be furnished to the Assessing Officer.
+
+[Notification No. 162/2026/F. No.370142/40/2026-TPL]
+ROHIT SINGH, Under Secy., TPL-I, CBDT.
+
+Uploaded by Dte. of Printing at Government of India Press, Ring Road, Mayapuri, New Delhi-110064
+and Published by the Controller of Publications, Delhi-110054.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>12/12</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.95</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-162-2026.pdf" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-162-2026.pdf</a></dd><dt>Source</dt><dd>incometax_portal_updates</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 11:15:07.206551+00:00</dd><dt>First collected</dt><dd>2026-12-15 11:15:07.436748+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>2</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>dropped 32 Hindi-language line(s) (bilingual document)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1609.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 03/2019-Central Tax - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-gst.html">Overview</a><a href="guide-domain-gst.html">Filing guide</a><a href="laws-domain-gst.html">Laws</a><a href="updates-domain-gst.html" class=on>Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html" class=on>GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a><a href="updates-domain-company_law.html">Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-gst.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 03/2019-Central Tax</h1>
+      <p><span class="dom d-gst">GST</span> 
+      Seeks to amend the CGST Rules, 2017.</p>
+      <p class="small muted">29 Jan 2019
+      
+      &middot; version 1 collected 15 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="ok">opens</span></span><span><b>Record id</b> <code>cbic-notification-03-2019-central-tax</code></span></div></div><div class="card"><h2>Status and links</h2>
+      <table><tr><th>Changes the law</th><td>Central Goods and Services Tax Rules: rule 7, rule 8, rule 11, rule 21, rule 41, rule 43, rule 53, rule 83 and 8 more &middot; <a href="amendments.html">amendment history</a></td></tr></table></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-03-central-tax-english-2019.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.99 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 03/2019-Central Tax) issued by the Ministry of Finance concerns section(s) 25(2), 2(85), 35(5), 1(2), 3 of the GST Acts. G.S.R……(E). - using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely:- These rules may be called the Central Goods and Services Tax (Amendment) Rules, 2019.</p>
+        <h3>Key points</h3><ul><li>G.S.R……(E). - using powers under section 164 of the Central Goods and Services Tax Act, 2017 (12 of 2017), the Central Government hereby makes the following rules further to amend the Central Goods and Services Tax Rules, 2017, namely:-</li><li>These rules may be called the Central Goods and Services Tax (Amendment) Rules, 2019.</li><li>Explanation. - For the purposes of clause (b), it is hereby clarified that where any place of business of a registered person that has been granted a separate registration</li><li>Explanation.- For the purposes of this sub-rule, it is hereby clarified that the &#x27;value of assets&#x27; means the value of the entire assets of the business whether or not input tax credit has been availed thereon.</li><li>(e) file an application for amendment or cancellation of registration;</li></ul><h3>Conditions</h3><ul><li>In the rules, for rule 11, the following rule shall be substituted, namely:- &quot;11 Separate registration for multiple places of business within a State or a Union territory.- (1) Any person having multiple places of business within a State or a Union territory, requiring a separate registration for any such place of business under sub-section (2) of section 25 shall be granted separate registration for each such place of business subject to the following conditions, namely:-</li><li>Provided that the input tax credit shall be transferred to the newly registered entities in the ratio of the value of assets held by them at the time of registration.</li><li>(a) in sub-rule(2), the following proviso shall be inserted, namely:- &quot;Provided that the order issued in FORM GST RFD-04 shall not be required to be revalidated by the proper officer.&quot;;</li><li>(b) in sub-rule (3), the following proviso shall be inserted, namely:- &quot;Provided that the payment advice in FORM GST RFD-05 shall be required to be revalidated where the refund has not been disbursed within the same financial year in which the payment advice was issued.&quot;.</li><li>In the rules, in rule 92, in sub-rule (4), the following provisos shall be inserted, namely:- &quot;Provided that the order issued in FORM GST RFD-06 shall not be required to be revalidated by the proper officer:</li><li>Provided further that the payment advice in FORM GST RFD-05 shall be required to be revalidated where the refund has not been disbursed within the same financial year in which the payment advice was issued.&quot;.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Related law</h2><ul><li><a href="doc-6.html">Central Goods and Services Tax Act, 2017</a></li><li><a href="doc-4.html">Central Goods And Services Tax (Extension To Jammu And Kashmir) Act, 2017</a></li><li><a href="doc-20.html">Central Goods and Services Tax Rules, 2017</a></li></ul></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-gst">GST</span></dd><dt>Category</dt><dd>Central Tax</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>Notification No. 03/2019-Central Tax</dd><dt>Issuing authority</dt><dd>Ministry of Finance</dd><dt>Published / enacted</dt><dd>29 Jan 2019</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>CGST Act / Rules</dd><dt>Sections</dt><dd><span class="chip">25(2)</span> <span class="chip">2(85)</span> <span class="chip">35(5)</span> <span class="chip">1(2)</span> <span class="chip">3</span> <span class="chip">164</span> <span class="chip">25</span> <span class="chip">2</span> <span class="chip">10</span> <span class="chip">9</span> <span class="chip">29</span> <span class="chip">39</span> <span class="chip">31</span> <span class="chip">34</span> <span class="chip">35</span> <span class="chip">49</span> <span class="chip">49A</span> <span class="chip">49B</span> <span class="chip">1</span></dd><dt>Rules</dt><dd><span class="chip">7</span> <span class="chip">8</span> <span class="chip">11</span> <span class="chip">9</span> <span class="chip">10</span> <span class="chip">21</span> <span class="chip">21A</span> <span class="chip">20</span> <span class="chip">22</span> <span class="chip">41</span> <span class="chip">41A</span> <span class="chip">42</span> <span class="chip">43</span> <span class="chip">53</span> <span class="chip">80</span> <span class="chip">83</span> <span class="chip">58</span> <span class="chip">85</span> <span class="chip">86</span> <span class="chip">89</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">business_and_profession</span> <span class="chip cat">capital_gains</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="chip">Notification No. 74/2018</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/notfctn-03-central-tax-english-2019.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 18,870 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>[To be published in the Gazette of India, Extraordinary, Part II, Section 3, Sub-section
+(i)]
+Government of India
+Ministry of Finance
+(Department of Revenue)
+[Central Board of Indirect Taxes and Customs]
+
+Notification No. 03/2019 – Central Tax
+
+New Delhi, the 29th January, 2019
+G.S.R……(E). - In exercise of the powers conferred by section 164 of the Central Goods and
+Services Tax Act, 2017 (12 of 2017), the Central Government hereby makes the following
+rules further to amend the Central Goods and Services Tax Rules, 2017, namely:-
+1. (1) These rules may be called the Central Goods and Services Tax (Amendment) Rules,
+2019.
+(2) Save as otherwise provided in these rules, they shall come into force on the first day of
+February, 2019.
+
+2. In the Central Goods and Services Tax Rules, 2017 (hereinafter referred to as the said
+rules), in Chapter-II, in the heading, for the words &quot;Composition Rules&quot;, the words,
+&quot;Composition Levy&quot; shall be substituted.
+3. In the said rules, in rule 7, in the Table, against serial number (3), in column (3), for the
+word &quot;goods&quot;, the words, &quot;goods and services&quot; shall be substituted.
+4. In the said rules, in rule 8, in sub rule (1),–
+(a) the first proviso shall be omitted;
+(b) in the second proviso, for the words &quot;Provided further&quot;, the word &quot;Provided&quot; shall
+be substituted.
+5. In the said rules, for rule 11, the following rule shall be substituted, namely:-
+&quot;11 Separate registration for multiple places of business within a State or a
+Union territory.- (1) Any person having multiple places of business within a State or
+a Union territory, requiring a separate registration for any such place of business
+under sub-section (2) of section 25 shall be granted separate registration in respect of
+each such place of business subject to the following conditions, namely:-
+(a) such person has more than one place of business as defined in clause (85)
+of section 2;
+(b) such person shall not pay tax under section 10 for any of his places of
+business if he is paying tax under section 9 for any other place of business;
+(c) all separately registered places of business of such person shall pay tax
+under the Act on supply of goods or services or both made to another
+registered place of business of such person and issue a tax invoice or a bill of
+supply, as the case may be, for such supply.
+Explanation. - For the purposes of clause (b), it is hereby clarified that where any
+place of business of a registered person that has been granted a separate registration
+
+becomes ineligible to pay tax under section 10, all other registered places of business
+of the said person shall become ineligible to pay tax under the said section.
+(2) A registered person opting to obtain separate registration for a place of business
+shall submit a separate application in FORM GST REG-01 in respect of such place
+of business.
+(3) The provisions of rule 9 and rule 10 relating to the verification and the grant of
+registration shall, mutatis mutandis, apply to an application submitted under this rule&quot;.
+6. In the said rules, after rule 21, the following rule shall be inserted, namely:-
+&quot;Rule 21A. Suspension of registration.- (1) Where a registered person has applied
+for cancellation of registration under rule 20, the registration shall be deemed to be
+suspended from the date of submission of the application or the date from which the
+cancellation is sought, whichever is later, pending the completion of proceedings for
+cancellation of registration under rule 22.
+(2) Where the proper officer has reasons to believe that the registration of a person is
+liable to be cancelled under section 29 or under rule 21, he may, after affording the
+said person a reasonable opportunity of being heard, suspend the registration of such
+person with effect from a date to be determined by him, pending the completion of the
+proceedings for cancellation of registration under rule 22.
+(3) A registered person, whose registration has been suspended under sub-rule (1) or
+sub-rule (2), shall not make any taxable supply during the period of suspension and
+shall not be required to furnish any return under section 39.
+(4) The suspension of registration under sub-rule (1) or sub-rule (2) shall be deemed
+to be revoked upon completion of the proceedings by the proper officer under rule 22
+and such revocation shall be effective from the date on which the suspension had
+come into effect.&quot;.
+7. In the said rules, after rule 41, the following rule shall be inserted, namely:-
+&quot;Rule 41A. Transfer of credit on obtaining separate registration for multiple
+places of business within a State or Union territory.- (1) A registered person who
+has obtained separate registration for multiple places of business in accordance with
+the provisions of rule 11 and who intends to transfer, either wholly or partly, the
+unutilised input tax credit lying in his electronic credit ledger to any or all of the
+newly registered place of business, shall furnish within a period of thirty days from
+obtaining such separate registrations, the details in FORM GST ITC-02A
+electronically on the common portal, either directly or through a Facilitation Centre
+notified in this behalf by the Commissioner:
+
+Provided that the input tax credit shall be transferred to the newly registered
+entities in the ratio of the value of assets held by them at the time of registration.
+Explanation.- For the purposes of this sub-rule, it is hereby clarified that the &#x27;value of
+assets&#x27; means the value of the entire assets of the business whether or not input tax
+credit has been availed thereon.
+(2) The newly registered person (transferee) shall, on the common portal, accept the
+details so furnished by the registered person (transferor) and, upon such acceptance,
+the unutilised input tax credit specified in FORM GST ITC-02A shall be credited to
+his electronic credit ledger.&quot;.
+8. In the said rules, in rule 42, in sub-rule (1), in clause (i), in the Explanation, after the word
+and figures &quot;entry 84&quot;, the word, figures and letter &quot;and entry 92A&quot; shall be inserted.
+9. In the said rules, in rule 43,–
+
+(a) in sub-rule (1), in clause (g), in the Explanation, after the word and figures &quot;entry
+84&quot;, the words, figures and letter &quot;and entry 92A&quot; shall be inserted.
+(b) in sub-rule (2), in the Explanation, clause (a) shall be omitted.
+10. In the said rules, in rule 53,–
+(a) in sub-rule (1), after the words and figures &quot;section 31&quot;, the words and figures
+&quot;and credit or debit notes referred to in section 34&quot; shall be omitted;
+(b) in sub-rule (1) clause (c) shall be omitted;
+(c) in sub-rule (1) clause (i) shall be omitted;
+(d) after sub-rule (1), the following sub-rule shall be inserted, namely:–
+&quot;(1A) A credit or debit note referred to in section 34 shall contain the following
+particulars, namely:–
+(a) name, address and Goods and Services Tax Identification Number of the
+supplier;
+(b) nature of the document;
+(c) a consecutive serial number not exceeding sixteen characters, in one or
+multiple series, containing alphabets or numerals or special characters-hyphen or dash
+and slash symbolised as &quot;-&quot; and &quot;/&quot; respectively, and any combination thereof, unique
+for a financial year;
+(d) date of issue of the document;
+(e) name, address and Goods and Services Tax Identification Number or Unique
+Identity Number, if registered, of the recipient;
+(f) name and address of the recipient and the address of delivery, along with the
+name of State and its code, if such recipient is un-registered;
+(g) serial number(s) and date(s) of the corresponding tax invoice(s) or, as the case
+may be, bill(s) of supply;
+(h) value of taxable supply of goods or services, rate of tax and the amount of the
+tax credited or, as the case may be, debited to the recipient; and
+(i) signature or digital signature of the supplier or his authorised representative.&quot;.
+11. In the said rules, in rule 80, in sub-rule (3), after the words &quot;Every registered person&quot;, the
+words, brackets and figures &quot;other than those referred to in the proviso to sub-section (5) of
+section 35,&quot; shall be inserted.
+12. In the said rules, in rule 83,–
+(a) in sub-rule (1), in clause (a), for the words &quot;Central Board of Excise&quot; the words
+&quot;Central Board of Indirect Taxes&quot; shall be substituted;
+(b) in sub-rule (3), in the second proviso, for the words &quot;eighteen months&quot;, the words
+&quot;thirty months&quot; shall be substituted;
+(c) for sub-rule (8), the following sub-rule shall be substituted, namely:-
+&quot;(8) A goods and services tax practitioner can undertake any or all of the
+following activities on behalf of a registered person, if so authorised by him
+to-
+(a) furnish the details of outward and inward supplies;
+(b) furnish monthly, quarterly, annual or final return;
+
+(c) make deposit for credit into the electronic cash ledger;
+(d) file a claim for refund;
+(e) file an application for amendment or cancellation of registration;
+(f) furnish information for generation of e-way bill;
+(g) furnish details of challan in FORM GST ITC-04;
+(h) file an application for amendment or cancellation of enrolment under rule
+58; and
+(i) file an intimation to pay tax under the composition scheme or withdraw
+from the said scheme:
+Provided that where any application relating to a claim for refund or an
+application for amendment or cancellation of registration or where an
+intimation to pay tax under composition scheme or to withdraw from such
+scheme has been submitted by the goods and services tax practitioner
+authorised by the registered person, a confirmation shall be sought from the
+registered person and the application submitted by the said practitioner shall
+be made available to the registered person on the common portal and such
+application shall not be further proceeded with until the registered person
+gives his consent to the same.&quot;.
+13. In the said rules, in rule 85, in sub-rule (3), after the word and figures &quot;section 49&quot;, the
+words, figures and letters &quot;section 49A and section 49B,&quot; shall be inserted.
+14. In the said rules, in rule 86, in sub-rule (2), after the word and figures &quot;section 49&quot;, the
+words, figures and letters &quot;or section 49A or section 49B,&quot; shall be inserted.
+15. In the said rules, in rule 89, in sub-rule (2), for clause (f), the following clause shall be
+substituted, namely:-
+&quot;(f) a declaration to the effect that tax has not been collected from the Special
+Economic Zone unit or the Special Economic Zone developer, in a case where the
+refund is on account of supply of goods or services or both made to a Special
+Economic Zone unit or a Special Economic Zone developer;&quot;.
+16. In the said rules, in rule 91,–
+(a) in sub-rule(2), the following proviso shall be inserted, namely:-
+&quot;Provided that the order issued in FORM GST RFD-04 shall not be required
+to be revalidated by the proper officer.&quot;;
+(b) in sub-rule (3), the following proviso shall be inserted, namely:-
+&quot;Provided that the payment advice in FORM GST RFD-05 shall be required
+to be revalidated where the refund has not been disbursed within the same financial
+year in which the said payment advice was issued.&quot;.
+17. In the said rules, in rule 92, in sub-rule (4), the following provisos shall be inserted,
+namely:-
+&quot;Provided that the order issued in FORM GST RFD-06 shall not be required
+to be revalidated by the proper officer:
+
+Provided further that the payment advice in FORM GST RFD-05 shall be
+required to be revalidated where the refund has not been disbursed within the same
+financial year in which the said payment advice was issued.&quot;.
+18. In the said rules, in rule 96A ,–
+(a) in the marginal heading, for the words &quot;Refund of integrated tax paid on export&quot;,
+the word &quot;Export&quot; shall be substituted;
+(b) in sub-rule (1), in clause (b), after the words &quot;convertible foreign exchange&quot;, the
+words &quot;or in Indian rupees, wherever permitted by the Reserve Bank of India&quot; shall
+be inserted.
+19. In the said rules, in FORM GST REG-01, in instruction 12, for the words &quot;business
+verticals&quot; at both the places where they occur, the words &quot;places of business&quot; shall be
+substituted.
+20. In the said rules, in FORM GST REG-17, at the end, the following &quot;Note&quot; shall be
+inserted, namely:-
+&quot;Note: - Your registration stands suspended with effect from ---------- (date).&quot;.
+
+21. In the said rules, in FORM GST REG-20, at the end, the following &quot;Note&quot; shall be
+inserted, namely:-
+&quot;Note: - Your registration stands suspended with effect from ---------- (date).&quot;.
+
+22. In the said rules, after FORM GST ITC-02, the following form shall be inserted,
+namely:-
+&quot;FORM GST ITC-02A
+[See rule 41A]
+Declaration for transfer of ITC pursuant to registration under sub-section (2) of section
+1. GSTIN of transferor
+2. Legal name of transferor
+3. Trade name of transferor, if any
+4. GSTIN of transferee
+5. Legal name of transferee
+6. Trade name of transferee, if any
+
+7. Details of ITC to be transferred
+Tax Amount of matched ITC
+available
+Amount of matched ITC to be transferred
+1 2 3
+Central Tax
+
+8. Verification
+I __________________________________________ hereby solemnly affirm and declare
+that the information given hereinabove is true and correct to the best of my knowledge and
+belief and nothing has been concealed there from.
+Signature of authorised signatory _______________________________________
+Name _______________________________________
+Designation/Status ____________________________
+Date---dd/mm/yyyy
+
+Instructions:
+1. Transferor refers to the registered person who has an existing registration in a State or
+Union territory.
+2. Transferee refers to the place of business for which a separate registration has been
+obtained under rule 11.&quot;.
+
+23. In the said rules, in FORM GST PCT-05, in the Table, after serial number 5 and the
+entries relating thereto, the following serial number and entries shall be inserted, namely:-
+&quot;6 To furnish information for generation of e-way bill
+
+7 To furnish details of challan in FORM GST ITC-04
+8 To file an application for amendment or cancellation
+of enrolment under rule 58
+
+9 To file an intimation to pay tax under the
+composition scheme or withdraw from the said
+scheme&quot;.
+
+24. In the said rules, in FORM GSTR -4,–
+(a) in clause 6,for the Table, the following Table shall be substituted, namely:-
+&quot;Rate of tax Total
+Turnover
+Out of turnover reported
+in (2), turnover of services
+Composition tax amount
+Central Tax State/UT Tax
+1 2 3 4 5&quot;;
+
+(b) in clause 7, for the Table, the following Table shall be substituted, namely:-
+State Tax
+UT Tax
+Integrated
+
+Cess
+
+&quot;Quart
+Rat
+e
+Original details Revised details
+Total
+Turnov
+Out of
+report
+ed in
+(3),
+er of
+servic
+es
+al
+State/
+UT
+Total
+Turnov
+Out of
+report
+ed in
+(7),
+er of
+servic
+es
+al
+State/
+UT
+1 2 3 4 5 6 7 8 9 10&quot;;
+
+25. In the said rules, in FORM GST RFD-01, for the declaration under rule 89(2)(f), the
+following declaration shall be substituted, namely:-
+
+26. In the said rules, in FORM GST RFD-01A, for the declaration under rule 89(2)(f), the
+following declaration shall be substituted, namely:-
+
+27. In the said rules, in FORM GST APL-01,–
+(a) for clause 15, the following clause shall be substitited, namely:-
+&quot;15. Details of payment of admitted amount and pre-deposit:-
+(a) Details of payment required
+
+Particulars Centr
+State/ UT
+Integ
+rated
+Ces
+s
+Total amount
+&quot;DECLARATION [rule 89(2)(f)]
+I hereby declare that tax has not been collected from the Special Economic
+Zone unit /the Special Economic Zone developer in respect of supply of goods or
+services or both covered under this refund claim.
+Signature
+Name –
+Designation / Status&quot;.
+&quot;DECLARATION [rule 89(2)(f)]
+I hereby declare that tax has not been collected from the Special Economic
+Zone unit /the Special Economic Zone developer in respect of supply of goods or
+services or both covered under this refund claim.
+Signature
+Name –
+Designation / Status&quot;.
+
+a) Admitted
+amount
+Tax/ Cess
+
+&lt; total
+Interest
+Penalty &lt;total &gt;
+Fees
+Other
+charges
+b) Pre-deposit
+(10% of
+disputed tax
+/cess but not
+exceeding Rs.
+25 crore each
+in respect of
+CGST, SGST
+or cess, or not
+exceeding Rs.
+50 crore in
+respect of IGST
+and Rs. 25
+crore in respect
+of cess)
+Tax/ Cess
+
+(b) Details of payment of admitted amount and pre-deposit (pre-deposit 10% of the
+disputed tax and cess but not exceeding Rs. 25 crore each in respect of CGST,
+SGST or cess, or not exceeding Rs. 50 crore in respect of IGST and Rs. 25 crore
+in respect of cess)
+
+Sr.
+No.
+Description Tax
+payable
+Paid
+through
+Cash/
+Debit
+entry
+no.
+Amount of tax paid
+Central
+State/UT
+Integrated
+CESS
+1 2 3 4 5 6 7 8 9
+1. Integrated Cash Ledger
+
+tax Credit
+2. Central tax
+3. State/UT tax
+4. CESS
+
+(c) Interest, penalty, late fee and any other amount payable and paid
+
+Sr.
+No
+.
+
+Descriptio
+n
+Amount payable Debi
+t
+entr
+y
+no.
+Amount paid
+Integrate
+d tax
+State/U
+T tax
+CES
+S
+Integrate
+d tax
+State/U
+T tax
+CES
+S
+1 2 3 4 5 6 7 8 9 10 11&quot;;
+1. Interest
+2. Penalty
+3. Late fee
+4. Others (specify)
+
+(b) after clause 17, the following shall be inserted, namely:-
+&quot;18. Place of supply wise details of the integrated tax paid (admitted
+amount only) mentioned in the Table in sub-clause (a) of clause 15 (item (a)),
+if any
+Place of
+Supply (Name
+of State/UT)
+Demand Tax Interest Penalty Other Total
+1 2 3 4 5 6 7&quot;.
+Admitted
+amount [in
+the Table in
+sub-clause (a)
+of clause 15
+(item (a))]
+
+28. In the said rules, in FORM GST APL-05 ,–
+(a) in clause 14,–
+(i) in sub-clause (a), in the Table, for the brackets, figures and words &quot;(20% of
+disputed tax)&quot;, the brackets, figures, words and letters &quot;(20% of disputed tax/cess but
+not exceeding Rs.50 crore each in respect of CGST, SGST or cess or not exceeding
+Rs.100 crore in respect of IGST and Rs.50 crore in respect of cess)&quot; shall be
+substituted;
+(ii) in sub-clause (b), for the brackets, words and figures &quot;(pre-deposit 20% of the
+disputed admitted tax and Cess)&quot;, the brackets, words, figures and letters &quot;(predeposit of 20% of the disputed admitted tax and cess but not exceeding Rs. 50 crore
+each in respect of CGST, SGST or cess or not exceeding Rs.100 crore in respect of
+IGST and Rs. 50 crore in respect of cess)&quot; shall be substituted;
+(b) after clause 14, the following shall be inserted, namely:-
+&quot;15. Place of supply wise details of the integrated tax paid (admitted
+amount only) mentioned in the Table in sub-clause (a) of clause 14 (item (a)),
+if any
+
+Place of
+Supply
+(Name of
+State/UT)
+Demand Tax Interest Penalty Other Total
+1 2 3 4 5 6 7&quot;.
+Admitted amount
+[in the Table in
+sub-clause (a) of
+clause 14 (item
+(a))]
+
+[F.No.20/06/16/2018-GST (Pt. II)]
+
+(Gunjan Kumar Verma)
+Under Secretary to the Government of India
+
+Note:- The principal rules were published in the Gazette of India, Extraordinary, Part II,
+Section 3, Sub-section (i) vide notification No. 3/2017-Central Tax, dated the 19th June,2017,
+published vide number G.S.R 610 (E), dated the 19th June, 2017 and last amended vide
+notification No. 74/2018 - Central Tax, dated the 31st December, 2018, published vide
+number G.S.R 1251 (E), dated the 31st December, 2018.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>19/19</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1000713" rel="noreferrer noopener" target="_blank">https://taxinformation.cbic.gov.in/content-page/tax/gst/notifications#notification-1000713</a></dd><dt>Source</dt><dd>cbic_gst_notifications</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-15 10:45:53.912520+00:00</dd><dt>First collected</dt><dd>2026-12-15 10:45:52.061412+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>10</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li><li>removed 12 repeated header/footer line(s)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-832.html">v1</a> (current)</td>
+        <td>15 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

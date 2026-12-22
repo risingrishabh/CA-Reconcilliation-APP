@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CG-DL-E-07102026-276900 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-company_law.html">Overview</a><a href="guide-domain-company_law.html">Filing guide</a><a href="laws-domain-company_law.html">Laws</a><a href="updates-domain-company_law.html" class=on>Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a><a href="updates-domain-company_law.html" class=on>Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-company_law.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>CG-DL-E-07102026-276900</h1>
+      <p><span class="dom d-company_law">Companies Act</span> 
+      Service Rules of Indian Corporate Law Service (ICLS), 2026</p>
+      <p class="small muted">06 Oct 2026
+      
+      &middot; version 1 collected 17 Dec 2026</p></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://egazette.gov.in/WriteReadData/2026/276900.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 1.00 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (CG-DL-E-07102026-276900) concerns section(s) 3, 3(i) of the Income-tax Act. G.S.R. 863(E).— using powers under the proviso to article 309 of the Constitution and in supersession of the Indian Corporate Law Service Rules, 2015, except as respects things done or omitted to be done before such supersession, the president hereby makes the following rules, regulating the method of recruitment and conditions of service of the Indian Corporate Law Service, namely:- (SCT) dated the 8th September, 1993 of the Department of Personnel and Training, as amended from time to time;</p>
+        <h3>Key points</h3><ul><li>G.S.R. 863(E).— using powers under the proviso to article 309 of the Constitution and in supersession of the Indian Corporate Law Service Rules, 2015, except as respects things done or omitted to be done before such supersession, the president hereby makes the following rules, regulating the method of recruitment and conditions of service of the Indian Corporate Law Service, namely:-</li><li>(SCT) dated the 8th September, 1993 of the Department of Personnel and Training, as amended from time to time;</li><li>The terms and conditions, including the prescribed eligibility criteria and promotional norms including &#x27;benchmark&#x27; for Non-Functional Upgradation to a particular grade shall have to be met at the time of screening for granting of higher pay-scale as prescribed in the orders or instructions issued by the Government.</li><li>Provided that the Cadre Controlling Authority may extend the period of probation in accordance with the orders or instructions issued by the Government:</li><li>Provided that the Government may, if satisfied that such marriage is permissible under the personal law applicable to such person and the other party to the marriage and that there are other grounds for so doing, exempt any person from the operation of this rule.</li></ul><h3>Conditions</h3><ul><li>G.S.R. 863(E).— using powers under the proviso to article 309 of the Constitution and in supersession of the Indian Corporate Law Service Rules, 2015, except as respects things done or omitted to be done before such supersession, the president hereby makes the following rules, regulating the method of recruitment and conditions of service of the Indian Corporate Law Service, namely:-</li><li>(c) the appointment to the grade of Junior Administrative Grade (Non-Functional Selection Grade) of the Service shall be made by placement based on seniority subject to suitability on the basis of eligibility specified in column (5) of the Schedule-IIA and on the recommendation of a Screening Committee constituted in accordance with Schedule-III;</li><li>The terms and conditions, including the prescribed eligibility criteria and promotional norms including &#x27;benchmark&#x27; for Non-Functional Upgradation to a particular grade shall have to be met at the time of screening for granting of higher pay-scale as prescribed in the orders or instructions issued by the Government.</li><li>Provided that if the seniority of any such member has not been determined before the commencement, the same shall be determined by the Cadre Controlling Authority in accordance with the general instructions issued by the Government.</li><li>Provided that the Cadre Controlling Authority may extend the period of probation in accordance with the orders or instructions issued by the Government:</li><li>During the period of probation, or any extension of it, the members of the Service may be required by the Government to undergo such courses of training and instructions and to pass such examinations, and tests (including examination in Hindi) as the Government may deem fit, as a condition to satisfactory completion of the probation.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-company_law">Companies Act</span></dd><dt>Category</dt><dd>MCA notifications (Rules / G.S.R.)</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>CG-DL-E-07102026-276900</dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd>06 Oct 2026</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>-</dd><dt>Sections</dt><dd><span class="chip">3</span> <span class="chip">3(i)</span></dd><dt>Rules</dt><dd><span class="chip">3</span> <span class="chip">6</span> <span class="chip">2</span> <span class="chip">2(c)</span> <span class="chip">7</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span> <span class="chip cat">tax_rates_and_regime</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://egazette.gov.in/" target="_blank">Open the original PDF</a> <span class="muted">&middot; 23,334 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>7674 GI/2026 (1)
+
+रजिस्ट्री सं. डी.एल.- 33004/99 REGD. No. D. L.-33004/99
+
+xxxGIDHxxx
+xxxGIDExxx
+EXTRAORDINARY
+PART II—Section 3—Sub-section (i)
+PUBLISHED BY AUTHORITY
+No. 792] NEW DELHI, TUESDAY, OCTOBER 6, 2026/ASVINA 14, 1948
+CG-DL-E-07102026-276900
+
+2 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+4 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+6 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+8 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+(1) (2) )3 ( (4) (5)
+
+10 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+[फा. सं. 11/1/2025-Ad.II-MCA]
+MINISTRY OF CORPORATE AFFAIRS
+NOTIFICATION
+New Delhi, the 6th October, 2026
+G.S.R. 863(E).— In exercise of the powers conferred by the proviso to article 309 of the Constitution and in
+supersession of the Indian Corporate Law Service Rules, 2015, except as respects things done or omitted to be done
+before such supersession, the president hereby makes the following rules, regulating the method of recruitment and
+conditions of service of the Indian Corporate Law Service, namely:-
+1. Short title and commencement .- (1) These rules may be called the Indian Corporate Law Service Rules,
+2026.
+(2) They shall come into force on the date of their publication in the Official Gazette.
+2. Definitions .- In these rules, unless the context otherwise requires, -
+(a) &quot;Cadre Controlling Authority&quot; means the Ministry of Corporate Affairs, Government of India;
+(b) &quot;Commission&quot; means the Union Public Service Commission;
+(c) &quot;Departmental Promotion Committee, Departmental Confirmation Committee and Departmental Screening
+Committee&quot; means Committees constituted to consider promotion, confirmation, grant of Non-Functional
+Upgradation and Non-Functional Selection Grade respectively in any grade as specified in Schedule-III;
+(d) &quot;duty post&quot; means any post, specified in column (2) of Schedule-I;
+(e) &quot;Examination&quot; means the Civil Services Examination held by the Commission for recruitment to Central
+Services Group &#x27;A&#x27;;
+(f) &quot;Government&quot; means the Central Government;
+(g) &quot;Grade&quot; means a grade specified in column (2) of Schedule-I;
+(h) &quot;Other Backward Classes&quot; shall have the same meaning and applicability as laid down in the Office
+Memorandum No. 36012/22/93-Estt. (SCT) dated the 8th September, 1993 of the Department of Personnel
+and Training, as amended from time to time;
+(i) &quot;persons with disability&quot; means the persons as defined in the Persons with Disabilities (Equal Opportunities,
+Protection of Rights and Full Participation) Act, 1995 (1 of 1996);
+(j) &quot;Regular service&quot; in relation to any grade, means the period of service in that grade rendered after selection
+and regular appointment to that grade under the rules and includes any period,-
+(i) taken into account for purpose of seniority in the case of those already in service in the grade at the time of
+notification of these rules;
+(ii) during which an officer would have held a post on regular basis in that grade but for being on leave or
+otherwise not being available for holding such posts;
+(k) &quot;Schedule&quot; means a Schedule appended to these rules;
+(l) &quot;Scheduled Castes&quot; and &quot;Scheduled Tribes&quot; shall have the meanings respectively assigned to them in clauses
+(24) and (25) of article 366 of the Constitution;
+(m) &quot;Service&quot; means the Indian Corporate Law Service constituted under rule 3.
+
+3. Constitution of Indian Corporate Law Service .- (1) There shall be a constituted Service to be known as
+the Indian Corporate Law Service.
+(2) The Service shall comprise of five grades namely, Higher Administrative Grade, Senior Administrative
+Grade, Junior Administrative Grade, Senior Time Scale and Junior Time Scale.
+(3) All the posts included in the service shall be classified as Group &#x27;A&#x27; posts.
+4. Grades, authorised strength and its review .- (1) The designations, levels in the pay matrix, grades,
+sanctioned strength of the duty posts, of commencement, shall be as specified in Schedule-I.
+(2) Notwithstanding anything contained in sub-rule (1), the Government, by notification in Official Gazette,
+may,-
+(a) make additions, alterations, substitutions or modifications to the number of duty posts, Grades, designations
+and levels in the pay matrix as specified in Schedule-I;
+(b) in consultation with the Commission, include in the Service any duty post or exclude from the Service any
+duty post mentioned in Schedule-I;
+(c) in consultation with the Commission, appoint an officer to a duty post included in the Service under subclause (b) to the appropriate Grade.
+5. Members of the Service .- (1) The following persons shall be the members of the Service, namely:-
+(a) the existing officers of the Indian Corporate Law Service holding duty posts in various grades of the Service
+on regular basis or holding lien on such posts on the date of commencement of these rules, shall be deemed
+to have been appointed to the duty posts; and
+(b) persons appointed to the duty posts under rule 6;
+(2) A person referred to in clause (a) of sub-rule (1) shall be a member of the Service in the appropriate grade
+applicable to him.
+(3) A person referred to in clause (b) of sub-rule (1) shall be a member of the Service in the appropriate grade
+applicable to him from the date of such appointment.
+(4) The regular service of officers referred to in sub-rule (1) in the respective corresponding Grades, rendered
+prior to the commencement of these rules, shall be counted as qualifying service for the purpose of seniority,
+confirmation, promotion, Non-Functional Selection Grade and Non- Functional Upgradation.
+6. Future maintenance of the Service. - The posts in any of the grades shall be governed by and filled in the
+following manner, namely:-
+(a) sixty per cent. of the vacancies in the grade of Junior Time Scale shall be filled by direct recruitment on the
+basis of examination conducted by the Commission in accordance with rules made by the Government from
+time to time and the remaining forty per cent. vacancies arising in the grade shall be filled by promotion of
+regular incumbents of the posts as specified in Schedule-II;
+(b) appointment in the grade of Senior Time scale and above in the Service except Junior Administrative Grade
+(Non-Functional Selection Grade) shall be made by promotion on selection basis from officers in the grade
+immediately below with the minimum qualifying service as specified in column (4) of Schedule-II and on
+the basis of the recommendation of the Departmental Promotion Committee constituted in accordance with
+the Schedule III;
+(c) the appointment to the grade of Junior Administrative Grade (Non-Functional Selection Grade) of the
+Service shall be made by placement based on seniority subject to suitability on the basis of eligibility
+specified in column (5) of the Schedule-IIA and on the recommendation of a Screening Committee
+constituted in accordance with Schedule-III;
+(d) all officers shall have to complete a mandatory training of two to four weeks in the relevant area or field as
+specified by the Ministry of Corporate Affairs before promotion or placement to the grades of Junior Time
+Scale, Senior Time Scale, Junior Administrative Grade and Junior Administrative Grade (Non-Functional
+Selection Grade).
+7. Non-Functional Upgradation .- (1) Non-functional upgradation shall be granted to the eligible members of
+the Service in various grades (upto Higher Administrative Grade) of the Service on the recommendations of
+Departmental Screening Committee, as specified in Schedule-III. Whenever any Indian Administrative
+Service Officer of the State or Joint Cadre is posted at the Centre to a particular grade carrying pay in a
+specific level in the pay matrix, the members of the Service belonging to batches of the Service that are
+
+12 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+senior by two years or more and have not so far been promoted to that particular grade, shall be granted the
+same grade on non-functional basis from the date of posting of the Indian Administrative officer in that
+particular grade at the Centre, in accordance with Department of Personnel and training Office Memorandum
+No. 14017/64/2008-Estt.(RR) dated 24th April, 2009 and instructions or orders issued by the Government
+from time to time.
+(2) The terms and conditions, including the prescribed eligibility criteria and promotional norms including
+&#x27;benchmark&#x27; for Non-Functional Upgradation to a particular grade shall have to be met at the time of
+screening for granting of higher pay-scale as prescribed in the orders or instructions issued by the
+Government.
+(3) The &#x27;Batch&#x27; of the members of the Service for determining their eligibility for grant of Non-Functional
+Upgradation shall be as follows, -
+(a) in respect of directly recruited members of the Service in the entry grade (Junior Time Scale), the &#x27;Batch&#x27;
+year shall be the year following the year in which examination was held through which they were appointed
+to the service. The batch of the members of the Service promoted to subsequent grades of the Service shall
+remain the same for the purpose of grant of Non-Functional Upgradation in different pay levels, provided the
+member of the Service is not superseded due to any reason. In case a member of the Service is superseded,
+the officer shall be considered along with the &#x27;Batch&#x27; with which his seniority is fixed;
+(b) in respect of members of the Service who have been recruited to the entry grade (Junior Time Scale) of the
+Service by promotion, the &quot;Batch&quot; year shall be the &#x27;Batch&#x27; of the directly recruited member of the Service,
+with whom their seniority is clubbed in the Indian Corporate Law Service. In subsequent grades of the
+Service, the batch shall remain the same provided the officer is not superseded due to any reason. In case a
+member of the Service is superseded, the member of the Service shall be considered along with the &#x27;Batch&#x27;
+with which his seniority is fixed.
+8. Seniority .- (1) The relative seniority of the members of the Service, appointed or holding any grade, on
+commencement of these rules, shall be the same, as determined prior to such commencement:
+Provided that if the seniority of any such member has not been determined prior to the commencement, the
+same shall be determined by the Cadre Controlling Authority in accordance with the general instructions
+issued by the Government.
+(2) The seniority of the members appointed to the Service after commencement of these rules shall be
+determined in accordance with the general orders or instructions on seniority issued by the Government.
+9. Probation .- (1) Every officer (member of the Service) on appointment to the Service either by direct
+recruitment or on promotion in the grade of Junior Time Scale of the Service shall be on probation for a
+period of two years:
+Provided that the Cadre Controlling Authority may extend the period of probation in accordance with the
+orders or instructions issued by the Government:
+Provided further that any decision for extension of the period of a probation shall be taken ordinarily within
+eight weeks after the expiry of the previous period of probation and communicated in writing to the officer
+concerned together with the reasons for so doing, within the said period.
+(2) On completion of the period of the probation or any extension thereof, officers shall, if considered fit for
+permanent appointment, be retained in their appointments on regular basis and be considered for
+confirmation in due course against the available vacancies, as the case may be, in terms of the orders of the
+Government issued from time to time, and on the basis of the recommendations of the Departmental
+Confirmation Committee constituted in accordance with schedule-III.
+(3) If, during the period of probation or any extension thereof, as the case may be, the Government is of the
+opinion that an officer is not fit for permanent appointment, the Government may discharge or revert the
+officer to the post held by him prior to his appointment in the service, as the case may be.
+(4) During the period of probation, or any extension thereof, the members of the Service may be required by the
+Government to undergo such courses of training and instructions and to pass such examinations, and tests
+(including examination in Hindi) as the Government may deem fit, as a condition to satisfactory completion
+of the probation.
+(5) As regards other matters relating to probation, the members of the Service shall be governed by the order or
+instructions issued by the Government in this regard.
+10. Appointment to the Service. - All appointments to the Service shall be made by the Cadre Controlling
+Authority for all the duty posts in various grades of the Service.
+
+11. Liability for service in any part of India and other conditions of Service. -
+(1) The members appointed to the Service shall be liable to serve anywhere in India or outside.
+(2) The conditions of service of the members of the Service in respect of matters for which no provision has
+been made in these rules shall be the same as are applicable, to the Group &#x27;A&#x27; officers of the Central Civil
+Service.
+12. Disqualification. - No person, -
+(a) who has entered into or contracted a marriage with a person having a spouse living; or
+(b) who, having a spouse living, has entered into or contracted a marriage with any person,
+shall be eligible for appointment to the Service:
+Provided that the Government may, if satisfied that such marriage is permissible under the personal law
+applicable to such person and the other party to the marriage and that there are other grounds for so doing,
+exempt any person from the operation of this rule.
+13. Power to relax. - Where the Government is of the opinion that it is necessary or expedient so to do, it may
+by order and for reasons to be recorded in writing, and in consultation with the Commission relax any of the
+provisions of these rules with respect to any class or category of persons.
+14. Saving. - Nothing in these rules shall affect reservation, relaxation of age-limit and other concessions
+required to be provided for the Scheduled Castes, the Scheduled Tribes, Other Backward Classes, exservicemen and other special categories of persons in accordance with the orders issued by the Government
+from time to time in this regard.
+15. Interpretation. - If any question relating to interpretation of these rules arise, it shall be decided by the
+Government in consultation with the Commission.
+SCHEDULE-I
+[See rules 2(d), (g) and 4]
+Designation, number and level in pay matrix of duty posts included in the various grade of the Indian
+Corporate Law Service
+Sl.
+No.
+
+Grade and level in pay matrix Designation. Number of
+posts.
+(1) (2) (3) (4)
+1.
+Higher Administrative Grade (HAG),
+Level – 15 in the pay matrix.(Rs.
+1,82,200 – 2,24,100).
+Director General of Corporate Affairs.
+
+2.
+Senior Administrative
+Grade(SAG), Level – 14 in the pay
+matrix. (Rs. 1,44,200 – 2,18,200).
+(1) Regional Director;
+(2) Director of Inspection and Investigation;
+(3) Director (Legal and Prosecution);
+(4) Director (Public Grievances).
+3.
+Junior Administrative Grade
+(Non-Functional Selection Grade) ,
+Level-13 in the pay matrix. (Rs.
+1,23,100 – 2,15,900).
+(3) Joint Director;
+(4) Registrar of Companies –cum -Official
+Liquidator.
+81**
+4.
+Junior Administrative Grade
+(JAG), Level-12 in the pay matrix.
+(Rs. 78,800 – 2,09,200).
+5.
+Senior Time Scale (STS),
+Level- 11 in the pay matrix. (Rs.
+67,700 – 2,08,700).
+(3) Deputy Registrar of Companies;
+
+14 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+(4) Deputy Official Liquidator;
+(5) Deputy Director;
+(6) Registrar of Companies- cum-Official
+Liquidator.
+6.
+Junior Time Scale (JTS),
+Level-10 in the pay matrix. (Rs.
+56,100 – 1,77,500).
+(3) Registrar of Companies -cum-Official
+Liquidator;
+(4) Assistant Registrar of Companies;
+(5) Assistant Official Liquidator;
+(6) Assistant Director.
+7.
+Reserve posts [&quot;5 per cent.
+of Senior Duty Posts (i.e. all the
+duty posts at the level of Senior
+Time Scale and above in the
+service) as deputation reserve, 1.5
+per cent. of Senior Duty Posts as
+training reserve and 1.5 per cent. of
+Senior Duty Posts as leave reserve).
+Total 362
+**Note 1: The Junior administrative Grade (Non-Functional Selection Grade) is Non- Functional and the maximum
+number of posts in this grade shall be equal to thirty per cent. of the senior duty posts (i.e all duty posts at the level of
+Senior Time scale and above in the service) and the maximum number of posts in this grade shall be limited to the
+number of sanctioned posts in the Junior Administrative Grade.
+SCHEDULE-II
+[See rule 6 (a)]
+Method of recruitment, field of selection and minimum qualifying service in the next lower grade for
+appointment of officers on promotion to duty posts included in the various grades of the Indian Corporate Law
+Service
+
+Sl. No. Grade. Method of
+recruitment.
+Whether by
+selection or
+non-
+selection.
+Field of selection and the minimum
+qualifying service for promotion or grant
+of Non- Functional Selection Grade.
+(1) (2) (3) (4) (5)
+1. Higher
+Administrative Grade
+(HAG).
+Promotion. Selection. (i) Senior Administrative Grade officers with
+three years regular service in level-14
+(Rs.1,44,200 - 2,18,200) in the pay matrix; or
+(ii) officers with twenty-five years&#x27; regular
+which at least one year&#x27;s regular service
+should be in Senior Administrative Grade; or
+(iii) officers with twenty-one years&#x27; regular
+which at least one year&#x27;s regular service
+should be in Senior Administrative Grade for
+officers who had entered in the service at the
+level of Senior Time Scale; or
+(iv) officers with sixteen years&#x27; regular service
+in Group &#x27;A&#x27; posts in the service out of which
+
+at least one year&#x27;s regular service should be in
+Senior Administrative Grade for officers who
+had entered in the service at the level of
+Junior Administrative Grade.
+2. Senior Administrative
+Grade (SAG).
+Promotion. Selection. (i) Junior Administrative Grade officers with
+eight years&#x27; regular service in level – 12 (Rs.
+78,800 - 2,09,200) in the pay matrix including
+Non- Functional Selection Grade; or
+(ii) officers with seventeen years regular
+which at least four years&#x27; regular service
+should be in the Junior Administrative Grade
+(including service rendered in level-13 (Rs,
+123100-215900) in the pay matrix in NonFunctional Selection Grade of the Junior
+Administrative Grade).
+3. Junior Administrative
+Grade (JAG).
+Promotion. Selection. Senior Time Scale officers with five years
+regular service in level – 11 (Rs. 67,700 -
+2,08,700) in the pay matrix.
+4. Senior Time Scale
+(STS).
+Promotion. Selection. Junior Time Scale officers with four years
+regular service in level – 10 (Rs. 56,100 -
+1,75,500) in the pay matrix.
+5. Junior Time Scale
+(JTS).
+Forty per
+cent. by
+promotion.
+Selection. Promotion:
+(i) Company Prosecutor in level-7 in the pay
+matrix (Rs. 44,900 – 1,42,400) with five years
+regular service.
+(ii) Senior Technical Assistant in level 7 in
+the pay matrix (Rs. 44,900 - 1,42,400) with
+five years regular service.
+Note: Vacancies in the promotion quota shall
+be apportioned between Company Prosecutor
+and Senior Technical Assistant in the ratio of
+4:7 respectively.
+Sixty per
+cent. by direct
+recruitment
+(through
+examination).
+Not
+applicable.
+Note 1: The eligibility service for promotion shall continue to be three year for persons holding the feeder post viz.
+Company Prosecutor (Level-7) and Senior Technical Assistant (Level-7) on regular basis on the date of notification of
+these rules.
+Note 2: Where juniors who have completed their qualifying or eligibility service are being considered for promotion,
+the seniors shall also be considered provided they are not short of the requisite qualifying service or eligibility service
+by more than half of such qualifying or eligibility service or two years, whichever is less, and have successfully
+completed probation period from promotion to the next higher grade along with their juniors who have already
+completed such qualifying or eligibility service.
+SCHEDULE-IIA
+[See rule 6 (c)]
+Method of recruitment, field of selection and minimum qualifying service and method of grant of NonFunctional Selection Grade to Junior Administrative Grade officers of the Indian Corporate Law Service
+
+Serial
+Number.
+Grade and
+designation.
+Method of
+recruitment/
+appointment.
+Whether by
+selection or
+nonselection.
+Field of selection and the minimum
+qualifying service for placement.
+(1) (2) (3) (4) (5)
+1. Non-Functional
+Selection Grade
+By placement on
+seniority basis
+Non- (i) officers in Junior Administrative
+Grade with five years&#x27; regular service in
+
+16 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+(NFSG) in Junior
+Administrative
+Grade.
+subject to
+suitability.
+selection. Grade; or
+(ii) officers of the Junior Administrative
+Grade who have entered the fourteenth
+year of service as on the 1st January of
+the year calculated from the year
+following the year of examination on the
+basis of which the member was
+recruited in the service; or
+(iii) officers of the Junior Administrative
+Grade who have entered the service
+through promotion at the Junior Time
+Scale and have completed thirteen years
+of regular service calculated from the
+year in which the officer was promoted
+to Group-&#x27;A&#x27; on the date of
+consideration of Non-Functional
+Selection Grade.
+
+SCHEDULE-III
+[See rule 2(c), 6 (b), (c) and rule 7(1)]
+(i) Composition of Departmental Promotion Committee for considering cases for promotion in the Indian
+Corporate Law Service;
+(ii) Composition of Departmental Confirmation Committee for considering cases for confirmation in the
+Indian Corporate Law Service;
+(iii) Composition of Screening Committee for considering cases for grant of Non-Functional Up-gradation
+or Non-Functional Selection Grade to officers of Indian Corporate Law Service.
+
+Sl. No. Grade. Departmental
+Promotion
+Committee.
+Departmental
+Confirmation
+Committee.
+Departmental
+Screening Committee
+for considering cases
+for grant of Non
+Functional Up-
+gradation/ Non
+Functional Selection
+Grade .
+(1) (2) (3) (4) (5)
+1. Higher Administrative
+Grade (HAG).
+(ii) Secretary, Ministry
+(iii) Secretary, Ministry
+of Law and Justice,
+Department of Legal
+(i) Secretary, Ministry
+(ii) Two Secretaries of
+any Ministry under
+Government of India -
+2. Senior Administrative
+Grade (SAG).
+(ii) Secretary, Ministry
+(i) Secretary, Ministry
+(ii) Director General
+Corporate Affairs or
+Additional Secretary of
+any ministry under
+Government of India -
+
+(iii) Director General
+Corporate Affairs or
+Additional Secretary
+(iii) Additional
+3. Junior Administrative
+Grade (Non-
+Functional Selection
+Grade).
+(iii) Regional
+Director(NR) or Joint
+4. Junior Administrative
+Grade (JAG).
+(iii) Regional Director
+(NR) or Joint Secretary,
+or Joint Secretary
+(iii) Regional Director
+(NR) or Joint Secretary,
+5. Senior Time Scale
+(STS).
+(i) Additional Secretary
+Affairs - Chairperson;
+(iii) Director, Ministry
+Corporate Affairs –
+Chairperson:
+(ii) Joint Secretary,
+(iii) Joint Director,
+6. Junior Time Scale
+(JTS).
+(iii) Director or Deputy
+(i) Additional Secretary or
+Joint Secretary, Ministry
+(iii) Joint Director or
+Deputy Secretary,
+
+[F. No. 11/1/2025-Ad.II-MCA]
+ANSUMAN PATTNAIK, Addl. Secy.
+Uploaded by Dte. of Printing at Government of India Press, Ring Road, Mayapuri, New Delhi-110064
+and Published by the Controller of Publications, Delhi-110054.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>2/2</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://egazette.gov.in/WriteReadData/2026/276900.pdf" rel="noreferrer noopener" target="_blank">https://egazette.gov.in/WriteReadData/2026/276900.pdf</a></dd><dt>Source</dt><dd>egazette_mca</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-17 11:24:49.660919+00:00</dd><dt>First collected</dt><dd>2026-12-17 11:24:47.844662+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>17</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 31 repeated header/footer line(s)</li><li>dropped 390 Hindi-language line(s) (bilingual document)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-2380.html">v1</a> (current)</td>
+        <td>17 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

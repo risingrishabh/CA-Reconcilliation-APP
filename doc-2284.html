@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CG-DL-E-03102025-266617 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-company_law.html">Overview</a><a href="guide-domain-company_law.html">Filing guide</a><a href="laws-domain-company_law.html">Laws</a><a href="updates-domain-company_law.html" class=on>Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a><a href="updates-domain-company_law.html" class=on>Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-company_law.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>CG-DL-E-03102025-266617</h1>
+      <p><span class="dom d-company_law">Companies Act</span> 
+      IEPFA AATR AMENDMENT RULES 2025</p>
+      <p class="small muted">01 Oct 2025
+      
+      &middot; version 1 collected 17 Dec 2026</p></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://egazette.gov.in/WriteReadData/2025/266617.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 1.00 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification concerns section(s) 124(6), 3, 3(i), 125, 124 of the Income-tax Act. Of section 125 and sub-section (6) of section 124 read with section 469 of the Companies Act, 2013 (18 of 2013), the Central Government hereby makes the following rules further to amend the Investor Education and Protection Fund Authority (Accounting, Audit, Transfer and Refund) Rules, 2016, namely:- These rules may be called the Investor Education and Protection Fund Authority (Accounting, Audit, Transfer and Refund) Amendment Rules, 2025. It is effective from 06 October 2025.</p>
+        <h3>Key points</h3><ul><li>Of section 125 and sub-section (6) of section 124 read with section 469 of the Companies Act, 2013 (18 of 2013), the Central Government hereby makes the following rules further to amend the Investor Education and Protection Fund Authority (Accounting, Audit, Transfer and Refund) Rules, 2016, namely:-</li><li>These rules may be called the Investor Education and Protection Fund Authority (Accounting, Audit, Transfer and Refund) Amendment Rules, 2025.</li><li>It is hereby certified that I have gone through the provisions of the Companies Act, 2013 and Rules thereunder for the subject matter of this form and matters incidental thereto.</li><li>* I understand that I, am the claimant/authorised representative, after filing the refund claim in this form online, shall send the attachments prescribed below to Nodal Officer (IEPF) of the company / bank at its registered office in an envelope marked ―claim for refund from IEPF Authority‖ for initiating the verification for claim</li></ul><h3>Conditions</h3><p class="muted">None</p>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-company_law">Companies Act</span></dd><dt>Category</dt><dd>MCA notifications (Rules / G.S.R.)</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>CG-DL-E-03102025-266617</dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd>01 Oct 2025</dd><dt>Effective</dt><dd>06 Oct 2025</dd><dt>Related law</dt><dd>-</dd><dt>Sections</dt><dd><span class="chip">124(6)</span> <span class="chip">3</span> <span class="chip">3(i)</span> <span class="chip">125</span> <span class="chip">124</span> <span class="chip">469</span> <span class="chip">448</span> <span class="chip">447</span></dd><dt>Rules</dt><dd><span class="chip">7</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://egazette.gov.in/" target="_blank">Open the original PDF</a> <span class="muted">&middot; 10,561 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>6622 GI/2025 (1)
+रजजस्ट्री सं. डी.एल.- 33004/99 REGD. No. D. L.-33004/99
+
+xxxGIDHxxx
+xxxGIDExxx
+EXTRAORDINARY
+PART II—Section 3—Sub-section (i)
+PUBLISHED BY AUTHORITY
+
+No. 649] NEW DELHI, WEDNESDAY, OCTOBER 1, 2025/ASVINA 9, 1947 1947
+CG-DL-E-03102025-266617
+
+2 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+4 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+6 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+&quot;.
+
+8 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+MINISTRY OF CORPORATE AFFAIRS
+NOTIFICATION
+New Delhi, the 1st October, 2025
+
+G.S.R. 733(E).––– In exercise of the powers conferred by sub-sections (1), (2), (3), (4), (8), (9), (10) and
+(11) of section 125 and sub-section (6) of section 124 read with section 469 of the Companies Act, 2013 (18 of 2013),
+the Central Government hereby makes the following rules further to amend the Investor Education and Protection
+Fund Authority (Accounting, Audit, Transfer and Refund) Rules, 2016, namely:-
+
+1. (1) These rules may be called the Investor Education and Protection Fund Authority (Accounting,
+Audit, Transfer and Refund) Amendment Rules, 2025.
+
+(2) They shall come into force with effect from 6th October, 2025.
+
+2. In the Investor Education and Protection Fund Authority (Accounting, Audit, Transfer and Refund) Rules,
+2016, for the Form No. IEPF-5, the following Form shall be substituted, namely:-
+
+―Form No. IEPF-5
+Application to the Authority for claiming unpaid amounts and shares out
+of Investor Education and Protection Fund
+[Pursuant to Section 125 (3) of the Companies Act, 2013 and rule 7 of the Investor Education and
+Protection Fund Authority (Accounting, Audit, Transfer and Refund) Rules,2016]
+
+Refer instruction kit for filing the form
+
+All fields marked in * are mandatory
+
+1. Entitlement Letter issued by Company/Bank
+Yes
+No
+
+If ‗ Yes&#x27; is selected in field no. 1
+Copy of an Entitlement Letter
+
+2. Claim is to be filed by
+Self
+Authorised Representative
+
+If filing as Authorised Representative
+Signed copy of Authority Letter
+
+3. Applicant details
+
+Form language
+English Hindi
+
+Particulars of the applicant
+
+3 (a) *Category of Applicant Individual Entity
+
+Individual&#x27;s details
+
+(b) First Name
+
+(c) Middle Name
+
+(d) Last Name
+
+(e) Father&#x27;s First Name
+
+(f) Father&#x27;s Middle Name
+
+(g) Father&#x27;s Last name
+
+(h) *Date of Birth (DD/MM/YYYY)
+
+Entity details
+
+(i) Type of the Entity
+(Company/LLP/Foreign Company/Foreign LLP/HUF/Sole Proprietorship/Partnership/Others)
+
+(j) *CIN / FCRN / LLPIN / FLLPIN / Registration No.
+
+(k) *Name of Entity
+
+(l) *Date of Incorporation (DD/MM/YYYY)
+
+Contact Details of Applicant
+
+(m) * Address of the Claimant
+
+*Address Line 1
+
+Address Line 2
+
+*Country
+
+*Pin Code/Zip Code
+
+*Area/Locality
+
+*City
+
+District
+
+*State/UT
+
+(n) Phone number
+
+10 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+(o) *Mobile Number (with Country code)
+
+(p) *Enter OTP for Mobile Number
+
+(q) *E-mail ID
+
+(r) *Enter OTP for E-mail ID
+
+(s) Aadhaar Number
+
+(s)(i)*Aadhaar Card of the claimant and if joint holders are
+there, copy of Aadhaar card of all joint holders
+
+(t) Passport, OCI and PIO card number in case of foreigners and NRI
+
+(t)(i) *Copy Passport, OCI and PIO card in case of
+foreigners and NRI
+
+(u) *PAN of the applicant
+
+Company/Bank details
+
+4 *Particulars of the company/bank from which the amount is due
+
+(a) *Corporate Identity number (CIN) of company /
+Bank Corporate Identification number (BCIN)
+
+(b) *Name of the company/bank
+
+(c) *Address of the registered office of the company/bank
+
+(d) *Email ID of the company/bank
+
+5 (a) *Is it a case of transfer or transmission under rule 7 (8) &amp; 7(9) of IEPF Rules, 2016 Yes No
+
+(b) Name of original security holder
+
+(c) Relation of claimant with security holder
+
+(d) Number of Nominee/Legal heirs/Successors/ Administrator/ Others holders
+
+(e) Name of Beneficiary
+
+(f) Copy of death certificate attested by Claimant
+
+Send OTP
+
+Re-send OTP
+Verify OTP
+
+Send OTP Re-send OTP
+Verify OTP
+Remov
+e
+Download
+
+Verify
+PAN
+
+(g) Succession certificate/Probate/Will
+
+(h) No Objection Certificate from other holder
+
+(i) Indemnity Bond and surety affidavit
+
+(j) Any other document required under rules
+
+Details of the Claim
+
+6. *Type of Claim
+Shares Amount
+Amount and Shares
+
+7. Details of shares claimed (More than one Folio for one company/bank can be added
+
+(a) Number of Folio
+
+S.No. Type of Holding
+(Physical / Demat)
+
+Folio No. from which
+transfer has been
+made to IEPF
+Type of Share
+(Equity / Preference)
+Number of shares
+
+Complete Demat
+account number
+from which transfer
+has been made to
+
+Total
+
+8. Details of amount claimed
+
+(a) Number of claims
+
+(b) Year wise details of securities/deposits for which the amount is claimed
+
+S.No.
+
+Type of claim
+(Unpaid dividend/
+Application money due
+for refund/ Matured
+deposits/ Matured
+debentures/ Others
+Type of
+Holding
+(Physical /
+Demat)
+
+Folio No.
+from which
+transfer has
+been made to
+Amount
+of the
+claim
+Financial
+year to
+which claim
+relates
+(YYYYYYYY)
+Reason for
+non-receipt/
+nonencashment of
+the instrument
+of payment Complete
+Demat
+account
+number from
+which
+transfer has
+been made to
+
+Total
+Max. 15 Entries
+Max. 15 Entries
+
+12 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+Max 2 MB Choose File Remove Download
+9. *Name of Depository
+NSDL
+CDSL
+
+A. * Demat account number in which shares to be credited by company/bank
+
+(*User has to enter active demat no. with both DPID and CLIENT ID)
+
+B. Details of Bank account in which amount shall be credited (prefilled)
+(a) Bank account number
+
+(b) Bank Name
+
+(c) IFSC Code
+
+(d) MICR Code
+
+Attachments
+
+(a) *Client Master List of De-mat A/c of the claimant /
+Transaction statement for demat holding
+
+(b) *Securities Certificate such as
+Bonds/Debentures/Fixed Deposit receipts/Certificate of
+share/Interest warrant/Dividend warrant, Application No./Statement of
+transaction documents for loss of original share certificates as per rules etc.)
+
+(c) *Bank cheque copy
+
+(d) Optional Attachments-If any
+
+Declaration by the Authorised Representative of Entity
+
+I declare that I am authorized by the vide *resolution/authorization Number *
+dated &lt;dd/mm/yyyy&gt; to fill and sign this form and declare that all the requirements of Companies
+Act, 2013 and the rules made thereunder in respect of the subject matter of this form and matters incidental thereto
+have been compiled with. I further declare that:
+
+Whatever is stated in this form and in the attachments thereto is true, correct and complete and no information has
+been suppressed or concealed.
+All the required attachments have been completely and legibly attached to this form.
+
+Declaration by the Authorised Representative of Individual
+
+I declare that I have been duly engaged by vide *authorization number
+
+*dated &lt;dd/mm/yyyy&gt; for the purpose of filing of this form. It is hereby certified that I
+have gone through the provisions of the Companies Act, 2013 and Rules thereunder for the subject matter of this form
+and matters incidental thereto. I further declare that:
+
+Validate
+&lt;Entity Name&gt;
+
+&lt;Individual Name&gt; Authorization No.
+
+Whatever is stated in this form and in the attachments thereto is true, correct and complete and no information has
+been suppressed or concealed.
+All the required attachments have been completely and legibly attached to this form.
+
+Name of the Authorised Representative
+
+Designation/Professional Qualification of the Authorised Representative
+
+Membership/DIN No /PAN No of the Authorised Representative
+
+Declaration by Claimant
+
+I declare that all the requirements of Companies Act, 2013 and the rules made thereunder in respect of the subject
+matter of this form and matters incidental thereto have been complied with. I further declare that all the information
+given herein including the attachments to this form is true, correct and complete and nothing material has been
+concealed.
+I declare that I have not claimed/ will not claim, the shares and/or amount claimed under the same folio and/or for
+same financial
+year on any earlier occasion for this company/bank.
+
+* I understand that I, am the claimant/authorised representative, after filing the refund claim in this form online,
+shall send the attachments prescribed below to Nodal Officer (IEPF) of the company / bank at its registered office in
+an envelope marked ―claim for refund from IEPF Authority‖ for initiating the verification for claim
+
+1 Print out of duly filled claim form with claimant signature
+2 Copy of acknowledgement mail
+3 Indemnity Bond (original) with claimant signature
+4 In case of refund of matured deposit or debenture, original certificate thereto
+5 Copy of Aadhaar Card
+6 Proof of entitlement (certificate of share/Interest warrant Application No. etc.)
+7 Cancelled Cheque leaf
+8 Copy of Passport, OCI and PI card in case of foreigners and NRI
+9 Signed Copy of Authority Letter if filed by Authorised representative
+10 Other optional document, (if any)
+
+Note: Attention is also drawn to provisions of Section 448 of Companies Act, 2013 which status that-
+
+―Save as otherwise provided in this Act, if in any return, report, certificate, financial statement, prospectus,
+statement or other document required by, or for, the purposes of any of the provisions of this Act or the rules
+made thereunder, any person makes a statement, -
+
+(a) which is false in any material particulars, knowing it to be false; or
+
+(b) which omits any material fact, knowing it to be material, he shall be liable under section 447‖
+Save Submit
+
+E-Sign
+
+14 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+For office use only:
+
+eForm Service request number (SRN)
+
+eForm filing date (DD/MM/YYYY)
+
+‖.
+
+[F. No. 05/04/2020-IEPF]
+
+ANITA SHAH AKELLA, Jt. Secy.
+
+Note.– The principal rules were published in the Gazette of India, Extraordinary, Part II, Section 3, Sub-section (i),
+vide number G.S.R. 854 (E), dated the 5th September, 2016 and subsequently amended vide notification
+number G.S.R. 178(E) dated the 28th February, 2017, G.S.R. 1267 (E), dated the 13th October, 2017, G.S.R.
+472 (E), dated the 22.05.2018, G.S.R. 343(E), dated the 1st May, 2019, G.S.R. 571(E), dated the 14th August,
+2019 , G.S.R. 396(E), dated the 09th June, 2021, G.S.R. 785(E), dated the 09th November, 2021, G.S.R
+791(E), dated the 12th November, 2021, G.S.R. 888(E), dated the 28th December, 2021, G.S.R. 414(E), dated
+the 16th July, 2024 and G.S.R. 552(E), dated the 9th September, 2024.
+
+Uploaded by Dte. of Printing at Government of India Press, Ring Road, Mayapuri, New Delhi-110064
+and Published by the Controller of Publications, Delhi-110054.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>8/8</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://egazette.gov.in/WriteReadData/2025/266617.pdf" rel="noreferrer noopener" target="_blank">https://egazette.gov.in/WriteReadData/2025/266617.pdf</a></dd><dt>Source</dt><dd>egazette_mca</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-17 11:18:24.128736+00:00</dd><dt>First collected</dt><dd>2026-12-17 11:18:20.235220+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>14</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>removed 6 repeated header/footer line(s)</li><li>dropped 243 Hindi-language line(s) (bilingual document)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-2284.html">v1</a> (current)</td>
+        <td>17 Dec 2026</td><td></td><td>06 Oct 2025</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

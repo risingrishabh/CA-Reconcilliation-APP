@@ -1,0 +1,847 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Notification No. 97/2026 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html">Laws</a><a href="updates-domain-income_tax.html" class=on>Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html" class=on>Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a><a href="updates-domain-company_law.html">Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-income_tax.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>Notification No. 97/2026</h1>
+      <p><span class="dom d-income_tax">Income Tax</span> 
+      Income-tax (Third Amendment) Rules</p>
+      <p class="small muted">24 Jul 2026
+      
+      &middot; version 1 collected 16 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>cbdt-notification-97-2026</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/Notification-97-2026.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.98 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification (Notification No. 97/2026) issued by the Central Board of Direct Taxes (CBDT) concerns section(s) 294, 533, 247, 248, 294(1)(a) of the Income-tax Act. G.S.R. 656(E).—using powers under section 294 read with section 533 of the Income-tax Act, 2025 (30 of 2025), the Central Board of Direct Taxes hereby makes the following rules further to amend the Income-tax Rules, 2026, namely:–– These rules may be called the Income-tax (Third Amendment) Rules, 2026. It is effective from 01 April 2026.</p>
+        <h3>Key points</h3><ul><li>G.S.R. 656(E).—using powers under section 294 read with section 533 of the Income-tax Act, 2025 (30 of 2025), the Central Board of Direct Taxes hereby makes the following rules further to amend the Income-tax Rules, 2026, namely:––</li><li>These rules may be called the Income-tax (Third Amendment) Rules, 2026.</li><li>(i) Income pertaining to the period (specify details in Part B) [Other than relating to (ii) and (iii) below in view of section 293(5) of Income-tax Act, 2025]</li><li>(i) Income pertaining to the period (specify details in Part B) [Other than relating to (ii) and (iii) below in view of section 293(5) of Income-tax Act, 2025] (ii)Aggregate value of international transactions during</li><li>7 Incorrect claim on account of expense Gi (Rs.) 8 Incorrect claim on account of exemption Hi (Rs.) 9 Incorrect claim on account of deduction Ii (Rs.)</li></ul><h3>Conditions</h3><ul><li>(ii) If the response to (i) above is Yes, section under which</li><li>(ix) If the response to (i) above is No, whether the due date to file the return of income u/s 139(1) of Income-tax Act, 1961 or section 263(1) of Income-tax Act, 2025 has</li><li>(x) If the response to (ix) above is No, please choose the ITR form for filing details of your income (ITRs 1-7 to be selected from dropdown and filed as per the details made available by e-filing utility – Refer Note</li><li>(ii) If the response to (i) above is Yes, section of Incometax Act, 2025 under which filed</li><li>(ix) If the response to (i) above is No, whether the due date to file the return of income u/s 263(1) of Income-tax</li><li>(x) If the response to (ix) above is No, please choose the ITR form for filing details of your income (ITRs 1-7 to be selected from dropdown and filed as per the details made available by e-filing utility – Refer Note</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd></dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 0.95)</span></dd><dt>Number</dt><dd>Notification No. 97/2026</dd><dt>Issuing authority</dt><dd>Central Board of Direct Taxes (CBDT)</dd><dt>Published / enacted</dt><dd>24 Jul 2026</dd><dt>Effective</dt><dd>01 Apr 2026</dd><dt>Related law</dt><dd>Income-tax Act, 2025 / Rules, 2026</dd><dt>Sections</dt><dd><span class="chip">294</span> <span class="chip">533</span> <span class="chip">247</span> <span class="chip">248</span> <span class="chip">294(1)(a)</span> <span class="chip">3(i)</span> <span class="chip">301(d)</span> <span class="chip">295</span> <span class="chip">143(1)</span> <span class="chip">270(1)</span> <span class="chip">139(1)</span> <span class="chip">263(1)</span> <span class="chip">293(5)</span> <span class="chip">293(2)(c)(ii)</span> <span class="chip">293(2)(c)(iii)</span> <span class="chip">194(1)</span> <span class="chip">143</span> <span class="chip">270</span> <span class="chip">139</span> <span class="chip">142(1)</span> <span class="chip">263</span> <span class="chip">268(1)</span> <span class="chip">115A(5)</span> <span class="chip">115G</span> <span class="chip">194P(1)</span> <span class="chip">216</span> <span class="chip">393(1)</span> <span class="chip">293(2)(a)</span> <span class="chip">293(2)(b)</span> <span class="chip">293(2)(d)</span> <span class="chip">293(2)(c)(i)</span> <span class="chip">1</span> <span class="chip">158BB(1)(a)</span> <span class="chip">293(1)(a)</span> <span class="chip">298(1)</span></dd><dt>Rules</dt><dd><span class="chip">332</span> <span class="chip">180</span></dd><dt>Acts</dt><dd><span class="chip">Income-tax Act, 2025</span> <span class="chip">Income-tax Act, 1961</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span> <span class="chip cat">appeals_and_penalties</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/Notification-97-2026.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 24,805 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>MINISTRY OF FINANCE
+(Department of Revenue)
+(CENTRAL BOARD OF DIRECT TAXES)
+NOTIFICATION
+New Delhi, the 24th July, 2026
+G.S.R. 656(E).—In exercise of the powers conferred by section 294 read with section 533
+of the Income-tax Act, 2025 (30 of 2025), the Central Board of Direct Taxes hereby makes the
+following rules further to amend the Income-tax Rules, 2026, namely:––
+1. (1) These rules may be called the Income-tax (Third Amendment) Rules, 2026.
+(2) They shall be deemed to have come into force on the 1st day of April, 2026.
+2. Application. - These rules shall apply on any search initiated under section 247 or
+requisition made under section 248 of the Income-tax Act, 2025 on or after the 1st day of
+April, 2026.
+3. In the Income-tax Rules, 2026,–
+a) in rule 332, in sub-rule (1), for the word and figure &quot;Appendix III&quot;, the words and figures
+&quot;Appendix III and Appendix IV&quot; shall be substituted;
+b) after Appendix III, the following shall be inserted, namely:–
+&quot;APPENDIX IV
+[see rule 332(1)]
+ITR-BN
+ITR-BN Block period
+(Derived by system
+based on A19-A20)
+INCOME TAX RETURN FOR BLOCK ASSESSMENT
+[For search and seizure cases (Chapter XVI-B)]
+(See section 294(1)(a) of Income-tax Act, 2025 (30 of 2025) r.w. rule 180 of the Income-tax
+Rules, 2026)
+PART A-GENERAL INFORMATION
+(A1)
+PAN
+(A2) First
+Name
+
+(A2a)
+Middle
+Name
+
+(A3) Last
+name
+(A4) Date of Birth/
+Incorporation
+(A5) Aadhaar Number (12 digits) (If applicable and eligible for
+Aadhaar No.)
+D D M M Y Y Y Y
+(A6)
+Mobile
+(A7) Email Address
+Address: (A8) Flat/Door/Block No. (A9) Name of
+Premises/Building/Village (A10) Road/Street/Post Office
+Area/Locality (A11) Town/City/District (A12) State
+(A13) Country (A14) PIN code
+(A15) Nature of employment-
+ Central Govt.  State Govt.  Public Sector Undertaking 
+Pensioners-CG  Pensioners-SG  Pensioners-PSU  Pensioners-
+Others  Others  Not Applicable (e.g. Family Pension etc.)
+(A16)
+Status
+(A17) Residential Status in
+India
+ Resident
+
+Resident but not
+Ordinarily Resident
+(A18) In case of
+a company
+(Tick any one)
+
+(i) Domestic Company
+
+(ii) Foreign Company
+
+
+18 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+Non-resident
+
+(A19) Date of initiation of
+search u/s 247 / requisition
+made u/s 248 of Income-tax
+Act, 2025
+(DD/MM/YYYY) (A20) Date on which last of the
+authorisations, as per section
+301(d) of Income-tax Act, 2025, was
+deemed to have been executed
+(A21)
+Block
+Period
+From To (A22) Return filed in
+response to notice u/s
+ 294 of
+ 294 in pursuance to section
+295 of Income-tax Act, 2025 (DD/MM/YYYY) (DD/MM/YYYY)
+(A23) Enter Unique Number/Document Identification Number (DIN) and Date of
+Notice u/s 294 of Income-tax Act, 2025
+(A24) Due date for filing return of income in response to notice u/s 294 of Income-tax
+Act, 2025
+
+(A25) Details of return previously filed for the Tax Years falling within the block period (Refer Note 1)
+(A26) Tax Year Y6 (Earliest
+Tax Year comprising the
+block period)
+(i) Enter date of filing of last return (DD/MM/YYYY)
+
+245D) (dropdown)
+294) (dropdown)
+
+(A27) Tax Year Y5
+
+(i) Enter date of filing of last return (DD/MM/YYYY)
+
+153C 158BC
+245D)(dropdown)
+( 270(10)
+280 294)
+
+(A28) Tax Year Y4 (i) Enter date of filing of last return (DD/MM/YYYY)
+(drop down)
+268(1) (drop down)
+
+153C 158BC 
+245D)(dropdown)
+
+294)
+
+(A29) Tax Year Y3 (i) Enter date of filing of last return (DD/MM/YYYY)
+I I
+I I
+I I I I I 111
+
+263(5) 263(6) filed
+
+245D) (dropdown)
+
+294)(dropdown)
+
+(A30) Tax Year Y2 (i) Enter date of filing of last return (DD/MM/YYYY)
+(drop down)
+ 263(1) 263(4) 
+
+245D)(dropdown)
+ Yes ( 270(10) 
+280  294)
+
+(A31) Tax Year Y1 (i) Have you furnished return of income?  Yes (please enter date
+of filing
+(ii) If the response to (i) above is Yes, section under which
+filed
+ 139(1)- On or Before
+due date  139(4)- After
+due date  139(5) 
+139(8A) filed prior to the
+date of initiation of
+search or making of
+requisition (dropdown)
+2025:
+(iii) Enter Type of ITR form filed
+(iv) Enter Acknowledgement or Receipt No.
+(v) Enter total income declared in return Rs.
+(vi)Enter total income after processing u/s 143(1) of
+Income-tax Act, 1961 or section 270(1) of Income-tax
+Act, 2025 (as applicable)
+(vii)Aggregate value of international transactions (as per
+form 3CEB of Income-tax Rules, 1962 or form 48 of Incometax Rules, 2026 where available, in any other case,
+provisional value thereof)
+(viii)Aggregate value of specified domestic transactions
+(as per form 3CEB of Income-tax Rules, 1962 or form 48 of
+Income-tax Rules, 2026 where available, in any other case,
+provisional value thereof)
+(ix) If the response to (i) above is No, whether the due
+date to file the return of income u/s 139(1) of Income-tax
+Act, 1961 or section 263(1) of Income-tax Act, 2025 has
+expired? (as applicable)
+(x) If the response to (ix) above is No, please choose the
+ITR form for filing details of your income
+(ITRs 1-7 to be selected from dropdown and filed as per
+the details made available by e-filing utility – Refer Note
+4)
+
+20 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+Note: To be filled where tax year has ended and the due date
+for furnishing the return for such year has not expired.
+(A32) Tax Year Y0 (In case Y0
+is a part year)
+(i) Income pertaining to the period (specify details in Part
+B) [Other than relating to (ii) and (iii) below in view of
+section 293(5) of Income-tax Act, 2025]
+(ii) Aggregate value of international transactions during
+the part period
+(iii)Aggregate value of specified domestic transactions
+during the part period
+(A33) Tax Year Y0 (In case Y0
+is a complete year)
+(i) Have you furnished return of income?  Yes (please enter date
+of filing
+(ii) If the response to (i) above is Yes, section of Incometax Act, 2025 under which filed
+
+263(1)- on or before due date 263(4)- After
+due date 263(5) 263(6) filed prior to the date
+of initiation of search or making of requisition
+(iii) Enter Type of ITR form filed
+(iv) Enter Acknowledgement or Receipt No.
+(v) Enter total income declared in return Rs.
+(vi) Enter total income after processing u/s 270(1) of
+Income-tax Act, 2025 (if applicable)
+(vii)Aggregate value of international transactions (as per
+form 48 of Income-tax Rules, 2026 where available, in any
+other case, provisional value thereof)
+(viii)Aggregate value of specified domestic transactions
+(as per form 48 of Income-tax Rules, 2026 where available,
+in any other case, provisional value thereof)
+(ix) If the response to (i) above is No, whether the due
+date to file the return of income u/s 263(1) of Income-tax
+Act, 2025 has expired?
+(x) If the response to (ix) above is No, please choose the
+ITR form for filing details of your income
+(ITRs 1-7 to be selected from dropdown and filed as per
+the details made available by e-filing utility – Refer Note
+5)
+Note: To be filled where tax year has ended and the due date
+for furnishing the return for such year has not expired.
+
+(A34) Tax Year Y+1 (part
+year, if applicable)
+(i) Income pertaining to the period (specify details in Part
+B) [Other than relating to (ii) and (iii) below in view of
+section 293(5) of Income-tax Act, 2025]
+(ii)Aggregate value of international transactions during
+the part period
+(iii)Aggregate value of specified domestic transactions
+during the part period
+
+Part B – Break-up of income as per section 293(2)(c)(ii) and 293(2)(c)(iii) of Income-tax Act, 2025 pertaining to
+the Tax Year Y0 (part year) or Y+1 (part year, if applicable)
+INCOME OF Y0 (PART YEAR) OR Y+1(PART
+YEAR)
+1 Salaries 1
+2 Income from house property (enter nil if loss) 2
+3 Profits and gains from business or profession
+i Profits and gains from business other than speculative business and
+specified business (enter nil if loss)
+3i
+ii Profits and gains from speculative business (enter nil if loss) 3ii
+iii Profits and gains from specified business (enter nil if loss) 3iii
+iv Income chargeable to tax at special rates 3iv
+v Total (3i + 3ii+3iii +3iv) 3v
+4 Capital gains
+a Short term
+
+i Short-term chargeable @ 20% ai
+ii Short-term chargeable @ 30% aii
+I I 11 I I 11 I I I I I I
+
+iii Short-term chargeable at applicable rate aiii
+iv Short-term chargeable at special rates in India as per Double Taxation Avoidance Agreement (DTAA) aiv
+v Total Short-term (ai + aii + aiii + aiv) (enter nil if loss) 4av
+b Long-term
+
+i Long-term chargeable @ 12.5% bi
+ii Long-term chargeable at special rates in India as per Double Taxation Avoidance Agreement (DTAA) bii
+iii Total Long-term (bi + bii) (enter nil if loss) biii
+c Sum of Short-term/Long-term capital gains (4av + 4biii) (enter nil if loss) 4c
+d Capital gain chargeable @ 30% u/s 194(1)(Table : Sl. No. 4) of Income-tax Act, 2025 4d
+e Total capital gains (4c + 4d) 4e
+5 Income from other sources
+a Net income from other sources chargeable to tax at normal applicable rates (enter nil if loss) 5a
+b Income chargeable to tax at special rate 5b
+c Income from the activity of owning and maintaining race horses (enter nil if loss) 5c
+d Total (5a + 5b + 5c) 5d
+6 Total of head wise income (1 + 2+3v + 4e + 5d) 6
+
+22 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+PART C – TI COMPUTATION OF UNDISCLOSED INCOME (To be filled where search/requisition is concluded in the same year in which it was initiated)
+comprising
+the block
+
+Undisclosed
+income
+declared for the
+year comprised
+
+determined u/s 143(1)
+or assessed u/s 143/
+144/ 147/ 153A/
+153C/ 158BC(1)(c)/
+245D of Income-tax
+Act, 1961
+determined u/s 270(1)
+or assessed u/s 270/
+271/ 279/ 294(1)(c) of
+
+Total income declared
+in return of income
+filed u/s 139 or in
+response to notice u/s
+142(1) of Income-tax
+Act, 1961
+declared in return of
+income filed u/s 263
+or in response to
+notice u/s 268(1) of
+requisition and not
+covered in [B](as
+Total income referred
+to in section 115A(5)
+or section 115G or
+section 194P(1) of
+Total income referred
+to in 207(8) or section
+216 or 393(1) [Table:
+Sl.No.8(iii)] of
+for any year
+comprised in the
+block period
+
+Income of tax year which
+has ended and the due
+date for furnishing the
+return for such year has
+not expired prior to the
+date of initiation of the
+search or the date of
+requisition
+other documents maintained
+in the normal course before
+the date of initiation of search
+or requisition)
+
+commencing from 1st day of
+April of the tax year in
+which the search is initiated
+or requisition is made and
+ending on the day
+immediately preceding the
+date of initiation of search
+or requisition
+
+(on the basis of entries relating
+to such income or transactions
+as recorded in the books of
+account and other documents
+maintained in the normal course
+on or before the day
+immediately preceding the date
+of initiation of search or
+requisition)
+commencing from the
+date of initiation of the
+and ending on the date
+of the execution of the
+last of the
+authorisations for
+
+maintained in the normal
+course for such period on
+or before the date of the
+execution of the last of the
+(Rs.) (Rs.) (Rs.) (Rs.) (Rs.) (Rs.) (Rs.)
+158BB(1)(a)
+r.w.s. 158B(b) of
+293(1)(a) r.w.s.
+301(e) of
+158BB(1A)(a) of
+or section 293(2)(a) of
+
+158BB(1A)(b) of
+or section 293(2)(b) of
+158BB(1A)(d) of
+or section 293(2)(d) of
+158BB(1A)(c)(i) of Incometax Act, 1961 or section
+293(2)(c)(i) of Income-tax
+Act, 2025}
+{Refer section 293(2)(c)(ii) of
+293(2)(c)(iii) of Incometax Act, 2025}
+[A] [B] [C] [D] [E] [F] [G]
+Amount
+Section Amount
+Section
+1 Tax Year Y6
+
+2 Tax Year Y5
+3 Tax Year Y4
+4 Tax Year Y3
+5 Tax Year Y2
+6 Tax Year Y1
+7 Tax Year Y0 ((In
+case Y0 is a part
+year)
+
+Total of Column [F] and [G] (This
+should be equal to value from
+row 6 of PART-B)
+8 Undisclosed Income chargeable to tax for the block period as declared {Refer s. 293(7) of Income-tax Act, 2025} (Figure in Column [A]) (Rs.)
+
+OR
+
+PART C – TI COMPUTATION OF UNDISCLOSED INCOME (To be filled in case where the date of execution of the last of the authorisations for search or requisition falls in a Tax Year subsequent to the year in which
+the search or requisition was initiated)
+comprising
+the block
+
+Undisclosed
+income
+declared for
+the year
+comprised
+
+determined u/s
+143(1) or assessed
+u/s 143/ 144/ 147/
+153A/ 153C/
+158BC(1)(c)/ 245D of
+determined u/s
+270(1) or
+assessed u/s 270/
+271/ 279/ 294(1)(c) of
+Total income declared
+in return of income
+filed u/s 139 or in
+response to notice
+u/s 142(1) of Incometax Act, 1961
+declared in return of
+income filed u/s 263
+or in response to
+notice u/s 268(1) of
+referred to in
+section 115A(5)
+or section 115G
+or section
+194P(1) of
+referred to in
+207(8) or
+section 216 or
+393(1) [Table:
+Sl.No.8(iii)] of
+2025 for any
+Income of tax year
+which has ended
+and the due date
+for furnishing the
+return for such year
+has not expired
+initiation of the
+search or the date
+of requisition
+relating to such
+income or transactions
+as recorded in the
+books of account and
+maintained in the
+normal course before
+commencing from 1st
+day of April of the tax
+year in which the
+search is initiated or
+requisition is made
+and ending on the
+day immediately
+preceding the date of
+requisition
+
+relating to such income
+or transactions as
+recorded in the books of
+account and other
+documents maintained
+in the normal course on
+or before the day
+immediately preceding
+commencing from the
+day on which search is
+initiated or requisition
+is made and ending on
+the 31st day of March of
+the tax year in which
+the search is initiated or
+requisition is made
+
+maintained in the normal
+course for such period on or
+before the date of the
+commencing from 1st
+day of April of the tax
+year in which last of
+the authorisations for
+is executed and
+ending on the date of
+the execution of the
+last of the
+authorisations for
+
+relating to such income
+or transactions as
+recorded in the books of
+account and other
+documents maintained in
+the normal course for
+such period on or before
+
+24 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+requisition and not
+covered in [B]
+year comprised
+
+the date of initiation of
+search or requisition)
+
+the date of initiation of
+search or requisition)
+
+execution of the last of the
+
+the date of the execution
+of the last of the
+(Rs.) (Rs.) (Rs.) (Rs.) (Rs.) (Rs.) (Rs.) (Rs.)
+{Refer
+section
+158BB(1)(a)
+r.w.s.
+158B(b) of
+Income-tax
+Act, 1961 or
+section
+293(1)(a)
+r.w.s. 301(e)
+of Incometax Act,
+(as
+158BB(1A)(a) of
+or section 293(2)(a)
+of Income-tax Act,
+158BB(1A)(b) of
+or section 293(2)(b) of
+158BB(1A)(d) of
+293(2)(d) of
+158BB(1A)(c)(i) of
+293(2)(c)(i) of
+293(2)(c)(ii) of
+293(2)(c)(iii) of Incometax Act, 2025}
+293(2)(c)(iii) of
+[A] [B] [C] [D] [E] [F] [G] [H]
+Amount (Rs.) Section Amount
+Section
+1 Tax Year Y6
+2 Tax Year Y5
+3 Tax Year Y4
+4 Tax Year Y3
+5 Tax Year Y2
+6 Tax Year Y1
+7 Tax Year Y0
+8 Tax Year Y+1
+((In case Y+1 is a
+part year)
+(This should be equal to
+value from row 6 of
+PART-B)
+9 Undisclosed Income chargeable to tax for the block period as declared {Refer s. 293(7) of Income-tax Act, 2025} (Figure in Column [A]) (Rs.)
+
+PART D I: Head-wise break-up of the undisclosed income for the block period declared in column [A] of Part C (Rs.)
+S.
+no.
+Head of income Tax Year
+Y6 Y5 Y4 Y3 Y2 Y1 Y0 Y+1 (If
+Total
+1 Salaries 1i
+2 Income from house property 2i
+3 Profits and gains from business or
+profession 3i
+4 Capital gains 4i
+4a Short-term
+4b Long-term
+5 Income from other sources 5i
+6 Total of head-wise undisclosed
+income (1i+2i+3i+4i+5i)
+
+Part D II: Item-wise break-up of the undisclosed income for the block period declared in Part D I
+S.
+no.
+Particular of income Undisclosed income declared (Rs.) Remarks, if
+any (up to
+100 words)
+Y6
+Y5
+Tax Year Y4 Tax Year
+Y3
+Y2
+Y1
+Tax Year Y0
+(Part or
+complete, as the
+case maybe)
+Y+1 (If
+Total
+1 Money Ai (Rs.)
+2 Bullion Bi (Rs.)
+3 Jewellery Ci (Rs.)
+4 Other valuable article or thing Di (Rs.)
+5 Virtual Digital Asset Ei (Rs.)
+6 Expenditure Fi (Rs.)
+7 Incorrect claim on account of expense Gi (Rs.)
+8 Incorrect claim on account of exemption Hi (Rs.)
+9 Incorrect claim on account of deduction Ii (Rs.)
+
+26 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+10 Incorrect claim on account of allowance Ji (Rs.)
+11 International Transactions (Refer Note 6 in respect of the
+part tax year) (to be filled only in case Y0 is a complete year) Ki (Rs.)
+12 Specified Domestic Transactions (Refer Note 6 in respect
+of the part tax year) (to be filled only in case Y0 is a complete year) Li (Rs.)
+13 Income based on any entries in books of account or
+other documents or transactions
+Mi (Rs.)
+14 Any Other Ni (Rs.)
+15 Total of item-wise undisclosed income
+(Ai+Bi+Ci+Di+Ei+Fi+Gi+Hi+Ii+Ji+Ki+Li+Mi+Ni)
+{This should be equal to row 6 of Part D I}
+
+PART E – TAX PAYABLE
+1. Tax payable on the undisclosed income of the block period (60% of sl. no
+8 or 9 of Part C-TI)
+1a Amount (Rs.)
+2. Surcharge on (1) above (if applicable) 1b
+3. Health and Education cess @ 4% on (1+2) above 1c
+4. Total tax payable (1+2+3) 1d
+5. Interest payable under section 298(1) of Income-tax Act, 2025 1e
+6. Gross tax and interest payable on the undisclosed income of the block
+
+7. Taxes paid 3
+8. Balance payable/ refundable 4
+
+PART F – DETAILS OF TAXES PAID ON UNDISCLOSED INCOME OF THE BLOCK PERIOD
+A Details of payments of tax on the undisclosed income of the block period
+SELF ASSESSMENT
+TAX FOR BLOCK
+PERIOD
+Sl
+No
+BSR Code Date of Deposit (DD/MM/YYYY) Serial Number of
+Challan
+Amount (Rs.)
+(1) (2) (3) (4) (5)
+ii
+iii
+iv
+NOTE ► Enter the totals of Self-Assessment tax
+
+PART G –TAX PAYMENTS MADE WHICH ARE NOT INCLUDED IN PART F AND FOR WHICH CREDIT IS SOUGHT AGAINST
+UNDISCLOSED INCOME
+(Note: Claim of such credit and the allowability thereof is subject to the verification and satisfaction of the Assessing Officer)
+Details of payments of tax (advance tax/self-assessment tax) for which no credit has been claimed in the returns filed earlier
+Advance tax/ selfassessment tax
+No
+BSR Code Date of Deposit (DD/MM/YYYY) Serial Number of
+Challan
+Amount (Rs.) Tax Year
+(1) (2) (3) (4) (5) (6)
+ii
+iii
+iv
+NOTE ► Enter the totals of Self-Assessment tax (advance tax/self-assessment tax)
+
+PART H –TAX PAYMENTS MADE WHICH ARE NOT INCLUDED IN PART F AND FOR WHICH CREDIT IS SOUGHT AGAINST UNDISCLOSED INCOME
+WHICH HAS NOT BEEN CLAIMED EARLIER
+(Note: Claim of such credit and the allowability thereof is subject to the verification and satisfaction of the Assessing Officer)
+Details of payments of tax (TDS/TCS) for which no credit has been claimed in the returns filed u/s 139 of Income-tax Act, 1961 or section 263 of
+Income-tax Act, 2025 earlier or where no return has been filed (as applicable)
+Sl. No Tax Year forming
+part of block
+period where
+credit is available
+TAN/PAN of
+deductor or collector
+Total TDS/TCS
+credit available
+Credit for TDS/TCS claimed
+in all the return(s) filed u/s
+139 of Income-tax Act,
+1961 or section 263 of
+Income-tax Act, 2025 (as
+applicable) (Rs.)
+Amount of TDS/TCS credit claimed
+in the current return (Rs.)
+(1) (2) (3) (4) (5) (6)
+NOTE ► Enter the totals of TDS/TCS
+
+LIIII
+
+28 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+VERIFICATION
+
+Stamp Receipt No.,
+Seal, Date &amp; Sign of
+Receiving Official
+I, son/ daughter of solemnly declare that to the best of my knowledge and
+belief, the information given in this return for the block period is correct and complete and is in accordance with the
+provisions of the Income-tax Act, 2025. I further declare that I am making this return in my capacity as
+___________(dropdown to be provided in e-filing utility) and I am also competent to make this return and verify it. I
+am holding permanent account number .
+Date: Signature:
+
+If the return has been prepared by a Tax Return Preparer (TRP) give further details below:
+Identification No. of TRP Name of TRP Counter Signature of TRP
+
+If TRP is entitled for any reimbursement from the Government, amount thereof
+
+Note 1: Tax Year Y6 to Y1:
+Six tax years preceding the tax year in which search was initiated under section 247 or any requisition was made under section 248
+of Income-tax Act, 2025 (30 of 2025).
+
+Tax Year Y0:
+ Where search/requisition is concluded in the same year in which it was initiated: Y0 is the period from the 1st April
+of the Tax Year in which search/requisition initiated up to the date of execution of the last of the authorisations for search
+or requisition.
+
+ Where the date of execution of the last of the authorisations for search or requisition falls in a tax year subsequent
+to the year in which the search or requisition was initiated: Y0 is the complete tax year from the 1st April of the year
+in which search/requisition is initiated and up to 31st March of that year.
+
+Tax Year Y+1 (To be filled in case the date of execution of the last of the authorisations for search or requisition falls in a tax
+year subsequent to the year in which the search or requisition was initiated): Y+1 is the period in the tax year from the 1st April
+of the year in which last of authorisations of search/requisition was executed and ending with the date of last of authorisations of
+search/requisition.
+
+Note 2: Where the undisclosed income of the other person pertains only to the period commencing from the tax year (herein referred
+to as the specified year) immediately preceding the year of initiation of search or requisition; and ending on the date of initiation of
+search or making of requisition, then the block period in respect of such other person shall comprise of the specified year and the
+period starting from the 1st April of the tax year in which search was initiated or requisition was made and ending on the date of the
+execution of the last of the authorisations for such search or such requisition.
+
+Note 3: Where the undisclosed income of the other person pertains to a single tax year out of the five tax years preceding the specified
+year, then the block period in respect of such other person shall comprise of only that single tax year.
+
+Note 4: Refer section 293(2)(c)(i) of the Income-tax Act, 2025 (30 of 2025), for the purposes for filing details of the tax year Y1
+where the relevant tax year has ended and the due date for furnishing the return under section 139(1) of the Income-tax Act, 1961
+or section 263(1) of the Income-tax Act, 2025 for such year has not expired, where accounts are not audited (if they are required to
+be audited), provisional figures are required to be furnished based on the books of account maintained in normal course. This shall
+not be considered as a return under section 139(1) of the Income-tax Act, 1961 or section 263(1) of the Income-tax Act, 2025 for the
+relevant tax year. Further, this income is required to be included in the return of income furnished under section 139 of the Incometax Act, 1961 or section 263 of the Income-tax Act, 2025 (30 of 2025) for the relevant tax year. (as applicable)
+
+Note 5: Refer section 293(2)(c)(i) of the Income-tax Act, 2025 (30 of 2025), for the purposes for filing details of the tax year Y0
+(where Y0 is a complete year) where the relevant tax year has ended and the due date for furnishing the return under section 263(1)
+of the Income-tax Act, 2025 (30 of 2025) for such year has not expired, provisional figures are required to be furnished based on the
+books of account maintained in normal course. This shall not be considered as a return under section 263(1) of the Income-tax Act,
+
+2025 (30 of 2025) for the relevant tax year. Further, this income is required to be included in the return of income furnished under
+section 263 of the Income-tax Act, 2025 (30 of 2025) for the relevant tax year.
+Note 6: Refer section 293(5) of the Income-tax Act, 2025 (30 of 2025), in terms of the provisions of this section, any undisclosed
+income in respect of any international transaction or specified domestic transaction pertaining to the part tax year comprising in the
+block period is required to be assessed under provisions other than the applicable provisions for block assessment. Accordingly, any
+undisclosed income on this account is not required to be submitted as part of the block return.
+
+Note 7: Where any reference is made in this return to any tax year commencing on 1st April of 2025 or any earlier tax year, the same
+shall be construed as a reference to the corresponding previous year under the Income-tax Act, 1961 (43 of 1961).&quot;.
+
+[Notification No. 97/2026/F. No. 370142/11/2026-TPL]
+PRADEEP SHARMA, Dy. Secy., Tax Policy and Legislation
+
+Note: The Income-tax Rules, 2026 were published vide notification 198(E), dated the 20th March, 2026 and last
+amended vide notification GSR 646(E), dated the 21st July, 2026.
+
+Explanatory Memorandum: It is certified that no person is being adversely affected by giving retrospective effect to
+this notification.
+
+Uploaded by Dte. of Printing at Government of India Press, Ring Road, Mayapuri, New Delhi-110064
+and Published by the Controller of Publications, Delhi-110054.
+SARVESH KUMAR
+SRIVASTAVA
+Digitally signed by SARVESH KUMAR
+SRIVASTAVA
+Date: 2026.07.25 16:58:22 +05&#x27;30&#x27;</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>35/35</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.95</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>effective_date_in_source</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/Notification-97-2026.pdf" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/Notification-97-2026.pdf</a></dd><dt>Source</dt><dd>incometax_portal_updates</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-16 17:10:31.060802+00:00</dd><dt>First collected</dt><dd>2026-12-16 17:10:32.087567+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>13</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>long runs of repeated characters</li><li>removed 58 repeated header/footer line(s)</li><li>dropped 7 Hindi-language line(s) (bilingual document)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-2065.html">v1</a> (current)</td>
+        <td>16 Dec 2026</td><td></td><td>01 Apr 2026</td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

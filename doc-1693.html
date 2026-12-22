@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Hosting of note - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-income_tax.html">Overview</a><a href="guide-domain-income_tax.html">Filing guide</a><a href="laws-domain-income_tax.html">Laws</a><a href="updates-domain-income_tax.html" class=on>Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html" class=on>Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a><a href="updates-domain-company_law.html">Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-income_tax.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>20-Jul-2026 Hosting of note - regarding availability of Foreign Assets Information (CRS/FATCA) in Annual Information Statement (AIS) on the Income-tax e-Filing portal- Reg. Click here</h1>
+      <p><span class="dom d-income_tax">Income Tax</span> 
+      Hosting of note</p>
+      <p class="small muted">17 Jul 2026
+      
+      &middot; version 1 collected 16 Dec 2026</p><div class="vbox"><span><b>Status</b> <span class="badge v-unverified">unverified</span> not yet verified by a CA</span><span><b>Last checked</b> 2026-12-16</span><span><b>Source link</b> <span class="muted">not checked yet</span></span><span><b>Record id</b> <code>cbdt-order-hosting-of-note</code></span></div></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/OM_17.07.2026_Hosting%20of%20Note%20on%20CRS%20in%20AIS.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 0.95 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This order issued by the Central Board of Direct Taxes (CBDT). It also clarifies that the information displayed in AIS is facilitative in nature and does not constitute a complete record of a taxpayer&#x27;s foreign assets or foreign income.</p>
+        <h3>Key points</h3><ul><li>It also clarifies that the information displayed in AIS is facilitative in nature and does not constitute a complete record of a taxpayer&#x27;s foreign assets or foreign income.</li></ul><h3>Conditions</h3><ul><li>For &#x27;example, if the PAN is AAAAA1234A and date of birth is 21st January 1991 then your password will be aaaaa1234a21011991.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-income_tax">Income Tax</span></dd><dt>Category</dt><dd></dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>order <span class='muted small'>(confidence 0.70)</span></dd><dt>Number</dt><dd></dd><dt>Issuing authority</dt><dd>Central Board of Direct Taxes (CBDT)</dd><dt>Published / enacted</dt><dd>17 Jul 2026</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>-</dd><dt>Sections</dt><dd><span class="muted">-</span></dd><dt>Rules</dt><dd><span class="muted">-</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span></dd><dt>Assessment years</dt><dd><span class="chip">2026-27</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/OM_17.07.2026_Hosting%20of%20Note%20on%20CRS%20in%20AIS.pdf" target="_blank">Open the original PDF</a> <span class="muted">&middot; 13,495 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>F.No. 414(B)21/2023-T(Inv.VI)/64
+Governnment of India
+4.
+Ministry of Finance
+Department of Revenue
+Central Board of Direct Taxes
+5.
+Room No. 218, Jeevan Tara Building
+New Delhi-110001
+Sub: Hosting of note - regarding availability of Foreign Assets Information (CRS/FATCA)
+in Annual Information Statement (AIS) on the Income-tax e-Filing portal- Reg.
+To:
+dcit.osd.inv6.cbdt@incometax.gov.in
+the 17th July, 2026
+The display of Foreign Assets Information, received under the AEOI framework
+(CRS/FATCA), in the Annual Information Statement (AIS) is enabled under the &quot;Reports&quot; tab
+on the Income-tax e-Filing portal. This taxpayer-centric initiative is intended to facilitate
+taxpayers in viewing the information available with the Department and to assist them in
+correctly reporting foreign assets and foreign source income in their Income-tax Returns.
+2. In order to create awareness amongst taxpayers regarding this newly introduced
+functionality and to enable its effective utilisation, a taxpayer information note has been
+prepared and is enclosed (Annexure). The note explains the salient features of the facility, the
+manner in which taxpayers can access the information available in AIS, and the purpose of
+making such information available. It also clarifies that the information displayed in AIS is
+facilitative in nature and does not constitute a complete record of a taxpayer&#x27;s foreign assets or
+foreign income.
+OFFICE MEMORANDUM
+3. Since the functionality has been made available through the e-Filing portal itself,
+hosting the enclosed note on the portal would ensure wider reach amongst taxpayers, improve
+awareness regarding the availability of the feature, encourage correct reporting of foreign assets
+and foreign source income in the Income-tax Return, and reduce taxpayer queries relating to
+the said functionality.
+In view of the above, it is requested that the enclosed note may be hosted on the Income
+tax e-Filing portal under the &quot;News &amp; e-Campaigns&quot; section or any other appropriate taxpayer
+information section, at the earliest.
+This issues with the approval of the Competent Authority.
+t7.04- 2026 (Amandeep Dhanoa)
+DCIT(OSD)(Inv.VI), CBDT
+1. The Commissioner of Income Tax (E-Filing), Bengaluru, for necessary action.
+2. The Director General of Income Tax (Systems), Bengaluru for kind information/
+
+CBDT enhances taxpayer services by enabling taxpayers to view their Foreign Asset
+Information through the Annual Information Statement (AIS)
+In a significant step towards enhancing taxpayer services and promoting voluntary tax compliance, the
+Central Board of Direct Taxes (CBDT) has enabled display of information relating to foreign assets
+and income, received under the Automatic Exchange of Information (AEOI) framework, in the Annual
+Information Statement (AIS) of eligible taxpayers on the Income Tax e-Filing portal. This taxpayercentric initiative has been undertaken to facilitate, and not to investigate, taxpayers in meeting their
+compliance obligations.
+India receives financial information relating to its tax residents from over 100 partner jurisdictions
+under the various international agreements and mechanisms for exchange of financial account
+information that India has entered into. Every year, AEOI information pertaining to the preceding
+Calendar Year (CY) begins to be received starting September of the current year. Such
+information may include details relating to foreign bank accounts, custodial accounts, certain financial
+investments, interest, dividends and other specified financial income, as reported by the partner
+jurisdictions under internationally accepted standards of information exchange. As of now,
+information, as received, pertaining to CY 2022, CY 2023 and CY 2024 has been displayed in the AIS.
+Further, information for CY 2025 shall be displayed in the AIS once it is received in the month of
+September / October 2026.
+It is of note that the foreign assets and income information reflected in AIS represents only such
+information as has been received by the Income-tax Department from partner jurisdictions under the
+aforesaid arrangements, and does not constitute a complete or exhaustive record of a taxpayer&#x27;s foreign
+assets and income. Taxpayers are, therefore, required to correctly and completely report all foreign
+assets and foreign source income in Schedule FA and Schedule FSI of their Income-tax Return,
+irrespective of whether such assets or income are reflected in AIS.
+As part of this taxpayer facilitation initiative, and with a firmly taxpayer-centric approach, taxpayers
+can conveniently view the information relating to their foreign assets and income by logging into their
+own e-Filing account and accessing their AIS. This will facilitate correct reporting of foreign assets
+and foreign source income in the appropriate schedules of the Income-tax Return, namely Schedule
+FA and Schedule FSI, wherever applicable. Notably, the information displayed in the AIS is
+exclusively accessible to the concerned taxpayer through his or her secure login credentials on the eFiling portal.
+The taxpayers may view the foreign assets information pertaining to them, by following the steps
+below:
+1. Visit https://eportal.incometax.gov.in/iec/foservices/#/login
+2. Log in and navigate to &quot;AIS&quot;. The user will be directed to the &#x27;Compliance Portal&#x27;
+3. On &#x27;Compliance Portal&#x27;, click on &quot;Reports&quot;
+4. Click on &quot;Foreign Assets Information&quot; to view data reported against the logged-in PAN user.
+5. Select year from the drop-down and then click &quot;Download PDF&quot; to view the information
+pertaining to the selected calendar year.
+
+Screen-shots of the above steps, for reference basis, are placed in the Annexure attached.
+The initiative has been designed solely to facilitate taxpayers by providing them access to information
+available with the Department under international exchange mechanisms, thereby enabling informed
+and accurate tax compliance – and not as a tool for scrutiny or investigation.
+As part of this initiative, SMSs and e-mails are being issued to taxpayers informing them about the
+availability of this feature and reminding them to appropriately report foreign assets and foreign
+income, wherever applicable, while filing their Income-tax Returns for Assessment Year 2026-27.
+Taxpayers may also use &#x27;Kar Saathi&#x27;, the AI-powered virtual assistant on the e-Filing portal, for
+guidance on selecting the appropriate return form, reporting foreign assets and income, and addressing
+other tax-related queries.
+This initiative builds upon CBDT&#x27;s continued efforts to leverage technology-driven service delivery
+for improving taxpayer services, enhancing transparency and encouraging voluntary compliance
+through non-intrusive and taxpayer-friendly measures. By providing taxpayers with timely access to
+information available with the Department, CBDT aims to minimize inadvertent reporting errors,
+improve the accuracy of Income-tax Returns and make tax compliance simpler, more convenient and
+more transparent.
+
+ANNEXURE: Step-by-step for accessing &#x27;Foreign Assets Information&#x27;:
+
+@ Chrome File Edit View History Bookmarks Profiles Tab Window Help ht @&amp; *# srROoe ¢ OF Fe Q BS @ Tue Jul7 1:28PM
+° v om f ro x Compliance Portal x Ask Gemini
+m tS) @ oe 2 @ @ iS) @ iS) iS) o c
+@) :
+No data available for the selected year
+TS
+See
+é ed = wo a
+@ Chrome File Edit View History Bookmarks Profiles Tab Window Help ht @&amp; *# fS.ROG * @ et Fe Q B @ Tue Jul7 1:43PM
+eo v o~ rf eo x Compliance Portal x Ask Gemini
+m i) @ o ES) i) @ 5) 5) c
+® Cc bw
+2 ompliance rs BHOPS0351C
+A Portal Insight nied % Ome&#x27; @ BHOPSO3S1C
+Home AIS e-Campaign _—e-Verification Reports —_ Activity History Resources RateUs Help Sessiontime 19 : 42
+Home &gt; Reports now use the &#x27;Authenticate Insight DIN&#x27; functionality available on AIS Home Page to&#x27;
+Reports
+Payment of Taxes Foreign Assets Information
+&amp; Download PDF CY.2024 + Submit Feedback
+Note - Select the relevant feedback option, enter details in the respective fields as per the PDF, and provide remarks within 400 characters if needed.
+Note - To submit feedback for the Account Balance, the taxpayer may enter any TSN corresponding to the bank account number listed in the table.
+india.gov.in LF Rate Us | Website Policies | Site Map | Browser Support | Last reviewed and updated on : 07-JUL-2026 &amp;)
+gatisnal posal of tdi X f This site is best viewed in 1024 * 768 resolution with latest version of Chrome, Firefox, Safari and Microsoft Edge.
+= Copyright © income Tax Department, Ministry of Finance, Government of india. All Rights Reserved
+© = wm a
+
+@ Chrome File Edit View History Bookmarks Profiles Tab Window Help ht &amp; *# f8.ROG * @ et Fe Q B S@ Tue Jul7 1:43PM
+e 3 A x x 8 @ 242 &#x27; x Compliance Porta x 4 Ask Gemini
+3s © i M Ks @ A oe 2 @ @ Priva @ 10 iS) es 5) o
+@ :
+The downloaded PDF will be password protected. To open the file, you will
+need to enter the combination of the PAN (in lower case) and the date of
+birth in case of individual taxpayer or date of incorporation/formation for
+non-individual taxpayer in the format ddmmyyyy without any space. For
+&#x27;example, if the PAN is AAAAA1234A and date of birth is 21st January 1991
+then your password will be aaaaa1234a21011991.
+TS
+Sore
+TP nue &gt; MA GS S ™ fx Cc? : &#x27; eal
+© 7 EI) GI © tJ € — a oF R= ww
+@ Chrome File Edit View History Bookmarks Profiles Tab Window Help ht @&amp; *# fS.hRO@G 2 @ et FF Q Bi S@ Tue Jul7 1:44PM
+) v f x x | 8 x x q x XXXPS0351X_2024_FA x 4 Ask Gemini
+&gt; @ QFile /Users/rupeshr.10718410/Downloads/XXXPS0351X_2024_FAI%20(2).pdf i S} + 9 @
+a jh F Bj utimaworss @ @ At 9 @ @ Priva @ 10.8 iS) ° fs] 5 i
+= XXXPS0351X_2024_FAl (2).pdf 171 — 100% + (eee-&gt;) % @&amp;+stei
+dl
+&amp; ; ZZ
+ar3 Income Tax Department Insight Cara
+Government of india a&gt;
+~
+Foreign Assets Information Calendar Year 2024
+Part A - General information
+BHOPSO351C FRNY PZRFW XNSLM
+Part 8 - Calendar Year specific Information
+1) UNITED STATES
+TSN | Financial institution Name | Bank Account | Currency in which Income / a [8 ce D
+5 Proceeds Payments
+&quot;490240000627197 | SFYNTSFQ KNSFSHNFQ /\|.NO2S84066 | USD) 61000| 1.00 000) 0.00)
+| xmannscacn fag&quot; ea __— wee | | S| SC
+Inindian Rupees (INR) | $2204.07 | 85.58 | 0.00 | 0.00
+Account Balance (in USD) 0.00
+&#x27;Note - The &#x27;Account Balance (in Reported Currency)&quot; represents the balance available in the respective bank account. displayed in the specific currency in which it hes
+&#x27;been reported by the financial institution. In cases where a single bank account is maintained or operated in multiple curencies, the system will capture and present
+the balance for each currency separately
+[Note - The information displayed has been recetved by the income Tax Department under existing intemational framework and is for taxpayer&#x27;s information only The
+taxpayer may use this information and/or documents in his/her possession for accurate disclosure of foreign assets and foreign income
+a= = 5 @e 5 &amp;) a XY &#x27;fs | : .
+2) YW) &amp; EIWOG YOU mB Fras aw
+
+@ Chrome File Edit View History Bookmarks Profiles Tab Window Help @eores Roe tt OM FQ B S TWei7 1:44PM
+rey ¥ vttima works x | i Time x | MP insight+ CR_Support_Tas x | ff 12481 - Processed pdf x pliance Portal x XXXPS0351X_2024_FAI x + + Ask Gemini
+G @ Ofile /Users/rupeshr.10718410/Downloads/XXXPS0351X_2024_FAI%20(2).pdf Qax*xr OO +4 DOB:
+= XXXPS0351X_2024_FAl (2).pdf 1 Yea —-) 6% + oo % @&amp;® sei:
+{2} SENG:
+SE ae TS Povertment Insight &quot;2
+Foreign Assets Information Calender Year 2024
+wcoseasic Foe ERP SLM
+{)UNITED STATES
+Sa See ee oe
+Ir
+— -
+rr . f x -
+@e . &gt; 20 € ) Bw © = &#x27;
+@ Chrome File Edit View History Bookmarks Profiles Tab Window Help @e ors nRoe t OH FQ B @ Wewi7 1:44PM
+e By vttima works x Ei x | ME Insight+ CRSupport_Tasks x | ffl 12481 - Processed pdt x Compliance Portal x XXXPSO351X_2024_FA x | + + Ask Gemini
+e © 2% aistest.insight.gov.in/complianceportal/reports/foreign-assets-informatior x OO +£ GO @:
+(2% Compliance . SZ, BHOPS0351C
+SEZy Portal Insight X. CaUs @ BHOPSO3SI1C
+Home AIS e-Campaign _—e-Verification Reports —ActivityHistory | Resources RateUs Help Session time 18 : 14
+Home &gt; Reports 1, New Tax Year(erstwhile Financial Year) 2026-2;
+Reports
+Payment of Taxes Foreign Assets Information
+Details &amp; Download PDF | = C.Y.2024 + &#x27;Submit Feedback
+TSN ID *: 490240000627197 assis
+test
+Feedback Type *: Information is correct bd
+Feedback For *: All of the above -
+Note - Select the relevant feedback option, enter details in the respective fields as per the PDF, and provide remarks within 400 characters if needed.
+Note - To submit feedback for the Account Balance, the taxpayer may enter any TSN corresponding to the bank account number listed in the table.
+== asks be Copyright © Income Tax Department, Ministry of Finance, Government of india. All Rights Reserved
+6 . &gt; 20 (Gq ) Bw © = &#x27;
+. S @
+
+@ Chrome file Edit View History Bookmarks Profiles Tab Window Help ht @ *# f8.RO@G * Dt Pe Q B+ @ Tue Jul7 1:45PM
+° . | f ry pliance Portal x Ask Gemini
+&quot; 3 e Pa ers) ey e ry ey
+A Warning x
+Please note that the feedback once submitted will not be modified. Do
+you want to continue?
+ce)
+a
+oS Tue &gt; @ S zx l &lt;&gt;» \ I . Ancor)
+5©®BO0H868 OOSOGD OCO°S &amp; ms ast
+@ Chrome file Edit View History Bookmarks Profiles Tab Window Help ht @ *# Ss. ROG * @ et Fe Q BSB @ Tue Jul7 1:45PM
+@ v | bal fe pliance Portal x Ask Gemini
+fe @ e e ee @ is) e @ 7
+x
+Thank you for your feedback!
+Your feedback has been submitted successfully. You can download the
+acknowledgment from the Activity history.
+3S Tue = @ S Xe T — \ = . renal
+5©®BO0R88B OOOGD OCO0°S &amp; ms ast</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>0/0</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>0.9</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>0.7</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/OM_17.07.2026_Hosting%20of%20Note%20on%20CRS%20in%20AIS.pdf" rel="noreferrer noopener" target="_blank">https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-07/OM_17.07.2026_Hosting%20of%20Note%20on%20CRS%20in%20AIS.pdf</a></dd><dt>Source</dt><dd>incometax_portal_updates</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-16 12:52:19.344738+00:00</dd><dt>First collected</dt><dd>2026-12-16 12:52:24.016058+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>9</dd><dt>OCR</dt><dd>yes, pages [5, 6, 7, 8]</dd><dt>Extraction quality</dt><dd>0.90</dd><dt>Extraction issues</dt><dd><ul><li>removed 2 repeated header/footer line(s)</li><li>OCR used on page(s) [5, 6, 7, 8]</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-1693.html">v1</a> (current)</td>
+        <td>16 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

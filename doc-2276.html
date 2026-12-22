@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CG-DL-E-19082025-265510 - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-company_law.html">Overview</a><a href="guide-domain-company_law.html">Filing guide</a><a href="laws-domain-company_law.html">Laws</a><a href="updates-domain-company_law.html" class=on>Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html">TDS / TCS</a><a href="updates-domain-company_law.html" class=on>Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><p><a href="updates-domain-company_law.html">&larr; Notifications &amp; Circulars</a></p>
+      <div class="card"><h1>CG-DL-E-19082025-265510</h1>
+      <p><span class="dom d-company_law">Companies Act</span> 
+      the Companies Indian Accounting Standards Second Amendment Rules 2025</p>
+      <p class="small muted">13 Aug 2025
+      
+      &middot; version 1 collected 17 Dec 2026</p></div><div class="card pnote"><h2>Plain-English note</h2><p><span class="badge i-medium">Medium impact (estimated)</span> <span class="small muted">a procedure or a form</span></p><p class="small muted">No plain-English note written for this item yet: read the official text. (<a href="https://egazette.gov.in/WriteReadData/2025/265510.pdf" target="_blank" rel="noreferrer noopener">official source</a>)</p></div><div class="card"><h2>Automatic extract <span class="badge b-passed">passed</span>
+        <span class="small muted">score 1.00 | review: not_required | model: offline-rules</span></h2>
+        <p class="summary">This notification concerns section(s) 3, 3(i), 133, 469 of the Income-tax Act. Using powers under section 133 read with section 469 of the Companies Act, 2013 (18 of 2013), the Central Government, in consultation with the National Financial Reporting Authority, hereby makes the following rules further to amend the Companies (Indian Accounting Standards) Rules, 2015, namely:- Short title and commencement. - (1) These rules may be called the Companies (Indian Accounting Standards) Second Amendment Rules, 2025.</p>
+        <h3>Key points</h3><ul><li>Using powers under section 133 read with section 469 of the Companies Act, 2013 (18 of 2013), the Central Government, in consultation with the National Financial Reporting Authority, hereby makes the following rules further to amend the Companies (Indian Accounting Standards) Rules, 2015, namely:-</li><li>Short title and commencement. - (1) These rules may be called the Companies (Indian Accounting Standards) Second Amendment Rules, 2025.</li><li>(i) after paragraph 44II, the following paragraph shall be inserted, namely:— &quot;44JJ Supplier Finance Arrangements, which also amended Ind AS 7, amended paragraph B11F.</li><li>An entity shall apply that amendment when it applies the amendments to Ind AS 7.&quot;;</li><li>(j) has accessed, or has access to, facilities under supplier finance arrangements (as described in paragraph 44G of Ind AS 7) that provide the entity with extended payment terms or the entity&#x27;s suppliers with early payment terms.&quot;;</li></ul><h3>Conditions</h3><ul><li>(i) has instruments that are subject to master netting agreements; or</li><li>72B An entity&#x27;s right to defer settlement of a liability arising from a loan arrangement for at least twelve months after the reporting period may be subject to the entity complying with conditions specified in that loan arrangement (hereafter referred to as &#x27;covenants&#x27;).</li><li>If the entity has no such right, the entity does not consider the potential to refinance the obligation and classifies the obligation as current. 74 Where there is a breach of a material covenant of a long-term loan arrangement on or before the end of the reporting period with the effect that the liability becomes payable on demand on the reporting date, the entity does not classify the liability as current, if the lender agreed, after the reporting period and before the approval of the financial statements for issue, not to demand payment as a consequence of the breach.</li><li>If a liability meets the criteria in paragraph 69 for classification as non-current, it is classified as non-current even if management intends or expects the entity to settle the liability within twelve months after the reporting period, or even if the entity settles the liability between the end of the reporting period and the date the financial statements are approved for issue.</li><li>76ZA In applying paragraphs 69–75, an entity might classify liabilities arising from loan arrangements as non-current when the entity&#x27;s right to defer settlement of those liabilities is subject to the entity complying with covenants within twelve months after the reporting period (see paragraph 72B(b)).</li><li>74 When an entity breaches a covenant of a long-term loan arrangement on or before the end of the reporting period with the effect that the liability becomes payable on demand, it classifies the liability as current, even if the lender agreed, after the reporting period and before the approval of the financial statements for issue, not to demand payment as a consequence of the breach.</li></ul>
+        <h3>Who is affected</h3><p><span class=muted>-</span></p>
+        <h3>Action required</h3><p><span class=muted>-</span></p>
+        <h3>Evidence quoted from the source</h3><p class="muted">None</p></div><div class="card"><h2>Extracted metadata</h2><dl><dt>Law</dt><dd><span class="dom d-company_law">Companies Act</span></dd><dt>Category</dt><dd>MCA notifications (Rules / G.S.R.)</dd><dt>Taxpayers</dt><dd>-</dd><dt>Type</dt><dd>notification <span class='muted small'>(confidence 1.00)</span></dd><dt>Number</dt><dd>CG-DL-E-19082025-265510</dd><dt>Issuing authority</dt><dd></dd><dt>Published / enacted</dt><dd>13 Aug 2025</dd><dt>Effective</dt><dd></dd><dt>Related law</dt><dd>-</dd><dt>Sections</dt><dd><span class="chip">3</span> <span class="chip">3(i)</span> <span class="chip">133</span> <span class="chip">469</span></dd><dt>Rules</dt><dd><span class="chip">88A</span></dd><dt>Acts</dt><dd><span class="muted">-</span></dd><dt>Categories</dt><dd><span class="chip cat">procedure_and_administration</span> <span class="chip cat">exemptions</span></dd><dt>Assessment years</dt><dd><span class="muted">-</span></dd><dt>Financial years</dt><dd><span class="muted">-</span></dd><dt>Amends / supersedes</dt><dd><span class="muted">-</span></dd><dt>Keywords</dt><dd><span class="muted">-</span></dd><dt>Extracted by</dt><dd>offline-rules</dd></dl></div><div class="card"><h2>Full text</h2>
+      <p class="small"><a href="https://egazette.gov.in/" target="_blank">Open the original PDF</a> <span class="muted">&middot; 24,601 characters &middot;
+      use Ctrl+F to find a section</span></p>
+      <details><summary>Show text</summary><pre>5412 GI/2025 (1)
+रजिस्ट्री सं. डी.एल.- 33004/99 REGD. No. D. L.-33004/99
+
+xxxGIDHxxx
+xxxGIDExxx
+EXTRAORDINARY
+PART II—Section 3—Sub-section (i)
+PUBLISHED BY AUTHORITY
+
+No. 505] NEW DELHI, WEDNESDAY, AUGUST 13, 2025/SHRAVANA 22, 1947
+CG-DL-E-19082025-265510
+
+2 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+4 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+6 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+8 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+-
+
+MINISTRY OF CORPORATE AFFAIRS
+NOTIFICATION
+New Delhi, the 13th August, 2025
+G.S.R. 549(E).–––In exercise of the powers conferred by section 133 read with section 469 of the
+Companies Act, 2013 (18 of 2013), the Central Government, in consultation with the National Financial Reporting
+Authority, hereby makes the following rules further to amend the Companies (Indian Accounting Standards) Rules,
+2015, namely:-
+
+1. Short title and commencement. - (1) These rules may be called the Companies (Indian Accounting Standards)
+Second Amendment Rules, 2025.
+(2) They shall come into force on the date of their publication in the Official Gazette.
+
+2. In the Companies (Indian Accounting Standards) Rules, 2015, in the &quot;Annexure&quot;, under the heading &quot;B. Indian
+Accounting Standards (Ind AS)&quot;, -
+(A) in &quot;Indian Accounting Standard (Ind AS) 101&quot;, in Appendix 1, —
+
+(a) in paragraph 7, for item (v), the following shall be substituted, namely:—
+
+&quot;(v) Paragraphs D31AA-D31AL includes the transitional provisions of IFRS 11 Joint
+Arrangements. Accordingly, paragraph D31 of IFRS 1 has not been included;&quot;;
+
+(b) in paragraph 8, in sub-paragraph (c), for item (2), the following shall be substituted, namely:—
+
+&quot;(2) Paragraph D9AA has been added to provide for transitional relief to first-time adopter lessor
+while applying Ind AS 116, Leases. D9AA provides an entity to use the transition date facts and
+circumstances for lease arrangements which includes both land and building elements to assess the
+classification of each element as finance or an operating lease at the transition date to Ind ASs.&quot;;
+
+(c) in paragraph 12, item (vii) shall be omitted;
+
+(B) in &quot;Indian Accounting Standard (Ind AS) 107&quot;, —
+
+(i) after paragraph 44II, the following paragraph shall be inserted, namely:—
+&quot;44JJ Supplier Finance Arrangements, which also amended Ind AS 7, amended paragraph B11F. An entity
+shall apply that amendment when it applies the amendments to Ind AS 7.&quot;;
+
+(ii) in Appendix B, in paragraph B11F, for items (h) and (i), the following items shall be substituted, namely:—
+&quot;(h) has instruments that allow the entity to choose whether it settles its financial liabilities by
+delivering cash (or another financial asset) or by delivering its own shares;
+(i) has instruments that are subject to master netting agreements; or
+(j) has accessed, or has access to, facilities under supplier finance arrangements (as described in
+paragraph 44G of Ind AS 7) that provide the entity with extended payment terms or the entity&#x27;s
+suppliers with early payment terms.&quot;;
+
+(C) in &quot;Indian Accounting Standard (Ind AS) 108&quot;, in Appendix 1, in paragraph 1, for the letters and figures
+&quot;IFRS 108&quot;, the letters and figure &quot;IFRS 8&quot; shall be substituted;
+
+(D) in &quot;Indian Accounting Standard (Ind AS) 109&quot;, in Appendix 1, for paragraph 3, the following shall be
+substituted, namely: —
+
+&quot;3 Paragraphs 7.1.1 to 7.1.3 of IFRS 9 related to effective date have not been included in Ind AS
+109 as these paragraphs are not relevant in Indian context. However, in order to maintain
+
+10 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+consistency with paragraph numbers of IFRS 9, these paragraph numbers are retained in Ind AS
+109.&quot;;
+
+(E) in &quot;Indian Accounting Standard (Ind AS) 115&quot;, in Appendix D, in Information note 2, in the table,—
+(i) for letters and figures &quot;Ind AS 17&quot;, the letters and figures &quot;Ind AS 116&quot; shall be substituted;
+(ii) for letters and figures &quot;Ind AS 18&quot;, the letters and figures &quot;Ind AS 115&quot; shall be substituted;
+(iii) for the words and letter &quot;This Appendix A&quot;, the words and letter &quot;This Appendix D&quot; shall be
+substituted;
+
+(F) in &quot;Indian Accounting Standard (Ind AS) 1&quot;, —
+
+(i) in paragraph 60, for the word and figures &quot;paragraphs 66⁠–⁠76&quot;, the word, figures and letter &quot;paragraphs
+66⁠–⁠76B&quot; shall be substituted;
+
+(ii) in paragraph 69, for item (d), the following item shall be substituted, namely: —
+&quot;(d) it does not have the right at the end of the reporting period to defer settlement of the liability for
+at least twelve months after the reporting period.&quot;;
+
+(iii) before paragraph 70, the following heading shall be inserted, namely: —
+
+&quot;Normal operating cycle (paragraph 69(a))&quot;;
+
+(iv) before paragraph 71, the following heading shall be inserted, namely: —
+
+&quot;Held primarily for the purpose of trading (paragraph 69(b)) or due to be settled within twelve months
+(paragraph 69(c))&quot;;
+
+(v) in paragraph 71, for the words and figures &quot;paragraphs 74 and 75&quot;, the words, figures and letter &quot;paragraphs
+72A-75&quot; shall be substituted;
+
+(vi) after paragraph 72, the following heading and paragraphs shall be inserted, namely:—
+
+&quot;Right to defer settlement for at least twelve months (paragraph 69(d))
+
+72A An entity&#x27;s right to defer settlement of a liability for at least twelve months after the reporting period
+must have substance and, as illustrated in paragraphs 72B–73 and 75, must exist at the end of the
+reporting period.
+
+72B An entity&#x27;s right to defer settlement of a liability arising from a loan arrangement for at least twelve
+months after the reporting period may be subject to the entity complying with conditions specified in
+that loan arrangement (hereafter referred to as &#x27;covenants&#x27;). For the purposes of applying paragraph
+69(d), such covenants:
+(a) affect whether that right exists at the end of the reporting period—as illustrated in paragraphs
+74–75—if an entity is required to comply with the covenant on or before the end of the reporting
+period. Such a covenant affects whether the right exists at the end of the reporting period even if
+compliance with the covenant is assessed only after the reporting period (for example, a
+covenant based on the entity&#x27;s balance sheet at the end of the reporting period but assessed for
+compliance only after the reporting period);
+(b) do not affect whether that right exists at the end of the reporting period if an entity is required to
+comply with the covenant only after the reporting period (for example, a covenant based on the
+entity&#x27;s balance sheet six months after the end of the reporting period).&quot;;
+
+(vii) for paragraphs 73 and 74, the following paragraphs shall be substituted, namely: —
+
+&quot;73 If an entity has the right, at the end of the reporting period, to roll over an obligation for at least twelve
+months after the reporting period under an existing loan facility, it classifies the obligation as noncurrent, even if it would otherwise be due within a shorter period. If the entity has no such right, the
+entity does not consider the potential to refinance the obligation and classifies the obligation as
+current.
+74 Where there is a breach of a material covenant of a long-term loan arrangement on or before the end of
+the reporting period with the effect that the liability becomes payable on demand on the reporting date,
+the entity does not classify the liability as current, if the lender agreed, after the reporting period and
+before the approval of the financial statements for issue, not to demand payment as a consequence of
+the breach. However, in such circumstances, the entity shall disclose information as per paragraphs 18
+and 19 of Ind AS 107 for each breach.&quot;;
+
+(viii) in paragraph 75, for the words &quot;However, an entity classifies the&quot;, the words &quot;An entity classifies the&quot; shall
+be substituted;
+
+(ix) after paragraph 75, the following paragraph shall be inserted, namely: —
+
+&quot;75A Classification of a liability is unaffected by the likelihood that the entity will exercise its right to defer
+settlement of the liability for at least twelve months after the reporting period. If a liability meets the
+criteria in paragraph 69 for classification as non-current, it is classified as non-current even if
+management intends or expects the entity to settle the liability within twelve months after the
+reporting period, or even if the entity settles the liability between the end of the reporting period and
+the date the financial statements are approved for issue. However, in either of those circumstances, the
+entity may need to disclose information about the timing of settlement to enable users of its financial
+statements to understand the impact of the liability on the entity&#x27;s balance sheet (see paragraph
+17(c)).&quot;;
+
+(x) after paragraph 76, the following heading and paragraphs shall be inserted, namely: —
+
+&quot;Settlement (paragraphs 69(a), 69(c) and 69(d))
+
+76A For the purpose of classifying a liability as current or non-current, settlement refers to a transfer
+to the counterparty that results in the extinguishment of the liability. The transfer could be of:
+(a) cash or other economic resources—for example, goods or services; or
+(b) the entity&#x27;s own equity instruments, unless paragraph 76B applies.
+
+76B Terms of a liability that could, at the option of the counterparty, result in its settlement by the
+transfer of the entity&#x27;s own equity instruments do not affect its classification as current or noncurrent if, applying Ind AS 32 Financial Instruments: Presentation, the entity classifies the
+option as an equity instrument, recognising it separately from the liability as an equity
+component of a compound financial instrument.
+
+76ZA In applying paragraphs 69–75, an entity might classify liabilities arising from loan arrangements
+as non-current when the entity&#x27;s right to defer settlement of those liabilities is subject to the
+entity complying with covenants within twelve months after the reporting period (see paragraph
+72B(b)). In such situations, the entity shall disclose information in the notes that enables users of
+financial statements to understand the risk that the liabilities could become repayable within
+twelve months after the reporting period, including:
+(a) information about the covenants (including the nature of the covenants and when the
+entity is required to comply with them) and the carrying amount of related liabilities.
+
+(b) facts and circumstances, if any, that indicate the entity may have difficulty complying
+with the covenants—for example, the entity having acted during or after the reporting
+period to avoid or mitigate a potential breach. Such facts and circumstances could also
+
+12 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+include the fact that the entity would not have complied with the covenants if they were to
+be assessed for compliance based on the entity&#x27;s circumstances at the end of the reporting
+period.&quot;;
+
+(xi) for paragraph 139U, the following paragraph shall be substituted, namely: —
+
+&quot;139U Classification of Liabilities as Current or Non-current and Non-current Liabilities with Covenants,
+amended paragraphs 60, 69, 71, 73, 74 and 75 and added paragraphs 72A, 72B, 75A, 76A, 76B and
+76ZA. An entity shall apply those amendments for annual reporting periods beginning on or after the
+1st April 2025 retrospectively in accordance with Ind AS 8. However, for annual reporting periods
+beginning on or after the 1st April 2026, an entity shall follow following paragraphs 74, 75, 75A and
+76 retrospectively in accordance with Ind AS 8.
+
+74 When an entity breaches a covenant of a long-term loan arrangement on or before the end of the
+reporting period with the effect that the liability becomes payable on demand, it classifies the liability
+as current, even if the lender agreed, after the reporting period and before the approval of the financial
+statements for issue, not to demand payment as a consequence of the breach. An entity classifies the
+liability as current because, at the end of the reporting period, it does not have the right to defer its
+settlement for at least twelve months after that date.
+
+75 However, an entity classifies the liability as non-current if the lender agreed by the end of the
+reporting period to provide a period of grace ending at least twelve months after the reporting period,
+within which the entity can rectify the breach and during which the lender cannot demand immediate
+repayment.
+
+75A Classification of a liability is unaffected by the likelihood that the entity will exercise its right to
+defer settlement of the liability for at least twelve months after the reporting period. If a liability meets
+the criteria in paragraph 69 for classification as non-current, it is classified as non-current even if
+management intends or expects the entity to settle the liability within twelve months after the
+reporting period, or even if the entity settles the liability between the end of the reporting period and
+the date the financial statements are approved for issue. However, in either of those circumstances, the
+entity may need to disclose information about the timing of settlement to enable users of its financial
+statements to understand the impact of the liability on the entity&#x27;s balance sheet (see paragraphs 17(c)
+and 76(d)).
+
+76 If the following events occur between the end of the reporting period and the date the financial
+statements are approved for issue, those events are disclosed as non-adjusting events in accordance
+with Ind AS 10, Events after the Reporting Period:
+(a) refinancing on a long-term basis of a liability classified as current (see paragraph 72);
+(b) rectification of a breach of a long-term loan arrangement classified as current (see paragraph
+74);
+(c) the granting by the lender of a period of grace to rectify a breach of a long-term loan
+arrangement classified as current (see paragraph 75); and
+(d) settlement of a liability classified as non-current (see paragraph 75A).&quot;;
+
+(xii) after paragraph 139V, the following shall be inserted, namely: —
+
+&quot;139W [Refer Appendix 1].&quot;;
+
+(xiii) in Appendix 1, —
+
+(a) for paragraph 9, the following shall be substituted, namely: —
+
+&quot;9 Paragraph 74 has been modified to clarify that long-term loan arrangement need not be classified as
+current on account of breach of a material covenant, for which the lender has agreed to waive before
+the approval of financial statements for issue. Consequent to this, disclosure has been added and
+paragraph 76 has been deleted.&quot;;
+
+(b) for paragraph 11, the following shall be substituted, namely: —
+
+&quot;11 Amendments to IAS 1 have been issued in two parts - Classification of Liabilities as Current or
+Non-current issued in January 2020, and Non-current Liabilities with Covenants issued in October
+2022. Accordingly, transition and effective date related provisions have been given separately in
+paragraphs 139U and 139W, respectively. Since combined amendments to Ind AS 1 have been
+issued corresponding to aforesaid two amendments to IAS 1, transition and effective date related
+provisions relevant in Indian context have been included in paragraph 139U only. However, in order
+to maintain consistency with paragraph numbers of IAS 1, the paragraph number 139W is retained
+in Ind AS 1.&quot;;
+
+(G) in &quot;Indian Accounting Standard (Ind AS) 7&quot;, —
+
+(i) after paragraph 44E, the following paragraphs shall be inserted, namely: —
+&quot;Supplier finance arrangements
+44F An entity shall disclose information about its supplier finance arrangements (as described in
+paragraph 44G) that enables users of financial statements to assess the effects of those
+arrangements on the entity&#x27;s liabilities and cash flows and on the entity&#x27;s exposure to
+liquidity risk.
+
+44G Supplier finance arrangements are characterised by one or more finance providers offering to pay
+amounts an entity owes its suppliers and the entity agreeing to pay according to the terms and
+conditions of the arrangements at the same date as, or a date later than, suppliers are paid. These
+arrangements provide the entity with extended payment terms, or the entity&#x27;s suppliers with early
+payment terms, compared to the related invoice payment due date. Supplier finance arrangements
+are often referred to as supply chain finance, payables finance or reverse factoring arrangements.
+Arrangements that are solely credit enhancements for the entity (for example, financial guarantees
+including letters of credit used as guarantees) or instruments used by the entity to settle directly
+with a supplier the amounts owed (for example, credit cards) are not supplier finance
+arrangements.
+
+44H To meet the objectives in paragraph 44F, an entity shall disclose in aggregate for its supplier
+finance arrangements:
+(a) the terms and conditions of the arrangements (for example, extended payment terms and security
+or guarantees provided). However, an entity shall disclose separately the terms and conditions of
+arrangements that have dissimilar terms and conditions.
+(b) as at the beginning and end of the reporting period:
+(i) the carrying amounts, and associated line items presented in the entity&#x27;s balance sheet, of the
+financial liabilities that are part of a supplier finance arrangement.
+
+(ii) the carrying amounts, and associated line items, of the financial liabilities disclosed under
+(i) for which suppliers have already received payment from the finance providers.
+
+(iii) the range of payment due dates (for example, 30–40 days after the invoice date) for both the
+financial liabilities disclosed under (i) and comparable trade payables that are not part of a
+supplier finance arrangement. Comparable trade payables are, for example, trade payables of
+the entity within the same line of business or jurisdiction as the financial liabilities disclosed
+under (i). If ranges of payment due dates are wide, an entity shall disclose explanatory
+information about those ranges or disclose additional ranges (for example, stratified ranges).
+
+14 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+
+(c) the type and effect of non-cash changes in the carrying amounts of the financial liabilities disclosed
+under (b)(i). Examples of non-cash changes include the effect of business combinations,
+exchange differences or other transactions that do not require the use of cash or cash equivalents
+(see paragraph 43).&quot;;
+(ii) before paragraph 53, the heading shall be substituted, namely: —
+&quot;Effective date and transition&quot;;
+(iii) after paragraph 61, the following paragraphs shall be inserted, namely: —
+&quot;62 Supplier Finance Arrangements added paragraphs 44F–44H. An entity shall apply those amendments for
+annual reporting periods beginning on or after the 1st April 2025.
+63 In applying Supplier Finance Arrangements, an entity is not required to disclose:
+(a) comparative information for any reporting periods presented before the beginning of the
+annual reporting period in which the entity first applies those amendments.
+(b) the information otherwise required by paragraph 44H(b)(ii)–(iii) as at the beginning of the
+annual reporting period in which the entity first applies those amendments.
+(c) the information otherwise required by paragraphs 44F–44H for any interim period
+presented within the annual reporting period in which the entity first applies those
+amendments.&quot;;
+
+(H) in &quot;Indian Accounting Standard (Ind AS) 10&quot;, —
+
+(i) in paragraph 3, —
+&quot;(a) in the closing paragraph, for the word &quot;provision&quot;, the word &quot;covenant&quot; shall be substituted;
+(b) closing paragraph shall be omitted for annual reporting periods beginning on or after the 1st April 2026.&quot;;
+(ii) after paragraph 23C, the following paragraph shall be inserted namely: —
+&quot;23CA Classification of Liabilities as Current or Non-current and Noncurrent Liabilities with Covenants
+(Amendments to Ind AS 1), amended paragraph 3 for annual accounting periods beginning on or after the 1st
+April 2026.&quot;;
+(iii) In Appendix 1, in paragraph 2, for the word &quot;provision&quot;, the word &quot;covenant&quot; shall be substituted.;
+(I) in &quot;Indian Accounting Standard (Ind AS) 12&quot;, —
+(i) after paragraph 4, the following paragraph shall be inserted, namely: —
+&quot;4A This Standard applies to income taxes arising from tax law enacted or substantively enacted to
+implement the Pillar Two model rules published by the Organisation for Economic Co-operation and
+Development (OECD), including tax law that implements qualified domestic minimum top-up taxes
+described in those rules. Such tax law, and the income taxes arising from it, are hereafter referred to as &#x27;Pillar
+Two legislation&#x27; and &#x27;Pillar Two income taxes&#x27;. As an exception to the requirements in this Standard, an
+entity shall neither recognise nor disclose information about deferred tax assets and liabilities related to Pillar
+Two income taxes.&quot;;
+(ii) after paragraph 88, the following paragraphs shall be inserted, namely: —
+&quot;International tax reform—Pillar Two model rules
+88A An entity shall disclose that it has applied the exception to recognising and disclosing information
+about deferred tax assets and liabilities related to Pillar Two income taxes (see paragraph 4A).
+88B An entity shall disclose separately its current tax expense (income) related to Pillar Two income
+taxes.
+88C In periods in which Pillar Two legislation is enacted or substantively enacted but not yet in effect,
+an entity shall disclose known or reasonably estimable information that helps users of financial
+statements understand the entity&#x27;s exposure to Pillar Two income taxes arising from that legislation.
+88D To meet the disclosure objective in paragraph 88C, an entity shall disclose qualitative and quantitative
+information about its exposure to Pillar Two income taxes at the end of the reporting period. This information
+
+does not have to reflect all the specific requirements of the Pillar Two legislation and can be provided in the
+form of an indicative range. To the extent information is not known or reasonably estimable, an entity shall
+instead disclose a statement to that effect and disclose information about the entity&#x27;s progress in assessing its
+exposure.
+
+Examples illustrating paragraphs 88C–88D
+Examples of information an entity could disclose to meet the objective and requirements in paragraphs 88C– 88D
+include:
+(a) qualitative information such as information about how an entity is affected by Pillar Two legislation and the
+main jurisdictions in which exposures to Pillar Two income taxes might exist; and
+(b) quantitative information such as:
+(i) an indication of the proportion of an entity&#x27;s profits that might be subject to Pillar Two income taxes
+and the average effective tax rate applicable to those profits; or
+(ii) an indication of how the entity&#x27;s average effective tax rate would have changed if Pillar Two
+legislation had been in effect.
+
+(iii) After paragraph 98L, the following paragraph shall be inserted, namely: —
+&quot;98M International Tax Reform—Pillar Two Model Rules, added paragraphs 4A and 88A–88D. An entity
+shall:
+(a) apply paragraphs 4A and 88A immediately upon the issue of these amendments and retrospectively
+in accordance with Ind AS 8; and
+(b) apply paragraphs 88B–88D for annual reporting periods beginning on or after 1 April 2025. An
+entity is not required to disclose the information required by these paragraphs for any interim period
+ending on or before 31 March 2026.&quot;;
+(J) in &quot;Indian Accounting Standard (Ind AS) 28&quot;, in Appendix 1, for paragraph 6, the following shall be
+substituted, namely: —
+&quot;6. Paragraph 45J of IAS 28 has not been included as it refers to amendments due to issuance of IFRS 17,
+Insurance Contracts, for which corresponding Ind AS is under formulation. Paragraph 45J of IAS 28 related
+to temporary exemption from IFRS 9 in accordance with erstwhile IFRS 4, Insurance Contracts, has not been
+included in Ind AS 28 since the said exemption was not given under erstwhile Ind AS 104. However, in order
+to maintain consistency with paragraph numbers of IAS 28, the paragraph numbers are retained in Ind AS
+28.&quot;;
+(K) in &quot;Indian Accounting Standard (Ind AS) 32&quot;, in Appendix A, before paragraph AG36, for the heading, the
+heading &quot;Treasury Shares (paragraphs 33-34)&quot; shall be substituted.
+
+[F. No. 01/01/2009-CL-V (Part. XIV)]
+BALAMURUGAN D, Jt. Secy.
+Note : The principal rules were published in the Gazette of India, Extraordinary, Part II, Section 3, Sub-section (i),
+vide number G.S.R. 111(E), dated the 16th February, 2015 and last amended vide notification number G.S.R.
+291(E), dated the 07th May, 2025.
+
+Uploaded by Dte. of Printing at Government of India Press, Ring Road, Mayapuri, New Delhi-110064
+and Published by the Controller of Publications, Delhi-110054.</pre></details></div><div class="card"><h2>Validation</h2><h3>Issues</h3><p class="muted">None</p>
+        <h3>Checks</h3><table><tr><td>dates_score</td><td>1.0</td></tr><tr><td>sections_score</td><td>1.0</td></tr><tr><td>sections_verified</td><td>4/4</td></tr><tr><td>completeness_score</td><td>1.0</td></tr><tr><td>extraction_quality</td><td>1.0</td></tr><tr><td>summary_facts_score</td><td>1.0</td></tr><tr><td>classification_score</td><td>1.0</td></tr><tr><td>doc_type_rule_agrees</td><td><span class="ok">pass</span></td></tr><tr><td>summary_facts_unsupported</td><td><span class="muted">none</span></td></tr><tr><td>publication_date_in_source</td><td><span class="ok">pass</span></td></tr></table>
+        </div><div class="card"><h2>Source and extraction</h2><dl><dt>Official page</dt><dd><a href="https://egazette.gov.in/WriteReadData/2025/265510.pdf" rel="noreferrer noopener" target="_blank">https://egazette.gov.in/WriteReadData/2025/265510.pdf</a></dd><dt>Source</dt><dd>egazette_mca</dd><dt>Version</dt><dd>v1 (current)</dd><dt>Fetched</dt><dd>2026-12-17 11:17:57.114537+00:00</dd><dt>First collected</dt><dd>2026-12-17 11:17:52.520407+00:00</dd><dt>Format</dt><dd>application/pdf</dd><dt>Pages</dt><dd>15</dd><dt>OCR</dt><dd>no</dd><dt>Extraction quality</dt><dd>1.00</dd><dt>Extraction issues</dt><dd><ul><li>dropped 298 Hindi-language line(s) (bilingual document)</li></ul></dd></dl></div><div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
+             <th>Effective</th><th>Changes</th></tr></thead><tbody><tr><td><a href="doc-2276.html">v1</a> (current)</td>
+        <td>17 Dec 2026</td><td></td><td></td>
+        <td class="small"></td></tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

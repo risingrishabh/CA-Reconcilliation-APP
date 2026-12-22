@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Laws - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-tds.html">Overview</a><a href="guide-domain-tds.html">Filing guide</a><a href="laws-domain-tds.html" class=on>Laws</a><a href="updates-domain-tds.html">Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html">TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="laws-taxpayer-professional.html">All</a><a href="laws-domain-gst-taxpayer-professional.html">GST</a><a href="laws-domain-income_tax-taxpayer-professional.html">Income Tax</a><a href="laws-domain-tds-taxpayer-professional.html" class=on>TDS / TCS</a><a href="laws-domain-company_law-taxpayer-professional.html">Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><div class="card"><h1><span class="dom d-income_tax">Income Tax</span> Income Tax law</h1>
+        <div class="tabs" aria-label="Taxpayer"><a href="laws-domain-income_tax.html">All taxpayers</a><a href="laws-domain-income_tax-taxpayer-individual_huf.html">Individual / HUF</a><a href="laws-domain-income_tax-taxpayer-company.html">Company</a><a href="laws-domain-income_tax-taxpayer-non_company.html">Non-Company</a><a href="laws-domain-income_tax-taxpayer-professional.html" class=on>Tax Professionals &amp; Others</a></div>
+        <p class="small muted">Filter by the taxpayer you are filing for. CBDT notifications and circulars are under
+        <a href="updates-domain-income_tax.html">Notifications &amp; Circulars</a>.</p></div><div class="card"><h2>Tax law by taxpayer type</h2>
+        <p class="small muted">From the Income Tax Department's e-filing portal: for each type of taxpayer, which
+        return and forms apply, the tax slabs under the old and new regime (with surcharge, cess, MAT / AMT) and the
+        deductions that can be claimed, for the current assessment year. Open a row to read it in full.</p>
+        <h3>Tax Professionals &amp; Others</h3><table><thead><tr><th>Taxpayer type</th><th>What it covers</th>
+            <th>Return forms</th><th>AY</th><th>Version</th></tr></thead><tbody><tr><td><a href="doc-1637.html"><b>Chartered Accountants: registration</b></a>
+            
+            <div class="small muted">Chartered Accountants: registration</div></td>
+            <td class="small">Registration and services on the e-filing portal</td>
+            <td><span class="muted">-</span></td>
+            <td class="nowrap"><span class="muted">-</span></td>
+            <td class="nowrap small">v1 &middot; 15 Dec 2026</td></tr><tr><td><a href="doc-1638.html"><b>Chartered Accountants: services</b></a>
+            
+            <div class="small muted">Chartered Accountants: services</div></td>
+            <td class="small">Registration and services on the e-filing portal</td>
+            <td><span class="muted">-</span></td>
+            <td class="nowrap"><span class="muted">-</span></td>
+            <td class="nowrap small">v1 &middot; 15 Dec 2026</td></tr><tr><td><a href="doc-1639.html"><b>Tax Deductor &amp; Collector: registration</b></a>
+            
+            <div class="small muted">Tax Deductor &amp; Collector: registration</div></td>
+            <td class="small">Registration and services on the e-filing portal</td>
+            <td><span class="muted">-</span></td>
+            <td class="nowrap"><span class="muted">-</span></td>
+            <td class="nowrap small">v1 &middot; 15 Dec 2026</td></tr><tr><td><a href="doc-1640.html"><b>Tax Deductor &amp; Collector: services</b></a>
+            
+            <div class="small muted">Tax Deductor &amp; Collector: services</div></td>
+            <td class="small">Registration and services on the e-filing portal</td>
+            <td><span class="muted">-</span></td>
+            <td class="nowrap"><span class="muted">-</span></td>
+            <td class="nowrap small">v1 &middot; 15 Dec 2026</td></tr></tbody></table></div><div class="card"><h2>Income-tax Act, 2025 and Rules, 2026: forms and section map</h2>
+        <p class="small">Every form of the Income-tax Rules, 2026 with the 1962 form it replaces, its CBDT FAQ and guidance
+        note, and the corresponding sections of the 1961 and 2025 Acts. Search by an old or new section or form number.
+        <a href="forms.html">Open Forms &amp; sections &rarr;</a></p></div><div class="card"><h2>Income tax return forms (ITR)</h2>
+        <p class="small muted">Who may use each return, the official utilities and schema, and the CBDT validation rules
+        the e-filing portal applies to it. The date is the latest release of the return's utility or rules.</p>
+        <p class="muted">No return forms collected yet.</p></div><div class="card"><details><summary>Statute text (for reference): Income-tax Acts</summary>
+            <p class="small">The guides above cite the Income-tax Act, 1961: it governs returns for AY 2026-27
+            (financial year 2025-26) and earlier, even though the Income-tax Act, 2025 replaced it from 1 April 2026.
+            Use the Act text to check a section the guides refer to.</p><div class="note"><b>Not in the library yet:</b> Income-tax Act, 2025, Income-tax Rules, 2026. No official source the agent may collect from publishes it today (India Code has not added the 2025 Act; incometaxindia.gov.in refuses automated access). Download the PDF from the official site, put it in <code>data/inbox</code> .</div><table><thead><tr><th>Law</th><th>Type</th><th>Status</th><th>Enacted / issued</th>
+        <th>Text updated up to</th><th>Version</th><th>Related notifications &amp; circulars</th></tr></thead>
+        <tbody><tr><td><a href="doc-1605.html"><b>The Income-tax Act, 1961</b></a>
+        
+        <div class="small muted">Acts</div></td>
+        <td>Act</td>
+        <td><span class="badge b-repealed">repealed</span></td>
+        <td class="nowrap">01 Jan 1961</td><td class="nowrap">15 Mar 1930</td>
+        <td class="nowrap">v1 <span class="small muted">15 Dec 2026</span></td>
+        <td><a href="updates-domain-income_tax.html#law=it1961">18</a>
+         <span class="new">15 new</span></td></tr></tbody></table></details></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>

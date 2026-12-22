@@ -1,0 +1,745 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>TDS &amp; TCS - Tax Law Library</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:10px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}header nav a{color:#cfd8ea;text-decoration:none;margin-right:18px}header nav a.on,header nav a:hover{color:#fff}
+header form{margin-left:auto}header input{padding:6px 10px;border-radius:6px;border:0;width:230px}
+.seg{display:inline-flex;border:1px solid #3b4a6b;border-radius:8px;overflow:hidden}.seg a{color:#cfd8ea;text-decoration:none;padding:4px 12px;font-size:14px}
+.seg a.on{background:#fff;color:#14213d;font-weight:600}
+.syncbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.syncbar button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:600;cursor:pointer}
+.syncbar button.cancel{background:#fff;color:#962020;border:1px solid #e8b4b4}.syncbar button:disabled{opacity:.6;cursor:default}
+progress{width:220px;height:10px}
+main{max-width:1240px;margin:22px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:inherit}.stat div{font-size:22px;font-weight:600}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}tr:hover td{background:#fafbfc}
+a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
+.chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
+.cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
+.unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
+.i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
+.pnote{border-left:4px solid var(--accent)}.pnote .lbl{font-size:12.5px;color:var(--muted)}.pnote .tag{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:2px 3px 2px 0;font-size:13px}
+.b-passed,.b-approved,.b-in_force,.b-completed{background:#dcf5e3;color:#11643a}.b-needs_review,.b-pending,.b-running,.b-cancelled{background:#fff1cc;color:#7a5200}
+.b-failed,.b-rejected,.b-repealed{background:#fde0e0;color:#962020}.b-not_required,.b-none{background:#eceff3;color:#4b5563}
+dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0}
+pre{white-space:pre-wrap;background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:640px;overflow:auto;font-size:13.5px;line-height:1.55}
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}select,button,input[type=text]{padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.summary{font-size:15.5px}.ok{color:#11643a}.bad{color:#962020}blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--line);color:#374151}
+.note{background:#fffbea;border:1px solid #f3e3a1;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.tabs a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.tabs a.on{background:#0f4c81;border-color:#0f4c81;color:#fff;font-weight:600}
+.itr{display:inline-block;background:#e3f0fb;color:#0f4c81;border-radius:5px;padding:0 7px;margin:1px 2px 1px 0;font-size:13px;font-weight:600;text-decoration:none}
+.portal{font-size:14.5px;line-height:1.6}.portal table{margin:8px 0 16px;border:1px solid var(--line)}.portal td,.portal th{border:1px solid var(--line);padding:6px 9px}
+.portal h1{font-size:20px}.portal h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.portal h3{text-transform:none;letter-spacing:0;color:var(--ink);font-size:15px}
+details>summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:12px 2px 30px;margin-top:8px}
+.vbox{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.vbox span b{font-weight:600}
+.v-verified{background:#dcf5e3;color:#11643a}.v-unverified{background:#eceff3;color:#4b5563}.v-changed{background:#fde0e0;color:#962020}
+.verify{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style></head><body><header><b>Tax Law Library</b><nav><a href="index-domain-tds.html">Overview</a><a href="guide-domain-tds.html">Filing guide</a><a href="laws-domain-tds.html">Laws</a><a href="updates-domain-tds.html">Notifications &amp; Circulars</a><a href="changes.html">What changed</a><a href="forms.html">Forms &amp; sections</a><a href="tds.html" class=on>TDS &amp; TCS</a><a href="gst.html">GST tools</a><a href="company.html">ROC filings</a><a href="health.html">Source health</a></nav>
+<span class="seg" aria-label="Law"><a href="updates.html">All</a><a href="updates-domain-gst.html">GST</a><a href="updates-domain-income_tax.html">Income Tax</a><a href="updates-domain-tds.html" class=on>TDS / TCS</a><a href="updates-domain-company_law.html">Companies Act</a></span></header>
+<div class="syncbar"><span class="muted">Snapshot of the library taken 22 Dec 2026 13:07 IST. The official pages
+are linked on every document.</span></div>
+<main><div class="card"><h1><span class="dom d-tds">TDS / TCS</span> TDS &amp; TCS</h1>
+      <p>From official CBDT documents only, each linked. Under the Income-tax Act, 2025 (tax year 2026-27 onwards) TDS sits in
+      section 393 and TCS in section 394, with statements in section 397 and certificates in section 395; the 1961 Act
+      (FY 2025-26 and earlier) uses sections 192 to 206C.</p>
+      <div class="note"><b>No TDS rate table yet.</b> CBDT publishes its TDS rate chart on
+      <a href="https://www.incometaxindia.gov.in/tax-rates" target="_blank" rel="noreferrer noopener">incometaxindia.gov.in &rsaquo; Tax Rates</a>
+      in a document viewer that refuses automated access, and the text of the Income-tax Act, 2025 (the section 393 table)
+      is not published where it can be collected. Rather than show rates that cannot be checked against the official
+      source, the library shows none. TCS rates under the 1961 Act are below, as CBDT's Tax Collector page gives them.</div>
+      <p class="small"><a href="updates-domain-tds.html">TDS / TCS notifications and circulars (7)</a> &middot;
+      <a href="forms.html">All forms and the section map</a></p></div>
+      <div class="card"><h2>Quarterly statements (returns)</h2>
+      <table><thead><tr><th>2026 Rules form</th><th>What it is</th><th>Section<br>1961 &darr; 2025 Act</th><th>Due date (as the CBDT FAQ states it)</th><th>Source</th></tr></thead><tbody><tr><td class="nowrap"><b>Form No. 138</b><div class="small muted">was 24Q.</div></td>
+          <td class="small">Quarterly statement of deduction of tax under section 397(3)(b) of the Act in respect of salary paid to employee under section 392, or income of specified senior citizen under section 393(1) [Table: Sl. No. 8(iii)], for the quarter ended ……….. (June/September/December/March) ……. (Tax Year)]</td>
+          <td class="small nowrap">200(3)<div>&darr; 397(3)(b)</div></td>
+          <td class="small">Form No. 138 is to be filed quarterly: Form No. 138 (Earlier Form No. 24Q) Quarter Period Due Date Q1 Apr – Jun 31st July of the Financial Year Q2 Jul – Sep 31st October of the Financial Year Q3 Oct – Dec 31st January of the Financial Year Q4 Jan – Mar 31st May of the Financial Year immediately following the Tax Year in which deduction is made</td>
+          <td class="small nowrap"><a href="doc-1966.html">FAQs</a>
+           <a href="doc-1967.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 140</b><div class="small muted">was 26Q.</div></td>
+          <td class="small">Quarterly statement of deduction of tax under section 397(3)(b) in respect of payments made other than salary for the quarter ended…………………………(June/September/December/March) ………………. (Tax Year)]</td>
+          <td class="small nowrap">200(3)<div>&darr; 397(3)(b)</div></td>
+          <td class="small">Form No. 140 is to be filed quarterly: Quarter Period Due Date Q1 Apr – Jun 31st July of the Financial Year Q2 Jul – Sep 31st October of the Financial Year Q3 Oct – Dec 31st January of the Financial Year Q4 Jan – Mar 31st May of the Financial Year immediately following the Tax Year in which deduction is made Form No. 140 (Earlier Form No. 26Q)</td>
+          <td class="small nowrap"><a href="doc-1970.html">FAQs</a>
+           <a href="doc-1971.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 143</b><div class="small muted">was 27EQ.</div></td>
+          <td class="small">Quarterly statement of collection of tax at source under section 397(3)(b) for the quarter ended………………………….. (June/September/December/March) ……………………….. (Tax Year)</td>
+          <td class="small nowrap">200(3)<div>&darr; 397(3)(b)</div></td>
+          <td class="small">Form No. 143 is to be filed quarterly: Quarter Period Due Date Q1 Apr – Jun 31st July of the Financial Year Q2 Jul – Sep 31st October of the Financial Year Q3 Oct – Dec 31st January of the Financial Year Form No. 143 (Earlier Form No. 27EQ) Q4 Jan – Mar 31st May of the Financial Year immediately following the Tax Year in which collection is made</td>
+          <td class="small nowrap"><a href="doc-1976.html">FAQs</a>
+           <a href="doc-1977.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 144</b><div class="small muted">was 27Q.</div></td>
+          <td class="small">Quarterly statement of deduction of tax under section 397(3)(b) in respect of payments other than salary made to non-residents for quarter ended…………………………(June/September/December/March) ……………. (Tax Year)]</td>
+          <td class="small nowrap">200(3)<div>&darr; 397(3)(b)</div></td>
+          <td class="small">Form No. 144 is to be filed quarterly: Quarter Period Due Date Q1 Apr – Jun 31st July of the Financial Year Q2 Jul – Sep 31st October of the Financial Year Q3 Oct – Dec 31st January of the Financial Year Q4 Jan – Mar 31st May of the Financial Year immediately following the Tax Year in which deduction is made</td>
+          <td class="small nowrap"><a href="doc-1978.html">FAQs</a>
+           <a href="doc-1979.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr></tbody></table></div><div class="card"><h2>TDS / TCS certificates</h2>
+      <table><thead><tr><th>2026 Rules form</th><th>What it is</th><th>Section<br>1961 &darr; 2025 Act</th><th>Due date (as the CBDT FAQ states it)</th><th>Source</th></tr></thead><tbody><tr><td class="nowrap"><b>Form No. 130</b><div class="small muted">was 16.</div></td>
+          <td class="small">Certificate under section 395 for tax deducted at source on salary paid to an employee under section 392 or pension or interest income of specified senior citizen under section 393(1)</td>
+          <td class="small nowrap">203<div>&darr; 395(4)(b)</div></td>
+          <td class="small">The due date for issuance of Form No. 130 is by the 15th June of the Financial Year immediately following the Tax Year in which the income was paid and tax was deducted.</td>
+          <td class="small nowrap"><a href="doc-1950.html">FAQs</a>
+           <a href="doc-1951.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 131</b><div class="small muted">was 16A.</div></td>
+          <td class="small">Certificate under section 395(4) for tax deducted at source other than on salary paid to an employee under section 392 or pension or interest income of specified senior citizen under section 393(1)</td>
+          <td class="small nowrap">203<div>&darr; 395(4)(a)</div></td>
+          <td class="small">The due date for issuance of TDS certificate in Form No. 131 is within 15 days from the due date of furnishing of quarterly statement of tax deducted at source. The details are as follows: Quarter Period Due Date Q1 Apr – Jun 15th August of the Financial Year Q2 Jul – Sep 15th November of the Financial Year Q3 Oct – Dec 15th February of the Financial Year Q4 Jan – Mar 15th June of the Financial Year immediately following the Tax Year in which deduction is required to be made</td>
+          <td class="small nowrap"><a href="doc-1952.html">FAQs</a>
+          
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 132</b><div class="small muted">was 16B, 16C, 16D, 16E</div></td>
+          <td class="small">Certificate under section 395(4) for tax deducted at source</td>
+          <td class="small nowrap">203<div>&darr; 395(4)</div></td>
+          <td class="small">Form No. 132 must be issued within 15 days from the due date for furnishing the challan-cum-statement in Form No. 141.</td>
+          <td class="small nowrap"><a href="doc-1954.html">FAQs</a>
+          
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 133</b><div class="small muted">was 27D.</div></td>
+          <td class="small">Certificate under section 395(4) for tax collected at source</td>
+          <td class="small nowrap">206C<div>&darr; 395(4)(a)</div></td>
+          <td class="small">Form No. 133 (Earlier Form No. 27D) Ans: The due date for issuance of TCS certificate in Form No. 133 is within 15 days from the due date of furnishing the quarterly statement of tax collected at source. The details are as follows: Quarter Period Due Date Q1 Apr – Jun 15th August of the Financial Year Q2 Jul – Sep 15th November of the Financial Year Q3 Oct – Dec 15th February of the Financial Year Q4 Jan – Mar 15th June of the Financial Year immediately following the Tax Year in which collection is required to be made</td>
+          <td class="small nowrap"><a href="doc-1956.html">FAQs</a>
+          
+          <div class="muted">checked 2026-12-16</div></td></tr></tbody></table></div><div class="card"><h2>Challan-cum-statements (property, rent, contract and professional fees, virtual digital assets)</h2>
+      <table><thead><tr><th>2026 Rules form</th><th>What it is</th><th>Section<br>1961 &darr; 2025 Act</th><th>Due date (as the CBDT FAQ states it)</th><th>Source</th></tr></thead><tbody><tr><td class="nowrap"><b>Form No. 141</b><div class="small muted">was 26QB, 26QC, 26QD, 26QE</div></td>
+          <td class="small">Challan-cum-statement of deduction of tax under section 393(1) [Table Sl. No. 2(i), 3(i), 6(ii) and 8(vi)]</td>
+          <td class="small nowrap">194-IA, 194-IB, 194M &amp; 194S<div>&darr; 393(1) [Table: Sl. Nos. 2(i), 3(i), 6(ii) &amp; 8(vi)]</div></td>
+          <td class="small">The due date is within 30 days from the end of the month in which tax is deducted.</td>
+          <td class="small nowrap"><a href="doc-1972.html">FAQs</a>
+           <a href="doc-1973.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr></tbody></table></div><div class="card"><h2>Lower or nil deduction or collection, and declarations for no deduction</h2>
+      <table><thead><tr><th>2026 Rules form</th><th>What it is</th><th>Section<br>1961 &darr; 2025 Act</th><th>Due date (as the CBDT FAQ states it)</th><th>Source</th></tr></thead><tbody><tr><td class="nowrap"><b>Form No. 121</b><div class="small muted">was 15G, 15H.</div></td>
+          <td class="small">Declaration under section 393(6) for receipt of certain incomes without deduction of tax</td>
+          <td class="small nowrap">197A (1), 197A(1A) &amp; 197A(1C)<div>&darr; 393(6) 393(7)</div></td>
+          <td class="small"><span class="muted">Not stated in the FAQ.</span></td>
+          <td class="small nowrap"><a href="doc-1932.html">FAQs</a>
+           <a href="doc-1933.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 126</b><div class="small muted">was 15C, 15D</div></td>
+          <td class="small">Application by a person specified in rule 209 for a certificate under section 395(1), for receipt of certain sums without deduction of tax</td>
+          <td class="small nowrap">195<div>&darr; 393, 395</div></td>
+          <td class="small">There is no specific time limit prescribed; however, the form must be submitted before the income is received to avoid TDS.</td>
+          <td class="small nowrap"><a href="doc-1942.html">FAQs</a>
+           <a href="doc-1943.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 127</b><div class="small muted">was 27C.</div></td>
+          <td class="small">Declaration under section 394(2) to be made by a buyer for obtaining goods without collection of tax</td>
+          <td class="small nowrap">206C(1A)<div>&darr; 394(2)</div></td>
+          <td class="small">The buyer must furnish the declaration in Form No. 127 to the seller on or before the date of transaction.</td>
+          <td class="small nowrap"><a href="doc-1944.html">FAQs</a>
+           <a href="doc-1945.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 128</b><div class="small muted">was 13</div></td>
+          <td class="small">Application for issuance of certificate for lower or nil deduction of income-tax under section 395(1) and lower collection of income-tax under section 395(3)</td>
+          <td class="small nowrap">197/206C(9)<div>&darr; 395(1)/395(3)</div></td>
+          <td class="small">Since the Lower/Nil Deduction Certificate should be provided to the payer before the deduction or collection of tax on the income or transaction as the case may be, therefore, the application for obtaining the certificate in Form No. 128 should be filed with Incometax Department as early as possible. The applicant must apply for certificate well before the date of transaction. Such application cannot be processed once the transaction involving TDS/TCS is completed.</td>
+          <td class="small nowrap"><a href="doc-1946.html">FAQs</a>
+           <a href="doc-1947.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 129</b><div class="small muted">was 15E.</div></td>
+          <td class="small">Application by a person for a certificate under section 395(2) and 400(3) for determination of appropriate proportion of sum (other than salary) payable to non-resident, chargeable to tax in case of the recipient.</td>
+          <td class="small nowrap">195(2), 195(7)<div>&darr; 395(2) 400(3)</div></td>
+          <td class="small">There is no specific time limit prescribed; however, Form No. 129 must be filed before the remittance is made outside India.</td>
+          <td class="small nowrap"><a href="doc-1948.html">FAQs</a>
+           <a href="doc-1949.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr></tbody></table></div><div class="card"><h2>Other deductor and collector forms</h2>
+      <table><thead><tr><th>2026 Rules form</th><th>What it is</th><th>Section<br>1961 &darr; 2025 Act</th><th>Due date (as the CBDT FAQ states it)</th><th>Source</th></tr></thead><tbody><tr><td class="nowrap"><b>Form No. 122</b><div class="small muted">was 12B and 12BAA</div></td>
+          <td class="small">Form for furnishing details of income under section 392(4)(a) for the purposes of making deduction where income is chargeable under the head &quot;Salaries&quot;</td>
+          <td class="small nowrap">192<div>&darr; 392(4)(a)</div></td>
+          <td class="small">There is no prescribed time-limit within which Form No 122 is to be submitted, to the employer.</td>
+          <td class="small nowrap"><a href="doc-1934.html">FAQs</a>
+           <a href="doc-1935.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 124</b><div class="small muted">was 12BB</div></td>
+          <td class="small">Statement showing particulars of claims by an employee for deduction of tax under section 392(5)(b)</td>
+          <td class="small nowrap">192<div>&darr; 392(5)(b)</div></td>
+          <td class="small"><span class="muted">Not stated in the FAQ.</span></td>
+          <td class="small nowrap"><a href="doc-1938.html">FAQs</a>
+           <a href="doc-1939.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 125</b><div class="small muted">was 12BBA</div></td>
+          <td class="small">Declaration to be furnished by Specified Senior Citizen for deduction of tax under Section 393(1) [Table: Sl. No. 8(iii)]</td>
+          <td class="small nowrap">194P<div>&darr; 393(1) [Table: Sl. No. 8(iii)]</div></td>
+          <td class="small">Form No. 125 (Earlier Form No. 12BBA) Ans: It must be submitted once a year for every Tax Year, for which exemption from filing of ITR is claimed.</td>
+          <td class="small nowrap"><a href="doc-1940.html">FAQs</a>
+           <a href="doc-1941.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 134</b><div class="small muted">was 49B(1)</div></td>
+          <td class="small">Form for application for allotment of Tax Deduction and Collection Account Number [TAN] under section 397</td>
+          <td class="small nowrap">203A<div>&darr; 397</div></td>
+          <td class="small"><span class="muted">Not stated in the FAQ.</span></td>
+          <td class="small nowrap"><a href="doc-1958.html">FAQs</a>
+           <a href="doc-1959.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 135</b><div class="small muted">was 49B(2)</div></td>
+          <td class="small">Form for application for allotment of Tax Deduction and Collection Account Number [TAN] under section 397</td>
+          <td class="small nowrap">-<div>&darr; -</div></td>
+          <td class="small"><span class="muted">Not stated in the FAQ.</span></td>
+          <td class="small nowrap">
+          
+          <div class="muted">checked -</div></td></tr><tr><td class="nowrap"><b>Form No. 137</b><div class="small muted">was 24G</div></td>
+          <td class="small">TDS/TCS Book Adjustment Statement</td>
+          <td class="small nowrap">200(2A) / 206C(3A)<div>&darr; 397(3)(e)</div></td>
+          <td class="small">Every Account Officer is required to file Form No. 137 (a) on or before the 30th day of April, for the month of March; and (b) in any other case, on or before 15 days from the end of relevant month.</td>
+          <td class="small nowrap"><a href="doc-1964.html">FAQs</a>
+           <a href="doc-1965.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 139</b><div class="small muted">was 26B.</div></td>
+          <td class="small">Form to be filed by the deductor, if he claims refund of sum paid under Chapter XIX of the Act</td>
+          <td class="small nowrap">200A &amp; 206CB<div>&darr; 399(1)(f)</div></td>
+          <td class="small">Form No. 139 can be filed at any time after the corresponding TDS/TCS statement has been processed and excess payment becomes available for refund.</td>
+          <td class="small nowrap"><a href="doc-1968.html">FAQs</a>
+           <a href="doc-1969.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 145</b><div class="small muted">was 15CA.</div></td>
+          <td class="small">Information to be furnished for payments to a non-resident not being a company, or to a foreign company</td>
+          <td class="small nowrap">195, 271-I<div>&darr; 393, 395, 397, 462</div></td>
+          <td class="small">There is no specific time limit prescribed; however, Form no. 145 must be submitted before the remittance is made outside India.</td>
+          <td class="small nowrap"><a href="doc-1980.html">FAQs</a>
+           <a href="doc-1981.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 146</b><div class="small muted">was 15CB.</div></td>
+          <td class="small">Certificate of an accountant for payments to a non-resident, not being a company or to a foreign company</td>
+          <td class="small nowrap">195, 271J<div>&darr; 393, 463</div></td>
+          <td class="small">There is no specific time limit prescribed; however, Form No. 146 has to be filed before the part C of Form No.145 is filed by the taxpayer.</td>
+          <td class="small nowrap"><a href="doc-1982.html">FAQs</a>
+           <a href="doc-1983.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 147</b><div class="small muted">was 15CC.</div></td>
+          <td class="small">Quarterly statement to be furnished by an authorised dealer in respect of remittances made for the quarter of ………….. of (Tax Year)</td>
+          <td class="small nowrap">195, 271-I<div>&darr; 393, 397,</div></td>
+          <td class="small">The form must be filed quarterly by the 15th of the month following the end of the quarter (e.g. due date for Q1 is 15th July).</td>
+          <td class="small nowrap"><a href="doc-1984.html">FAQs</a>
+           <a href="doc-1985.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 148</b><div class="small muted">was 15CD.</div></td>
+          <td class="small">Quarterly statement to be furnished by a unit of an International Financial Services Centre, as referred to in section 147(1)(b), in respect of remittances, made for the quarter of ………….. of (Tax Year)</td>
+          <td class="small nowrap">195, 80LA, 271-I<div>&darr; 393, 397, 147, 462</div></td>
+          <td class="small">The form must be filed quarterly by the 15th day of the month following the end of the quarter (e.g. due date for Q1 is 15th July).</td>
+          <td class="small nowrap"><a href="doc-1986.html">FAQs</a>
+           <a href="doc-1987.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 149</b><div class="small muted">was 26A.</div></td>
+          <td class="small">Form for furnishing accountant certificate under section 398(2) for person responsible for deduction of tax not to be deemed to be an assessee in default</td>
+          <td class="small nowrap">201(1)<div>&darr; 398(2)</div></td>
+          <td class="small"><span class="muted">Not stated in the FAQ.</span></td>
+          <td class="small nowrap"><a href="doc-1988.html">FAQs</a>
+           <a href="doc-1989.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr><tr><td class="nowrap"><b>Form No. 150</b><div class="small muted">was 27BA</div></td>
+          <td class="small">Form for furnishing accountant certificate under section 398(2) for person responsible for collection of tax as per section 394(1)[Table: Sl. No. 1 to 5 and 9] not to be deemed to be an assessee in default</td>
+          <td class="small nowrap">206C(6A)<div>&darr; 398(2)</div></td>
+          <td class="small"><span class="muted">Not stated in the FAQ.</span></td>
+          <td class="small nowrap"><a href="doc-1990.html">FAQs</a>
+           <a href="doc-1991.html">Guidance</a>
+          <div class="muted">checked 2026-12-16</div></td></tr></tbody></table></div><div class="card"><h2>Tax Deductor (TDS): CBDT page under the Income-tax Act, 1961</h2>
+          <p class="small muted">Shown as written on <a href="https://www.incometaxindia.gov.in/tax-deductor" target="_blank" rel="noreferrer noopener">https://www.incometaxindia.gov.in/tax-deductor</a>
+          (copy in the library: <a href="doc-2094.html">record</a>, last checked 2026-12-17).
+          These sections give the position under the Income-tax Act, 1961.</p><details open><summary><b>Deposit of tax deducted or collected</b></summary>
+          <h4>Due date for deposit of TDS to the credit of Central Government</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Due date for deposit of TDS to the credit of Central Government:</b></p>
+<p><b>Tax deducted at source shall be deposited to the credit of Central Government in accordance with the following provisions:</b></p>
+<p><strong>1) In case deductor is an office of the Government </strong></p>
+<table>
+<tbody>
+<tr>
+<td> </td>
+<td><strong>Particulars</strong></td>
+<td> </td>
+<td><strong>Due Date </strong></td>
+</tr>
+<tr>
+<td> </td>
+<td><span>a) Where tax is paid without production of an income-tax challan</span></td>
+<td> </td>
+<td><span> On the same day when tax is deducted </span></td>
+</tr>
+<tr>
+<td> </td>
+<td><span>b) Where tax is paid accompanied by an income-tax challan.</span></td>
+<td> </td>
+<td><span> On or before 7 days from the end of the month in which the deduction is made or income-tax is due under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 192(1A)</a> </span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>2) In case of any other deductor </strong></p>
+<table>
+<tbody>
+<tr>
+<td> </td>
+<td><strong>Particulars</strong></td>
+<td> </td>
+<td><strong>Due Date </strong></td>
+</tr>
+<tr>
+<td> </td>
+<td><span>a) Where the amount is credited or paid in the month of March</span></td>
+<td> </td>
+<td><span> On or before 30th day of April </span></td>
+</tr>
+<tr>
+<td> </td>
+<td><span>b) In any other case</span></td>
+<td> </td>
+<td><span> On or before 7 days from the end of the month in which the deduction is made or income-tax is due under sub-section (1A) of <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 192</a> </span></td>
+</tr>
+</tbody>
+</table>
+<p>Any sum deducted under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 194-IA</a> shall be paid to the credit of the Central Government within a period of 30 days from the end of the month in which the deduction is made and shall be accompanied by a challan-cum-statement in Form No. 26QB.</p>
+<p>Similarly, any sum deducted under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 194-IB</a> shall be paid to the credit of the Central Government within a period of 30 days from the end of the month in which the deduction is made and shall be accompanied by a challan-cum-statement in Form No. 26QC.</p>
+<p>Further, any sum deducted under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 194M</a> shall be paid to the credit of the Central Government within a period of 30 days from the end of the month in which the deduction is made and shall be accompanied by a challan-cum-statement in Form No. 26QD.</p>
+<p>Further, any sum deducted under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 194S</a> (by specified persons) shall be paid to the credit of the Central Government within a period of 30 days from the end of the month in which the deduction is made and shall be accompanied by a challan-cum-statement in Form No. 26QE.</p>
+</div>
+</div>
+</div></div><h4>Mode of payment of TDS</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Mode of payment of TDS: </b></p>
+<p>Taxes deducted at source shall be deposited to the credit of the Central Government in following modes:</p>
+<ol>
+<li><span>E-Payment: E-Payment is mandatory for : </span>
+<ol>
+<li>All the corporate assesses.</li>
+<li>All assesses (other than company) to whom provisions of <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 44AB</a> of the Income Tax Act, 1961 are applicable.</li>
+</ol>
+</li>
+<li><strong>Physical Mode: </strong> By furnishing the Challan No. 281 in the authorized bank branch</li>
+</ol>
+<p><b>Note:</b></p>
+<p>When tax is deducted/collected by government office, it can remit the amount to the Central Government without production of an Income-tax challan and by making only book adjustment. In such a case, it has to furnish Form No. 24G to NSDL with in prescribed time-limit.</p>
+</div>
+</div>
+</div></div>
+          </details><details open><summary><b>Statements and their due dates</b></summary>
+          <h4>Person liable to furnish TDS statement</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Person liable to furnish TDS statement</b></p>
+<p>Every person responsible for deduction of tax shall furnish quarterly statements in respect thereof.</p>
+</div>
+</div>
+</div></div><h4>Form for filing TDS statements</h4><div class="small"><div>
+<div>
+<p><b>Form for filing TDS statements</b></p>
+<p>Quarterly TDS statements shall be furnished in following forms:-</p>
+<ul>
+<li>Form 24Q - Statement of deduction of tax from salary under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 192</a>.</li>
+<li>Form 27Q - Statement of deduction of tax under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 193</a> to <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">196D</a> in respect of the deductee who is a non-resident (not being a company) or a foreign company or resident but not ordinarily resident.</li>
+<li>Form 26Q - Statement of deduction of tax under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 193</a> to <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">196D</a> in any other case.</li>
+</ul>
+<p>However in case tax is deducted under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 194-IA</a>, the deductor shall furnish a challan-cum-statement in Form 26QB within a period of 30 days from the end of the month in which the deduction is made. In this case, no statement shall be filed separately.</p>
+<p>Similarly, in case tax is deducted under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 194-IB</a>, the deductor shall furnish a challan-cum-statement in Form 26QC within a period of 30 days from the end of the month in which the deduction is made. In this case, no statement shall be filed separately.</p>
+<p>Further, in case tax is deducted under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 194M</a>, the deductor shall furnish a challan-cum-statement in Form 26QD within a period of 30 days from the end of the month in which the deduction is made. In this case, no statement shall be filed separately.</p>
+<p>Furthermore, in case tax is deducted under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 194S</a> (by specified persons), the deductor shall furnish a challan-cum-statement in Form 26QE within a period of 30 days from the end of the month in which the deduction is made. In this case, no statement shall be filed separately.</p>
+</div>
+</div></div><h4>Quarter ending of the financial year</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Quarter ending of the financial year</b></p>
+<p>Due date for filing of TDS return (Both for Government and other Deductor)</p>
+<table>
+<tbody>
+<tr>
+<td><strong>Particulars</strong></td>
+<td><strong>Due Date </strong></td>
+</tr>
+<tr>
+<td><span>30th June </span></td>
+<td><span> 31st July of the financial year </span></td>
+</tr>
+<tr>
+<td><span>30th September</span></td>
+<td><span> 31st October of the financial year </span></td>
+</tr>
+<tr>
+<td><span>31st December</span></td>
+<td><span> 31st January of the financial year</span></td>
+</tr>
+<tr>
+<td><span>31st March </span></td>
+<td><span> 31st May of the financial year immediately following the financial year in which deduction is made</span></td>
+</tr>
+</tbody>
+</table>
+<p><b>Note:</b> The correction statement of TDS shall be filed within 6 years from the end of the financial year in which TDS statement is required to be furnished. (Applicable with effect from 01-04-2025)</p>
+</div>
+</div>
+</div></div><h4>Furnishing of TDS statement electronically</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Furnishing of TDS statement electronically</b></p>
+<p><b>The quarterly TDS statement shall be furnished electronically in any of the following mode: </b></p>
+<ul>
+<li>Furnishing the statement electronically under digital signature; or</li>
+<li>Furnishing the statement electronically along with the verification of the statement in Form 27A or verified through an electronic process.</li>
+</ul>
+</div>
+</div>
+<p> </p>
+</div></div>
+          </details><details><summary><b>Consequences of default</b></summary>
+          <h4>Penalty</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Penalty</b></p>
+<p>If a person fails to apply for TAN or failed to quote or quotes incorrect TAN in the above specified documents, a penalty of Rs. 10,000 shall be levied.</p>
+</div>
+</div>
+</div></div><h4>Consequences if default is made in payment of TDS</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Consequences if default is made in payment of TDS </b></p>
+<p><b>A deductor would face the following consequences if he fails to deduct TDS or after deducting the same fails to deposit it to the credit of Central Government’s account: </b></p>
+<ol>
+<li><span>Disallowance of expenditure: As per <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 40(a)(i)</a> of the Income-tax Act, any sum (other than salary) payable outside India or to a non-resident, which is chargeable to tax in India in the hands of the recipient, shall not be allowed to be deducted if it is paid without deduction of tax at source or if tax is deducted but is not deposited with the Central Government till the due date of filing of return. </span>
+<p>However, if tax is deducted or deposited in the subsequent year, as the case may be, the expenditure shall be allowed as deduction in that year.</p>
+<p>Similarly, as per <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 40(a)(ia)</a>, any sum payable to a resident, which is subject to deduction of tax at source, would attract 30% disallowance if it is paid without deduction of tax at source or if tax is deducted but is not deposited with the Central Government till the due date of filing of return.</p>
+<p>However, where in respect of any such sum, tax is deducted or deposited in subsequent year, as the case may be, the expenditure so disallowed shall be allowed as deduction in that year.</p>
+</li>
+<li><span>Levy of interest: As per <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 201</a> of the Income-tax Act, if a deductor fails to deduct tax at source or after the deducting the same fails to deposit it to the account of Central Government then he shall be deemed to be an assessee-in-default and liable to pay simple interest as follows: </span>
+<ol>
+<li>at one per cent for every month or part of a month on the amount of such tax from the date on which such tax was deductible to the date on which such tax is deducted; and</li>
+<li>at one and one-half per cent for every month or part of a month on the amount of such tax from the date on which such tax was deducted to the date on which such tax is actually paid.</li>
+</ol>
+</li>
+<li>Levy of Penalty: Penalty of an amount equal to tax not deducted could be imposed under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 271C</a>. Penalty shall be charged under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 221</a> if deductor fails to deduct and pay tax to the credit of Central Government. The penalty shall be levied to the extent the Assessing Officer directs, however, the total amount of penalty shall not exceed the amount of tax in arrears.</li>
+<li>Prosecution: If a person fails to pay to the credit of the Central Government the tax deducted at source by him he shall be punishable with rigorous imprisonment for a term which shall not be less than three months but which may extend to seven years and with fine. However, the prosecution shall not apply if payment in respect to TDS has been made to the credit of the Central Government at any time on or before the time prescribed for filing the TDS statement in respect to such payment. (applicable w.e.f 01-10-2024).</li>
+</ol>
+</div>
+</div>
+</div></div>
+          </details><details><summary><b>Rates (higher rate without PAN, TCS rates)</b></summary>
+          <h4>TDS Rate</h4><div class="small"><div>
+<div>
+<div>
+<p><b>TDS Rate</b></p>
+<p>A deductor is required to deduct tax at source in accordance with the rates as specified in the relevant provision of the Income-tax Act (‘Act’) read with First Schedule to Finance Act. However, if PAN of the recipient is not intimated to the deductor, in view of <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 206AA</a>, tax shall be deducted at source at higher of the following rates:</p>
+<blockquote>
+<p>a) at the rate specified in the relevant provision of this Act; or</p>
+<p>b) at the rate or rates in force; or</p>
+<p>c) at the rate of 20%.</p>
+</blockquote>
+<p>Further where any person located in a notified jurisdictional area is entitled to receive any sum or income or amount on which tax is subject to TDS, the tax shall be deducted in accordance with at the highest of the following rates:</p>
+</div>
+<blockquote>
+<p>a) at the rate or rates in force;</p>
+<p>b) at the rate specified in the relevant provisions of this Act;</p>
+<p>c) at the rate of 30%</p>
+</blockquote>
+<div>
+<p>Deduction of Tax at Higher Rate for non-filers of Return**</p>
+<p>The Finance Act, 2021 has inserted a new <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 206AB</a> for deduction of tax at higher rate if deductee failed to furnish return for specified period. This provision shall apply and the tax shall be deductible at the higher rates prescribed under this provision if the following conditions are satisfied:</p>
+<blockquote>
+<p>a) Deductee has not filed the return of income for the assessment years relevant to the previous years immediately prior to the previous years in which tax is required to be deducted;</p>
+<p>b) The due date to file such return of income, as prescribed under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 139(1)</a>, has expired; and</p>
+<p>c) The aggregate amount of tax deducted and collected at source is Rs. 50,000 or more in said previous year.</p>
+</blockquote>
+<p>The tax shall be deducted at the higher of the following rates:</p>
+<blockquote>
+<p>a) Twice the rate specified in the relevant provision of the Act;</p>
+<p>b) Twice the rate or rates in force; or</p>
+<p>c) 5%.</p>
+</blockquote>
+<p><b>** The provisions of <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 206AB</a> are omitted w.e.f. 01-04-2025</b></p>
+<p>Note 1: The provisions of <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 206AB</a> doesn’t apply to:</p>
+<p>a) A non-resident who does not have a PE in India.</p>
+<p>b) A person who is not required to furnish the return of income for the assessment year relevant to the said previous year and is notified by the Central Government.</p>
+<p>Note 2: If both the provisions of <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 206AA</a> and <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 206AB</a> are applicable, that is, deductee has neither furnished his PAN to the deductor nor has he furnished his return of income for the specified periods, the tax shall be deducted at the rates provided in <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 206AA</a> or <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 206AB</a>, whichever is higher.</p>
+<p>Note 3: Tax is required to be deducted at higher rates under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 206AB</a> in respect of every sum or income or amount from which tax is deductible under any provision of Chapter XVII-B except the sum or income or amount on which tax is deductible under any of the following provisions:</p>
+<blockquote>
+<p>(a) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 192</a>: TDS on Salary;</p>
+<p>(b) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 192A</a>: TDS on withdrawal from EPF;</p>
+<p>(c) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 194B</a>: TDS on winning from lotteries, crossword puzzles, etc.</p>
+<p>(d) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 194BA</a>: Income by way of winnings from any online game</p>
+<p>(e) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 194-IA</a>: TDS on winning from racehorses;</p>
+<p>(f) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 194-IB</a>: TDS from payment of rent by certain Individuals or HUF;</p>
+<p>(g) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 194BB</a>: TDS on winning from racehorses;</p>
+<p>(h) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 194LBC</a>: TDS on income in respect of investment in Securitization Trust;</p>
+<p>(i) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 194M</a>: TDS from payment to contractor, commission agent, broker or professional by certain Individuals or HUF;</p>
+<p>(j) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 194N</a>: TDS on cash withdrawal.</p>
+<p>(k) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 194S</a>: Payment on transfer of Virtual Digital Asset (if payer is a specified person)</p>
+<p>(l) <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 194T</a>: Payments to partners of Firms.</p>
+</blockquote>
+<div><a>see more</a></div>
+</div>
+</div>
+</div></div>
+          </details></div><div class="card"><h2>Tax Collector (TCS): CBDT page under the Income-tax Act, 1961</h2>
+          <p class="small muted">Shown as written on <a href="https://www.incometaxindia.gov.in/tax-collector" target="_blank" rel="noreferrer noopener">https://www.incometaxindia.gov.in/tax-collector</a>
+          (copy in the library: <a href="doc-2095.html">record</a>, last checked 2026-12-17).
+          These sections give the position under the Income-tax Act, 1961.</p><details open><summary><b>Deposit of tax deducted or collected</b></summary>
+          <h4>Due date for deposit of TCS to the credit of Central Government</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Due date for deposit of TCS to the credit of Central Government:</b></p>
+<p><b>Tax collected at source shall be deposited to the credit of Central Government in accordance with the following provisions:</b></p>
+<ol>
+<li><strong>In case tax is collected by an office of the Government: </strong>
+<ul>
+<li>Where tax is paid without production of an income-tax challan, on the same day when tax is collected.</li>
+<li>Where payment of tax is accompanied by an income-tax challan, on or before 7 days from the end of the month in which tax is collected.</li>
+</ul>
+</li>
+<li>In case tax is collected by non-government persons, within one week from the last day of the month in which tax is collected.</li>
+</ol>
+</div>
+</div>
+</div></div><h4>Mode of deposit TCS</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Mode of deposit TCS:</b></p>
+<p><b>Taxes collected at source shall be deposited to the credit of the Central Government in following modes: </b></p>
+<ol>
+<li><span>E-Payment: E-Payment is mandatory for: </span>
+<ul>
+<li>All the corporate assesses;</li>
+<li>All assesses (other than company) to whom provisions of <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">section 44AB</a> of the Income Tax Act, 1961 are applicable.</li>
+</ul>
+</li>
+<li><span>Physical Mode: By furnishing the Challan No. 281 in the authorized bank branch </span></li>
+</ol>
+<p><b>Note:</b></p>
+<p>When tax is collected by government office, it can remit the amount to the Central Government without production of an Income-tax challan and by making only book adjustment. In such a case, it has to furnish Form No. 24G to NSDL with prescribed time-limit.</p>
+</div>
+</div>
+</div></div>
+          </details><details open><summary><b>Statements and their due dates</b></summary>
+          <h4>Person liable to furnish TCS statement</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Person liable to furnish TCS statement</b></p>
+<p>Every person responsible for collection of tax at source shall be required to furnish quarterly statements in respect thereof.</p>
+</div>
+</div>
+</div></div><h4>Form for filing TCS statements</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Form for filing TCS statements</b></p>
+<p>Quarterly TCS statements shall be furnished in <a href="https://www.incometaxindia.gov.in/documents/d/guest/103120000000007870-pdf-4" rel="noreferrer noopener" target="_blank"> Form No. 27EQ</a></p>
+</div>
+</div>
+</div></div><h4>Due date of filing of TCS statements</h4><div class="small"><div>
+<div>
+<div>
+<p><span><span><span><b><span><span><span>Due date of filing of TCS statements</span></span></span></b><b><span><span><span></span></span></span></b></span></span></span></p>
+<p><span><span><span><b><span><span><span>The due dates for filing quarterly TCS statements are as follows:- </span></span></span></b><b><span><span><span></span></span></span></b></span></span></span></p>
+<ul>
+<li><span><span><span><span><span><span></span></span><b><span><span><span>Quarter ending of the financial year Due Dates </span></span></span></b><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>30th June 15th July of the financial year </span></span><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>30th September 15th October of the financial year </span></span><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>31st December 15th January of the financial year </span></span><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>31st March 15th May of the financial year immediately following the financial year in which collection is made. </span></span><span><span></span></span></span></span></span></span></li>
+</ul>
+<p><span><span><span><b><span><span><span>Note:</span></span></span></b><span><span> The correction statement of TCS shall be filed within 6 years from the end of the financial year in which TCS statement is required to be furnished. (Applicable with effect from 01-04-2025)</span></span><span><span></span></span></span></span></span></p>
+</div>
+</div>
+</div></div><h4>Furnishing of TCS statement electronically</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Furnishing of TCS statement electronically</b></p>
+<p><b>The quarterly TCS statement shall be furnished electronically in any of the following mode: </b></p>
+<ol>
+<li>Furnishing the statement electronically under digital signature; or</li>
+<li>Furnishing the statement electronically along with the verification of the statement in <a href="https://www.incometaxindia.gov.in/documents/d/guest/103120000000007864-pdf-2" rel="noreferrer noopener" target="_blank"> Form 27A</a> or verified through an electronic process.</li>
+</ol>
+</div>
+</div>
+</div></div>
+          </details><details><summary><b>Consequences of default</b></summary>
+          <h4>Penalty</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Penalty</b></p>
+<p>If a person fails to apply for TAN or failed to quote or quotes incorrect TAN in the above specified documents, a penalty of Rs. 10,000 shall be levied.</p>
+</div>
+</div>
+</div></div><h4>Consequences if default is made in payment of TCS</h4><div class="small"><div>
+<div>
+<div>
+<p><b>Consequences if default is made in payment of TCS </b></p>
+<p><b>A collector would face the following consequences if he fails to collect TCS or after collecting the same fails to deposit it to the credit of Central Government’s account: </b></p>
+<ol>
+<li>Levy of interest: If the person responsible for collecting tax at source does not collect it or after collecting fails to pay it to the Government, he shall be liable to pay simple interest
+	<ul>
+<li>At the rate of 1% per month or part thereof on the amount of such tax from the date on which such tax was collectible to the date on which the tax is collected; and</li>
+<li>At the rate of 1.5% per month or part thereof on the amount of such tax from the date on which such tax was collected to the date on which such tax is actually paid.</li>
+<li><b>Note:</b> Such interest shall be paid before furnishing the quarterly statement for each quarter.</li>
+</ul>
+</li>
+<li>Levy of Penalty: If any person fails to collect the whole or any part of the tax, then such person shall be liable to pay by way of penalty under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">Section 271CA</a>, a sum equal to the amount of tax which such person failed to collect.</li>
+<li>Prosecution: If a person fails to pay to the credit of the Central Government the tax collected by him he shall be punishable with rigorous imprisonment for a term which shall not be less than three months but which may extend to seven years and with fine.</li>
+</ol>
+</div>
+</div>
+</div></div>
+          </details><details><summary><b>Rates (higher rate without PAN, TCS rates)</b></summary>
+          <h4>Category-1</h4><div class="small"><div>
+<div>
+<div>
+<p><span><span><span><b><span><span><span>Category-1 </span></span></span></b><b><span><span><span></span></span></span></b></span></span></span></p>
+<p><span><span><span><span><span>Every person, being a seller, shall at the time of debiting the amount payable by the buyer to the account of the buyer or at the time of receipt of such amount from the said buyer, whichever is earlier, collect from the buyer of any goods of the nature specified in column (1) of the Table below, a sum equal to the percentage, specified in the corresponding entry in column (2) of the said Table, of such amount as income-tax: </span></span><span><span></span></span></span></span></span></p>
+<ul>
+<li><span><span><span><span><span><span></span></span><b><span><span><span>Nature of Goods Rate (in %) </span></span></span></b><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>Alcoholic liquor for human consumption 1 </span></span><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>Tendu leaves 5 </span></span><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>Timber or any other forest produce (notbeing tendu leaves)] obtained under a forest lease 2 </span></span><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>Timber obtained by any mode other than a forest lease 2 </span></span><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>Timber obtained by any mode other than a forest lease 2 </span></span><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>Scrap 1 </span></span><span><span></span></span></span></span></span></span></li>
+<li><span><span><span>Minerals, being coal or lignite or iron ore 1</span></span></span></li>
+</ul>
+</div>
+</div>
+</div></div><h4>Category-2</h4><div class="small"><div>
+<p><span><span><span><b><span><span><span>Category-2 </span></span></span></b><b><span><span><span></span></span></span></b></span></span></span></p>
+<p><span><span><span><span><span>Every person, who grants a lease or a licence or enters into a contract or otherwise transfers any right or interest either in whole or in part in any parking lot or toll plaza or mine or quarry, to another person, other than a public sector company (hereafter in this section referred to as "licensee or lessee" ) for the use of such parking lot or toll plaza or mine or quarry for the purpose of business shall, at the time of debiting the amount payable by the licensee or lessee to the account of the licensee or lessee or at the time of receipt of such amount from the licensee or lessee, whichever is earlier, collect from the licensee or lessee of any such licence, contract or lease of the nature specified in column (2) of the Table below, a sum equal to the percentage, specified in the corresponding entry in column (3) of the said Table, of such amount as income-tax: </span></span><span><span></span></span></span></span></span></p>
+<ul>
+<li><span><span><span><span><span><span></span></span><b><span><span><span>Nature of contract or licence or lease, etc. Rate (in %) </span></span></span></b><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>Parking lot 2 </span></span><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>Toll plaza 2 </span></span><span><span></span></span></span></span></span></span></li>
+<li><span><span><span><span><span></span><span><span>Mining and Quarrying 2 </span></span><span><span></span></span></span></span></span></span></li>
+</ul>
+</div></div><h4>Category-3</h4><div class="small"><div>
+<div>
+<p><b>Category-3 </b></p>
+<p>Every person, being a seller, who receives any amount as consideration for sale of a motor vehicle or any other notified goods (effective from 01-01-2025) of the value exceeding Rs. 10,00,000, shall, at the time of receipt of such amount, collect from the buyer, a sum equal to 1% of the sale consideration as income-tax.</p>
+<p>Note: The Central Board of Direct Taxes (CBDT) has notified the following 10 goods, which shall be subject to 1% TCS under section 206C(1F) effective from 22-04-2025. [Notification No. 36/2025]</p>
+<ol>
+<li>Wristwatches</li>
+<li>Art items such as antiques, paintings, and sculptures</li>
+<li>Collectibles, including coins and stamps</li>
+<li>Yachts, rowing boats, canoes, and helicopters</li>
+<li>Sunglasses</li>
+<li>Handbags and purses</li>
+<li>Pair of shoes</li>
+<li>Sportswear and equipment like golf kits or ski wear</li>
+<li>Home theatre systems</li>
+<li>Horses used for racing or polo</li>
+</ol>
+</div>
+</div></div><h4>Category-4</h4><div class="small"><div>
+<p>Category-4</p>
+<p>Every person, being a authorised dealer, shall collect tax at the rate of 5% from the remittance under the Liberalized Remittance Scheme of the RBI:</p>
+<p><b>Notes:</b></p>
+<p>(a) No TCS is required if amount of remittance doesn’t exceed Rs. 10 lakhs.</p>
+<p>(b) Where the amount is remitted for any purpose other than education or medical treatment, the tax shall be collected at the rate of 20% of amount remitted in excess of Rs. 10 lakh.</p>
+</div></div><h4>Category-5</h4><div class="small"><div>
+<p>Category-5</p>
+<p>Every person, being a seller of an overseas tour programme package, shall collect tax at the rate of the rate of 5% on payments up to Rs. 10 lakhs and amounts exceeding Rs. 10 lakhs will be subject to 20% TCS.</p>
+</div></div><h4>Category-6</h4><div class="small"><div>
+<p>Category-6</p>
+<p>Every person, being a seller who receives any amount as consideration for sale of any goods, shall collect tax at the rate of 0.1% if the aggregate value of such sale in any previous year exceeds Rs. 50 lakh.</p>
+<p>Note: this provision is not applicable w.e.f. 01-04-2025.</p>
+<p><i>Collection of Tax at Higher Rate for non-filers of Return**</i></p>
+<p>The Finance Act, 2021 has inserted a new <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank"> section 206CCA</a> for collection of tax at higher rate if collectee failed to furnish return for specified period. This provision shall apply and the tax shall be collected at the higher rates prescribed under this provision if the following conditions are satisfied:</p>
+<p>a) The collectee has not furnished the return of income for the assessment years relevant to the previous years immediately prior to the previous year in which tax is required to be collected;</p>
+<p>b) The due date to file such return of income, as prescribed under <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank"> Section 139(1)</a>, has expired; and</p>
+<p>c) The aggregate amount of tax deducted and collected at source is Rs. 50,000 or more in said previous year.</p>
+<p>The tax shall be collected at the higher of the following rates:</p>
+<p>(a) Twice the rate specified in the relevant provision of the Act; or</p>
+<p>(b) 5%.</p>
+<p>Note 1: The provisions of <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank"> section 206CCA</a> doesn’t apply to:</p>
+<p>a) A non-resident who does not have a PE in India.</p>
+<p>b) A person who is not required to furnish the return of income for the assessment year relevant to the said previous year and is notified by the Central Government.</p>
+<p>Note 3: If both the provisions of <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank"> section 206CC</a> and <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank"> section 206CCA</a> are applicable, that is, collectee has neither furnished his PAN to the collector nor has he furnished his return of income for the specified period, the tax shall be collected at the rates provided in <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank"> section 206CC</a> or <a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank"> section 206CCA</a>, whichever is higher</p>
+<p><b>** The provisions of section 206CCA are omitted w.e.f. 01-04-2025</b></p>
+<div><a href="https://www.incometaxindia.gov.in" rel="noreferrer noopener" target="_blank">see more</a></div>
+</div></div>
+          </details></div>
+      <div class="card"><h2>TDS / TCS sections: 1961 Act &rarr; 2025 Act (25)</h2>
+      <p class="small muted">As each CBDT form FAQ states them. Where a FAQ lists several sections together they are shown together,
+      as written.</p>
+      <table><thead><tr><th>1961 Act</th><th>2025 Act</th><th>Subject (form)</th><th>Stated in</th></tr></thead><tbody><tr><td class="nowrap"><b>192</b></td><td class="nowrap"><b>392(4)(a)</b></td>
+        <td class="small">Form for furnishing details of income under section 392(4)(a) for the purposes of making deduction where income is chargeable under the head &quot;Salaries&quot;<div class="muted">Form No. 122 (was 12B and 12BAA)</div></td>
+        <td class="small"><a href="doc-1934.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>192</b></td><td class="nowrap"><b>392(5)(a)</b></td>
+        <td class="small">Statement showing particulars of perquisites, other fringe benefits or amenities and profits in lieu of salary with value thereof<div class="muted">Form No. 123 (was 12BA)</div></td>
+        <td class="small"><a href="doc-1936.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>192</b></td><td class="nowrap"><b>392(5)(b)</b></td>
+        <td class="small">Statement showing particulars of claims by an employee for deduction of tax under section 392(5)(b)<div class="muted">Form No. 124 (was 12BB)</div></td>
+        <td class="small"><a href="doc-1938.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>194-IA, 194-IB, 194M &amp; 194S</b></td><td class="nowrap"><b>393(1) [Table: Sl. Nos. 2(i), 3(i), 6(ii) &amp; 8(vi)]</b></td>
+        <td class="small">Challan-cum-statement of deduction of tax under section 393(1) [Table Sl. No. 2(i), 3(i), 6(ii) and 8(vi)]<div class="muted">Form No. 141 (was 26QB, 26QC, 26QD, 26QE)</div></td>
+        <td class="small"><a href="doc-1972.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>194P</b></td><td class="nowrap"><b>393(1) [Table: Sl. No. 8(iii)]</b></td>
+        <td class="small">Declaration to be furnished by Specified Senior Citizen for deduction of tax under Section 393(1) [Table: Sl. No. 8(iii)]<div class="muted">Form No. 125 (was 12BBA)</div></td>
+        <td class="small"><a href="doc-1940.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>194S</b></td><td class="nowrap"><b>393(1) [Table: Sl. No. 8(vi)]</b></td>
+        <td class="small">Quarterly statement of tax deposited in relation to transfer of virtual digital asset under section 393(1) [ Table: S. No. 8(vi)] to be furnished by an Exchange for the quarter ending ……. June/September/December/March of Tax Year<div class="muted">Form No. 142 (was 26QF)</div></td>
+        <td class="small"><a href="doc-1974.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>195</b></td><td class="nowrap"><b>393, 395</b></td>
+        <td class="small">Application by a person specified in rule 209 for a certificate under section 395(1), for receipt of certain sums without deduction of tax<div class="muted">Form No. 126 (was 15C, 15D)</div></td>
+        <td class="small"><a href="doc-1942.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>195(2), 195(7)</b></td><td class="nowrap"><b>395(2) 400(3)</b></td>
+        <td class="small">Application by a person for a certificate under section 395(2) and 400(3) for determination of appropriate proportion of sum (other than salary) payable to non-resident, chargeable to tax in case of the recipient.<div class="muted">Form No. 129 (was 15E.)</div></td>
+        <td class="small"><a href="doc-1948.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>195, 271-I</b></td><td class="nowrap"><b>393, 395, 397, 462</b></td>
+        <td class="small">Information to be furnished for payments to a non-resident not being a company, or to a foreign company<div class="muted">Form No. 145 (was 15CA.)</div></td>
+        <td class="small"><a href="doc-1980.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>195, 271-I</b></td><td class="nowrap"><b>393, 397,</b></td>
+        <td class="small">Quarterly statement to be furnished by an authorised dealer in respect of remittances made for the quarter of ………….. of (Tax Year)<div class="muted">Form No. 147 (was 15CC.)</div></td>
+        <td class="small"><a href="doc-1984.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>195, 271J</b></td><td class="nowrap"><b>393, 463</b></td>
+        <td class="small">Certificate of an accountant for payments to a non-resident, not being a company or to a foreign company<div class="muted">Form No. 146 (was 15CB.)</div></td>
+        <td class="small"><a href="doc-1982.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>195, 80LA, 271-I</b></td><td class="nowrap"><b>393, 397, 147, 462</b></td>
+        <td class="small">Quarterly statement to be furnished by a unit of an International Financial Services Centre, as referred to in section 147(1)(b), in respect of remittances, made for the quarter of ………….. of (Tax Year)<div class="muted">Form No. 148 (was 15CD.)</div></td>
+        <td class="small"><a href="doc-1986.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>197/206C(9)</b></td><td class="nowrap"><b>395(1)/395(3)</b></td>
+        <td class="small">Application for issuance of certificate for lower or nil deduction of income-tax under section 395(1) and lower collection of income-tax under section 395(3)<div class="muted">Form No. 128 (was 13)</div></td>
+        <td class="small"><a href="doc-1946.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>197A (1), 197A(1A) &amp; 197A(1C)</b></td><td class="nowrap"><b>393(6) 393(7)</b></td>
+        <td class="small">Declaration under section 393(6) for receipt of certain incomes without deduction of tax<div class="muted">Form No. 121 (was 15G, 15H.)</div></td>
+        <td class="small"><a href="doc-1932.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>200(2A) / 206C(3A)</b></td><td class="nowrap"><b>397(3)(e)</b></td>
+        <td class="small">TDS/TCS Book Adjustment Statement<div class="muted">Form No. 137 (was 24G)</div></td>
+        <td class="small"><a href="doc-1964.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>200(3)</b></td><td class="nowrap"><b>397(3)(b)</b></td>
+        <td class="small">Quarterly statement of deduction of tax under section 397(3)(b) of the Act in respect of salary paid to employee under section 392, or income of specified senior citizen under section 393(1) [Table: Sl. No. 8(iii)], for the quarter ended ……….. (June/September/December/March) ……. (Tax Year)]<div class="muted">Form No. 138 (was 24Q.), Form No. 140 (was 26Q.), Form No. 143 (was 27EQ.), Form No. 144 (was 27Q.)</div></td>
+        <td class="small"><a href="doc-1966.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>200A &amp; 206CB</b></td><td class="nowrap"><b>399(1)(f)</b></td>
+        <td class="small">Form to be filed by the deductor, if he claims refund of sum paid under Chapter XIX of the Act<div class="muted">Form No. 139 (was 26B.)</div></td>
+        <td class="small"><a href="doc-1968.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>201(1)</b></td><td class="nowrap"><b>398(2)</b></td>
+        <td class="small">Form for furnishing accountant certificate under section 398(2) for person responsible for deduction of tax not to be deemed to be an assessee in default<div class="muted">Form No. 149 (was 26A.)</div></td>
+        <td class="small"><a href="doc-1988.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>203</b></td><td class="nowrap"><b>395(4)(b)</b></td>
+        <td class="small">Certificate under section 395 for tax deducted at source on salary paid to an employee under section 392 or pension or interest income of specified senior citizen under section 393(1)<div class="muted">Form No. 130 (was 16.)</div></td>
+        <td class="small"><a href="doc-1950.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>203</b></td><td class="nowrap"><b>395(4)(a)</b></td>
+        <td class="small">Certificate under section 395(4) for tax deducted at source other than on salary paid to an employee under section 392 or pension or interest income of specified senior citizen under section 393(1)<div class="muted">Form No. 131 (was 16A.)</div></td>
+        <td class="small"><a href="doc-1952.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>203</b></td><td class="nowrap"><b>395(4)</b></td>
+        <td class="small">Certificate under section 395(4) for tax deducted at source<div class="muted">Form No. 132 (was 16B, 16C, 16D, 16E)</div></td>
+        <td class="small"><a href="doc-1954.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>203A</b></td><td class="nowrap"><b>397</b></td>
+        <td class="small">Form for application for allotment of Tax Deduction and Collection Account Number [TAN] under section 397<div class="muted">Form No. 134 (was 49B(1))</div></td>
+        <td class="small"><a href="doc-1958.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>206C</b></td><td class="nowrap"><b>395(4)(a)</b></td>
+        <td class="small">Certificate under section 395(4) for tax collected at source<div class="muted">Form No. 133 (was 27D.)</div></td>
+        <td class="small"><a href="doc-1956.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>206C(1A)</b></td><td class="nowrap"><b>394(2)</b></td>
+        <td class="small">Declaration under section 394(2) to be made by a buyer for obtaining goods without collection of tax<div class="muted">Form No. 127 (was 27C.)</div></td>
+        <td class="small"><a href="doc-1944.html">CBDT FAQ</a></td></tr><tr><td class="nowrap"><b>206C(6A)</b></td><td class="nowrap"><b>398(2)</b></td>
+        <td class="small">Form for furnishing accountant certificate under section 398(2) for person responsible for collection of tax as per section 394(1)[Table: Sl. No. 1 to 5 and 9] not to be deemed to be an assessee in default<div class="muted">Form No. 150 (was 27BA)</div></td>
+        <td class="small"><a href="doc-1990.html">CBDT FAQ</a></td></tr></tbody></table></div>
+      <div class="card"><h2>TDS / TCS notifications and circulars</h2><table><thead><tr><th>Date</th><th>Number / subject</th><th>Category</th><th>Related law</th></tr></thead><tbody><tr><td class="nowrap">04 Nov 2026</td>
+      <td><a href="doc-1613.html"><b>Notification No. 141/2026</b></a>
+       <span class="badge i-high" title="changes tax, a rate or a due date">High</span>
+      <div class="small">Specifies that no deduction of tax shall be made under section 393(1)[table: s</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026</td>
+      </tr><tr><td class="nowrap">22 Sep 2026</td>
+      <td><a href="doc-1688.html"><b>Notification No. 121/2026</b></a>
+       <span class="new">NEW</span> <span class="badge i-medium" title="a procedure or a form">Medium</span>
+      <div class="small">Income-tax (Fifth Amendment) Rules</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026</td>
+      </tr><tr><td class="nowrap">10 Jul 2026</td>
+      <td><a href="doc-1694.html"><b>Notification No. 80/2026</b></a>
+       <span class="new">NEW</span> <span class="badge i-high" title="changes tax, a rate or a due date (estimated from the title)">High (est.)</span>
+      <div class="small">13-Jul-2026 CBDT has issued Notification No. 80/2026 [F. No. 275/19/2026-IT(B)], notifying that specified payments such as interest, dividends, professional fees, commission, brokerage, and other financial service-related income received by eligible IFSC Units shall be exempt from TDS under the Inco</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026</td>
+      </tr><tr><td class="nowrap">03 Jul 2026</td>
+      <td><a href="doc-1698.html"><b>Notification No. 75/2026</b></a>
+       <span class="new">NEW</span> <span class="badge i-high" title="changes tax, a rate or a due date (estimated from the title)">High (est.)</span>
+      <div class="small">Specifies that no deduction of tax shall be made under section 393(1)[table s</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026</td>
+      </tr><tr><td class="nowrap">03 Jul 2026</td>
+      <td><a href="doc-1697.html"><b>Notification No. 74/2026</b></a>
+       <span class="new">NEW</span> <span class="badge i-high" title="changes tax, a rate or a due date (estimated from the title)">High (est.)</span>
+      <div class="small">Specifies that no deduction of tax shall be made under section 393(1)[table s</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026</td>
+      </tr><tr><td class="nowrap">08 Apr 2026</td>
+      <td><a href="doc-1710.html"><b>Notification</b></a>
+       <span class="new">NEW</span> <span class="badge i-medium" title="a procedure or a form (estimated from the title)">Medium (est.)</span>
+      <div class="small">Procedure, formats and standards for generation and allotment of Unique Identification Number (UIN) in respect of Form No. 121 and quarterly furnishing of Part B thereof by the payer</div></td>
+      <td class="small">notification</td>
+      <td class="small">Income-tax Act, 2025 / Rules, 2026</td>
+      </tr><tr><td class="nowrap">31 Dec 2025</td>
+      <td><a href="doc-1729.html"><b>Circular No. 2/2026</b></a>
+       <span class="new">NEW</span> <span class="badge i-high" title="changes tax, a rate or a due date (estimated from the title)">High (est.)</span>
+      <div class="small">Order under section 119 of the Income-tax Act, 1961 for extension of timeline for issuance of tax deducted at source (TDS) certificate under.section 203 of the Act for the quarter ending 31st December 2025</div></td>
+      <td class="small">circular</td>
+      <td class="small">Income-tax Act, 1961 / Rules, 1962</td>
+      </tr></tbody></table></div><footer class="disclaimer"><b>Disclaimer:</b> Reference only. Summaries and extracted fields are produced automatically; check the official source linked on every record before you rely on it for filing or advice.</footer></main></body></html>
