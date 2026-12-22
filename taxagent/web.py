@@ -192,7 +192,9 @@ th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04
 a{color:var(--accent)}.muted{color:var(--muted)}.small{font-size:13px}.nowrap{white-space:nowrap}
 .chip{display:inline-block;background:#eef2f8;border-radius:5px;padding:0 7px;margin:1px 0;font-size:13px}
 .cat{background:#eaf6ef}.badge,.dom,.new{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
-.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.d-tds{background:#e6f4ea;color:#1e6b3a}
+.new{background:#1f5fbf;color:#fff}.d-gst{background:#efe7fb;color:#5b2a9e}.d-income_tax{background:#e3f0fb;color:#0f4c81}.d-other{background:#eceff3;color:#4b5563}.d-company_law{background:#fdecdc;color:#8a3d00}.st-superseded,.st-rescinded{background:#fde0e0;color:#962020}
+table.diff{table-layout:fixed;width:100%}table.diff td{vertical-align:top;width:50%}.diff del{background:#fde0e0;text-decoration:line-through}.diff ins{background:#dcf5e3;text-decoration:none}
+details.unit{border-top:1px solid #e5e7eb;padding:4px 0}details.unit>summary{cursor:pointer}.week h3{margin-top:14px}.d-tds{background:#e6f4ea;color:#1e6b3a}
 .t-advisory{background:#e0ecff;color:#1d4ed8}.t-notice{background:#efe3ff;color:#6b21a8}.t-press_release{background:#e3f6ec;color:#166534}
 .unverified{background:#fff1cc;color:#7a5200}.src{display:block;color:#4b5563}
 .i-high{background:#fde0e0;color:#962020}.i-medium{background:#fff1cc;color:#7a5200}.i-low{background:#eceff3;color:#4b5563}
@@ -261,14 +263,14 @@ def _page(title: str, body: str, active: str = "", params: dict | None = None, q
     dom = _domain(params)
     keep = {"domain": dom} if dom else {}
     items = [("home", "/", "Overview"), ("guide", "/guide", "Filing guide"), ("laws", "/laws", "Laws"),
-             ("updates", "/updates", "Notifications &amp; Circulars"), ("forms", "/forms", "Forms &amp; sections"),
+             ("updates", "/updates", "Notifications &amp; Circulars"), ("changes", "/changes", "What changed"), ("forms", "/forms", "Forms &amp; sections"),
              ("tds", "/tds", "TDS &amp; TCS"), ("gst", "/gst", "GST tools"), ("company", "/company", "ROC filings"),
              ("health", "/health", "Source health"),
              ("review", "/review", "Review"), ("runs", "/runs", "Runs")]
     nav = "".join(f'<a href="{h}{_q(keep)}"{" class=on" if active == k else ""}>{t}</a>'
-                  for k, h, t in (items[:9] if STATIC["on"] else items))
+                  for k, h, t in (items[:10] if STATIC["on"] else items))
     path = {"home": "/", "guide": "/laws", "laws": "/laws", "updates": "/updates", "review": "/review", "runs": "/runs",
-            "health": "/health", "forms": "/forms", "tds": "/updates", "gst": "/updates", "company": "/updates"}.get(active, "/")
+            "health": "/health", "forms": "/forms", "tds": "/updates", "gst": "/updates", "company": "/updates", "changes": "/updates"}.get(active, "/")
     seg = "".join(f'<a href="{path}{_q(params, domain=d, page=None)}"{" class=on" if dom == d else ""}>{t}</a>'
                   for d, t in [(None, "All"), ("gst", "GST"), ("income_tax", "Income Tax"), ("tds", "TDS / TCS"),
                                    ("company_law", "Companies Act")])
@@ -395,7 +397,7 @@ def _updates_table(rows: list[dict], since: datetime, show_domain: bool = True) 
         return '<p class="muted">Nothing here yet.</p>'
     trs = "".join(f"""<tr><td class="nowrap">{_date(r['publication_date'])}</td>
       <td><a href="/doc/{r['document_id']}"><b>{_e(r['document_number'] or (r['doc_type'] or '').title())}</b></a>{_type_badge(r['doc_type'])}
-      {' <span class="new">NEW</span>' if _is_new(r, since) else ''} {_impact_badge(r['document_id'])}
+      {' <span class="new">NEW</span>' if _is_new(r, since) else ''} {_impact_badge(r['document_id'])}{_status_badge(r['document_id'])}
       <div class="small">{_e(r['title'])}</div></td>
       <td class="small">{_e(r['doc_category'] or r['doc_type'])}</td>
       <td class="small">{', '.join(_e(LAW_KEY_LABELS.get(k, k)) for k in (r.get('related_laws') or [])) or '<span class=muted>-</span>'}</td>
@@ -725,7 +727,7 @@ UPDATES_JS = """
     info.textContent=hit.length.toLocaleString('en-IN')+' found, newest first.';
     out.innerHTML=hit.length?'<table><thead><tr><th>Date</th><th>Number / subject</th><th>Category</th><th>Related law</th></tr></thead><tbody>'+
       hit.slice((page-1)*50,page*50).map(r=>'<tr><td class="nowrap">'+esc(r.dated)+'</td><td><a href="doc-'+r.id+'.html"><b>'+esc(r.num||r.type)+
-      '</b></a>'+(TL[r.type]?' <span class="badge t-'+r.type+'">'+TL[r.type]+'</span>':'')+(r.new?' <span class="new">NEW</span>':'')+(r.imp?' <span class="badge i-'+r.imp+'">'+r.imp.charAt(0).toUpperCase()+r.imp.slice(1)+(r.est?' (est.)':'')+'</span>':'')+'<div class="small">'+esc(r.title)+'</div></td><td class="small">'+esc(r.cat)+
+      '</b></a>'+(TL[r.type]?' <span class="badge t-'+r.type+'">'+TL[r.type]+'</span>':'')+(r.new?' <span class="new">NEW</span>':'')+(r.imp?' <span class="badge i-'+r.imp+'">'+r.imp.charAt(0).toUpperCase()+r.imp.slice(1)+(r.est?' (est.)':'')+'</span>':'')+(r.st?' <span class="badge st-'+r.st+'">'+r.st.charAt(0).toUpperCase()+r.st.slice(1)+'</span>':'')+'<div class="small">'+esc(r.title)+'</div></td><td class="small">'+esc(r.cat)+
       '</td><td class="small">'+esc(r.lawl.join(', ')||'-')+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Nothing found.</p>';
     pager.innerHTML=pages>1?(page>1?'<a href="#" data-p="-1">&larr; Newer</a> ':'')+'<span class="muted small">Page '+page+' of '+pages+'</span>'+
       (page<pages?' <a href="#" data-p="1">Older &rarr;</a>':''):'';
@@ -741,6 +743,7 @@ UPDATES_JS = """
 def page_updates_static(repo, params: dict) -> bytes:
     """Notifications & Circulars for the static site: all rows embedded as JSON, filtered in the browser."""
     _tds_load(repo)
+    _chg(repo)
     dom = _domain(params)
     ds, dp = _dom_sql(dom)
     if not dom:                                      # GST and Income Tax only
@@ -754,7 +757,8 @@ def page_updates_static(repo, params: dict) -> bytes:
              "laws": list(r["related_laws"] or []), "lawl": [LAW_KEY_LABELS.get(k, k) for k in r["related_laws"] or []],
              "new": bool(r["is_new"]), "sum": r["summary"] or "",
              "imp": (_IMP["map"].get(r["document_id"]) or {}).get("impact", ""),
-             "est": (_IMP["map"].get(r["document_id"]) or {}).get("impact_basis") == "estimated"} for r in rows]
+             "est": (_IMP["map"].get(r["document_id"]) or {}).get("impact_basis") == "estimated",
+             "st": _status_of(r["document_id"]) or ""} for r in rows]
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     body = f"""<div class="card"><h1>Notifications &amp; Circulars {_domain_badge(dom) if dom else ''}</h1>
       <p class="muted small"><span id="info"></span> <span class="new">NEW</span> = published by the source since the
@@ -901,12 +905,13 @@ def page_document(repo, doc_id: int, params: dict) -> Response:
       <p class="small muted">{'Enacted ' + _date(x.get('publication_date')) if is_law and x.get('publication_date') else _date(x.get('publication_date'))}
       {(' &middot; text updated up to ' + _date(x.get('effective_date'))) if is_law and x.get('effective_date') else ''}
       &middot; version {x['version_no']} collected {_date(x['fetched_at'])}</p>{vbox}</div>"""
+    links = _links_card(repo, doc_id) if x["is_current"] else ""
     if is_guide:
         body = head + related + text_card + f'<div class="card"><h2>Details</h2>{dl(meta)}</div>' + summary + validation
     elif is_law:
-        body = head + related + text_card + f'<div class="card"><h2>Details</h2>{dl(meta)}</div>' + summary + validation
+        body = head + _law_history_card(repo, x.get("title") or "") + related + text_card + f'<div class="card"><h2>Details</h2>{dl(meta)}</div>' + summary + validation
     else:
-        body = (head + pnote + summary.replace("<h2>Summary ", "<h2>Automatic extract ", 1) + related
+        body = (head + links + pnote + summary.replace("<h2>Summary ", "<h2>Automatic extract ", 1) + related
                 + f'<div class="card"><h2>Extracted metadata</h2>{dl(meta)}</div>' + text_card + validation)
     body += (f'<div class="card"><h2>Source and extraction</h2>{dl(src)}</div>'
              f"""<div class="card"><h2>Version history</h2><table><thead><tr><th>Version</th><th>Fetched</th><th>Superseded</th>
@@ -1462,6 +1467,209 @@ def page_company(repo, params: dict) -> Response:
     return _html("ROC filings", roc + v3 + lst, "company", {"domain": "company_law"})
 
 
+# -------------------------------------------------------------------- P6: what changed
+_CHG: dict = {}
+
+
+def _chg(repo) -> dict:
+    """Relations (superseded / rescinded / amended) and amendment history, rebuilt when the library changes."""
+    from . import changes as ch
+    k = repo.query("SELECT count(*) n, max(version_id) v FROM v_current_documents")[0]
+    key = (k["n"], k["v"])
+    if _CHG.get("key") != key:
+        hist = ch.history(repo)
+        _CHG.update(key=key, rel=ch.relations(repo), hist=hist, hbd=ch.hist_by_doc(hist),
+                    laws={law: ch.match_law(repo, law) for law in hist})
+    return _CHG
+
+
+def _status_of(doc_id: int) -> str | None:
+    from .changes import status_of
+    return status_of((_CHG.get("rel") or {}).get(doc_id))
+
+
+def _status_badge(doc_id: int) -> str:
+    st = _status_of(doc_id)
+    return f' <span class="badge st-{st}">{st.capitalize()}</span>' if st else ""
+
+
+def _doclink(d: dict) -> str:
+    return f'<a href="/doc/{d["document_id"]}">{_e(d["number"] or "record " + str(d["document_id"]))}</a>'
+
+
+def _links_card(repo, doc_id: int) -> str:
+    """Status of a notification and its links to the notifications that amend, supersede or rescind it (P6)."""
+    from datetime import date as _date_t
+    rel = _chg(repo)["rel"].get(doc_id) or {}
+    rr = repo.query("SELECT status, superseded_by, reviewer FROM record_reviews WHERE document_id=%s", (doc_id,))
+    rows = []
+    for kind, label in [("rescinded_by", "Rescinded by"), ("superseded_by", "Superseded by"), ("amended_by", "Amended by"),
+                        ("rescinds", "Rescinds"), ("supersedes", "Supersedes"), ("amends", "Amends")]:
+        lst = sorted(rel.get(kind) or [], key=lambda d: d["date"] or _date_t.min, reverse=True)
+        if lst:
+            rows.append(f"<tr><th>{label}</th><td>" + ", ".join(
+                f'{_doclink(d)} <span class="small muted">{_date(d["date"])}</span>' for d in lst) + "</td></tr>")
+    ban = ""
+    if rr and rr[0]["status"] in ("superseded", "rescinded"):
+        ban = (f'<p><span class="badge st-{rr[0]["status"]}">{rr[0]["status"].capitalize()}</span> set by reviewer '
+               f'{_e(rr[0]["reviewer"])}{": replaced by " + _e(rr[0]["superseded_by"]) if rr[0]["superseded_by"] else ""}.</p>')
+    else:
+        by = rel.get("rescinded_by") or rel.get("superseded_by")
+        if by:
+            st = "rescinded" if rel.get("rescinded_by") else "superseded"
+            ban = (f'<p><span class="badge st-{st}">{st.capitalize()}</span> by {_doclink(by[0])} '
+                   f'({_date(by[0]["date"])}). Found automatically in the wording of that notification: '
+                   f'open it to confirm.</p>')
+    hb = _chg(repo)["hbd"].get(doc_id) or []
+    if hb:
+        rows.append("<tr><th>Changes the law</th><td>" + "; ".join(_e(h) for h in hb[:12]) +
+                    ' &middot; <a href="/amendments">amendment history</a></td></tr>')
+    if not rows and not ban:
+        return ""
+    return f"""<div class="card"><h2>Status and links</h2>{ban}
+      {'<table>' + ''.join(rows) + '</table>' if rows else ''}</div>"""
+
+
+def _change_html(c: dict) -> str:
+    from .changes import side_by_side
+    if c["kind"] == "substituted":
+        old = new = ""
+        for op, a, b in side_by_side(c.get("old"), c.get("new")):
+            if op == "equal":
+                old += _e(a) + " "
+                new += _e(b) + " "
+            else:
+                old += f"<del>{_e(a)}</del> " if a else ""
+                new += f"<ins>{_e(b)}</ins> " if b else ""
+        return (f'<table class="diff small"><tr><th>Old words</th><th>New words</th></tr>'
+                f'<tr><td>{old}</td><td>{new}</td></tr></table>')
+    if c["kind"] == "inserted":
+        what = _e(c.get("what") or "text")
+        return (f'<p class="small"><b>Inserted</b> ({what}): <ins>{_e(c["new"])}</ins></p>' if c.get("new") else
+                f'<p class="small"><b>Inserted</b> ({what}): see the notification for the text.</p>')
+    if c["kind"] == "replaced":
+        return (f'<p class="small"><b>Replaced</b> {_e(c.get("what") or "")} with: <ins>{_e(c["new"][:900])}</ins></p>'
+                if c.get("new") else f'<p class="small"><b>Replaced</b> {_e(c.get("what") or "")}: the new text is in the '
+                                     f'notification (it does not quote the earlier text).</p>')
+    return f'<p class="small"><b>Omitted</b>: {_e(c.get("what") or "")}</p>'
+
+
+def _unit_html(law: str, unit: str, rows: list[dict], open_: bool = False) -> str:
+    from .changes import unit_slug
+    items = "".join(
+        f"""<div style="margin:6px 0 10px"><b>{_date(r['date'])}</b> &middot; <a href="/doc/{r['document_id']}">{_e(r['number'] or r['title'])}</a>
+        {f'<span class="small muted">effective {_date(r["effective"])}</span>' if r.get('effective') else ''}
+        {''.join(_change_html(c) for c in r['changes'][:12])}
+        {f'<p class="small muted">and {len(r["changes"]) - 12} more changes in the notification</p>' if len(r['changes']) > 12 else ''}</div>"""
+        for r in rows)
+    return (f'<details class="unit" id="{unit_slug(law, unit)}"{" open" if open_ else ""}><summary><b>{_e(unit)}</b> '
+            f'<span class="small muted">{len(rows)} amendment{"s" if len(rows) != 1 else ""}, latest {_date(rows[0]["date"])}</span>'
+            f'</summary>{items}</details>')
+
+
+def _law_history_card(repo, title: str) -> str:
+    from .changes import _unit_order, law_slug
+    data = _chg(repo)
+    law = next((l for l, d in data["laws"].items() if d and (d["title"] or "") == title), None)
+    if not law:
+        return ""
+    units = data["hist"][law]
+    n = sum(len(v) for v in units.values())
+    body = "".join(_unit_html(law, u, units[u]) for u in sorted(units, key=_unit_order))
+    return f"""<div class="card" id="history"><h2>Amendment history ({n} amendments to {len(units)} provisions)</h2>
+      <p class="small muted">From the amending notifications in the library: date, notification, and the old and new
+      words as the notification states them. Open a rule or section to see every amendment.
+      <a href="/amendments#{law_slug(law)}">All laws</a>.</p>{body}</div>"""
+
+
+def page_amendments(repo, params: dict) -> Response:
+    from .changes import _unit_order, law_slug
+    data = _chg(repo)
+    laws = sorted(data["hist"], key=lambda l: (data["laws"].get(l) is None,
+                                               -sum(len(v) for v in data["hist"][l].values()), l))
+    toc = "".join(f'<li><a href="#{law_slug(l)}">{_e(l)}</a> <span class="small muted">'
+                  f'{sum(len(v) for v in data["hist"][l].values())} amendments</span></li>' for l in laws)
+    cards = []
+    for l in laws:
+        units = data["hist"][l]
+        d = data["laws"].get(l)
+        lnk = (f'<a href="/doc/{d["document_id"]}">open the law</a>' if d else
+               '<span class="muted">the law itself is not in the library</span>')
+        cards.append(f"""<div class="card" id="{law_slug(l)}"><h2>{_e(l)}</h2><p class="small">{lnk}</p>
+          {''.join(_unit_html(l, u, units[u]) for u in sorted(units, key=_unit_order))}</div>""")
+    body = f"""<div class="card"><h1>Amendment history</h1>
+      <p class="small">Every amendment the stored notifications make to an Act or Rules, by section, rule or form: date,
+      amending notification, and the old and new words side by side as the notification states them. Insertions show
+      the new text; omissions say what goes. Read from the official text of each notification: open the notification
+      before relying on a change.</p><ul>{toc}</ul></div>{''.join(cards)}"""
+    return _html("Amendment history", body, "changes", {})
+
+
+def _weeks(repo, n: int = 8) -> list[tuple]:
+    from . import changes as ch
+    data = _chg(repo)
+    today = datetime.now(ch.IST).date()
+    out = []
+    for i in range(n):
+        start = ch.week_start(today) - timedelta(days=7 * i)
+        groups: dict[str, list[dict]] = {}
+        for it in ch.week_items(repo, start):
+            it["line"] = ch.one_line(it, data["hbd"], data["rel"])
+            groups.setdefault(it["law_domain"] or "other", []).append(it)
+        out.append((start, {d: groups[d] for d in [*DOMAINS, "other"] if d in groups}))
+    return out
+
+
+def page_changes(repo, params: dict) -> Response:
+    dom = _domain(params)
+    dom = "income_tax" if dom == "tds" else dom
+    blocks = []
+    for i, (start, groups) in enumerate(_weeks(repo)):
+        if dom:
+            groups = {k: v for k, v in groups.items() if k == dom}
+        if STATIC["on"]:
+            groups = {k: v for k, v in groups.items() if k in DOMAINS}
+        n = sum(1 for v in groups.values() for it in v if it["kind"] != "import")
+        inner = ""
+        for d, items in groups.items():
+            lis = "".join(
+                (f'<li class="small muted">{_e(it["line"])}</li>' if it["kind"] == "import" else
+                 f"""<li><a href="/doc/{it['document_id']}"><b>{_e(it.get('document_number') or it.get('title'))}</b></a>{_type_badge(it['doc_type'])}{_status_badge(it['document_id'])}
+                 <span class="small muted">{_date(it.get('publication_date'))}</span><div class="small">{_e(it['line'])}</div></li>""")
+                for it in items)
+            inner += f'<h3>{_domain_badge(d)}</h3><ul>{lis}</ul>'
+        title = "This week" if i == 0 else "Last week" if i == 1 else f"Week of {start:%d %b %Y}"
+        blocks.append(f"""<div class="card week" id="w{start:%Y%m%d}"><h2>{title} <span class="small muted">{start:%d %b} to
+          {(start + timedelta(days=6)):%d %b %Y} &middot; {n} record{'s' if n != 1 else ''} added or changed</span></h2>
+          {inner or '<p class="muted">Nothing added or changed.</p>'}</div>""")
+    feeds = ('<a href="/changes.xml">RSS feed</a> &middot; <a href="/digest.md">weekly digest (Markdown, ready to email)</a>'
+             ' &middot; <a href="/amendments">amendment history by section</a>')
+    body = f"""<div class="card"><h1>What changed {_domain_badge(dom) if dom else ''}</h1>
+      <p class="small">Every record added to the library or changed on its source, week by week (Monday to Sunday, IST),
+      grouped by law, with one line on what changed: the rules or sections a notification amends, the notifications
+      it supersedes or rescinds, or its summary. The first import of a new source is shown as one line.</p>
+      <p class="small">{feeds}</p></div>{''.join(blocks)}"""
+    return _html("What changed", body, "changes", params)
+
+
+def _feed_link(doc_id: int) -> str:
+    return (STATIC.get("site_url", "") + f"doc-{doc_id}.html") if STATIC["on"] else f"/doc/{doc_id}"
+
+
+def changes_rss(repo) -> str:
+    from . import changes as ch
+    items = [it for _, g in _weeks(repo) for d, v in g.items() if not STATIC["on"] or d in DOMAINS for it in v]
+    items.sort(key=lambda it: it.get("at") or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
+    home = (STATIC.get("site_url", "") + "changes.html") if STATIC["on"] else "/changes"
+    return ch.rss(items, _feed_link, home)
+
+
+def changes_digest(repo) -> str:
+    from . import changes as ch
+    weeks = [(st, {d: v for d, v in g.items() if not STATIC["on"] or d in DOMAINS}) for st, g in _weeks(repo, 2)]
+    return ch.digest_md(weeks, {**LAW_DOMAIN_LABELS, "tds": "TDS / TCS"}, _feed_link)
+
+
 def page_gst(repo, params: dict) -> Response:
     data = _gst_data(repo)
     rates, guide, council = data["rates"], data["guide"], data["council"]
@@ -1565,6 +1773,8 @@ def handle(path_qs: str, repo, embed: Callable[[str], list[float]]) -> Response:
     params = {k: v[0] for k, v in parse_qs(parts.query).items()}
     path = parts.path.rstrip("/") or "/"
     _tds_load(repo)
+    if not path.startswith("/api/") and not path.endswith(".json"):
+        _chg(repo)                                     # superseded / rescinded marks shown on every list (P6)
     if path == "/":
         return page_home(repo, params)
     if path == "/laws":
@@ -1591,6 +1801,14 @@ def handle(path_qs: str, repo, embed: Callable[[str], list[float]]) -> Response:
         return page_gst(repo, params)
     if path == "/company":
         return page_company(repo, params)
+    if path == "/changes":
+        return page_changes(repo, params)
+    if path == "/amendments":
+        return page_amendments(repo, params)
+    if path == "/changes.xml":
+        return 200, "application/rss+xml; charset=utf-8", changes_rss(repo).encode("utf-8"), {}
+    if path == "/digest.md":
+        return 200, "text/markdown; charset=utf-8", changes_digest(repo).encode("utf-8"), {}
     if path == "/section_map.json":
         from .formsmap import load
         return 200, "application/json", json.dumps(load(repo)["section_map"], ensure_ascii=False, indent=1).encode("utf-8"), {}

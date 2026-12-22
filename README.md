@@ -147,6 +147,21 @@ High = changes tax, a rate or a due date; Medium = a procedure or a form; Low = 
   Companies Act, 2013, the LLP Act, 2008, the 2014 Rules and MCA general circulars (V3 forms, extensions) are not
   collected automatically. Download them from mca.gov.in into `data/inbox` and press Sync now.
 
+### What changed (`/changes`, `/amendments`)
+
+- **What changed** (`/changes`): every record added to the library or changed on its source, week by week (Monday to
+  Sunday, IST), grouped by law, with one line on what changed. The first import of a new source is one line, not
+  hundreds. Also as an **RSS feed** (`/changes.xml`) and a **weekly digest in Markdown** ready to paste into an email
+  (`/digest.md`).
+- **Amendment history** (`/amendments`, and on each Act or Rules page): read from the amending notifications
+  themselves ("In the Central Goods and Services Tax Rules, 2017 ..., in rule 59, for the words "X", the words "Y"
+  shall be substituted"). For each section, rule or form: the date, the amending notification (linked), and the old
+  and new words side by side. Insertions show the new text, omissions what goes. Code: `taxagent/changes.py`.
+- **Superseded / rescinded**: "hereby rescinds the notification No. ..." and "in supersession of the notification
+  No. ..." mark the earlier notification, with a badge on every list and a link to the replacement on its page. These
+  are found automatically and say so; a reviewer's status (`record_reviews`) comes first. `records.json` carries the
+  status, `superseded_by` and `amended_by`.
+
 ### Published copy (GitHub Pages)
 
 The library is also published as a static website: https://risingrishabh.github.io/CA-Reconcilliation-APP/

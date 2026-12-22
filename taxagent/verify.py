@@ -64,7 +64,7 @@ def _language(text: str) -> str:
     return "hi" if dev > lat else "en"
 
 
-def records(repo, domains: tuple[str, ...] = ("gst", "income_tax"), document_id: int | None = None) -> list[dict[str, Any]]:
+def records(repo, domains: tuple[str, ...] = ("gst", "income_tax", "company_law"), document_id: int | None = None) -> list[dict[str, Any]]:
     """Every current document (or one) as a record in the library's common schema, newest first."""
     rows = repo.query("""
         SELECT c.*, c.url AS doc_url, d.detail_page_url, d.last_seen_at, v.content_hash, m.rule_references, m.issuing_authority,
@@ -98,7 +98,24 @@ def records(repo, domains: tuple[str, ...] = ("gst", "income_tax"), document_id:
         if x["document_id"] in tds or x["source"] == "incometaxindia_pages":
             rec["law"] = LAW_KEY                      # CBDT records on TDS / TCS
         out.append(rec)
+    _apply_relations(repo, out, {x["document_id"]: x for x in rows})
     return out
+
+
+def _apply_relations(repo, recs: list[dict], rows: dict[int, dict]) -> None:
+    """Superseded / rescinded found in the later notification's own words (P6), unless a reviewer set the status."""
+    from .changes import relations
+    rel = relations(repo)
+    for rec in recs:
+        r = rel.get(rec["document_id"]) or {}
+        rec["amended_by"] = [x["number"] for x in r.get("amended_by", [])]
+        if rows[rec["document_id"]].get("r_status"):
+            continue
+        by = r.get("rescinded_by") or r.get("superseded_by")
+        if by:
+            rec["status"] = "rescinded" if r.get("rescinded_by") else "superseded"
+            rec["superseded_by"] = by[0]["number"]
+            rec["status_basis"] = "automatic: found in the wording of " + by[0]["number"]
 
 
 def _record(x: dict, rid: str) -> dict[str, Any]:
@@ -201,7 +218,7 @@ def mark_verified(repo, document_id: int, reviewer: str, status: str = "in-force
 
 # ------------------------------------------------------------------ link checks
 def check_links(repo, fetcher: Fetcher, *, with_hash: bool = False, limit: int | None = None,
-                domains: tuple[str, ...] = ("gst", "income_tax")) -> dict[str, int]:
+                domains: tuple[str, ...] = ("gst", "income_tax", "company_law")) -> dict[str, int]:
     """Open the official source of every record (one thread per host, the fetcher's polite delay between
     requests to the same host). With ``with_hash`` each PDF is downloaded and its sha256 compared with the
     stored version (web pages carry changing markup, so only PDFs are compared). A refusal (401/403/robots.txt) is recorded as 'blocked' and is not worked around."""
@@ -285,7 +302,7 @@ def _check_one(fetcher: Fetcher, r: dict, with_hash: bool) -> tuple:
         return (r["document_id"], url, "error", None, None, None, None, f"{type(e).__name__}: {str(e)[:250]}")
 
 
-def health(repo, domains: tuple[str, ...] = ("gst", "income_tax")) -> dict[str, Any]:
+def health(repo, domains: tuple[str, ...] = ("gst", "income_tax", "company_law")) -> dict[str, Any]:
     """Latest check per record, for the Source health page."""
     latest = repo.query("""SELECT DISTINCT ON (s.document_id) s.*, c.document_number, c.title, c.law_domain, c.source
                            FROM source_checks s JOIN v_current_documents c ON c.document_id = s.document_id

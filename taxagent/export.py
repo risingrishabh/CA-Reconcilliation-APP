@@ -10,6 +10,7 @@ links to stored originals point to the official source instead. To refresh the s
 from __future__ import annotations
 
 import logging
+import os
 import re
 import shutil
 from collections import deque
@@ -28,7 +29,7 @@ _HREF = re.compile(r'(href|action)="([^"]*)"')
 
 def _name(path: str, params: dict) -> str:
     keep = {k: v for k, v in sorted(params.items()) if k in KEEP_PARAMS and v}
-    base = {"/": "index", "/laws": "laws", "/guide": "guide", "/updates": "updates", "/health": "health", "/forms": "forms", "/tds": "tds", "/gst": "gst", "/company": "company"}[path]
+    base = {"/": "index", "/laws": "laws", "/guide": "guide", "/updates": "updates", "/health": "health", "/forms": "forms", "/tds": "tds", "/gst": "gst", "/company": "company", "/changes": "changes", "/amendments": "amendments"}[path]
     return base + "".join(f"-{k}-{v}" for k, v in keep.items()) + ".html"
 
 
@@ -61,12 +62,14 @@ class Exporter:
             self.enqueue(path, params)
             rest = {k: v for k, v in params.items() if k not in KEEP_PARAMS and k != "page"}
             return _name(path, params) + (("#" + urlencode(rest)) if rest else "")
-        if path in ("/health", "/forms", "/tds", "/gst", "/company"):
+        if path in ("/health", "/forms", "/tds", "/gst", "/company", "/changes", "/amendments"):
             self.enqueue(path, {})
-            return _name(path, {})
+            return _name(path, {}) + (("#" + parts.fragment) if parts.fragment else "")
         if path in ("/", "/laws", "/guide"):
             self.enqueue(path, params)
             return _name(path, params)
+        if path in ("/changes.xml", "/digest.md"):
+            return path.lstrip("/")
         return ""                                          # search, review, runs: not in the static site
 
     def enqueue(self, path: str, params: dict) -> None:
@@ -106,7 +109,7 @@ class Exporter:
             shutil.rmtree(self.out)
         self.out.mkdir(parents=True)
         for path, params in [("/", {}), ("/guide", {}), ("/laws", {}), ("/updates", {}), ("/health", {}), ("/forms", {}),
-                             ("/tds", {}), ("/gst", {}), ("/company", {}), *[("/", {"domain": d}) for d in web.FILTERS]]:
+                             ("/tds", {}), ("/gst", {}), ("/company", {}), ("/changes", {}), ("/amendments", {}), *[("/", {"domain": d}) for d in web.FILTERS]]:
             self.enqueue(path, params)
         # GST and Income Tax only: documents of neither (e.g. the synthetic samples from setup) are not published
         for r in self.repo.query("SELECT document_id FROM v_current_documents WHERE law_domain = ANY(%s) "
@@ -127,13 +130,16 @@ class Exporter:
         from .formsmap import load
         (self.out / "section_map.json").write_text(json.dumps(load(self.repo)["section_map"], ensure_ascii=False, indent=1,
                                                               default=str), encoding="utf-8")
+        (self.out / "changes.xml").write_text(web.changes_rss(self.repo), encoding="utf-8")
+        (self.out / "digest.md").write_text(web.changes_digest(self.repo), encoding="utf-8")
         (self.out / ".nojekyll").write_text("")         # serve files as they are (no Jekyll processing)
         return n
 
 
 def export_site(repo, out: Path) -> int:
     ist = timezone(timedelta(hours=5, minutes=30))
-    web.STATIC.update(on=True, generated=datetime.now(ist).strftime("%d %b %Y %H:%M IST"))
+    web.STATIC.update(on=True, generated=datetime.now(ist).strftime("%d %b %Y %H:%M IST"),
+                      site_url=os.environ.get("SITE_URL", "https://risingrishabh.github.io/CA-Reconcilliation-APP/"))
     try:
         return Exporter(repo, out).run()
     finally:
